@@ -1,0 +1,2249 @@
+{
+  "domain": "BHR-GT",
+  "table_name": "bhrgt",
+  "root": "BHR_GT_O",
+  "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd",
+  "generated_by": "scripts/codegen-manifest.ts — do not edit by hand",
+  "namespaces": {
+    "dscpt": "http://www.broservices.nl/xsd/dscpt/1.1",
+    "brocom": "http://www.broservices.nl/xsd/brocommon/3.0",
+    "cptcommon": "http://www.broservices.nl/xsd/cptcommon/1.1",
+    "dsbhrgt": "http://www.broservices.nl/xsd/dsbhr-gt/2.1",
+    "bhrcommon": "http://www.broservices.nl/xsd/bhrcommon/1.1",
+    "bhrgt": "http://www.broservices.nl/xsd/bhrgt/1.1",
+    "bhrgtcom": "http://www.broservices.nl/xsd/bhrgtcommon/2.1",
+    "dsbhrg": "http://www.broservices.nl/xsd/dsbhrg/3.1",
+    "bhrgcom": "http://www.broservices.nl/xsd/bhrgcommon/3.1",
+    "dsgmw": "http://www.broservices.nl/xsd/dsgmw/1.1",
+    "gmwcommon": "http://www.broservices.nl/xsd/gmwcommon/1.1",
+    "dsgld": "http://www.broservices.nl/xsd/dsgld/1.0",
+    "gldcommon": "http://www.broservices.nl/xsd/gldcommon/1.0",
+    "gml": "http://www.opengis.net/gml/3.2",
+    "swe": "http://www.opengis.net/swe/2.0",
+    "om": "http://www.opengis.net/om/2.0",
+    "sampling": "http://www.opengis.net/sampling/2.0",
+    "wml2": "http://www.opengis.net/waterml/2.0",
+    "xlink": "http://www.w3.org/1999/xlink"
+  },
+  "table": {
+    "key": [
+      "bro_id"
+    ],
+    "fields": {
+      "bro_id": {
+        "path": "./brocom:broId",
+        "kind": "text"
+      },
+      "delivery_accountable_party": {
+        "path": "./brocom:deliveryAccountableParty",
+        "kind": "text"
+      },
+      "object_id_accountable_party": {
+        "path": "./brocom:objectIdAccountableParty",
+        "kind": "text"
+      },
+      "delivery_responsible_party": {
+        "path": "./brocom:deliveryResponsibleParty",
+        "kind": "text"
+      },
+      "quality_regime": {
+        "path": "./brocom:qualityRegime",
+        "kind": "text"
+      },
+      "delivery_context": {
+        "path": "./dsbhrgt:deliveryContext",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:DeliveryContext"
+      },
+      "survey_purpose": {
+        "path": "./dsbhrgt:surveyPurpose",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:SurveyPurpose"
+      },
+      "discipline": {
+        "path": "./dsbhrgt:discipline",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:Discipline"
+      },
+      "survey_procedure": {
+        "path": "./dsbhrgt:surveyProcedure",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:SurveyProcedure"
+      },
+      "research_report_date": {
+        "path": "./dsbhrgt:researchReportDate",
+        "kind": "date"
+      },
+      "research_operator_chamber_of_commerce_number": {
+        "path": "./dsbhrgt:researchOperator/brocom:chamberOfCommerceNumber",
+        "kind": "text"
+      },
+      "research_operator_european_company_registration_number": {
+        "path": "./dsbhrgt:researchOperator/brocom:europeanCompanyRegistrationNumber",
+        "kind": "text"
+      },
+      "site_characteristic_determined": {
+        "path": "./dsbhrgt:siteCharacteristicDetermined",
+        "kind": "boolean"
+      },
+      "registration_history_object_registration_time": {
+        "path": "./dsbhrgt:registrationHistory/brocom:objectRegistrationTime",
+        "kind": "date"
+      },
+      "registration_history_registration_status": {
+        "path": "./dsbhrgt:registrationHistory/brocom:registrationStatus",
+        "kind": "code",
+        "domain": "urn:bro:RegistrationStatus"
+      },
+      "registration_history_latest_addition_time": {
+        "path": "./dsbhrgt:registrationHistory/brocom:latestAdditionTime",
+        "kind": "date"
+      },
+      "registration_history_registration_completion_time": {
+        "path": "./dsbhrgt:registrationHistory/brocom:registrationCompletionTime",
+        "kind": "date"
+      },
+      "registration_history_corrected": {
+        "path": "./dsbhrgt:registrationHistory/brocom:corrected",
+        "kind": "boolean"
+      },
+      "registration_history_latest_correction_time": {
+        "path": "./dsbhrgt:registrationHistory/brocom:latestCorrectionTime",
+        "kind": "date"
+      },
+      "registration_history_under_review": {
+        "path": "./dsbhrgt:registrationHistory/brocom:underReview",
+        "kind": "boolean"
+      },
+      "registration_history_under_review_time": {
+        "path": "./dsbhrgt:registrationHistory/brocom:underReviewTime",
+        "kind": "date"
+      },
+      "registration_history_deregistered": {
+        "path": "./dsbhrgt:registrationHistory/brocom:deregistered",
+        "kind": "boolean"
+      },
+      "registration_history_deregistration_time": {
+        "path": "./dsbhrgt:registrationHistory/brocom:deregistrationTime",
+        "kind": "date"
+      },
+      "registration_history_reregistered": {
+        "path": "./dsbhrgt:registrationHistory/brocom:reregistered",
+        "kind": "boolean"
+      },
+      "registration_history_reregistration_time": {
+        "path": "./dsbhrgt:registrationHistory/brocom:reregistrationTime",
+        "kind": "date"
+      },
+      "report_history_report_start_date": {
+        "path": "./dsbhrgt:reportHistory/dsbhrgt:reportStartDate",
+        "kind": "date"
+      },
+      "report_history_report_end_date": {
+        "path": "./dsbhrgt:reportHistory/dsbhrgt:reportEndDate",
+        "kind": "date"
+      },
+      "delivered_location_location": {
+        "path": "./dsbhrgt:deliveredLocation/bhrgtcom:location",
+        "kind": "gml_location"
+      },
+      "delivered_location_horizontal_positioning_date": {
+        "path": "./dsbhrgt:deliveredLocation/bhrgtcom:horizontalPositioningDate",
+        "kind": "date"
+      },
+      "delivered_location_horizontal_positioning_method": {
+        "path": "./dsbhrgt:deliveredLocation/bhrgtcom:horizontalPositioningMethod",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:HorizontalPositioningMethod"
+      },
+      "delivered_location_horizontal_positioning_operator_chamber_of_commerce_number": {
+        "path": "./dsbhrgt:deliveredLocation/bhrgtcom:horizontalPositioningOperator/brocom:chamberOfCommerceNumber",
+        "kind": "text"
+      },
+      "delivered_location_horizontal_positioning_operator_european_company_registration_number": {
+        "path": "./dsbhrgt:deliveredLocation/bhrgtcom:horizontalPositioningOperator/brocom:europeanCompanyRegistrationNumber",
+        "kind": "text"
+      },
+      "delivered_vertical_position_local_vertical_reference_point": {
+        "path": "./dsbhrgt:deliveredVerticalPosition/bhrgtcom:localVerticalReferencePoint",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:LocalVerticalReferencePoint"
+      },
+      "delivered_vertical_position_offset": {
+        "path": "./dsbhrgt:deliveredVerticalPosition/bhrgtcom:offset",
+        "kind": "measure"
+      },
+      "delivered_vertical_position_water_depth": {
+        "path": "./dsbhrgt:deliveredVerticalPosition/bhrgtcom:waterDepth",
+        "kind": "measure"
+      },
+      "delivered_vertical_position_vertical_datum": {
+        "path": "./dsbhrgt:deliveredVerticalPosition/bhrgtcom:verticalDatum",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:VerticalDatum"
+      },
+      "delivered_vertical_position_vertical_positioning_date": {
+        "path": "./dsbhrgt:deliveredVerticalPosition/bhrgtcom:verticalPositioningDate",
+        "kind": "date"
+      },
+      "delivered_vertical_position_vertical_positioning_method": {
+        "path": "./dsbhrgt:deliveredVerticalPosition/bhrgtcom:verticalPositioningMethod",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:VerticalPositioningMethod"
+      },
+      "delivered_vertical_position_vertical_positioning_operator_chamber_of_commerce_number": {
+        "path": "./dsbhrgt:deliveredVerticalPosition/bhrgtcom:verticalPositioningOperator/brocom:chamberOfCommerceNumber",
+        "kind": "text"
+      },
+      "delivered_vertical_position_vertical_positioning_operator_european_company_registration_number": {
+        "path": "./dsbhrgt:deliveredVerticalPosition/bhrgtcom:verticalPositioningOperator/brocom:europeanCompanyRegistrationNumber",
+        "kind": "text"
+      },
+      "standardized_location_location": {
+        "path": "./dsbhrgt:standardizedLocation/brocom:location",
+        "kind": "gml_location"
+      },
+      "standardized_location_coordinate_transformation": {
+        "path": "./dsbhrgt:standardizedLocation/brocom:coordinateTransformation",
+        "kind": "code",
+        "domain": "urn:bro:CoordinateTransformation"
+      },
+      "boring_boring_start_date": {
+        "path": "./dsbhrgt:boring/bhrgtcom:boringStartDate",
+        "kind": "date"
+      },
+      "boring_boring_end_date": {
+        "path": "./dsbhrgt:boring/bhrgtcom:boringEndDate",
+        "kind": "date"
+      },
+      "boring_boring_operator_chamber_of_commerce_number": {
+        "path": "./dsbhrgt:boring/bhrgtcom:boringOperator/brocom:chamberOfCommerceNumber",
+        "kind": "text"
+      },
+      "boring_boring_operator_european_company_registration_number": {
+        "path": "./dsbhrgt:boring/bhrgtcom:boringOperator/brocom:europeanCompanyRegistrationNumber",
+        "kind": "text"
+      },
+      "boring_preparation": {
+        "path": "./dsbhrgt:boring/bhrgtcom:preparation",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:Preparation"
+      },
+      "boring_final_depth_preparation": {
+        "path": "./dsbhrgt:boring/bhrgtcom:finalDepthPreparation",
+        "kind": "measure"
+      },
+      "boring_trajectory_excavated": {
+        "path": "./dsbhrgt:boring/bhrgtcom:trajectoryExcavated",
+        "kind": "boolean"
+      },
+      "boring_final_depth_excavation": {
+        "path": "./dsbhrgt:boring/bhrgtcom:finalDepthExcavation",
+        "kind": "measure"
+      },
+      "boring_rock_reached": {
+        "path": "./dsbhrgt:boring/bhrgtcom:rockReached",
+        "kind": "boolean"
+      },
+      "boring_final_depth_boring": {
+        "path": "./dsbhrgt:boring/bhrgtcom:finalDepthBoring",
+        "kind": "measure"
+      },
+      "boring_stop_criterion": {
+        "path": "./dsbhrgt:boring/bhrgtcom:stopCriterion",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:StopCriterion"
+      },
+      "boring_temporary_casing_used": {
+        "path": "./dsbhrgt:boring/bhrgtcom:temporaryCasingUsed",
+        "kind": "boolean"
+      },
+      "boring_final_depth_temporary_casing": {
+        "path": "./dsbhrgt:boring/bhrgtcom:finalDepthTemporaryCasing",
+        "kind": "measure"
+      },
+      "boring_flushing_medium_used": {
+        "path": "./dsbhrgt:boring/bhrgtcom:flushingMediumUsed",
+        "kind": "text"
+      },
+      "boring_flushing_additive": {
+        "path": "./dsbhrgt:boring/bhrgtcom:flushingAdditive",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:FlushingAdditive"
+      },
+      "boring_groundwater_level": {
+        "path": "./dsbhrgt:boring/bhrgtcom:groundwaterLevel",
+        "kind": "measure"
+      },
+      "boring_sampling_procedure": {
+        "path": "./dsbhrgt:boring/bhrgtcom:samplingProcedure",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:SamplingProcedure"
+      },
+      "boring_final_depth_sampling": {
+        "path": "./dsbhrgt:boring/bhrgtcom:finalDepthSampling",
+        "kind": "measure"
+      },
+      "boring_subsurface_contaminated": {
+        "path": "./dsbhrgt:boring/bhrgtcom:subsurfaceContaminated",
+        "kind": "boolean"
+      },
+      "boring_borehole_completed": {
+        "path": "./dsbhrgt:boring/bhrgtcom:boreholeCompleted",
+        "kind": "text"
+      },
+      "site_characteristic_soil_use": {
+        "path": "./dsbhrgt:siteCharacteristic/bhrgtcom:soilUse",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:SoilUse"
+      },
+      "site_characteristic_position_on_ground_body": {
+        "path": "./dsbhrgt:siteCharacteristic/bhrgtcom:positionOnGroundBody",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:PositionOnGroundBody"
+      },
+      "site_characteristic_temporary_change": {
+        "path": "./dsbhrgt:siteCharacteristic/bhrgtcom:temporaryChange",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:TemporaryChange"
+      },
+      "fluid_mud_layer_thickness": {
+        "path": "./dsbhrgt:fluidMudLayer/bhrgtcom:thickness",
+        "kind": "measure"
+      },
+      "fluid_mud_layer_colour": {
+        "path": "./dsbhrgt:fluidMudLayer/bhrgtcom:colour",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:Colour"
+      },
+      "fluid_mud_layer_upper_boundary_positioning_method": {
+        "path": "./dsbhrgt:fluidMudLayer/bhrgtcom:upperBoundaryPositioningMethod",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:FluidMudLayerPositioningMethod"
+      },
+      "fluid_mud_layer_lower_boundary_positioning_method": {
+        "path": "./dsbhrgt:fluidMudLayer/bhrgtcom:lowerBoundaryPositioningMethod",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:FluidMudLayerPositioningMethod"
+      },
+      "borehole_sample_description_description_report_date": {
+        "path": "./dsbhrgt:boreholeSampleDescription/bhrgtcom:descriptionReportDate",
+        "kind": "date"
+      },
+      "borehole_sample_description_description_operator_chamber_of_commerce_number": {
+        "path": "./dsbhrgt:boreholeSampleDescription/bhrgtcom:descriptionOperator/brocom:chamberOfCommerceNumber",
+        "kind": "text"
+      },
+      "borehole_sample_description_description_operator_european_company_registration_number": {
+        "path": "./dsbhrgt:boreholeSampleDescription/bhrgtcom:descriptionOperator/brocom:europeanCompanyRegistrationNumber",
+        "kind": "text"
+      },
+      "borehole_sample_analysis_analysis_report_date": {
+        "path": "./dsbhrgt:boreholeSampleAnalysis/bhrgtcom:analysisReportDate",
+        "kind": "date"
+      },
+      "borehole_sample_analysis_analysis_procedure": {
+        "path": "./dsbhrgt:boreholeSampleAnalysis/bhrgtcom:analysisProcedure",
+        "kind": "code",
+        "domain": "urn:bro:bhrgt:AnalysisProcedure"
+      },
+      "borehole_sample_analysis_analysis_operator_chamber_of_commerce_number": {
+        "path": "./dsbhrgt:boreholeSampleAnalysis/bhrgtcom:analysisOperator/brocom:chamberOfCommerceNumber",
+        "kind": "text"
+      },
+      "borehole_sample_analysis_analysis_operator_european_company_registration_number": {
+        "path": "./dsbhrgt:boreholeSampleAnalysis/bhrgtcom:analysisOperator/brocom:europeanCompanyRegistrationNumber",
+        "kind": "text"
+      }
+    },
+    "tables": {
+      "bhrgt_intermediate_event": {
+        "each": "./dsbhrgt:reportHistory/dsbhrgt:intermediateEvent",
+        "key": [
+          "bro_id",
+          "intermediate_event_ix"
+        ],
+        "fields": {
+          "event_name": {
+            "path": "./dsbhrgt:eventName",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:EventName"
+          },
+          "event_date": {
+            "path": "./dsbhrgt:eventDate",
+            "kind": "date"
+          }
+        }
+      },
+      "bhrgt_boring_procedure": {
+        "each": "./dsbhrgt:boring/bhrgtcom:boringProcedure",
+        "key": [
+          "bro_id",
+          "boring_procedure_ix"
+        ],
+        "fields": {
+          "value": {
+            "path": ".",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:BoringProcedure"
+          }
+        }
+      },
+      "bhrgt_excavated_layer": {
+        "each": "./dsbhrgt:boring/bhrgtcom:excavatedLayer",
+        "key": [
+          "bro_id",
+          "excavated_layer_ix"
+        ],
+        "fields": {
+          "upper_boundary": {
+            "path": "./bhrgtcom:upperBoundary",
+            "kind": "measure"
+          },
+          "lower_boundary": {
+            "path": "./bhrgtcom:lowerBoundary",
+            "kind": "measure"
+          },
+          "excavated_material": {
+            "path": "./bhrgtcom:excavatedMaterial",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:ExcavatedMaterial"
+          }
+        }
+      },
+      "bhrgt_bored_interval": {
+        "each": "./dsbhrgt:boring/bhrgtcom:boredInterval",
+        "key": [
+          "bro_id",
+          "bored_interval_ix"
+        ],
+        "fields": {
+          "begin_depth": {
+            "path": "./bhrgtcom:beginDepth",
+            "kind": "measure"
+          },
+          "end_depth": {
+            "path": "./bhrgtcom:endDepth",
+            "kind": "measure"
+          },
+          "boring_technique": {
+            "path": "./bhrgtcom:boringTechnique",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:BoringTechnique"
+          },
+          "bored_diameter": {
+            "path": "./bhrgtcom:boredDiameter",
+            "kind": "measure"
+          }
+        }
+      },
+      "bhrgt_boring_velocity": {
+        "each": "./dsbhrgt:boring/bhrgtcom:boringVelocity",
+        "key": [
+          "bro_id",
+          "boring_velocity_ix"
+        ],
+        "fields": {
+          "elapsed_time": {
+            "path": "./bhrgtcom:elapsedTime",
+            "kind": "measure"
+          },
+          "depth": {
+            "path": "./bhrgtcom:depth",
+            "kind": "measure"
+          }
+        }
+      },
+      "bhrgt_sampled_interval": {
+        "each": "./dsbhrgt:boring/bhrgtcom:sampledInterval",
+        "key": [
+          "bro_id",
+          "sampled_interval_ix"
+        ],
+        "fields": {
+          "begin_depth": {
+            "path": "./bhrgtcom:beginDepth",
+            "kind": "measure"
+          },
+          "end_depth": {
+            "path": "./bhrgtcom:endDepth",
+            "kind": "measure"
+          },
+          "pre_treatment": {
+            "path": "./bhrgtcom:preTreatment",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:PreTreatment"
+          },
+          "sampling_method": {
+            "path": "./bhrgtcom:samplingMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SamplingMethod"
+          },
+          "sampling_quality": {
+            "path": "./bhrgtcom:samplingQuality",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SamplingQuality"
+          },
+          "orientated_sampled": {
+            "path": "./bhrgtcom:orientatedSampled",
+            "kind": "boolean"
+          },
+          "sampler_sampler_type": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:samplerType",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SamplerType"
+          },
+          "sampler_sample_container_diameter": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:sampleContainerDiameter",
+            "kind": "measure"
+          },
+          "sampler_sample_container_length": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:sampleContainerLength",
+            "kind": "measure"
+          },
+          "sampler_cutting_shoe_inside_diameter": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:cuttingShoeInsideDiameter",
+            "kind": "measure"
+          },
+          "sampler_stocking_used": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:stockingUsed",
+            "kind": "boolean"
+          },
+          "sampler_right_angled_cutting_shoe": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:rightAngledCuttingShoe",
+            "kind": "boolean"
+          },
+          "sampler_taper_angle": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:taperAngle",
+            "kind": "measure"
+          },
+          "sampler_cutting_shoe_outside_diameter": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:cuttingShoeOutsideDiameter",
+            "kind": "measure"
+          },
+          "sampler_lubrication_fluid_used": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:lubricationFluidUsed",
+            "kind": "boolean"
+          },
+          "sampler_core_catcher_present": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:coreCatcherPresent",
+            "kind": "boolean"
+          },
+          "sampler_piston_present": {
+            "path": "./bhrgtcom:sampler/bhrgtcom:pistonPresent",
+            "kind": "boolean"
+          },
+          "core_recovery_total_core_recovery": {
+            "path": "./bhrgtcom:coreRecovery/bhrgtcom:totalCoreRecovery",
+            "kind": "measure"
+          },
+          "core_recovery_solid_core_recovery": {
+            "path": "./bhrgtcom:coreRecovery/bhrgtcom:solidCoreRecovery",
+            "kind": "measure"
+          },
+          "core_recovery_rock_quality_designation": {
+            "path": "./bhrgtcom:coreRecovery/bhrgtcom:rockQualityDesignation",
+            "kind": "measure"
+          },
+          "core_recovery_field_determined": {
+            "path": "./bhrgtcom:coreRecovery/bhrgtcom:fieldDetermined",
+            "kind": "boolean"
+          }
+        }
+      },
+      "bhrgt_contaminated_interval": {
+        "each": "./dsbhrgt:boring/bhrgtcom:contaminatedInterval",
+        "key": [
+          "bro_id",
+          "contaminated_interval_ix"
+        ],
+        "fields": {
+          "begin_depth": {
+            "path": "./bhrgtcom:beginDepth",
+            "kind": "measure"
+          },
+          "end_depth": {
+            "path": "./bhrgtcom:endDepth",
+            "kind": "measure"
+          }
+        }
+      },
+      "bhrgt_completed_interval": {
+        "each": "./dsbhrgt:boring/bhrgtcom:completedInterval",
+        "key": [
+          "bro_id",
+          "completed_interval_ix"
+        ],
+        "fields": {
+          "begin_depth": {
+            "path": "./bhrgtcom:beginDepth",
+            "kind": "measure"
+          },
+          "end_depth": {
+            "path": "./bhrgtcom:endDepth",
+            "kind": "measure"
+          },
+          "permanent_casing_present": {
+            "path": "./bhrgtcom:permanentCasingPresent",
+            "kind": "boolean"
+          },
+          "diameter_permanent_casing": {
+            "path": "./bhrgtcom:diameterPermanentCasing",
+            "kind": "measure"
+          },
+          "material_permanent_casing": {
+            "path": "./bhrgtcom:materialPermanentCasing",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:CasingMaterial"
+          },
+          "backfill_material": {
+            "path": "./bhrgtcom:backfillMaterial",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:BackfillMaterial"
+          },
+          "backfill_material_washed": {
+            "path": "./bhrgtcom:backfillMaterialWashed",
+            "kind": "boolean"
+          },
+          "backfill_material_certified": {
+            "path": "./bhrgtcom:backfillMaterialCertified",
+            "kind": "boolean"
+          }
+        }
+      },
+      "bhrgt_description_procedure": {
+        "each": "./dsbhrgt:boreholeSampleDescription/bhrgtcom:descriptionProcedure",
+        "key": [
+          "bro_id",
+          "description_procedure_ix"
+        ],
+        "fields": {
+          "value": {
+            "path": ".",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DescriptionProcedure"
+          }
+        }
+      },
+      "bhrgt_descriptive_borehole_log": {
+        "each": "./dsbhrgt:boreholeSampleDescription/bhrgtcom:descriptiveBoreholeLog",
+        "key": [
+          "bro_id",
+          "descriptive_borehole_log_ix"
+        ],
+        "fields": {
+          "description_quality": {
+            "path": "./bhrgtcom:descriptionQuality",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DescriptionQuality"
+          },
+          "continuously_sampled": {
+            "path": "./bhrgtcom:continuouslySampled",
+            "kind": "text"
+          },
+          "description_location": {
+            "path": "./bhrgtcom:descriptionLocation",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DescriptionLocation"
+          },
+          "described_material": {
+            "path": "./bhrgtcom:describedMaterial",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DescribedMaterial"
+          },
+          "sample_moistness": {
+            "path": "./bhrgtcom:sampleMoistness",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SampleMoistness"
+          },
+          "borehole_log_checked": {
+            "path": "./bhrgtcom:boreholeLogChecked",
+            "kind": "boolean"
+          },
+          "mean_highest_groundwater_level": {
+            "path": "./bhrgtcom:meanHighestGroundwaterLevel",
+            "kind": "measure"
+          },
+          "mean_lowest_groundwater_level": {
+            "path": "./bhrgtcom:meanLowestGroundwaterLevel",
+            "kind": "measure"
+          }
+        },
+        "tables": {
+          "bhrgt_descriptive_borehole_log_layer": {
+            "each": "./bhrgtcom:layer",
+            "key": [
+              "bro_id",
+              "descriptive_borehole_log_ix",
+              "layer_ix"
+            ],
+            "fields": {
+              "upper_boundary": {
+                "path": "./bhrgtcom:upperBoundary",
+                "kind": "measure"
+              },
+              "upper_boundary_determination": {
+                "path": "./bhrgtcom:upperBoundaryDetermination",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:BoundaryPositioningMethod"
+              },
+              "lower_boundary": {
+                "path": "./bhrgtcom:lowerBoundary",
+                "kind": "measure"
+              },
+              "lower_boundary_determination": {
+                "path": "./bhrgtcom:lowerBoundaryDetermination",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:BoundaryPositioningMethod"
+              },
+              "anthropogenic": {
+                "path": "./bhrgtcom:anthropogenic",
+                "kind": "text"
+              },
+              "activity_type": {
+                "path": "./bhrgtcom:activityType",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:ActivityType"
+              },
+              "special_material": {
+                "path": "./bhrgtcom:specialMaterial",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:SpecialMaterial"
+              },
+              "slant": {
+                "path": "./bhrgtcom:slant",
+                "kind": "boolean"
+              },
+              "internal_structure_intact": {
+                "path": "./bhrgtcom:internalStructureIntact",
+                "kind": "boolean"
+              },
+              "bedded": {
+                "path": "./bhrgtcom:bedded",
+                "kind": "boolean"
+              },
+              "composite_layer": {
+                "path": "./bhrgtcom:compositeLayer",
+                "kind": "boolean"
+              },
+              "bedding": {
+                "path": "./bhrgtcom:bedding",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Bedding"
+              },
+              "soil_geotechnical_soil_name": {
+                "path": "./bhrgtcom:soil/bhrgtcom:geotechnicalSoilName",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:GeotechnicalSoilName"
+              },
+              "soil_soil_name_nen5104": {
+                "path": "./bhrgtcom:soil/bhrgtcom:soilNameNEN5104",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:SoilNameNEN5104"
+              },
+              "soil_gravel_content_class_nen5104": {
+                "path": "./bhrgtcom:soil/bhrgtcom:gravelContentClassNEN5104",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:GravelContentClassNEN5104"
+              },
+              "soil_organic_matter_content_class_nen5104": {
+                "path": "./bhrgtcom:soil/bhrgtcom:organicMatterContentClassNEN5104",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:OrganicMatterContentClassNEN5104"
+              },
+              "soil_colour": {
+                "path": "./bhrgtcom:soil/bhrgtcom:colour",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Colour"
+              },
+              "soil_mottled": {
+                "path": "./bhrgtcom:soil/bhrgtcom:mottled",
+                "kind": "boolean"
+              },
+              "soil_interbedding": {
+                "path": "./bhrgtcom:soil/bhrgtcom:interbedding",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Interbedding"
+              },
+              "soil_carbonate_content_class": {
+                "path": "./bhrgtcom:soil/bhrgtcom:carbonateContentClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:CarbonateContentClass"
+              },
+              "soil_organic_matter_content_class": {
+                "path": "./bhrgtcom:soil/bhrgtcom:organicMatterContentClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:OrganicMatterContentClass"
+              },
+              "soil_cross_bedding": {
+                "path": "./bhrgtcom:soil/bhrgtcom:crossBedding",
+                "kind": "boolean"
+              },
+              "soil_graded_bedding": {
+                "path": "./bhrgtcom:soil/bhrgtcom:gradedBedding",
+                "kind": "boolean"
+              },
+              "soil_mixed": {
+                "path": "./bhrgtcom:soil/bhrgtcom:mixed",
+                "kind": "boolean"
+              },
+              "soil_mixing_type": {
+                "path": "./bhrgtcom:soil/bhrgtcom:mixingType",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:MixingType"
+              },
+              "soil_gravel_median_class": {
+                "path": "./bhrgtcom:soil/bhrgtcom:gravelMedianClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:GravelMedianClass"
+              },
+              "soil_fine_gravel_content_class": {
+                "path": "./bhrgtcom:soil/bhrgtcom:fineGravelContentClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:FineGravelContentClass"
+              },
+              "soil_medium_coarse_gravel_content_class": {
+                "path": "./bhrgtcom:soil/bhrgtcom:mediumCoarseGravelContentClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:MediumCoarseGravelContentClass"
+              },
+              "soil_very_coarse_gravel_content_class": {
+                "path": "./bhrgtcom:soil/bhrgtcom:veryCoarseGravelContentClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:VeryCoarseGravelContentClass"
+              },
+              "soil_sand_median_class": {
+                "path": "./bhrgtcom:soil/bhrgtcom:sandMedianClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:SandMedianClass"
+              },
+              "soil_sand_sorting_nen5104": {
+                "path": "./bhrgtcom:soil/bhrgtcom:sandSortingNEN5104",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:SandSortingNEN5104"
+              },
+              "soil_peat_type": {
+                "path": "./bhrgtcom:soil/bhrgtcom:peatType",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:PeatType"
+              },
+              "soil_organic_soil_texture": {
+                "path": "./bhrgtcom:soil/bhrgtcom:organicSoilTexture",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:OrganicSoilTexture"
+              },
+              "soil_fine_soil_consistency": {
+                "path": "./bhrgtcom:soil/bhrgtcom:fineSoilConsistency",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:FineSoilConsistency"
+              },
+              "soil_organic_soil_consistency": {
+                "path": "./bhrgtcom:soil/bhrgtcom:organicSoilConsistency",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:OrganicSoilConsistency"
+              },
+              "soil_peat_tensile_strength": {
+                "path": "./bhrgtcom:soil/bhrgtcom:peatTensileStrength",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:PeatTensileStrength"
+              },
+              "soil_geotechnical_depositional_characteristic": {
+                "path": "./bhrgtcom:soil/bhrgtcom:geotechnicalDepositionalCharacteristic",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:GeotechnicalDepositionalCharacteristic"
+              },
+              "soil_depositional_age": {
+                "path": "./bhrgtcom:soil/bhrgtcom:depositionalAge",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:DepositionalAge"
+              },
+              "soil_grainshape_size_fraction": {
+                "path": "./bhrgtcom:soil/bhrgtcom:grainshape/bhrgtcom:sizeFraction",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:SizeFraction"
+              },
+              "soil_grainshape_angularity": {
+                "path": "./bhrgtcom:soil/bhrgtcom:grainshape/bhrgtcom:angularity",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Angularity"
+              },
+              "soil_grainshape_sphericity": {
+                "path": "./bhrgtcom:soil/bhrgtcom:grainshape/bhrgtcom:sphericity",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Sphericity"
+              },
+              "soil_grainshape_roughness": {
+                "path": "./bhrgtcom:soil/bhrgtcom:grainshape/bhrgtcom:roughness",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Roughness"
+              },
+              "rock_rock_type": {
+                "path": "./bhrgtcom:rock/bhrgtcom:rockType",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:RockType"
+              },
+              "rock_cement_type": {
+                "path": "./bhrgtcom:rock/bhrgtcom:cementType",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:CementType"
+              },
+              "rock_colour": {
+                "path": "./bhrgtcom:rock/bhrgtcom:colour",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Colour"
+              },
+              "rock_interbedding": {
+                "path": "./bhrgtcom:rock/bhrgtcom:interbedding",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Interbedding"
+              },
+              "rock_carbonate_content_class": {
+                "path": "./bhrgtcom:rock/bhrgtcom:carbonateContentClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:CarbonateContentClass"
+              },
+              "rock_cross_bedding": {
+                "path": "./bhrgtcom:rock/bhrgtcom:crossBedding",
+                "kind": "boolean"
+              },
+              "rock_graded_bedding": {
+                "path": "./bhrgtcom:rock/bhrgtcom:gradedBedding",
+                "kind": "boolean"
+              },
+              "rock_voids_present": {
+                "path": "./bhrgtcom:rock/bhrgtcom:voidsPresent",
+                "kind": "boolean"
+              },
+              "rock_void_distribution": {
+                "path": "./bhrgtcom:rock/bhrgtcom:voidDistribution",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:VoidDistribution"
+              },
+              "rock_stability": {
+                "path": "./bhrgtcom:rock/bhrgtcom:stability",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Stability"
+              },
+              "rock_strength_class": {
+                "path": "./bhrgtcom:rock/bhrgtcom:strengthClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:StrengthClass"
+              },
+              "rock_weathered": {
+                "path": "./bhrgtcom:rock/bhrgtcom:weathered",
+                "kind": "boolean"
+              },
+              "rock_weathering_degree_discolouration": {
+                "path": "./bhrgtcom:rock/bhrgtcom:weatheringDegree/bhrgtcom:discolouration",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Discolouration"
+              },
+              "rock_weathering_degree_disintegration": {
+                "path": "./bhrgtcom:rock/bhrgtcom:weatheringDegree/bhrgtcom:disintegration",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Disintegration"
+              },
+              "rock_weathering_degree_decomposition": {
+                "path": "./bhrgtcom:rock/bhrgtcom:weatheringDegree/bhrgtcom:decomposition",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:Decomposition"
+              }
+            },
+            "tables": {
+              "bhrgt_descriptive_borehole_log_layer_tertiary_constituent": {
+                "each": "./bhrgtcom:soil/bhrgtcom:tertiaryConstituent",
+                "key": [
+                  "bro_id",
+                  "descriptive_borehole_log_ix",
+                  "layer_ix",
+                  "tertiary_constituent_ix"
+                ],
+                "fields": {
+                  "value": {
+                    "path": ".",
+                    "kind": "code",
+                    "domain": "urn:bro:bhrgt:TertiaryConstituent"
+                  }
+                }
+              },
+              "bhrgt_descriptive_borehole_log_layer_dispersed_inhomogeneity": {
+                "each": "./bhrgtcom:rock/bhrgtcom:dispersedInhomogeneity",
+                "key": [
+                  "bro_id",
+                  "descriptive_borehole_log_ix",
+                  "layer_ix",
+                  "dispersed_inhomogeneity_ix"
+                ],
+                "fields": {
+                  "value": {
+                    "path": ".",
+                    "kind": "code",
+                    "domain": "urn:bro:bhrgt:DispersedInhomogeneity"
+                  }
+                }
+              },
+              "bhrgt_descriptive_borehole_log_layer_tertiary_rock_constituent": {
+                "each": "./bhrgtcom:rock/bhrgtcom:tertiaryRockConstituent",
+                "key": [
+                  "bro_id",
+                  "descriptive_borehole_log_ix",
+                  "layer_ix",
+                  "tertiary_rock_constituent_ix"
+                ],
+                "fields": {
+                  "value": {
+                    "path": ".",
+                    "kind": "code",
+                    "domain": "urn:bro:bhrgt:TertiaryRockConstituent"
+                  }
+                }
+              }
+            }
+          },
+          "bhrgt_descriptive_borehole_log_not_described_interval": {
+            "each": "./bhrgtcom:notDescribedInterval",
+            "key": [
+              "bro_id",
+              "descriptive_borehole_log_ix",
+              "not_described_interval_ix"
+            ],
+            "fields": {
+              "begin_depth": {
+                "path": "./bhrgtcom:beginDepth",
+                "kind": "measure"
+              },
+              "end_depth": {
+                "path": "./bhrgtcom:endDepth",
+                "kind": "measure"
+              },
+              "no_description_reason": {
+                "path": "./bhrgtcom:noDescriptionReason",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:NoDescriptionReason"
+              }
+            }
+          },
+          "bhrgt_descriptive_borehole_log_post_sedimentary_discontinuity": {
+            "each": "./bhrgtcom:postSedimentaryDiscontinuity",
+            "key": [
+              "bro_id",
+              "descriptive_borehole_log_ix",
+              "post_sedimentary_discontinuity_ix"
+            ],
+            "fields": {
+              "begin_depth": {
+                "path": "./bhrgtcom:beginDepth",
+                "kind": "measure"
+              },
+              "end_depth": {
+                "path": "./bhrgtcom:endDepth",
+                "kind": "measure"
+              },
+              "in_rock": {
+                "path": "./bhrgtcom:inRock",
+                "kind": "boolean"
+              },
+              "discontinuity_type": {
+                "path": "./bhrgtcom:discontinuityType",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:DiscontinuityType"
+              },
+              "composite_discontinuity": {
+                "path": "./bhrgtcom:compositeDiscontinuity",
+                "kind": "boolean"
+              },
+              "spacing": {
+                "path": "./bhrgtcom:spacing",
+                "kind": "measure"
+              },
+              "smooth": {
+                "path": "./bhrgtcom:smooth",
+                "kind": "boolean"
+              },
+              "aperture_class": {
+                "path": "./bhrgtcom:apertureClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:ApertureClass"
+              },
+              "infill_material": {
+                "path": "./bhrgtcom:infillMaterial",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:InfillMaterial"
+              }
+            }
+          }
+        }
+      },
+      "bhrgt_investigated_interval": {
+        "each": "./dsbhrgt:boreholeSampleAnalysis/bhrgtcom:investigatedInterval",
+        "key": [
+          "bro_id",
+          "investigated_interval_ix"
+        ],
+        "fields": {
+          "begin_depth": {
+            "path": "./bhrgtcom:beginDepth",
+            "kind": "measure"
+          },
+          "end_depth": {
+            "path": "./bhrgtcom:endDepth",
+            "kind": "measure"
+          },
+          "sample_quality": {
+            "path": "./bhrgtcom:sampleQuality",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SampleQuality"
+          },
+          "analysis_type": {
+            "path": "./bhrgtcom:analysisType",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:AnalysisType"
+          },
+          "water_content_determined": {
+            "path": "./bhrgtcom:waterContentDetermined",
+            "kind": "boolean"
+          },
+          "organic_matter_content_determined": {
+            "path": "./bhrgtcom:organicMatterContentDetermined",
+            "kind": "boolean"
+          },
+          "carbonate_content_determined": {
+            "path": "./bhrgtcom:carbonateContentDetermined",
+            "kind": "boolean"
+          },
+          "volumetric_mass_density_determined": {
+            "path": "./bhrgtcom:volumetricMassDensityDetermined",
+            "kind": "boolean"
+          },
+          "volumetric_mass_density_solids_determined": {
+            "path": "./bhrgtcom:volumetricMassDensitySolidsDetermined",
+            "kind": "boolean"
+          },
+          "described": {
+            "path": "./bhrgtcom:described",
+            "kind": "boolean"
+          },
+          "investigated_material_special_material": {
+            "path": "./bhrgtcom:investigatedMaterial/bhrgtcom:specialMaterial",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SpecialMaterial"
+          },
+          "investigated_material_geotechnical_soil_name": {
+            "path": "./bhrgtcom:investigatedMaterial/bhrgtcom:geotechnicalSoilName",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:GeotechnicalSoilName"
+          },
+          "investigated_material_colour": {
+            "path": "./bhrgtcom:investigatedMaterial/bhrgtcom:colour",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:Colour"
+          },
+          "investigated_material_carbonate_content_class": {
+            "path": "./bhrgtcom:investigatedMaterial/bhrgtcom:carbonateContentClass",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:CarbonateContentClass"
+          },
+          "investigated_material_organic_matter_content_class": {
+            "path": "./bhrgtcom:investigatedMaterial/bhrgtcom:organicMatterContentClass",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:OrganicMatterContentClass"
+          },
+          "investigated_material_gravel_median_class": {
+            "path": "./bhrgtcom:investigatedMaterial/bhrgtcom:gravelMedianClass",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:GravelMedianClass"
+          },
+          "investigated_material_sand_median_class": {
+            "path": "./bhrgtcom:investigatedMaterial/bhrgtcom:sandMedianClass",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SandMedianClass"
+          },
+          "settlement_characteristics_determination_determination_procedure": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "settlement_characteristics_determination_determination_method": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "settlement_characteristics_determination_ring_diameter": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:ringDiameter",
+            "kind": "measure"
+          },
+          "settlement_characteristics_determination_sample_moistness": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:sampleMoistness",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SampleMoistness"
+          },
+          "settlement_characteristics_determination_filter_paper_used": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:filterPaperUsed",
+            "kind": "boolean"
+          },
+          "settlement_characteristics_determination_temperature": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:temperature",
+            "kind": "measure"
+          },
+          "settlement_characteristics_determination_wall_friction_correction_method": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:wallFrictionCorrectionMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:WallFrictionCorrectionMethod"
+          },
+          "settlement_characteristics_determination_apparatus_deformation_applied": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:apparatusDeformationApplied",
+            "kind": "boolean"
+          },
+          "settlement_characteristics_determination_bearing_friction_correction_applied": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:bearingFrictionCorrectionApplied",
+            "kind": "boolean"
+          },
+          "settlement_characteristics_determination_irregular_result": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:irregularResult",
+            "kind": "boolean"
+          },
+          "settlement_characteristics_determination_saturation_stage_at_compression_porous_disc_wet": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:saturationStageAtCompression/bhrgtcom:porousDiscWet",
+            "kind": "boolean"
+          },
+          "settlement_characteristics_determination_saturation_stage_at_compression_used_medium": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:saturationStageAtCompression/bhrgtcom:usedMedium",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:UsedMedium"
+          },
+          "settlement_characteristics_determination_saturation_stage_at_compression_back_pressure": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:saturationStageAtCompression/bhrgtcom:backPressure",
+            "kind": "measure"
+          },
+          "settlement_characteristics_determination_saturation_stage_at_compression_constant_height": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:saturationStageAtCompression/bhrgtcom:constantHeight",
+            "kind": "boolean"
+          },
+          "settlement_characteristics_determination_saturation_stage_at_compression_specimen_height_afterwards": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:saturationStageAtCompression/bhrgtcom:specimenHeightAfterwards",
+            "kind": "measure"
+          },
+          "settlement_characteristics_determination_saturation_stage_at_compression_disturbance_induced": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:saturationStageAtCompression/bhrgtcom:disturbanceInduced",
+            "kind": "boolean"
+          },
+          "settlement_characteristics_determination_saturation_stage_at_compression_maximum_stress_difference": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:saturationStageAtCompression/bhrgtcom:maximumStressDifference",
+            "kind": "measure"
+          },
+          "settlement_characteristics_determination_saturation_stage_at_compression_maximum_strain": {
+            "path": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:saturationStageAtCompression/bhrgtcom:maximumStrain",
+            "kind": "measure"
+          },
+          "maximum_undrained_shear_strength_determination_determination_procedure": {
+            "path": "./bhrgtcom:maximumUndrainedShearStrengthDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "maximum_undrained_shear_strength_determination_determination_method": {
+            "path": "./bhrgtcom:maximumUndrainedShearStrengthDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "maximum_undrained_shear_strength_determination_determination_diameter": {
+            "path": "./bhrgtcom:maximumUndrainedShearStrengthDetermination/bhrgtcom:determinationDiameter",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationDiameter"
+          },
+          "maximum_undrained_shear_strength_determination_vertically_determined": {
+            "path": "./bhrgtcom:maximumUndrainedShearStrengthDetermination/bhrgtcom:verticallyDetermined",
+            "kind": "boolean"
+          },
+          "maximum_undrained_shear_strength_determination_sample_moistness": {
+            "path": "./bhrgtcom:maximumUndrainedShearStrengthDetermination/bhrgtcom:sampleMoistness",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SampleMoistness"
+          },
+          "maximum_undrained_shear_strength_determination_maximum_undrained_shear_strength": {
+            "path": "./bhrgtcom:maximumUndrainedShearStrengthDetermination/bhrgtcom:maximumUndrainedShearStrength",
+            "kind": "measure"
+          },
+          "maximum_undrained_shear_strength_determination_lowest_maximum_undrained_shear_strength": {
+            "path": "./bhrgtcom:maximumUndrainedShearStrengthDetermination/bhrgtcom:lowestMaximumUndrainedShearStrength",
+            "kind": "measure"
+          },
+          "maximum_undrained_shear_strength_determination_highest_maximum_undrained_shear_strength": {
+            "path": "./bhrgtcom:maximumUndrainedShearStrengthDetermination/bhrgtcom:highestMaximumUndrainedShearStrength",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_determination_procedure": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "particle_size_distribution_determination_determination_method": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "particle_size_distribution_determination_fraction_distribution": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:fractionDistribution",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:FractionDistribution"
+          },
+          "particle_size_distribution_determination_dispersion_method": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:dispersionMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DispersionMethod"
+          },
+          "particle_size_distribution_determination_equivalent_mass_determination_method": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:equivalentMassDeterminationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:EquivalentMassDeterminationMethod"
+          },
+          "particle_size_distribution_determination_equivalent_mass": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:equivalentMass",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_used_optical_model": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:usedOpticalModel",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:UsedOpticalModel"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_fraction_smaller63um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:fractionSmaller63um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_fraction_larger63um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:fractionLarger63um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_smaller63um_fraction0to2um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionSmaller63um/bhrgtcom:fraction0to2um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_smaller63um_fraction2to32um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionSmaller63um/bhrgtcom:fraction2to32um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_smaller63um_fraction32to50um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionSmaller63um/bhrgtcom:fraction32to50um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_smaller63um_fraction50to63um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionSmaller63um/bhrgtcom:fraction50to63um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_smaller63um_fraction0to2um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionSmaller63um/bhrgtcom:fraction0to2um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_smaller63um_fraction2to4um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionSmaller63um/bhrgtcom:fraction2to4um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_smaller63um_fraction4to8um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionSmaller63um/bhrgtcom:fraction4to8um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_smaller63um_fraction8to16um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionSmaller63um/bhrgtcom:fraction8to16um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_smaller63um_fraction16to32um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionSmaller63um/bhrgtcom:fraction16to32um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_smaller63um_fraction32to50um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionSmaller63um/bhrgtcom:fraction32to50um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_smaller63um_fraction50to63um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionSmaller63um/bhrgtcom:fraction50to63um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction63to90um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction63to90um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction90to125um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction90to125um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction125to180um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction125to180um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction180to250um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction180to250um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction250to355um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction250to355um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction355to500um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction355to500um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction500to710um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction500to710um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction710to1000um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction710to1000um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction1000to1400um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction1000to1400um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction1400umto2mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction1400umto2mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction2to4mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction2to4mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction4to8mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction4to8mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction8to16mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction8to16mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction16to31_5mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction16to31_5mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction31_5to63mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fraction31_5to63mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_standard_distribution_fraction_larger63um_fraction_larger63mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:standardDistributionFractionLarger63um/bhrgtcom:fractionLarger63mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction63to90um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction63to90um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction63to75um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction63to75um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction75to90um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction75to90um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction90to125um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction90to125um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction90to106um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction90to106um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction106to125um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction106to125um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction125to180um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction125to180um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction125to150um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction125to150um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction150to180um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction150to180um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction180to250um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction180to250um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction180to212um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction180to212um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction212to250um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction212to250um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction250to355um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction250to355um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction355to500um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction355to500um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction500to710um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction500to710um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction710to1000um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction710to1000um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction1000to1400um": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction1000to1400um",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction1400umto2mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction1400umto2mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction2to4mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction2to4mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction4to8mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction4to8mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction4to5_6mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction4to5_6mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction5_6to8mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction5_6to8mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction8to16mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction8to16mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction8to11_2mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction8to11_2mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction11_2to16mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction11_2to16mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction16to31_5mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction16to31_5mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction16to20mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction16to20mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction20to31_5mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction20to31_5mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction31_5to63mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fraction31_5to63mm",
+            "kind": "measure"
+          },
+          "particle_size_distribution_determination_basic_particle_size_distribution_detailed_distribution_fraction_larger63um_fraction_larger63mm": {
+            "path": "./bhrgtcom:particleSizeDistributionDetermination/bhrgtcom:basicParticleSizeDistribution/bhrgtcom:detailedDistributionFractionLarger63um/bhrgtcom:fractionLarger63mm",
+            "kind": "measure"
+          },
+          "water_content_determination_determination_procedure": {
+            "path": "./bhrgtcom:waterContentDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "water_content_determination_determination_method": {
+            "path": "./bhrgtcom:waterContentDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "water_content_determination_sample_moistness": {
+            "path": "./bhrgtcom:waterContentDetermination/bhrgtcom:sampleMoistness",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SampleMoistness"
+          },
+          "organic_matter_content_determination_determination_procedure": {
+            "path": "./bhrgtcom:organicMatterContentDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "organic_matter_content_determination_determination_method": {
+            "path": "./bhrgtcom:organicMatterContentDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "organic_matter_content_determination_lutum_correction_applied": {
+            "path": "./bhrgtcom:organicMatterContentDetermination/bhrgtcom:lutumCorrectionApplied",
+            "kind": "boolean"
+          },
+          "organic_matter_content_determination_organic_matter_content": {
+            "path": "./bhrgtcom:organicMatterContentDetermination/bhrgtcom:organicMatterContent",
+            "kind": "measure"
+          },
+          "carbonate_content_determination_determination_procedure": {
+            "path": "./bhrgtcom:carbonateContentDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "carbonate_content_determination_determination_method": {
+            "path": "./bhrgtcom:carbonateContentDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "carbonate_content_determination_carbonate_content": {
+            "path": "./bhrgtcom:carbonateContentDetermination/bhrgtcom:carbonateContent",
+            "kind": "measure"
+          },
+          "volumetric_mass_density_determination_determination_procedure": {
+            "path": "./bhrgtcom:volumetricMassDensityDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "volumetric_mass_density_determination_determination_method": {
+            "path": "./bhrgtcom:volumetricMassDensityDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "volumetric_mass_density_determination_sample_moistness": {
+            "path": "./bhrgtcom:volumetricMassDensityDetermination/bhrgtcom:sampleMoistness",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SampleMoistness"
+          },
+          "volumetric_mass_density_determination_volumetric_mass_density": {
+            "path": "./bhrgtcom:volumetricMassDensityDetermination/bhrgtcom:volumetricMassDensity",
+            "kind": "measure"
+          },
+          "volumetric_mass_density_solids_determination_determination_procedure": {
+            "path": "./bhrgtcom:volumetricMassDensitySolidsDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "volumetric_mass_density_solids_determination_determination_method": {
+            "path": "./bhrgtcom:volumetricMassDensitySolidsDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "volumetric_mass_density_solids_determination_used_medium": {
+            "path": "./bhrgtcom:volumetricMassDensitySolidsDetermination/bhrgtcom:usedMedium",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:UsedMedium"
+          },
+          "volumetric_mass_density_solids_determination_sample_container_volume": {
+            "path": "./bhrgtcom:volumetricMassDensitySolidsDetermination/bhrgtcom:sampleContainerVolume",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SampleContainerVolume"
+          },
+          "volumetric_mass_density_solids_determination_volumetric_mass_density_solids": {
+            "path": "./bhrgtcom:volumetricMassDensitySolidsDetermination/bhrgtcom:volumetricMassDensitySolids",
+            "kind": "measure"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_determination_procedure": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_determination_method": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_specimen_disturbed": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:specimenDisturbed",
+            "kind": "boolean"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_sample_moistness": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:sampleMoistness",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:SampleMoistness"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_specimen_water_saturated": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:specimenWaterSaturated",
+            "kind": "boolean"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_porous_disc_wet": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:porousDiscWet",
+            "kind": "boolean"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_drained": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:drained",
+            "kind": "boolean"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_lateral_support": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:lateralSupport",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:LateralSupport"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_begin_diameter": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:beginDiameter",
+            "kind": "measure"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_begin_height": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:beginHeight",
+            "kind": "measure"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_stop_criterion": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:stopCriterion",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:StopCriterionDetermination"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_membrane_correction_applied": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:membraneCorrectionApplied",
+            "kind": "boolean"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_apparatus_deformation_applied": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:apparatusDeformationApplied",
+            "kind": "boolean"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_bearing_friction_correction_applied": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:bearingFrictionCorrectionApplied",
+            "kind": "boolean"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_made_specimen_for_horizontal_deformation_making_method": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:madeSpecimenForHorizontalDeformation/bhrgtcom:makingMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:MakingMethod"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_made_specimen_for_horizontal_deformation_water_content": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:madeSpecimenForHorizontalDeformation/bhrgtcom:waterContent",
+            "kind": "measure"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_made_specimen_for_horizontal_deformation_volumetric_mass_density": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:madeSpecimenForHorizontalDeformation/bhrgtcom:volumetricMassDensity",
+            "kind": "measure"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_consolidation_stage_at_horizontal_deformation_pedestal_fixed": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:consolidationStageAtHorizontalDeformation/bhrgtcom:pedestalFixed",
+            "kind": "boolean"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_shear_stage_deformation_rate": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:shearStage/bhrgtcom:deformationRate",
+            "kind": "measure"
+          },
+          "shear_stress_change_during_horizontal_deformation_determination_shear_stage_active_height_control": {
+            "path": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:shearStage/bhrgtcom:activeHeightControl",
+            "kind": "boolean"
+          },
+          "consistency_limits_determination_determination_procedure": {
+            "path": "./bhrgtcom:consistencyLimitsDetermination/bhrgtcom:ConsistencyLimitsDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "consistency_limits_determination_determination_method": {
+            "path": "./bhrgtcom:consistencyLimitsDetermination/bhrgtcom:ConsistencyLimitsDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "consistency_limits_determination_fraction_larger500um": {
+            "path": "./bhrgtcom:consistencyLimitsDetermination/bhrgtcom:ConsistencyLimitsDetermination/bhrgtcom:fractionLarger500um",
+            "kind": "measure"
+          },
+          "consistency_limits_determination_used_medium": {
+            "path": "./bhrgtcom:consistencyLimitsDetermination/bhrgtcom:ConsistencyLimitsDetermination/bhrgtcom:usedMedium",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:UsedMedium"
+          },
+          "consistency_limits_determination_conus_type": {
+            "path": "./bhrgtcom:consistencyLimitsDetermination/bhrgtcom:ConsistencyLimitsDetermination/bhrgtcom:conusType",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:ConusType"
+          },
+          "consistency_limits_determination_liquid_limit": {
+            "path": "./bhrgtcom:consistencyLimitsDetermination/bhrgtcom:ConsistencyLimitsDetermination/bhrgtcom:liquidLimit",
+            "kind": "measure"
+          },
+          "consistency_limits_determination_plastic_limit": {
+            "path": "./bhrgtcom:consistencyLimitsDetermination/bhrgtcom:ConsistencyLimitsDetermination/bhrgtcom:plasticLimit",
+            "kind": "measure"
+          },
+          "consistency_limits_determination_plasticity_index": {
+            "path": "./bhrgtcom:consistencyLimitsDetermination/bhrgtcom:ConsistencyLimitsDetermination/bhrgtcom:plasticityIndex",
+            "kind": "measure"
+          },
+          "saturated_permeability_determination_determination_procedure": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:determinationProcedure",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationProcedure"
+          },
+          "saturated_permeability_determination_determination_method": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:determinationMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:DeterminationMethod"
+          },
+          "saturated_permeability_determination_specimen_made": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:specimenMade",
+            "kind": "boolean"
+          },
+          "saturated_permeability_determination_making_method": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:makingMethod",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:MakingMethod"
+          },
+          "saturated_permeability_determination_saturated_with_co2": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:saturatedWithCO2",
+            "kind": "boolean"
+          },
+          "saturated_permeability_determination_vertically_determined": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:verticallyDetermined",
+            "kind": "boolean"
+          },
+          "saturated_permeability_determination_porous_disc_wet": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:porousDiscWet",
+            "kind": "boolean"
+          },
+          "saturated_permeability_determination_ring_water_repellent": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:ringWaterRepellent",
+            "kind": "boolean"
+          },
+          "saturated_permeability_determination_current_downwards": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:currentDownwards",
+            "kind": "boolean"
+          },
+          "saturated_permeability_determination_used_medium": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:usedMedium",
+            "kind": "code",
+            "domain": "urn:bro:bhrgt:UsedMedium"
+          },
+          "saturated_permeability_determination_water_degassed": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:waterDegassed",
+            "kind": "boolean"
+          },
+          "saturated_permeability_determination_temperature": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:temperature",
+            "kind": "measure"
+          },
+          "saturated_permeability_determination_swell_observed": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:swellObserved",
+            "kind": "boolean"
+          },
+          "saturated_permeability_determination_maximum_gradient": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:maximumGradient",
+            "kind": "measure"
+          },
+          "saturated_permeability_determination_water_content_afterwards": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:waterContentAfterwards",
+            "kind": "measure"
+          },
+          "saturated_permeability_determination_saturated_permeability_at_specific_load_load": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:saturatedPermeabilityAtSpecificLoad/bhrgtcom:load",
+            "kind": "measure"
+          },
+          "saturated_permeability_determination_saturated_permeability_at_specific_load_saturated_permeability": {
+            "path": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:saturatedPermeabilityAtSpecificLoad/bhrgtcom:saturatedPermeability",
+            "kind": "measure"
+          }
+        },
+        "tables": {
+          "bhrgt_investigated_interval_tertiary_constituent": {
+            "each": "./bhrgtcom:investigatedMaterial/bhrgtcom:tertiaryConstituent",
+            "key": [
+              "bro_id",
+              "investigated_interval_ix",
+              "tertiary_constituent_ix"
+            ],
+            "fields": {
+              "value": {
+                "path": ".",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:TertiaryConstituent"
+              }
+            }
+          },
+          "bhrgt_investigated_interval_performance_irregularity": {
+            "each": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:performanceIrregularity",
+            "key": [
+              "bro_id",
+              "investigated_interval_ix",
+              "performance_irregularity_ix"
+            ],
+            "fields": {
+              "value": {
+                "path": ".",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:PerformanceIrregularity"
+              }
+            }
+          },
+          "bhrgt_investigated_interval_material_irregularity": {
+            "each": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:materialIrregularity",
+            "key": [
+              "bro_id",
+              "investigated_interval_ix",
+              "material_irregularity_ix"
+            ],
+            "fields": {
+              "value": {
+                "path": ".",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:MaterialIrregularity"
+              }
+            }
+          },
+          "bhrgt_investigated_interval_determination_step": {
+            "each": "./bhrgtcom:settlementCharacteristicsDetermination/bhrgtcom:SettlementCharacteristicsDetermination/bhrgtcom:determinationStep",
+            "key": [
+              "bro_id",
+              "investigated_interval_ix",
+              "determination_step_ix"
+            ],
+            "fields": {
+              "step_number": {
+                "path": "./bhrgtcom:stepNumber",
+                "kind": "int"
+              },
+              "wet_performed": {
+                "path": "./bhrgtcom:wetPerformed",
+                "kind": "boolean"
+              },
+              "swell_observed": {
+                "path": "./bhrgtcom:swellObserved",
+                "kind": "boolean"
+              },
+              "strain_point24hours": {
+                "path": "./bhrgtcom:strainPoint24hours",
+                "kind": "measure"
+              },
+              "step_type": {
+                "path": "./bhrgtcom:stepType",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:StepType"
+              },
+              "vertical_stress": {
+                "path": "./bhrgtcom:verticalStress",
+                "kind": "measure"
+              },
+              "deformation_rate": {
+                "path": "./bhrgtcom:deformationRate",
+                "kind": "measure"
+              }
+            }
+          },
+          "bhrgt_investigated_interval_removed_material": {
+            "each": "./bhrgtcom:volumetricMassDensitySolidsDetermination/bhrgtcom:removedMaterial",
+            "key": [
+              "bro_id",
+              "investigated_interval_ix",
+              "removed_material_ix"
+            ],
+            "fields": {
+              "value": {
+                "path": ".",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:RemovedMaterial"
+              }
+            }
+          },
+          "bhrgt_investigated_interval_determination_result": {
+            "each": "./bhrgtcom:waterContentDetermination/bhrgtcom:determinationResult",
+            "key": [
+              "bro_id",
+              "investigated_interval_ix",
+              "determination_result_ix"
+            ],
+            "fields": {
+              "water_content": {
+                "path": "./bhrgtcom:waterContent",
+                "kind": "measure"
+              },
+              "drying_temperature": {
+                "path": "./bhrgtcom:dryingTemperature",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:DryingTemperature"
+              },
+              "drying_period": {
+                "path": "./bhrgtcom:dryingPeriod",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:DryingPeriod"
+              },
+              "salt_correction_method": {
+                "path": "./bhrgtcom:saltCorrectionMethod",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:SaltCorrectionMethod"
+              }
+            }
+          },
+          "bhrgt_investigated_interval_shear_stress_change_during_loading_determination": {
+            "each": "./bhrgtcom:shearStressChangeDuringLoadingDetermination/bhrgtcom:ShearStressChangeDuringLoadingDetermination",
+            "key": [
+              "bro_id",
+              "investigated_interval_ix",
+              "shear_stress_change_during_loading_determination_ix"
+            ],
+            "fields": {
+              "determination_procedure": {
+                "path": "./bhrgtcom:determinationProcedure",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:DeterminationProcedure"
+              },
+              "determination_method": {
+                "path": "./bhrgtcom:determinationMethod",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:DeterminationMethod"
+              },
+              "specimen_disturbed": {
+                "path": "./bhrgtcom:specimenDisturbed",
+                "kind": "boolean"
+              },
+              "specimen_trimmed": {
+                "path": "./bhrgtcom:specimenTrimmed",
+                "kind": "boolean"
+              },
+              "sample_moistness": {
+                "path": "./bhrgtcom:sampleMoistness",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:SampleMoistness"
+              },
+              "begin_diameter": {
+                "path": "./bhrgtcom:beginDiameter",
+                "kind": "measure"
+              },
+              "begin_height": {
+                "path": "./bhrgtcom:beginHeight",
+                "kind": "measure"
+              },
+              "top_cap_tiltable": {
+                "path": "./bhrgtcom:topCapTiltable",
+                "kind": "boolean"
+              },
+              "filter_paper_used": {
+                "path": "./bhrgtcom:filterPaperUsed",
+                "kind": "boolean"
+              },
+              "drainage_strips_used": {
+                "path": "./bhrgtcom:drainageStripsUsed",
+                "kind": "boolean"
+              },
+              "membrane_saturated_before": {
+                "path": "./bhrgtcom:membraneSaturatedBefore",
+                "kind": "boolean"
+              },
+              "apparatus_deformation_applied": {
+                "path": "./bhrgtcom:apparatusDeformationApplied",
+                "kind": "boolean"
+              },
+              "cell_deformation_applied": {
+                "path": "./bhrgtcom:cellDeformationApplied",
+                "kind": "boolean"
+              },
+              "stop_criterion": {
+                "path": "./bhrgtcom:stopCriterion",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:StopCriterionDetermination"
+              },
+              "membrane_correction_correction_method": {
+                "path": "./bhrgtcom:membraneCorrection/bhrgtcom:correctionMethod",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:CorrectionMethod"
+              },
+              "membrane_correction_thickness": {
+                "path": "./bhrgtcom:membraneCorrection/bhrgtcom:thickness",
+                "kind": "measure"
+              },
+              "membrane_correction_stiffness_class": {
+                "path": "./bhrgtcom:membraneCorrection/bhrgtcom:stiffnessClass",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:StiffnessClassMembrane"
+              },
+              "drainage_strip_correction_correction_method": {
+                "path": "./bhrgtcom:drainageStripCorrection/bhrgtcom:correctionMethod",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:CorrectionMethod"
+              },
+              "drainage_strip_correction_orientation": {
+                "path": "./bhrgtcom:drainageStripCorrection/bhrgtcom:orientation",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:DrainageStripOrientation"
+              },
+              "drainage_strip_correction_coverage": {
+                "path": "./bhrgtcom:drainageStripCorrection/bhrgtcom:coverage",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:DrainageStripCoverage"
+              },
+              "made_specimen_for_loading_making_method": {
+                "path": "./bhrgtcom:madeSpecimenForLoading/bhrgtcom:makingMethod",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:MakingMethod"
+              },
+              "made_specimen_for_loading_water_content": {
+                "path": "./bhrgtcom:madeSpecimenForLoading/bhrgtcom:waterContent",
+                "kind": "measure"
+              },
+              "made_specimen_for_loading_volumetric_mass_density": {
+                "path": "./bhrgtcom:madeSpecimenForLoading/bhrgtcom:volumetricMassDensity",
+                "kind": "measure"
+              },
+              "made_specimen_for_loading_dry_volumetric_mass_density": {
+                "path": "./bhrgtcom:madeSpecimenForLoading/bhrgtcom:dryVolumetricMassDensity",
+                "kind": "measure"
+              },
+              "saturation_stage_at_loading_porous_disc_wet": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:porousDiscWet",
+                "kind": "boolean"
+              },
+              "saturation_stage_at_loading_porous_disc_rough": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:porousDiscRough",
+                "kind": "boolean"
+              },
+              "saturation_stage_at_loading_used_medium": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:usedMedium",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:UsedMedium"
+              },
+              "saturation_stage_at_loading_constant_height": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:constantHeight",
+                "kind": "boolean"
+              },
+              "saturation_stage_at_loading_cell_pressure_automatically_controlled": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:cellPressureAutomaticallyControlled",
+                "kind": "boolean"
+              },
+              "saturation_stage_at_loading_back_pressure": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:backPressure",
+                "kind": "measure"
+              },
+              "saturation_stage_at_loading_effective_pressure": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:effectivePressure",
+                "kind": "measure"
+              },
+              "saturation_stage_at_loading_skempton_b_coefficient": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:skemptonB_Coefficient",
+                "kind": "measure"
+              },
+              "saturation_stage_at_loading_disturbance_induced": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:disturbanceInduced",
+                "kind": "boolean"
+              },
+              "saturation_stage_at_loading_vertical_strain": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:verticalStrain",
+                "kind": "measure"
+              },
+              "saturation_stage_at_loading_stress_difference": {
+                "path": "./bhrgtcom:saturationStageAtLoading/bhrgtcom:stressDifference",
+                "kind": "measure"
+              },
+              "consolidation_stage_at_loading_drainage_two_sided": {
+                "path": "./bhrgtcom:consolidationStageAtLoading/bhrgtcom:drainageTwoSided",
+                "kind": "boolean"
+              },
+              "consolidation_stage_at_loading_consolidation_method": {
+                "path": "./bhrgtcom:consolidationStageAtLoading/bhrgtcom:consolidationMethod",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:ConsolidationMethod"
+              },
+              "consolidation_stage_at_loading_vertical_consolidation_stress": {
+                "path": "./bhrgtcom:consolidationStageAtLoading/bhrgtcom:verticalConsolidationStress",
+                "kind": "measure"
+              },
+              "consolidation_stage_at_loading_horizontal_consolidation_stress": {
+                "path": "./bhrgtcom:consolidationStageAtLoading/bhrgtcom:horizontalConsolidationStress",
+                "kind": "measure"
+              },
+              "consolidation_stage_at_loading_vertical_strain": {
+                "path": "./bhrgtcom:consolidationStageAtLoading/bhrgtcom:verticalStrain",
+                "kind": "measure"
+              },
+              "consolidation_stage_at_loading_lateral_earth_pressure_coefficient": {
+                "path": "./bhrgtcom:consolidationStageAtLoading/bhrgtcom:lateralEarthPressureCoefficient",
+                "kind": "measure"
+              },
+              "load_stage_deformation_rate": {
+                "path": "./bhrgtcom:loadStage/bhrgtcom:deformationRate",
+                "kind": "measure"
+              },
+              "load_stage_specimen_shape": {
+                "path": "./bhrgtcom:loadStage/bhrgtcom:specimenShape",
+                "kind": "code",
+                "domain": "urn:bro:bhrgt:SpecimenShape"
+              }
+            },
+            "tables": {
+              "bhrgt_investigated_interval_shear_stress_change_during_loading_determination_performance_irregularity": {
+                "each": "./bhrgtcom:performanceIrregularity",
+                "key": [
+                  "bro_id",
+                  "investigated_interval_ix",
+                  "shear_stress_change_during_loading_determination_ix",
+                  "performance_irregularity_ix"
+                ],
+                "fields": {
+                  "value": {
+                    "path": ".",
+                    "kind": "code",
+                    "domain": "urn:bro:bhrgt:PerformanceIrregularity"
+                  }
+                }
+              },
+              "bhrgt_investigated_interval_shear_stress_change_during_loading_determination_material_irregularity": {
+                "each": "./bhrgtcom:materialIrregularity",
+                "key": [
+                  "bro_id",
+                  "investigated_interval_ix",
+                  "shear_stress_change_during_loading_determination_ix",
+                  "material_irregularity_ix"
+                ],
+                "fields": {
+                  "value": {
+                    "path": ".",
+                    "kind": "code",
+                    "domain": "urn:bro:bhrgt:MaterialIrregularity"
+                  }
+                }
+              }
+            }
+          },
+          "bhrgt_investigated_interval_consolidation_step": {
+            "each": "./bhrgtcom:shearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:ShearStressChangeDuringHorizontalDeformationDetermination/bhrgtcom:consolidationStageAtHorizontalDeformation/bhrgtcom:consolidationStep",
+            "key": [
+              "bro_id",
+              "investigated_interval_ix",
+              "consolidation_step_ix"
+            ],
+            "fields": {
+              "step_number": {
+                "path": "./bhrgtcom:stepNumber",
+                "kind": "int"
+              },
+              "vertical_stress": {
+                "path": "./bhrgtcom:verticalStress",
+                "kind": "measure"
+              }
+            }
+          },
+          "bhrgt_investigated_interval_plasticity_at_specific_water_content": {
+            "each": "./bhrgtcom:consistencyLimitsDetermination/bhrgtcom:ConsistencyLimitsDetermination/bhrgtcom:plasticityAtSpecificWaterContent",
+            "key": [
+              "bro_id",
+              "investigated_interval_ix",
+              "plasticity_at_specific_water_content_ix"
+            ],
+            "fields": {
+              "water_content": {
+                "path": "./bhrgtcom:waterContent",
+                "kind": "measure"
+              },
+              "penetration_depth": {
+                "path": "./bhrgtcom:penetrationDepth",
+                "kind": "measure"
+              },
+              "number_of_falls": {
+                "path": "./bhrgtcom:numberOfFalls",
+                "kind": "int"
+              }
+            }
+          },
+          "bhrgt_investigated_interval_saturated_permeability_at_specific_density": {
+            "each": "./bhrgtcom:saturatedPermeabilityDetermination/bhrgtcom:SaturatedPermeabilityDetermination/bhrgtcom:saturatedPermeabilityAtSpecificDensity",
+            "key": [
+              "bro_id",
+              "investigated_interval_ix",
+              "saturated_permeability_at_specific_density_ix"
+            ],
+            "fields": {
+              "dry_volumetric_mass_density": {
+                "path": "./bhrgtcom:dryVolumetricMassDensity",
+                "kind": "measure"
+              },
+              "saturated_permeability": {
+                "path": "./bhrgtcom:saturatedPermeability",
+                "kind": "measure"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

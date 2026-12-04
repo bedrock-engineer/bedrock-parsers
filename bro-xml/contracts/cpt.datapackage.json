@@ -1,0 +1,992 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "bro-xml-cpt",
+  "title": "BRO CPT",
+  "version": "0.1.0",
+  "sources": [
+    {
+      "title": "XSD",
+      "path": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"
+    }
+  ],
+  "broDomain": "CPT",
+  "rootElement": "CPT_O",
+  "manifestGeneratedBy": "scripts/codegen-manifest.ts — do not edit by hand",
+  "namespaces": {
+    "dscpt": "http://www.broservices.nl/xsd/dscpt/1.1",
+    "brocom": "http://www.broservices.nl/xsd/brocommon/3.0",
+    "cptcommon": "http://www.broservices.nl/xsd/cptcommon/1.1",
+    "dsbhrgt": "http://www.broservices.nl/xsd/dsbhr-gt/2.1",
+    "bhrcommon": "http://www.broservices.nl/xsd/bhrcommon/1.1",
+    "bhrgt": "http://www.broservices.nl/xsd/bhrgt/1.1",
+    "bhrgtcom": "http://www.broservices.nl/xsd/bhrgtcommon/2.1",
+    "dsbhrg": "http://www.broservices.nl/xsd/dsbhrg/3.1",
+    "bhrgcom": "http://www.broservices.nl/xsd/bhrgcommon/3.1",
+    "dsgmw": "http://www.broservices.nl/xsd/dsgmw/1.1",
+    "gmwcommon": "http://www.broservices.nl/xsd/gmwcommon/1.1",
+    "dsgld": "http://www.broservices.nl/xsd/dsgld/1.0",
+    "gldcommon": "http://www.broservices.nl/xsd/gldcommon/1.0",
+    "gml": "http://www.opengis.net/gml/3.2",
+    "swe": "http://www.opengis.net/swe/2.0",
+    "om": "http://www.opengis.net/om/2.0",
+    "sampling": "http://www.opengis.net/sampling/2.0",
+    "wml2": "http://www.opengis.net/waterml/2.0",
+    "xlink": "http://www.w3.org/1999/xlink"
+  },
+  "resources": [
+    {
+      "name": "cpt",
+      "type": "table",
+      "path": "cpt.parquet",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "bro_id",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "xpath": "./brocom:broId",
+            "kind": "text"
+          },
+          {
+            "name": "delivery_accountable_party",
+            "type": "string",
+            "xpath": "./brocom:deliveryAccountableParty",
+            "kind": "text"
+          },
+          {
+            "name": "object_id_accountable_party",
+            "type": "string",
+            "xpath": "./brocom:objectIdAccountableParty",
+            "kind": "text"
+          },
+          {
+            "name": "delivery_responsible_party",
+            "type": "string",
+            "xpath": "./brocom:deliveryResponsibleParty",
+            "kind": "text"
+          },
+          {
+            "name": "quality_regime",
+            "type": "string",
+            "xpath": "./brocom:qualityRegime",
+            "kind": "text"
+          },
+          {
+            "name": "delivery_context",
+            "type": "string",
+            "xpath": "./dscpt:deliveryContext",
+            "kind": "code",
+            "codelist": "urn:bro:cpt:DeliveryContext"
+          },
+          {
+            "name": "survey_purpose",
+            "type": "string",
+            "xpath": "./dscpt:surveyPurpose",
+            "kind": "code",
+            "codelist": "urn:bro:cpt:SurveyPurpose"
+          },
+          {
+            "name": "research_report_date",
+            "type": "date",
+            "xpath": "./dscpt:researchReportDate",
+            "kind": "date"
+          },
+          {
+            "name": "cpt_standard",
+            "type": "string",
+            "xpath": "./dscpt:cptStandard",
+            "kind": "code",
+            "codelist": "urn:bro:cpt:CPTStandard"
+          },
+          {
+            "name": "additional_investigation_performed",
+            "type": "string",
+            "xpath": "./dscpt:additionalInvestigationPerformed",
+            "kind": "text"
+          },
+          {
+            "name": "standardized_location_location_x",
+            "type": "number",
+            "sourceField": "standardized_location_location",
+            "xpath": "./dscpt:standardizedLocation/brocom:location",
+            "kind": "gml_location"
+          },
+          {
+            "name": "standardized_location_location_y",
+            "type": "number",
+            "sourceField": "standardized_location_location"
+          },
+          {
+            "name": "standardized_location_location_srs",
+            "type": "string",
+            "sourceField": "standardized_location_location"
+          },
+          {
+            "name": "standardized_location_coordinate_transformation",
+            "type": "string",
+            "xpath": "./dscpt:standardizedLocation/brocom:coordinateTransformation",
+            "kind": "code",
+            "codelist": "urn:bro:CoordinateTransformation"
+          },
+          {
+            "name": "research_operator",
+            "type": "string",
+            "xpath": "./dscpt:researchOperator",
+            "kind": "text"
+          },
+          {
+            "name": "delivered_location_location_x",
+            "type": "number",
+            "sourceField": "delivered_location_location",
+            "xpath": "./dscpt:deliveredLocation/cptcommon:location",
+            "kind": "gml_location"
+          },
+          {
+            "name": "delivered_location_location_y",
+            "type": "number",
+            "sourceField": "delivered_location_location"
+          },
+          {
+            "name": "delivered_location_location_srs",
+            "type": "string",
+            "sourceField": "delivered_location_location"
+          },
+          {
+            "name": "delivered_location_horizontal_positioning_date",
+            "type": "date",
+            "xpath": "./dscpt:deliveredLocation/cptcommon:horizontalPositioningDate",
+            "kind": "date"
+          },
+          {
+            "name": "delivered_location_horizontal_positioning_method",
+            "type": "string",
+            "xpath": "./dscpt:deliveredLocation/cptcommon:horizontalPositioningMethod",
+            "kind": "code",
+            "codelist": "urn:bro:cpt:HorizontalPositioningMethod"
+          },
+          {
+            "name": "delivered_location_horizontal_positioning_operator",
+            "type": "string",
+            "xpath": "./dscpt:deliveredLocation/cptcommon:horizontalPositioningOperator",
+            "kind": "text"
+          },
+          {
+            "name": "delivered_vertical_position_local_vertical_reference_point",
+            "type": "string",
+            "xpath": "./dscpt:deliveredVerticalPosition/cptcommon:localVerticalReferencePoint",
+            "kind": "code",
+            "codelist": "urn:bro:cpt:LocalVerticalReferencePoint"
+          },
+          {
+            "name": "delivered_vertical_position_offset",
+            "type": "number",
+            "xpath": "./dscpt:deliveredVerticalPosition/cptcommon:offset",
+            "kind": "measure"
+          },
+          {
+            "name": "delivered_vertical_position_offset_uom",
+            "type": "string",
+            "sourceField": "delivered_vertical_position_offset"
+          },
+          {
+            "name": "delivered_vertical_position_water_depth",
+            "type": "number",
+            "xpath": "./dscpt:deliveredVerticalPosition/cptcommon:waterDepth",
+            "kind": "measure"
+          },
+          {
+            "name": "delivered_vertical_position_water_depth_uom",
+            "type": "string",
+            "sourceField": "delivered_vertical_position_water_depth"
+          },
+          {
+            "name": "delivered_vertical_position_vertical_datum",
+            "type": "string",
+            "xpath": "./dscpt:deliveredVerticalPosition/cptcommon:verticalDatum",
+            "kind": "code",
+            "codelist": "urn:bro:cpt:VerticalDatum"
+          },
+          {
+            "name": "delivered_vertical_position_vertical_positioning_date",
+            "type": "date",
+            "xpath": "./dscpt:deliveredVerticalPosition/cptcommon:verticalPositioningDate",
+            "kind": "date"
+          },
+          {
+            "name": "delivered_vertical_position_vertical_positioning_method",
+            "type": "string",
+            "xpath": "./dscpt:deliveredVerticalPosition/cptcommon:verticalPositioningMethod",
+            "kind": "code",
+            "codelist": "urn:bro:cpt:VerticalPositioningMethod"
+          },
+          {
+            "name": "delivered_vertical_position_vertical_positioning_operator",
+            "type": "string",
+            "xpath": "./dscpt:deliveredVerticalPosition/cptcommon:verticalPositioningOperator",
+            "kind": "text"
+          },
+          {
+            "name": "additional_investigation_investigation_date",
+            "type": "date",
+            "xpath": "./dscpt:additionalInvestigation/cptcommon:investigationDate",
+            "kind": "date"
+          },
+          {
+            "name": "additional_investigation_conditions",
+            "type": "string",
+            "xpath": "./dscpt:additionalInvestigation/cptcommon:conditions",
+            "kind": "text"
+          },
+          {
+            "name": "additional_investigation_surface_description",
+            "type": "string",
+            "xpath": "./dscpt:additionalInvestigation/cptcommon:surfaceDescription",
+            "kind": "text"
+          },
+          {
+            "name": "additional_investigation_groundwater_level",
+            "type": "number",
+            "xpath": "./dscpt:additionalInvestigation/cptcommon:groundwaterLevel",
+            "kind": "measure"
+          },
+          {
+            "name": "additional_investigation_groundwater_level_uom",
+            "type": "string",
+            "sourceField": "additional_investigation_groundwater_level"
+          },
+          {
+            "name": "cone_penetrometer_survey_dissipation_test_performed",
+            "type": "boolean",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:dissipationTestPerformed",
+            "kind": "boolean"
+          },
+          {
+            "name": "cone_penetrometer_survey_final_processing_date",
+            "type": "date",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:finalProcessingDate",
+            "kind": "date"
+          },
+          {
+            "name": "cone_penetrometer_survey_cpt_method",
+            "type": "string",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:cptMethod",
+            "kind": "code",
+            "codelist": "urn:bro:cpt:CPTMethod"
+          },
+          {
+            "name": "cone_penetrometer_survey_quality_class",
+            "type": "string",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:qualityClass",
+            "kind": "code",
+            "codelist": "urn:bro:cpt:QualityClass"
+          },
+          {
+            "name": "cone_penetrometer_survey_stop_criterion",
+            "type": "string",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:stopCriterion",
+            "kind": "code",
+            "codelist": "urn:bro:cpt:StopCriterion"
+          },
+          {
+            "name": "cone_penetrometer_survey_sensor_azimuth",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:sensorAzimuth",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_sensor_azimuth_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_sensor_azimuth"
+          },
+          {
+            "name": "cone_penetrometer_survey_trajectory_predrilled_depth",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:trajectory/cptcommon:predrilledDepth",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_trajectory_predrilled_depth_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_trajectory_predrilled_depth"
+          },
+          {
+            "name": "cone_penetrometer_survey_trajectory_final_depth",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:trajectory/cptcommon:finalDepth",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_trajectory_final_depth_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_trajectory_final_depth"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_description",
+            "type": "string",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:description",
+            "kind": "text"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_cone_penetrometer_type",
+            "type": "string",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:conePenetrometerType",
+            "kind": "text"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_cone_surface_area",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:coneSurfaceArea",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_cone_surface_area_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_cone_surface_area"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_cone_diameter",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:coneDiameter",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_cone_diameter_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_cone_diameter"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_cone_surface_quotient",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:coneSurfaceQuotient",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_cone_surface_quotient_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_cone_surface_quotient"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_cone_to_friction_sleeve_distance",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:coneToFrictionSleeveDistance",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_cone_to_friction_sleeve_distance_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_cone_to_friction_sleeve_distance"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_area",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:frictionSleeveSurfaceArea",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_area_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_area"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_quotient",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:frictionSleeveSurfaceQuotient",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_quotient_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_quotient"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_before",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:coneResistanceBefore",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_before_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_before"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_after",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:coneResistanceAfter",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_after_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_after"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_before",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:electricalConductivityBefore",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_before_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_before"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_after",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:electricalConductivityAfter",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_after_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_after"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_before",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationEWBefore",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_before_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_before"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_after",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationEWAfter",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_after_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_after"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_before",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationNSBefore",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_before_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_before"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_after",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationNSAfter",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_after_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_after"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_before",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationResultantBefore",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_before_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_before"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_after",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationResultantAfter",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_after_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_after"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_before",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:localFrictionBefore",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_before_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_before"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_after",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:localFrictionAfter",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_after_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_after"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_before",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU1Before",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_before_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_before"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_after",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU1After",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_after_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_after"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_before",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU2Before",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_before_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_before"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_after",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU2After",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_after_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_after"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_before",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU3Before",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_before_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_before"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_after",
+            "type": "number",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU3After",
+            "kind": "measure"
+          },
+          {
+            "name": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_after_uom",
+            "type": "string",
+            "sourceField": "cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_after"
+          },
+          {
+            "name": "cone_penetrometer_survey_procedure_interruption_processing_performed",
+            "type": "string",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:procedure/cptcommon:interruptionProcessingPerformed",
+            "kind": "text"
+          },
+          {
+            "name": "cone_penetrometer_survey_procedure_expert_correction_performed",
+            "type": "string",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:procedure/cptcommon:expertCorrectionPerformed",
+            "kind": "text"
+          },
+          {
+            "name": "cone_penetrometer_survey_procedure_signal_processing_performed",
+            "type": "string",
+            "xpath": "./dscpt:conePenetrometerSurvey/cptcommon:procedure/cptcommon:signalProcessingPerformed",
+            "kind": "text"
+          },
+          {
+            "name": "registration_history_object_registration_time",
+            "type": "date",
+            "xpath": "./dscpt:registrationHistory/brocom:objectRegistrationTime",
+            "kind": "date"
+          },
+          {
+            "name": "registration_history_registration_status",
+            "type": "string",
+            "xpath": "./dscpt:registrationHistory/brocom:registrationStatus",
+            "kind": "code",
+            "codelist": "urn:bro:RegistrationStatus"
+          },
+          {
+            "name": "registration_history_latest_addition_time",
+            "type": "date",
+            "xpath": "./dscpt:registrationHistory/brocom:latestAdditionTime",
+            "kind": "date"
+          },
+          {
+            "name": "registration_history_registration_completion_time",
+            "type": "date",
+            "xpath": "./dscpt:registrationHistory/brocom:registrationCompletionTime",
+            "kind": "date"
+          },
+          {
+            "name": "registration_history_corrected",
+            "type": "boolean",
+            "xpath": "./dscpt:registrationHistory/brocom:corrected",
+            "kind": "boolean"
+          },
+          {
+            "name": "registration_history_latest_correction_time",
+            "type": "date",
+            "xpath": "./dscpt:registrationHistory/brocom:latestCorrectionTime",
+            "kind": "date"
+          },
+          {
+            "name": "registration_history_under_review",
+            "type": "boolean",
+            "xpath": "./dscpt:registrationHistory/brocom:underReview",
+            "kind": "boolean"
+          },
+          {
+            "name": "registration_history_under_review_time",
+            "type": "date",
+            "xpath": "./dscpt:registrationHistory/brocom:underReviewTime",
+            "kind": "date"
+          },
+          {
+            "name": "registration_history_deregistered",
+            "type": "boolean",
+            "xpath": "./dscpt:registrationHistory/brocom:deregistered",
+            "kind": "boolean"
+          },
+          {
+            "name": "registration_history_deregistration_time",
+            "type": "date",
+            "xpath": "./dscpt:registrationHistory/brocom:deregistrationTime",
+            "kind": "date"
+          },
+          {
+            "name": "registration_history_reregistered",
+            "type": "boolean",
+            "xpath": "./dscpt:registrationHistory/brocom:reregistered",
+            "kind": "boolean"
+          },
+          {
+            "name": "registration_history_reregistration_time",
+            "type": "date",
+            "xpath": "./dscpt:registrationHistory/brocom:reregistrationTime",
+            "kind": "date"
+          }
+        ],
+        "primaryKey": [
+          "bro_id"
+        ]
+      }
+    },
+    {
+      "name": "cpt_removed_layer",
+      "type": "table",
+      "path": "cpt_removed_layer.parquet",
+      "format": "parquet",
+      "xpath": "./dscpt:additionalInvestigation/cptcommon:removedLayer",
+      "schema": {
+        "fields": [
+          {
+            "name": "bro_id",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "removed_layer_ix",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sequence_number",
+            "type": "integer",
+            "xpath": "./cptcommon:sequenceNumber",
+            "kind": "int"
+          },
+          {
+            "name": "upper_boundary",
+            "type": "number",
+            "xpath": "./cptcommon:upperBoundary",
+            "kind": "measure"
+          },
+          {
+            "name": "upper_boundary_uom",
+            "type": "string",
+            "sourceField": "upper_boundary"
+          },
+          {
+            "name": "lower_boundary",
+            "type": "number",
+            "xpath": "./cptcommon:lowerBoundary",
+            "kind": "measure"
+          },
+          {
+            "name": "lower_boundary_uom",
+            "type": "string",
+            "sourceField": "lower_boundary"
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "xpath": "./cptcommon:description",
+            "kind": "text"
+          }
+        ],
+        "primaryKey": [
+          "bro_id",
+          "removed_layer_ix"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "bro_id"
+            ],
+            "reference": {
+              "resource": "cpt",
+              "fields": [
+                "bro_id"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cpt_parameter",
+      "type": "table",
+      "path": "cpt_parameter.parquet",
+      "format": "parquet",
+      "customReader": "cpt_parameters",
+      "schema": {
+        "fields": [
+          {
+            "name": "bro_id",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "parameter",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "kind": "text"
+          },
+          {
+            "name": "delivered",
+            "type": "boolean",
+            "kind": "boolean"
+          }
+        ],
+        "primaryKey": [
+          "bro_id",
+          "parameter"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "bro_id"
+            ],
+            "reference": {
+              "resource": "cpt",
+              "fields": [
+                "bro_id"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cpt_measurement",
+      "type": "table",
+      "path": "cpt_measurement.parquet",
+      "format": "parquet",
+      "customReader": "cpt_values",
+      "schema": {
+        "fields": [
+          {
+            "name": "bro_id",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "measurement_ix",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            },
+            "kind": "int"
+          },
+          {
+            "name": "penetration_length",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "depth",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "elapsed_time",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "cone_resistance",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "corrected_cone_resistance",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "net_cone_resistance",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "magnetic_field_strength_x",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "magnetic_field_strength_y",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "magnetic_field_strength_z",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "magnetic_field_strength_total",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "electrical_conductivity",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "inclination_ew",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "inclination_ns",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "inclination_x",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "inclination_y",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "inclination_resultant",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "magnetic_inclination",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "magnetic_declination",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "local_friction",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "pore_ratio",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "pore_pressure_u1",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "pore_pressure_u2",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "pore_pressure_u3",
+            "type": "number",
+            "kind": "float"
+          },
+          {
+            "name": "friction_ratio",
+            "type": "number",
+            "kind": "float"
+          }
+        ],
+        "primaryKey": [
+          "bro_id",
+          "measurement_ix"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "bro_id"
+            ],
+            "reference": {
+              "resource": "cpt",
+              "fields": [
+                "bro_id"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

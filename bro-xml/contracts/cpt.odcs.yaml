@@ -1,0 +1,1178 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: bro-xml-cpt
+name: BRO CPT
+version: 0.1.0
+status: draft
+authoritativeDefinitions:
+- type: xsd
+  url: https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd
+customProperties:
+- property: broDomain
+  value: CPT
+- property: rootElement
+  value: CPT_O
+- property: manifestGeneratedBy
+  value: scripts/codegen-manifest.ts — do not edit by hand
+- property: namespaces
+  value:
+    dscpt: http://www.broservices.nl/xsd/dscpt/1.1
+    brocom: http://www.broservices.nl/xsd/brocommon/3.0
+    cptcommon: http://www.broservices.nl/xsd/cptcommon/1.1
+    dsbhrgt: http://www.broservices.nl/xsd/dsbhr-gt/2.1
+    bhrcommon: http://www.broservices.nl/xsd/bhrcommon/1.1
+    bhrgt: http://www.broservices.nl/xsd/bhrgt/1.1
+    bhrgtcom: http://www.broservices.nl/xsd/bhrgtcommon/2.1
+    dsbhrg: http://www.broservices.nl/xsd/dsbhrg/3.1
+    bhrgcom: http://www.broservices.nl/xsd/bhrgcommon/3.1
+    dsgmw: http://www.broservices.nl/xsd/dsgmw/1.1
+    gmwcommon: http://www.broservices.nl/xsd/gmwcommon/1.1
+    dsgld: http://www.broservices.nl/xsd/dsgld/1.0
+    gldcommon: http://www.broservices.nl/xsd/gldcommon/1.0
+    gml: http://www.opengis.net/gml/3.2
+    swe: http://www.opengis.net/swe/2.0
+    om: http://www.opengis.net/om/2.0
+    sampling: http://www.opengis.net/sampling/2.0
+    wml2: http://www.opengis.net/waterml/2.0
+    xlink: http://www.w3.org/1999/xlink
+schema:
+- name: cpt
+  physicalName: cpt
+  logicalType: object
+  physicalType: table
+  properties:
+  - name: bro_id
+    logicalType: string
+    physicalType: string
+    required: true
+    primaryKey: true
+    primaryKeyPosition: 1
+    customProperties:
+    - property: xpath
+      value: ./brocom:broId
+    - property: kind
+      value: text
+  - name: delivery_accountable_party
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./brocom:deliveryAccountableParty
+    - property: kind
+      value: text
+  - name: object_id_accountable_party
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./brocom:objectIdAccountableParty
+    - property: kind
+      value: text
+  - name: delivery_responsible_party
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./brocom:deliveryResponsibleParty
+    - property: kind
+      value: text
+  - name: quality_regime
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./brocom:qualityRegime
+    - property: kind
+      value: text
+  - name: delivery_context
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveryContext
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:cpt:DeliveryContext
+  - name: survey_purpose
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:surveyPurpose
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:cpt:SurveyPurpose
+  - name: research_report_date
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:researchReportDate
+    - property: kind
+      value: date
+  - name: cpt_standard
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:cptStandard
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:cpt:CPTStandard
+  - name: additional_investigation_performed
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:additionalInvestigationPerformed
+    - property: kind
+      value: text
+  - name: standardized_location_location_x
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: sourceField
+      value: standardized_location_location
+    - property: xpath
+      value: ./dscpt:standardizedLocation/brocom:location
+    - property: kind
+      value: gml_location
+  - name: standardized_location_location_y
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: sourceField
+      value: standardized_location_location
+  - name: standardized_location_location_srs
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: standardized_location_location
+  - name: standardized_location_coordinate_transformation
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:standardizedLocation/brocom:coordinateTransformation
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:CoordinateTransformation
+  - name: research_operator
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:researchOperator
+    - property: kind
+      value: text
+  - name: delivered_location_location_x
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: sourceField
+      value: delivered_location_location
+    - property: xpath
+      value: ./dscpt:deliveredLocation/cptcommon:location
+    - property: kind
+      value: gml_location
+  - name: delivered_location_location_y
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: sourceField
+      value: delivered_location_location
+  - name: delivered_location_location_srs
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: delivered_location_location
+  - name: delivered_location_horizontal_positioning_date
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveredLocation/cptcommon:horizontalPositioningDate
+    - property: kind
+      value: date
+  - name: delivered_location_horizontal_positioning_method
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveredLocation/cptcommon:horizontalPositioningMethod
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:cpt:HorizontalPositioningMethod
+  - name: delivered_location_horizontal_positioning_operator
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveredLocation/cptcommon:horizontalPositioningOperator
+    - property: kind
+      value: text
+  - name: delivered_vertical_position_local_vertical_reference_point
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveredVerticalPosition/cptcommon:localVerticalReferencePoint
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:cpt:LocalVerticalReferencePoint
+  - name: delivered_vertical_position_offset
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveredVerticalPosition/cptcommon:offset
+    - property: kind
+      value: measure
+  - name: delivered_vertical_position_offset_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: delivered_vertical_position_offset
+  - name: delivered_vertical_position_water_depth
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveredVerticalPosition/cptcommon:waterDepth
+    - property: kind
+      value: measure
+  - name: delivered_vertical_position_water_depth_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: delivered_vertical_position_water_depth
+  - name: delivered_vertical_position_vertical_datum
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveredVerticalPosition/cptcommon:verticalDatum
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:cpt:VerticalDatum
+  - name: delivered_vertical_position_vertical_positioning_date
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveredVerticalPosition/cptcommon:verticalPositioningDate
+    - property: kind
+      value: date
+  - name: delivered_vertical_position_vertical_positioning_method
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveredVerticalPosition/cptcommon:verticalPositioningMethod
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:cpt:VerticalPositioningMethod
+  - name: delivered_vertical_position_vertical_positioning_operator
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:deliveredVerticalPosition/cptcommon:verticalPositioningOperator
+    - property: kind
+      value: text
+  - name: additional_investigation_investigation_date
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:additionalInvestigation/cptcommon:investigationDate
+    - property: kind
+      value: date
+  - name: additional_investigation_conditions
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:additionalInvestigation/cptcommon:conditions
+    - property: kind
+      value: text
+  - name: additional_investigation_surface_description
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:additionalInvestigation/cptcommon:surfaceDescription
+    - property: kind
+      value: text
+  - name: additional_investigation_groundwater_level
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:additionalInvestigation/cptcommon:groundwaterLevel
+    - property: kind
+      value: measure
+  - name: additional_investigation_groundwater_level_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: additional_investigation_groundwater_level
+  - name: cone_penetrometer_survey_dissipation_test_performed
+    logicalType: boolean
+    physicalType: bool
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:dissipationTestPerformed
+    - property: kind
+      value: boolean
+  - name: cone_penetrometer_survey_final_processing_date
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:finalProcessingDate
+    - property: kind
+      value: date
+  - name: cone_penetrometer_survey_cpt_method
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:cptMethod
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:cpt:CPTMethod
+  - name: cone_penetrometer_survey_quality_class
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:qualityClass
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:cpt:QualityClass
+  - name: cone_penetrometer_survey_stop_criterion
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:stopCriterion
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:cpt:StopCriterion
+  - name: cone_penetrometer_survey_sensor_azimuth
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:sensorAzimuth
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_sensor_azimuth_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_sensor_azimuth
+  - name: cone_penetrometer_survey_trajectory_predrilled_depth
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:trajectory/cptcommon:predrilledDepth
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_trajectory_predrilled_depth_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_trajectory_predrilled_depth
+  - name: cone_penetrometer_survey_trajectory_final_depth
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:trajectory/cptcommon:finalDepth
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_trajectory_final_depth_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_trajectory_final_depth
+  - name: cone_penetrometer_survey_cone_penetrometer_description
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:description
+    - property: kind
+      value: text
+  - name: cone_penetrometer_survey_cone_penetrometer_cone_penetrometer_type
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:conePenetrometerType
+    - property: kind
+      value: text
+  - name: cone_penetrometer_survey_cone_penetrometer_cone_surface_area
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:coneSurfaceArea
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_cone_surface_area_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_cone_surface_area
+  - name: cone_penetrometer_survey_cone_penetrometer_cone_diameter
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:coneDiameter
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_cone_diameter_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_cone_diameter
+  - name: cone_penetrometer_survey_cone_penetrometer_cone_surface_quotient
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:coneSurfaceQuotient
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_cone_surface_quotient_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_cone_surface_quotient
+  - name: cone_penetrometer_survey_cone_penetrometer_cone_to_friction_sleeve_distance
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:coneToFrictionSleeveDistance
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_cone_to_friction_sleeve_distance_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_cone_to_friction_sleeve_distance
+  - name: cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_area
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:frictionSleeveSurfaceArea
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_area_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_area
+  - name: cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_quotient
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:frictionSleeveSurfaceQuotient
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_quotient_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_friction_sleeve_surface_quotient
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_before
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:coneResistanceBefore
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_before_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_before
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_after
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:coneResistanceAfter
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_after_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_cone_resistance_after
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_before
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:electricalConductivityBefore
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_before_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_before
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_after
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:electricalConductivityAfter
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_after_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_electrical_conductivity_after
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_before
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationEWBefore
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_before_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_before
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_after
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationEWAfter
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_after_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ew_after
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_before
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationNSBefore
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_before_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_before
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_after
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationNSAfter
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_after_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_ns_after
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_before
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationResultantBefore
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_before_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_before
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_after
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:inclinationResultantAfter
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_after_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_inclination_resultant_after
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_before
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:localFrictionBefore
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_before_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_before
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_after
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:localFrictionAfter
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_after_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_local_friction_after
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_before
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU1Before
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_before_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_before
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_after
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU1After
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_after_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u1_after
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_before
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU2Before
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_before_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_before
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_after
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU2After
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_after_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u2_after
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_before
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU3Before
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_before_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_before
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_after
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:conePenetrometer/cptcommon:zeroLoadMeasurement/cptcommon:porePressureU3After
+    - property: kind
+      value: measure
+  - name: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_after_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: cone_penetrometer_survey_cone_penetrometer_zero_load_measurement_pore_pressure_u3_after
+  - name: cone_penetrometer_survey_procedure_interruption_processing_performed
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:procedure/cptcommon:interruptionProcessingPerformed
+    - property: kind
+      value: text
+  - name: cone_penetrometer_survey_procedure_expert_correction_performed
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:procedure/cptcommon:expertCorrectionPerformed
+    - property: kind
+      value: text
+  - name: cone_penetrometer_survey_procedure_signal_processing_performed
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:conePenetrometerSurvey/cptcommon:procedure/cptcommon:signalProcessingPerformed
+    - property: kind
+      value: text
+  - name: registration_history_object_registration_time
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:objectRegistrationTime
+    - property: kind
+      value: date
+  - name: registration_history_registration_status
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:registrationStatus
+    - property: kind
+      value: code
+    - property: codelist
+      value: urn:bro:RegistrationStatus
+  - name: registration_history_latest_addition_time
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:latestAdditionTime
+    - property: kind
+      value: date
+  - name: registration_history_registration_completion_time
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:registrationCompletionTime
+    - property: kind
+      value: date
+  - name: registration_history_corrected
+    logicalType: boolean
+    physicalType: bool
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:corrected
+    - property: kind
+      value: boolean
+  - name: registration_history_latest_correction_time
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:latestCorrectionTime
+    - property: kind
+      value: date
+  - name: registration_history_under_review
+    logicalType: boolean
+    physicalType: bool
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:underReview
+    - property: kind
+      value: boolean
+  - name: registration_history_under_review_time
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:underReviewTime
+    - property: kind
+      value: date
+  - name: registration_history_deregistered
+    logicalType: boolean
+    physicalType: bool
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:deregistered
+    - property: kind
+      value: boolean
+  - name: registration_history_deregistration_time
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:deregistrationTime
+    - property: kind
+      value: date
+  - name: registration_history_reregistered
+    logicalType: boolean
+    physicalType: bool
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:reregistered
+    - property: kind
+      value: boolean
+  - name: registration_history_reregistration_time
+    logicalType: date
+    physicalType: date32
+    customProperties:
+    - property: xpath
+      value: ./dscpt:registrationHistory/brocom:reregistrationTime
+    - property: kind
+      value: date
+- name: cpt_removed_layer
+  physicalName: cpt_removed_layer
+  logicalType: object
+  physicalType: table
+  customProperties:
+  - property: xpath
+    value: ./dscpt:additionalInvestigation/cptcommon:removedLayer
+  properties:
+  - name: bro_id
+    logicalType: string
+    physicalType: string
+    required: true
+    primaryKey: true
+    primaryKeyPosition: 1
+  - name: removed_layer_ix
+    logicalType: integer
+    physicalType: int32
+    required: true
+    primaryKey: true
+    primaryKeyPosition: 2
+  - name: sequence_number
+    logicalType: integer
+    physicalType: int32
+    customProperties:
+    - property: xpath
+      value: ./cptcommon:sequenceNumber
+    - property: kind
+      value: int
+  - name: upper_boundary
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./cptcommon:upperBoundary
+    - property: kind
+      value: measure
+  - name: upper_boundary_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: upper_boundary
+  - name: lower_boundary
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: xpath
+      value: ./cptcommon:lowerBoundary
+    - property: kind
+      value: measure
+  - name: lower_boundary_uom
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: sourceField
+      value: lower_boundary
+  - name: description
+    logicalType: string
+    physicalType: string
+    customProperties:
+    - property: xpath
+      value: ./cptcommon:description
+    - property: kind
+      value: text
+  relationships:
+  - type: foreignKey
+    from:
+    - cpt_removed_layer.bro_id
+    to:
+    - cpt.bro_id
+- name: cpt_parameter
+  physicalName: cpt_parameter
+  logicalType: object
+  physicalType: table
+  customProperties:
+  - property: customReader
+    value: cpt_parameters
+  properties:
+  - name: bro_id
+    logicalType: string
+    physicalType: string
+    required: true
+    primaryKey: true
+    primaryKeyPosition: 1
+  - name: parameter
+    logicalType: string
+    physicalType: string
+    required: true
+    primaryKey: true
+    primaryKeyPosition: 2
+    customProperties:
+    - property: kind
+      value: text
+  - name: delivered
+    logicalType: boolean
+    physicalType: bool
+    customProperties:
+    - property: kind
+      value: boolean
+  relationships:
+  - type: foreignKey
+    from:
+    - cpt_parameter.bro_id
+    to:
+    - cpt.bro_id
+- name: cpt_measurement
+  physicalName: cpt_measurement
+  logicalType: object
+  physicalType: table
+  customProperties:
+  - property: customReader
+    value: cpt_values
+  properties:
+  - name: bro_id
+    logicalType: string
+    physicalType: string
+    required: true
+    primaryKey: true
+    primaryKeyPosition: 1
+  - name: measurement_ix
+    logicalType: integer
+    physicalType: int32
+    required: true
+    primaryKey: true
+    primaryKeyPosition: 2
+    customProperties:
+    - property: kind
+      value: int
+  - name: penetration_length
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: depth
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: elapsed_time
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: cone_resistance
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: corrected_cone_resistance
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: net_cone_resistance
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: magnetic_field_strength_x
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: magnetic_field_strength_y
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: magnetic_field_strength_z
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: magnetic_field_strength_total
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: electrical_conductivity
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: inclination_ew
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: inclination_ns
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: inclination_x
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: inclination_y
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: inclination_resultant
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: magnetic_inclination
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: magnetic_declination
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: local_friction
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: pore_ratio
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: temperature
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: pore_pressure_u1
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: pore_pressure_u2
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: pore_pressure_u3
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  - name: friction_ratio
+    logicalType: number
+    physicalType: double
+    customProperties:
+    - property: kind
+      value: float
+  relationships:
+  - type: foreignKey
+    from:
+    - cpt_measurement.bro_id
+    to:
+    - cpt.bro_id
