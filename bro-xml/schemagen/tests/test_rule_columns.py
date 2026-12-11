@@ -1,6 +1,8 @@
-"""SWE DataArray: a CSV block whose columns BRO defines in a separate SWE record."""
+"""SWE DataArray: a CSV block whose columns BRO defines in a separate SWE record,
+which a curation `columns` patch names."""
 
-from bro_xml_schemagen import Record, object_schema
+import pytest
+from bro_xml_schemagen import Curation, object_schema
 
 from .xsd import swe_root
 
@@ -26,11 +28,14 @@ RECORD = """<?xml version="1.0" encoding="UTF-8"?>
 </swe:DataRecord>
 """
 
-RECORDS = {
-    "TestResultType": Record(
-        href="https://example.org/test_record.xml", name="TestResultRecord", xml=RECORD
-    ),
-}
+RECORD_URL = "https://example.org/test_record.xml"
+
+
+def curation(patches: dict) -> Curation:
+    return Curation.from_json({"patches": patches}, fetch={RECORD_URL: RECORD}.get)
+
+
+COLUMNS = {"columns": {"record": RECORD_URL, "name": "TestResultRecord"}}
 
 
 def test_a_data_array_is_decoded_as_rows_of_the_columns_its_record_defines():
@@ -39,7 +44,7 @@ def test_a_data_array_is_decoded_as_rows_of_the_columns_its_record_defines():
             '<xs:element name="result" type="t:TestResultType"/>', types=RESULT_TYPE
         ),
         "Root",
-        records=RECORDS,
+        curation=curation({"result": COLUMNS}),
     )
 
     encoding = "./t:result/swe:encoding/swe:TextEncoding"
@@ -82,15 +87,51 @@ def test_a_data_array_is_decoded_as_rows_of_the_columns_its_record_defines():
     }
 
 
+def test_two_data_arrays_of_one_type_hold_the_records_their_patches_name():
+    other = RECORD.replace('name="depth"', 'name="height"')
+    schema = object_schema(
+        swe_root(
+            """
+            <xs:element name="result" type="t:TestResultType"/>
+            <xs:element name="other" type="t:TestResultType"/>
+            """,
+            types=RESULT_TYPE,
+        ),
+        "Root",
+        curation=Curation.from_json(
+            {
+                "patches": {
+                    "result": COLUMNS,
+                    "other": {
+                        "columns": {
+                            "record": "https://example.org/other.xml",
+                            "name": "Other",
+                        }
+                    },
+                }
+            },
+            fetch={RECORD_URL: RECORD, "https://example.org/other.xml": other}.get,
+        ),
+    )
+
+    assert schema["$defs"]["TestResultRecord"]["required"][0] == "depth"
+    assert schema["$defs"]["Other"]["required"][0] == "height"
+
+
 def test_a_data_array_without_a_record_is_an_error():
-    try:
+    with pytest.raises(ValueError, match="DataArray needs a columns patch"):
         object_schema(
             swe_root(
                 '<xs:element name="result" type="t:TestResultType"/>', types=RESULT_TYPE
             ),
             "Root",
         )
-    except ValueError as error:
-        assert "TestResultType" in str(error)
-    else:
-        raise AssertionError("expected a ValueError naming the DataArray type")
+
+
+def test_a_columns_patch_on_what_is_not_a_data_array_is_an_error():
+    with pytest.raises(ValueError, match="result: a columns patch on what is not"):
+        object_schema(
+            swe_root('<xs:element name="result" type="xs:string"/>'),
+            "Root",
+            curation=curation({"result": COLUMNS}),
+        )

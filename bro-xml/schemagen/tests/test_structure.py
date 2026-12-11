@@ -113,3 +113,40 @@ def test_an_extension_has_its_base_type_fields_first():
         "description",
         "date",
     ]
+
+
+def test_a_repeating_choice_inside_a_sequence_is_not_a_choice():
+    schema = object_schema(
+        root(
+            """
+            <xs:element name="layers">
+              <xs:complexType><xs:sequence>
+                <xs:choice maxOccurs="unbounded">
+                  <xs:element name="sand" type="xs:string"/>
+                  <xs:element name="clay" type="xs:string"/>
+                </xs:choice>
+              </xs:sequence></xs:complexType>
+            </xs:element>"""
+        ),
+        "Root",
+    )
+
+    layers = schema["properties"]["layers"]["properties"]
+    assert layers["sand"]["type"] == "array"
+    assert layers["clay"]["type"] == "array"
+
+
+def test_an_element_that_can_hold_nothing_is_not_a_field():
+    """BRO's ISO profile comments out the content of `gmd:identificationInfo`."""
+    schema = object_schema(
+        root(
+            """
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="info">
+              <xs:complexType><xs:attribute name="nilReason" type="xs:string"/></xs:complexType>
+            </xs:element>"""
+        ),
+        "Root",
+    )
+
+    assert list(schema["properties"]) == ["name"]

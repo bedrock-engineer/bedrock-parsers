@@ -29,6 +29,40 @@ def test_a_point_property_is_a_location_read_from_the_property():
     assert schema["properties"]["where"]["bro:at"] == "./t:where"
 
 
+def test_a_bare_point_property_is_a_location_read_from_the_property():
+    """BRO's GML profile declares `gml:PointPropertyType` without the association
+    attributes, so only its shape says it holds a point."""
+    schema = object_schema(
+        gml_root(
+            '<xs:element name="where" type="t:BarePointProperty"/>',
+            types="""
+            <xs:complexType name="BarePointProperty">
+              <xs:sequence><xs:element ref="gml:Point"/></xs:sequence>
+            </xs:complexType>""",
+        ),
+        "Root",
+    )
+
+    assert schema["properties"]["where"]["bro:decode"] == "gmlLocation"
+    assert schema["properties"]["where"]["bro:at"] == "./t:where"
+
+
+def test_an_object_whose_only_field_is_a_location_stays_an_object():
+    schema = object_schema(
+        gml_root(
+            '<xs:element name="site" type="t:Site"/>',
+            types="""
+            <xs:complexType name="Site">
+              <xs:sequence><xs:element name="location" type="gml:PointType"/></xs:sequence>
+            </xs:complexType>""",
+        ),
+        "Root",
+    )
+
+    site = schema["properties"]["site"]
+    assert site["properties"]["location"]["bro:decode"] == "gmlLocation"
+
+
 def test_a_property_element_is_read_as_the_object_it_wraps():
     schema = object_schema(
         gml_root('<xs:element name="resultTime" type="gml:TimeInstantPropertyType"/>'),
@@ -46,6 +80,51 @@ def test_a_property_element_is_read_as_the_object_it_wraps():
             "bro:occurs": "1..1",
         }
     }
+
+
+def test_a_wrapper_without_attributes_around_one_global_object_is_a_property():
+    """BRO's WaterML profile drops the association attributes (`wml2:point` holds a
+    `wml2:MeasurementTVP`), but the wrapper still holds its object by `ref`."""
+    schema = object_schema(
+        gml_root(
+            """
+            <xs:element name="point" maxOccurs="unbounded">
+              <xs:complexType><xs:sequence><xs:element ref="t:Pair"/></xs:sequence></xs:complexType>
+            </xs:element>""",
+            types="""
+            <xs:element name="Pair">
+              <xs:complexType><xs:sequence>
+                <xs:element name="time" type="xs:string"/>
+                <xs:element name="value" type="xs:decimal"/>
+              </xs:sequence></xs:complexType>
+            </xs:element>""",
+        ),
+        "Root",
+    )
+
+    point = schema["properties"]["point"]
+    assert point["bro:each"] == "./t:point/t:Pair"
+    assert list(point["items"]["properties"]) == ["time", "value"]
+
+
+def test_an_element_holding_one_local_object_keeps_its_level():
+    schema = object_schema(
+        gml_root(
+            """
+            <xs:element name="site">
+              <xs:complexType><xs:sequence>
+                <xs:element name="well">
+                  <xs:complexType><xs:sequence><xs:element name="depth" type="xs:decimal"/></xs:sequence></xs:complexType>
+                </xs:element>
+              </xs:sequence></xs:complexType>
+            </xs:element>"""
+        ),
+        "Root",
+    )
+
+    site = schema["properties"]["site"]
+    assert list(site["properties"]) == ["well"]
+    assert list(site["properties"]["well"]["properties"]) == ["depth"]
 
 
 def test_an_abstract_element_is_each_element_that_may_stand_in_for_it():

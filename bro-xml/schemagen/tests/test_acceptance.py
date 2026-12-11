@@ -1,7 +1,9 @@
 """Acceptance: each BRO type in types.json, against the real XML in bro-xml/testdata/<type>/.
 
-- every document is valid against the XSD BRO issues;
-- parsing a document with the generated object schema leaves no element text unread;
+- every document is valid against the XSD of the release it declares: the one
+  types.json names, or for a document saved under an older release, that release's;
+- parsing a document with the generated object schema leaves no element text unread,
+  and no attribute but those in IGNORED_ATTRIBUTES;
 - what the parser produces is valid against the object schema;
 - the object schema is valid JSON Schema 2020-12 with the bro: vocabulary;
 - bro-xml/schemas/<type>.schema.json is what the generator writes.
@@ -10,21 +12,69 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
 from bro_xml_parser import Parser
 from bro_xml_parser.parser import namespace_family
-from bro_xml_schemagen.types import BRO_XML, SCHEMAS, generate, load_xsd, types
+from bro_xml_schemagen.types import (
+    BRO_XML,
+    SCHEMAS,
+    generate,
+    load_xsd,
+    meta_validator,
+    types,
+)
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import ValidationError
 from lxml import etree
-from referencing import Registry, Resource
 
-META_SCHEMA = json.loads(
-    (BRO_XML / "vocabulary" / "bro.meta.schema.json").read_text(encoding="utf-8")
-)
 TESTDATA = BRO_XML / "testdata"
+
+GML = "http://www.opengis.net/gml/3.2"
+XLINK = "http://www.w3.org/1999/xlink"
+XSI = "http://www.w3.org/2001/XMLSchema-instance"
+SWE = "http://www.opengis.net/swe/2.0"
+GCO = "http://www.isotc211.org/2005/gco"
+GMD = "http://www.isotc211.org/2005/gmd"
+
+# Attributes no reader needs, by Clark name, or by (element, attribute) where only
+# one element's is meant.
+IGNORED_ATTRIBUTES = {
+    # Document-local labels (BRO_0007). The few BRO stores as identifiers are read
+    # by a curation `id` patch.
+    f"{{{GML}}}id",
+    # Always "simple": the only XLink type GML uses.
+    f"{{{XLINK}}}type",
+    # An xsi:nil element reads as null, like an absent one.
+    f"{{{XSI}}}nil",
+    # The type of an untyped value (GLD's NamedValue values); the curation's
+    # `decode` patch says the same.
+    f"{{{XSI}}}type",
+    # Why an ISO element is empty: GLD's gmd:identificationInfo, whose content BRO's
+    # profile comments out, so the schema has no field for it.
+    f"{{{GCO}}}nilReason",
+    # ISO 19139's code list value (gmd:CI_RoleCode): codeListValue repeats the
+    # text, and codeList names the ISO 19115 list the element is.
+    (f"{{{GMD}}}CI_RoleCode", "codeList"),
+    (f"{{{GMD}}}CI_RoleCode", "codeListValue"),
+    # The SWE record a CSV block links to. Documents still link cptcommon/1.0,
+    # which BRO no longer serves; the reader checks the record by its name instead.
+    (f"{{{SWE}}}elementType", f"{{{XLINK}}}href"),
+}
+NIL = f"{{{XSI}}}nil"
+
+
+def is_ignored(element, name: str) -> bool:
+    """An attribute in IGNORED_ATTRIBUTES, or the codeSpace of an empty (xsi:nil)
+    code: a nil code reads as null, and its codelist is the schema's bro:domain."""
+    return (
+        name in IGNORED_ATTRIBUTES
+        or (element.tag, name) in IGNORED_ATTRIBUTES
+        or (name == "codeSpace" and element.get(NIL) == "true")
+    )
+
 
 DOCUMENTS = [
     (name, path) for name in types() for path in sorted((TESTDATA / name).glob("*.xml"))
@@ -40,21 +90,22 @@ def object_schemas() -> dict[str, dict]:
     return {name: generate(name) for name in types()}
 
 
-def meta_validator() -> Draft202012Validator:
-    meta = Resource.from_contents(META_SCHEMA)
-    registry = Registry().with_resource(META_SCHEMA["$id"], meta)
-    return Draft202012Validator(META_SCHEMA, registry=registry)
-
-
 class RecordingParser(Parser):
-    """A parser that remembers the path of each element whose text it reads."""
+    """A parser that remembers the path of each element whose text it reads, and
+    each attribute it reads as (element path, Clark name)."""
 
     def __init__(self, schema: dict):
         super().__init__(schema)
         self.read_paths: set[str] = set()
+        self.read_attributes: set[tuple[str, str]] = set()
 
     def text(self, node):
-        if node is not None and not isinstance(node, str):
+        if getattr(node, "is_attribute", False):
+            owner = node.getparent()
+            self.read_attributes.add(
+                (owner.getroottree().getpath(owner), node.attrname)
+            )
+        elif node is not None and not isinstance(node, str):
             self.read_paths.add(node.getroottree().getpath(node))
         return super().text(node)
 
@@ -78,6 +129,23 @@ def unread_texts(parser: RecordingParser, xml: bytes) -> list[str]:
     return unread
 
 
+def unread_attributes(parser: RecordingParser, xml: bytes) -> list[str]:
+    """The attributes the parser did not read, other than IGNORED_ATTRIBUTES."""
+    root = etree.fromstring(xml)
+    tree = root.getroottree()
+    start = root.xpath("//*[local-name()='dispatchDocument']/*[1]")[0]
+    unread = []
+    for element in start.iter():
+        if not isinstance(element.tag, str):
+            continue
+        path = tree.getpath(element)
+        for name, value in element.attrib.items():
+            if is_ignored(element, name) or (path, name) in parser.read_attributes:
+                continue
+            unread.append(f"{path}/@{name} = {value[:40]!r}")
+    return unread
+
+
 def with_xsd_namespaces(xml: bytes, xsd) -> bytes:
     """The document with each namespace it declares under another version or
     scheme (`https://` for `http://`) declared as the XSD's. The parser reads both."""
@@ -90,15 +158,28 @@ def with_xsd_namespaces(xml: bytes, xsd) -> bytes:
     return xml
 
 
+def xsd_for(name: str, xml: bytes):
+    """The XSD of the release the document declares. BRO keeps an older release's
+    XSD at the same path under its own version (`dsbhrg/3.1` beside `dsbhrg/3`)."""
+    url = types()[name]["xsd"]
+    current = load_xsd(url)
+    declared = etree.QName(etree.fromstring(xml)).namespace or ""
+    same_family = namespace_family(declared) == namespace_family(
+        current.target_namespace
+    )
+    version = declared.rstrip("/").rsplit("/", 1)[-1]
+    if not same_family or current.target_namespace.endswith(f"/{version}"):
+        return current
+    return load_xsd(re.sub(r"/[^/]+/(?=[^/]+$)", f"/{version}/", url))
+
+
 def test_every_type_has_testdata():
     assert all(list((TESTDATA / name).glob("*.xml")) for name in types())
 
 
 @pytest.mark.parametrize(("name", "path"), DOCUMENTS, ids=document_id)
-def test_the_document_is_valid_against_the_xsd_once_its_namespaces_are_the_xsds(
-    name, path
-):
-    xsd = load_xsd(types()[name]["xsd"])
+def test_the_document_is_valid_against_the_xsd_of_its_release(name, path):
+    xsd = xsd_for(name, path.read_bytes())
     xsd.validate(etree.fromstring(with_xsd_namespaces(path.read_bytes(), xsd)))
 
 
@@ -108,6 +189,14 @@ def test_parsing_the_document_leaves_no_element_text_unread(name, path, object_s
     xml = path.read_bytes()
     parser.parse(xml)
     assert unread_texts(parser, xml) == []
+
+
+@pytest.mark.parametrize(("name", "path"), DOCUMENTS, ids=document_id)
+def test_parsing_the_document_leaves_no_attribute_unread(name, path, object_schemas):
+    parser = RecordingParser(object_schemas[name])
+    xml = path.read_bytes()
+    parser.parse(xml)
+    assert unread_attributes(parser, xml) == []
 
 
 @pytest.mark.parametrize(("name", "path"), DOCUMENTS, ids=document_id)

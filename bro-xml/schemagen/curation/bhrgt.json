@@ -1,0 +1,41 @@
+{
+  "$comment": "BHR-GT curation. Everything else is generated from the XSD. The patches name the SWE record of each of the six CSV blocks in the lab analysis: the XSD types all six as one bhrgtcom:DataArrayType.",
+  "patches": {
+    "boreholeSampleAnalysis.investigatedInterval.settlementCharacteristicsDetermination.determinationStep.heightChangeDuringSettlement": {
+      "columns": {
+        "record": "https://schema.broservices.nl/xsd/bhrgtcommon/2.1/HeightAtSpecificState.xml",
+        "name": "HeightAtSpecificState"
+      }
+    },
+    "boreholeSampleAnalysis.investigatedInterval.settlementCharacteristicsDetermination.determinationStep.stressChangeDuringSettlement": {
+      "columns": {
+        "record": "https://schema.broservices.nl/xsd/bhrgtcommon/2.1/StressAtSpecificSettlement.xml",
+        "name": "StressAtSpecificSettlement"
+      }
+    },
+    "boreholeSampleAnalysis.investigatedInterval.shearStressChangeDuringLoadingDetermination.consolidationStageAtLoading.volumeChangeDuringConsolidation": {
+      "columns": {
+        "record": "https://schema.broservices.nl/xsd/bhrgtcommon/2.1/VolumeAtSpecificConsolidation.xml",
+        "name": "VolumeAtSpecificConsolidation"
+      }
+    },
+    "boreholeSampleAnalysis.investigatedInterval.shearStressChangeDuringLoadingDetermination.loadStage.shearStressChangeDuringLoading": {
+      "columns": {
+        "record": "https://schema.broservices.nl/xsd/bhrgtcommon/2.1/ShearStressAtSpecificLoad.xml",
+        "name": "ShearStressAtSpecificLoad"
+      }
+    },
+    "boreholeSampleAnalysis.investigatedInterval.shearStressChangeDuringHorizontalDeformationDetermination.consolidationStageAtHorizontalDeformation.consolidationStep.heightChangeDuringConsolidation": {
+      "columns": {
+        "record": "https://schema.broservices.nl/xsd/bhrgtcommon/2.1/HeightAfterSpecificConsolidationTime.xml",
+        "name": "HeightAfterSpecificConsolidationTime"
+      }
+    },
+    "boreholeSampleAnalysis.investigatedInterval.shearStressChangeDuringHorizontalDeformationDetermination.shearStage.shearStressChangeDuringHorizontalDeformation": {
+      "columns": {
+        "record": "https://schema.broservices.nl/xsd/bhrgtcommon/2.1/ShearStressAtSpecificDeformation.xml",
+        "name": "ShearStressAtSpecificDeformation"
+      }
+    }
+  }
+}

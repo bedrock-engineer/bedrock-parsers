@@ -10,6 +10,7 @@
       { "not": { "pattern": "^bro:" } },
       {
         "enum": [
+          "bro:format",
           "bro:source",
           "bro:namespaces",
           "bro:latitudeFirst",
@@ -21,7 +22,6 @@
           "bro:unit",
           "bro:occurs",
           "bro:nillable",
-          "bro:presence",
           "bro:decoder",
           "bro:explanation"
         ]
@@ -29,6 +29,11 @@
     ]
   },
   "properties": {
+    "bro:format": {
+      "description": "Root: the version of the object schema format, major.minor. Not BRO's schema release, which is bro:source.version. A reader implements one major version and refuses another; a new minor only adds what a reader may ignore.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
     "bro:source": {
       "description": "Root: the XSD and registration object the schema was generated from, and the XSD's release (its version attribute).",
       "type": "object",
@@ -64,10 +69,6 @@
     "bro:unit": { "description": "quantity leaves: the unit of measure (uom) the XSD fixes.", "type": "string" },
     "bro:occurs": { "description": "XSD occurrence, min..max.", "type": "string", "pattern": "^\\d+\\.\\.(\\d+|\\*)$" },
     "bro:nillable": { "description": "The XSD element is nillable: even when mandatory it may be sent empty.", "const": true },
-    "bro:presence": {
-      "description": "What a missing node does to the output. Default optional: null, or [] for arrays. required nulls the enclosing object; omit drops the key.",
-      "enum": ["optional", "required", "omit"]
-    },
     "bro:explanation": { "description": "The explanation after the definition in the XSD documentation.", "type": "string" },
     "bro:decoder": {
       "description": "A decoder for a subtree the leaf decodes cannot express. Only columns (BRO's CSV-in-XML blocks) exists.",
@@ -101,14 +102,7 @@
             },
             "additionalProperties": false
           }
-        },
-        "flags": {
-          "type": "object",
-          "required": ["flags", "includeWhen"],
-          "properties": { "flags": { "type": "string" }, "includeWhen": { "type": "string" } },
-          "additionalProperties": false
-        },
-        "sortBy": { "type": "string" }
+        }
       },
       "additionalProperties": false
     }

@@ -1,0 +1,34 @@
+{
+  "$comment": "GLD curation. The observation is generated from the XSD through BRO's own O&M, WaterML 2.0, GML, SWE and ISO 19139 profiles; the patches name the concrete element BRO puts in each slot those profiles leave open (an abstract head, xs:any, an untyped element) and type the untyped NamedValue values, which BRO fills with coded values. The gml:ids of the observation, its observation process and its time series are read as their id: the supplier assigns them and BRO stores them. The observation ID is unique within the GLD and the key of an observation in BRO's REST API (/gm/gld/v1/objects/{broId}/observations/{observationId}); see the GLD catalogue, docs.geostandaarden.nl/bro/gld §5.3.5.1.",
+  "patches": {
+    "observation": {
+      "id": true
+    },
+    "observation.metadata": {
+      "element": "wml2:ObservationMetadata"
+    },
+    "observation.metadata.parameter.value": {
+      "decode": "code"
+    },
+    "observation.phenomenonTime": {
+      "element": "gml:TimePeriod"
+    },
+    "observation.procedure": {
+      "element": "wml2:ObservationProcess",
+      "id": true
+    },
+    "observation.procedure.parameter.value": {
+      "decode": "code"
+    },
+    "observation.parameter.value": {
+      "decode": "code"
+    },
+    "observation.result": {
+      "element": "wml2:MeasurementTimeseries",
+      "id": true
+    },
+    "observation.result.point.metadata.qualifier": {
+      "element": "swe:Category"
+    }
+  }
+}

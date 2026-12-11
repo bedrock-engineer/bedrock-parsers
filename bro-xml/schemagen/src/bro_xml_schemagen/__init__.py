@@ -10,12 +10,19 @@ from collections import Counter
 
 import xmlschema
 
+from .curation import Curation
 from .emit import Emitter
-from .rules import Record, apply_rules
+from .rules import apply_rules
+from .rules.columns import Record
 from .rules.point import LATITUDE_FIRST
+from .walk import Element, walk
 
-__all__ = ["Record", "object_schema"]
-from .walk import walk
+__all__ = ["FORMAT", "Curation", "Record", "object_schema"]
+
+FORMAT = "1.0"
+"""The version of the object schema format (`bro:format`), not of BRO's schema. A
+reader implements one major version and refuses another; a new minor only adds
+what a reader may ignore."""
 
 IGNORED_NAMESPACES = {
     "http://www.w3.org/2001/XMLSchema",
@@ -24,22 +31,37 @@ IGNORED_NAMESPACES = {
 }
 
 
-def object_schema(xsd, root: str, *, records: dict[str, Record] | None = None) -> dict:
+def object_schema(
+    xsd,
+    root: str,
+    *,
+    curation: Curation | None = None,
+) -> dict:
     """The object schema of the global element `root` (a local name in the XSD's
     target namespace). `xsd` is a loaded schema or anything xmlschema loads: a URL,
-    a path, XSD text, or a list of those. `records` gives the SWE record of each
-    DataArray type, by the type's local name."""
+    a path, XSD text, or a list of those. `curation` says what the XSD cannot,
+    the SWE record of each CSV block among it."""
     schema = (
         xsd if isinstance(xsd, xmlschema.XMLSchemaBase) else xmlschema.XMLSchema(xsd)
     )
-    tree = apply_rules(walk(schema.elements[root]), records)
     prefixes = namespace_prefixes(schema)
+    namespaces = {prefix: uri for uri, prefix in prefixes.items()}
+
+    def element(qname: str) -> Element:
+        prefix, _, local = qname.partition(":")
+        found = schema.maps.elements.get(f"{{{namespaces.get(prefix)}}}{local}")
+        if found is None:
+            raise ValueError(f"No global element {qname} in the XSD")
+        return walk(found)
+
+    tree = apply_rules(walk(schema.elements[root]), curation, element)
     document = Emitter(prefixes).document(tree)
     located = "Location" in document.get("$defs", {})
     return {
         "$schema": document.pop("$schema"),
         "title": root,
-        "bro:namespaces": {prefix: uri for uri, prefix in prefixes.items()},
+        "bro:format": FORMAT,
+        "bro:namespaces": namespaces,
         **({"bro:latitudeFirst": LATITUDE_FIRST} if located else {}),
         **document,
     }

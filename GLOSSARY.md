@@ -30,3 +30,10 @@ sources have one; AGS has none.
 The source-native tables of one format, with their columns, keys, relations and
 per-column metadata such as units and codelists. Generated from the object
 schema for BRO, and from the data dictionary for AGS.
+
+**Curation**:
+What the generator is told that the XSD cannot say: which element fills a slot the
+XSD leaves open, which SWE record defines a CSV block's columns, which fields
+BRO's documentation says a type does not use. Data, per type, in
+`bro-xml/schemagen/curation/<type>.json`; never code.
+_Avoid_: override, config.
