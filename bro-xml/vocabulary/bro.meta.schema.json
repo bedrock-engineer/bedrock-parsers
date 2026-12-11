@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bro-xml:vocabulary:meta-schema",
+  "$dynamicAnchor": "meta",
+  "title": "Object schema",
+  "description": "JSON Schema 2020-12 plus the bro: keywords, which say where each value sits in a BRO XML document and how its text is decoded. Every subschema is checked, and a bro: keyword not listed here is an error.",
+  "allOf": [{ "$ref": "https://json-schema.org/draft/2020-12/schema" }],
+  "propertyNames": {
+    "anyOf": [
+      { "not": { "pattern": "^bro:" } },
+      {
+        "enum": [
+          "bro:source",
+          "bro:namespaces",
+          "bro:latitudeFirst",
+          "bro:at",
+          "bro:each",
+          "bro:decode",
+          "bro:voidReason",
+          "bro:domain",
+          "bro:unit",
+          "bro:occurs",
+          "bro:nillable",
+          "bro:presence",
+          "bro:decoder",
+          "bro:explanation"
+        ]
+      }
+    ]
+  },
+  "properties": {
+    "bro:source": {
+      "description": "Root: the XSD and registration object the schema was generated from, and the XSD's release (its version attribute).",
+      "type": "object",
+      "required": ["xsd", "version", "registrationObject"],
+      "properties": {
+        "xsd": { "type": "string" },
+        "version": { "type": "string" },
+        "registrationObject": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "bro:namespaces": {
+      "description": "Root: prefix → namespace URI for every XPath in the schema.",
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "bro:latitudeFirst": {
+      "description": "Root: CRSs whose gml:pos is latitude first. gmlLocation swaps those, so x is always easting or longitude.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^EPSG:\\d+$" }
+    },
+    "bro:at": { "description": "XPath from the enclosing node to this node.", "type": "string" },
+    "bro:each": { "description": "Arrays: XPath selecting each item node.", "type": "string" },
+    "bro:decode": {
+      "description": "Leaves: how the node's text becomes a value.",
+      "enum": ["text", "date", "number", "integer", "boolean", "code", "measure", "quantity", "gmlLocation"]
+    },
+    "bro:voidReason": {
+      "description": "date leaves that are a BRO partial date: the XPath of the voidReason that may stand in for the date.",
+      "type": "string"
+    },
+    "bro:domain": { "description": "code leaves: the codelist (codeSpace) the XSD fixes.", "type": "string" },
+    "bro:unit": { "description": "quantity leaves: the unit of measure (uom) the XSD fixes.", "type": "string" },
+    "bro:occurs": { "description": "XSD occurrence, min..max.", "type": "string", "pattern": "^\\d+\\.\\.(\\d+|\\*)$" },
+    "bro:nillable": { "description": "The XSD element is nillable: even when mandatory it may be sent empty.", "const": true },
+    "bro:presence": {
+      "description": "What a missing node does to the output. Default optional: null, or [] for arrays. required nulls the enclosing object; omit drops the key.",
+      "enum": ["optional", "required", "omit"]
+    },
+    "bro:explanation": { "description": "The explanation after the definition in the XSD documentation.", "type": "string" },
+    "bro:decoder": {
+      "description": "A decoder for a subtree the leaf decodes cannot express. Only columns (BRO's CSV-in-XML blocks) exists.",
+      "type": "object",
+      "required": ["name", "values", "record", "columns"],
+      "properties": {
+        "name": { "const": "columns" },
+        "values": { "description": "XPath of the CSV text.", "type": "string" },
+        "record": {
+          "description": "The SWE DataRecord BRO publishes for the block. at is the document's own swe:elementType/@name; a parser warns when it is not name.",
+          "type": "object",
+          "required": ["href", "name", "at"],
+          "properties": { "href": { "type": "string" }, "name": { "type": "string" }, "at": { "type": "string" } },
+          "additionalProperties": false
+        },
+        "rowSeparator": { "$ref": "#/$defs/separator" },
+        "colSeparator": { "$ref": "#/$defs/separator" },
+        "decimalSeparator": { "$ref": "#/$defs/separator" },
+        "count": { "description": "XPath of the row count the document states.", "type": "string" },
+        "columns": {
+          "description": "The record's columns, in CSV order.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type"],
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "enum": ["number", "integer", "string", "boolean"] },
+              "unit": { "type": "string" },
+              "nil": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "flags": {
+          "type": "object",
+          "required": ["flags", "includeWhen"],
+          "properties": { "flags": { "type": "string" }, "includeWhen": { "type": "string" } },
+          "additionalProperties": false
+        },
+        "sortBy": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "separator": {
+      "description": "A separator read from an attribute, with a fallback.",
+      "type": "object",
+      "required": ["default"],
+      "properties": { "attr": { "type": "string" }, "default": { "type": "string" } },
+      "additionalProperties": false
+    }
+  }
+}

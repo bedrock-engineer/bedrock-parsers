@@ -13,6 +13,10 @@ lint: lint-python
 # Format everything
 format: format-python
 
+# Regenerate bro-xml/schemas from BRO's XSDs and bro-xml/schemagen/types.json
+schemas *types:
+    uv run python -m bro_xml_schemagen {{types}}
+
 # Regenerate bro-xml/contracts from bro-xml/manifests
 contracts:
     uv run bro-xml/scripts/generate_contracts_mo.py --apply

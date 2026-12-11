@@ -1,0 +1,17 @@
+{
+  "$comment": "The only hand-written input to the object schemas: per BRO type, the XSD BRO issues and the registration object in it, and the SWE record of each CSV block. Documents link a block to its record as cptcommon/1.0, which BRO no longer serves; the records are the same in 1.1.",
+  "cpt": {
+    "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd",
+    "registrationObject": "CPT_O",
+    "records": {
+      "ConePenetrationTestResultType": {
+        "href": "https://schema.broservices.nl/xsd/cptcommon/1.1/cpttestresult_record.xml",
+        "name": "ConePenetrationTestResultRecord"
+      },
+      "DissipationTestResultType": {
+        "href": "https://schema.broservices.nl/xsd/cptcommon/1.1/dissipationtestresult_record.xml",
+        "name": "DissipationTestResultRecord"
+      }
+    }
+  }
+}

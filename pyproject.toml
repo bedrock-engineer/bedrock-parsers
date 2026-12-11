@@ -1,11 +1,13 @@
 [tool.uv.workspace]
-members = ["*/python"]
+members = ["*/python", "*/schemagen"]
 
 [tool.uv.sources]
+bro-xml-schemagen = { workspace = true }
 bro-xml-parser = { workspace = true }
 
 [dependency-groups]
 dev = [
+    "bro-xml-schemagen",
     "bro-xml-parser",
     "jsonschema>=4.25",
     "marimo>=0.26.1",
@@ -21,6 +23,8 @@ dev = [
 "*_mo.py" = ["B018", "PLR1711", "RET501"]
 
 [tool.pytest.ini_options]
-testpaths = ["*/python", "*/scripts"]
+testpaths = ["*/python", "*/scripts", "*/schemagen"]
 # marimo notebooks hold their own tests
 python_files = ["test_*.py", "*_mo.py"]
+# every package has its own tests/ folder, so test module names repeat
+addopts = ["--import-mode=importlib"]
