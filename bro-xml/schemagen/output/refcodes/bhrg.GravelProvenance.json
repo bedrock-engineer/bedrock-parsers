@@ -1,0 +1,74 @@
+{
+  "uri": "urn:bro:bhrg:GravelProvenance",
+  "name": "BHRG_Grindherkomst",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AGravelProvenance",
+  "codes": [
+    {
+      "code": "fluviatielEridanos",
+      "description": "Grind dat aangevoerd is door het Baltisch riviersysteem (Eridanos) en voornamelijk afkomstig is uit het Oostzeegebied. Kenmerkende grindsoorten zijn: zeer groot aandeel van heldere kwarts. Zeldzame gidssoorten zijn: verkiezelde fossielen en barnsteen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fluviatielMaas",
+      "description": "Grind dat aangevoerd is door het Maas riviersysteem en voornamelijk afkomstig uit de Ardennen, Noord-Frankrijk en de Vogezen. Kenmerkende grindsoorten zijn: groot aandeel witte kwarts met in mindere mate heldere kwarts, gerolde vuursteen (ook wel Maas-eitjes), conglomeraat en kalksteen. Zeldzame gidssoorten zijn: Revinienkwartsiet en Vogezengraniet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fluviatielNoordDuits",
+      "description": "Grind dat aangevoerd is door het Noord-Duits riviersysteem en voornamelijk afkomstig is uit de Noord-Duitse middengebergten. Kenmerkende veel voorkomende grindsoorten zijn: porfier, lydiet, rode zandsteen, witte en heldere kwarts. Een zeldzame gidssoort is: Thüringerwoudporfier.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fluviatielOostelijk",
+      "description": "Grind dat aangevoerd is uit oostelijke richting door het Baltisch riviersysteem (Eridanos)  of door het Noord-Duitse riviersysteem.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "fluviatielRijnAlpien",
+      "description": "Grind dat aangevoerd is door het Alpiene Rijnsysteem en voornamelijk afkomstig is van het Rijn-Leisteenplateau. Kenmerkende grindsoorten zijn: porfier, rode ijzerkiezel, rode en groene zandsteen, kwartsiet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fluviatielRijnPreAlpien",
+      "description": "Grind dat aangevoerd is door het pre-Alpiene Rijnsysteem. Kenmerkende grindsoorten zijn: groot aandeel witte kwarts met in mindere mate heldere kwarts. Een zeldzame gidssoort is: kiezeloöliet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fluviatielSchelde",
+      "description": "Grind dat aangevoerd is door het Schelde systeem, afkomstig uit Midden België. Grindsamenstelling varieert maar bestaat voor het overgrote deel uit hoekige vuursteen en witte kwarts met in mindere mate heldere kwarts.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fluviatielZuidelijk",
+      "description": "Grind dat aangevoerd is uit zuidelijke richting door het riviersysteem van de Rijn  of door het riviersysteem van de Maas.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "fluviatielZuidelijkEnGlaciaal",
+      "description": "Grind dat aangevoerd is uit zuidelijke richting gemengd met grind dat is aangevoerd  door landijs. Vaak is dit grind afkomstig van geërodeerde glaciale en zuidelijke afzettingen  en gezamenlijk afgezet. Het aandeel glaciaal en zuidelijk varieert maar beide zijn  goed herkenbaar.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "glaciaal",
+      "description": "Grind dat aangevoerd is door het landijs vanuit Zweden, Finland, Denemarken en soms uit Noorwegen. Kenmerkende veel voorkomende grindsoorten zijn: graniet, niet-gerolde vuursteen en kalksteen. Zeldzame gidssoorten zijn Rapakivigraniet en Rhombenporfier.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietBepaald",
+      "description": "De herkomst van het grind kon niet worden bepaald.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

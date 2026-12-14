@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:bhrg:SampleContainerVolume",
+  "name": "BHRG_InhoudMonsterhouder",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ASampleContainerVolume",
+  "codes": [
+    {
+      "code": "100ml",
+      "description": "De monsterhouder heeft een inhoud van ca. 100 ml. Deze wordt gebruikt bij materialen met een lage volumieke massa van de vaste delen, zoals veen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "50ml",
+      "description": "De monsterhouder heeft een inhoud van ca. 50 ml.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

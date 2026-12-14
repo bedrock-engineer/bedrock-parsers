@@ -1,8 +1,8 @@
 """SWE DataArray: a CSV block whose columns BRO defines in a separate SWE record,
-which a curation `columns` patch names."""
+which the supplement's `records` names."""
 
 import pytest
-from bro_xml_schemagen import Curation, object_schema
+from bro_xml_schemagen import Supplement, object_schema
 
 from .xsd import swe_root
 
@@ -31,11 +31,14 @@ RECORD = """<?xml version="1.0" encoding="UTF-8"?>
 RECORD_URL = "https://example.org/test_record.xml"
 
 
-def curation(patches: dict) -> Curation:
-    return Curation.from_json({"patches": patches}, fetch={RECORD_URL: RECORD}.get)
+def supplement(records: dict) -> Supplement:
+    return Supplement.from_json(
+        {"records": {"source": {"description": "a citation"}, "fields": records}},
+        fetch={RECORD_URL: RECORD}.get,
+    )
 
 
-COLUMNS = {"columns": {"record": RECORD_URL, "name": "TestResultRecord"}}
+RESULT = {"href": RECORD_URL, "name": "TestResultRecord"}
 
 
 def test_a_data_array_is_decoded_as_rows_of_the_columns_its_record_defines():
@@ -44,7 +47,7 @@ def test_a_data_array_is_decoded_as_rows_of_the_columns_its_record_defines():
             '<xs:element name="result" type="t:TestResultType"/>', types=RESULT_TYPE
         ),
         "Root",
-        curation=curation({"result": COLUMNS}),
+        supplement=supplement({"result": RESULT}),
     )
 
     encoding = "./t:result/swe:encoding/swe:TextEncoding"
@@ -66,28 +69,28 @@ def test_a_data_array_is_decoded_as_rows_of_the_columns_its_record_defines():
                 "default": ".",
             },
             "count": "./t:result/swe:elementCount/swe:Count/swe:value",
-            "columns": [
-                {"name": "depth", "type": "number", "unit": "m", "nil": ["-999999"]},
-                {"name": "layers", "type": "integer"},
-                {"name": "soil", "type": "string"},
-            ],
+            "columns": ["depth", "layers", "soil"],
         },
-        "bro:occurs": "1..1",
     }
     assert schema["$defs"]["TestResultRecord"] == {
         "title": "TestResultRecord",
         "type": "object",
         "properties": {
-            "depth": {"type": ["number", "null"], "bro:unit": "m"},
-            "layers": {"type": ["integer", "null"]},
-            "soil": {"type": ["string", "null"]},
+            # Null only where the record names a text that stands for no value.
+            "depth": {
+                "type": ["number", "null"],
+                "bro:unit": "m",
+                "bro:nil": ["-999999"],
+            },
+            "layers": {"type": "integer"},
+            "soil": {"type": "string"},
         },
         "required": ["depth", "layers", "soil"],
         "additionalProperties": False,
     }
 
 
-def test_two_data_arrays_of_one_type_hold_the_records_their_patches_name():
+def test_two_data_arrays_of_one_type_hold_the_records_the_supplement_names():
     other = RECORD.replace('name="depth"', 'name="height"')
     schema = object_schema(
         swe_root(
@@ -98,15 +101,16 @@ def test_two_data_arrays_of_one_type_hold_the_records_their_patches_name():
             types=RESULT_TYPE,
         ),
         "Root",
-        curation=Curation.from_json(
+        supplement=Supplement.from_json(
             {
-                "patches": {
-                    "result": COLUMNS,
-                    "other": {
-                        "columns": {
-                            "record": "https://example.org/other.xml",
+                "records": {
+                    "source": {"description": "a citation"},
+                    "fields": {
+                        "result": RESULT,
+                        "other": {
+                            "href": "https://example.org/other.xml",
                             "name": "Other",
-                        }
+                        },
                     },
                 }
             },
@@ -119,7 +123,7 @@ def test_two_data_arrays_of_one_type_hold_the_records_their_patches_name():
 
 
 def test_a_data_array_without_a_record_is_an_error():
-    with pytest.raises(ValueError, match="DataArray needs a columns patch"):
+    with pytest.raises(ValueError, match="DataArray needs its SWE record"):
         object_schema(
             swe_root(
                 '<xs:element name="result" type="t:TestResultType"/>', types=RESULT_TYPE
@@ -128,10 +132,12 @@ def test_a_data_array_without_a_record_is_an_error():
         )
 
 
-def test_a_columns_patch_on_what_is_not_a_data_array_is_an_error():
-    with pytest.raises(ValueError, match="result: a columns patch on what is not"):
+def test_a_record_for_what_is_not_a_data_array_is_an_error():
+    with pytest.raises(
+        ValueError, match="result: a record for what is not a DataArray"
+    ):
         object_schema(
             swe_root('<xs:element name="result" type="xs:string"/>'),
             "Root",
-            curation=curation({"result": COLUMNS}),
+            supplement=supplement({"result": RESULT}),
         )

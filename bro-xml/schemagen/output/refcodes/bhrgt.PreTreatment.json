@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrgt:PreTreatment",
+  "name": "BHRGT_Voorbehandeling",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3APreTreatment",
+  "codes": [
+    {
+      "code": "bevriezing",
+      "description": "De uitvoerder heeft het interval tijdens het boren bevroren.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Er heeft tijdens het boren geen voorbehandeling plaatsgevonden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "injectieDragendVermogen",
+      "description": "De uitvoerder heeft het interval tijdens het boren geïnjecteerd met materiaal om het dragend vermogen te vergroten.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "injectieWaterdoorlatendheid",
+      "description": "De uitvoerder heeft het interval tijdens het boren geïnjecteerd met materiaal om de waterdoorlatendheid te verkleinen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend of er tijdens het boren voorbehandeling heeft plaatsgevonden.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

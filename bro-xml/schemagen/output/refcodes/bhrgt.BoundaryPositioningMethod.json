@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrgt:BoundaryPositioningMethod",
+  "name": "BHRGT_Grensbepaling",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ABoundaryPositioningMethod",
+  "codes": [
+    {
+      "code": "afgeleid",
+      "description": "De grens is gebaseerd op een verandering die niet waargenomen is in de monsters, maar afgeleid is uit het boorgedrag; het begrip scherpte is niet van toepassing.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "afgeleidSondering",
+      "description": "De grens is gebaseerd op een verandering die niet waargenomen is in de monsters, maar afgeleid is uit een sondering die op minder dan 5 meter van de boring vandaan ligt; het begrip scherpte is niet van toepassing.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "voorbepaald",
+      "description": "De grens is niet gebaseerd op een verandering maar is kunstmatig bepaald; het begrip scherpte is niet van toepassing.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waargenomenDiffuus",
+      "description": "De grens is gebaseerd op een verandering die waargenomen is in de monsters. De verandering voltrekt zich binnen een bereik dat tussen 30 en 100 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waargenomenGeleidelijk",
+      "description": "De grens is gebaseerd op een verandering die waargenomen is in de monsters. De verandering voltrekt zich binnen een bereik dat tussen 3 en 30 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waargenomenScherp",
+      "description": "De grens is gebaseerd op een verandering die waargenomen is in de monsters. De verandering waarop de grens is gebaseerd voltrekt zich binnen een bereik van minder dan 3 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waargenomenWillekeurig",
+      "description": "De grens is gebaseerd op een verandering die waargenomen is in de monsters, maar de verandering is zo geleidelijk dat de grens op een willekeurige plaats is gelegd.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

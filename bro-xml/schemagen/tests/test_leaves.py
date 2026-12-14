@@ -15,7 +15,7 @@ def test_the_root_is_an_object_that_names_its_namespaces():
     assert schema["additionalProperties"] is False
 
 
-def test_each_builtin_type_has_its_decode_and_cardinality():
+def test_each_builtin_type_has_its_decode_and_is_null_only_when_it_may_be_missing():
     schema = object_schema(
         root(
             """
@@ -32,50 +32,30 @@ def test_each_builtin_type_has_its_decode_and_cardinality():
     )
 
     assert schema["properties"] == {
-        "name": {
-            "type": ["string", "null"],
-            "bro:at": "./t:name",
-            "bro:decode": "text",
-            "bro:occurs": "1..1",
-        },
+        "name": {"type": "string", "bro:at": "./t:name", "bro:decode": "text"},
         "count": {
             "type": ["integer", "null"],
             "bro:at": "./t:count",
             "bro:decode": "integer",
-            "bro:occurs": "0..1",
         },
-        "depth": {
-            "type": ["number", "null"],
-            "bro:at": "./t:depth",
-            "bro:decode": "number",
-            "bro:occurs": "1..1",
-        },
+        "depth": {"type": "number", "bro:at": "./t:depth", "bro:decode": "number"},
         "ratio": {
             "type": ["number", "null"],
             "bro:at": "./t:ratio",
             "bro:decode": "number",
-            "bro:occurs": "0..1",
         },
-        "done": {
-            "type": ["boolean", "null"],
-            "bro:at": "./t:done",
-            "bro:decode": "boolean",
-            "bro:occurs": "1..1",
-        },
+        "done": {"type": "boolean", "bro:at": "./t:done", "bro:decode": "boolean"},
         "day": {
-            "type": ["string", "null"],
+            "type": "string",
             "format": "bro-date",
             "bro:at": "./t:day",
             "bro:decode": "date",
-            "bro:occurs": "1..1",
         },
         "moment": {
             "type": ["string", "null"],
             "format": "bro-date",
             "bro:at": "./t:moment",
             "bro:decode": "date",
-            "bro:occurs": "1..1",
-            "bro:nillable": True,
         },
     }
 

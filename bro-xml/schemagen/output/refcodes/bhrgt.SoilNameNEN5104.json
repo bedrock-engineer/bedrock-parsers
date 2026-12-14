@@ -1,0 +1,194 @@
+{
+  "uri": "urn:bro:bhrgt:SoilNameNEN5104",
+  "name": "BHRGT_GrondsoortNEN5104",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ASoilNameNEN5104",
+  "codes": [
+    {
+      "code": "blokken",
+      "description": "Grond die voor meer dan 50 procent van de massa uit blokken, voor een onbepaald deel uit minder grof mineraal materiaal bestaat en een onbepaald deel organische stof bevat. Deze grondsoort zou gezien, de grootte van blokken, in boringen eigenlijk niet voor mogen komen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolNietGespecificeerd",
+      "description": "Grond die voor minimaal 15 procent van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat en voor een onbepaald deel uit mineraal materiaal.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "detritusNietGespecificeerd",
+      "description": "Grond die voor minimaal 15 procent van de massa uit organische stof die vezelig is en geen samenhang vertoont bestaat en voor een onbepaald deel uit mineraal materiaal.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "dy",
+      "description": "Grond die vrijwel volledig uit organische stof bestaat, amorf en zwartig is en een geleiachtige consistentie heeft.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaNietGespecificeerd",
+      "description": "Grond die voor minimaal 15 procent van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat en voor een onbepaald deel uit mineraal materiaal.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keienNietGespecificeerd",
+      "description": "Grond die voor meer dan 50 procent van de massa uit keien, voor een onbepaald deel uit minder grof mineraal materiaal bestaat en een onbepaald deel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesNietGespecificeerd",
+      "description": "Grond die voor meer dan 50 procent van de massa uit keitjes, voor een onbepaald deel uit minder grof mineraal materiaal bestaat en een onbepaald deel organische stof bevat. In de NEN 5104 worden keitjes overigens stenen genoemd.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigZand",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor minimaal 82,5 procent van de massa uit zand, voor 5 tot 8 procent uit lutum en voor maximaal 12,5 procent uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigSiltigeKlei",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 35 procent van de massa uit lutum bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigSiltigZand",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 82,5 en 90 procent van de massa uit zand, voor maximaal 5 procent uit lutum en voor tussen 10 en 17,5 procent uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigZandigeKlei",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 12 en 17,5 procent van de massa uit lutum, voor meer dan 50 procent uit zand en voor de rest uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigZandigGrind",
+      "description": "Grond die voor meer dan 30 procent van het massa uit grind, voor minder dan 20 procent uit silt plus lutum en voor 10 tot 30 procent uit zand bestaat en niet veel organische stof bevat. ",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalarmVeen",
+      "description": "Grond die voor meer dan 35 procent van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor maximaal 30 procent uit lutum en voor maximaal 65 procent uit silt plus zand.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "siltigGrind",
+      "description": "Grond die voor meer dan 30 procent van de massa uit grind, voor meer dan 20 procent uit silt plus lutum en voor minder dan 20 procent uit zand bestaat en niet veel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkKleiigVeen",
+      "description": "Grond die voor 15 tot 45 procent van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor minder dan 77,5 procent uit silt plus zand en voor tussen 7 en 70 procent uit lutum.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkSiltigeKlei",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 25 procent van de massa uit lutum bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkSiltigZand",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 67,5 en 82,5 procent van de massa uit zand, voor maximaal 8 procent uit lutum en voor tussen 17,5 en 32,5 procent uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeKlei",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 8 en 12 procent van de massa uit lutum, voor meer dan 50 procent uit zand en voor de rest uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeLeem",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 42 procent uit silt, voor maximaal 20 procent uit lutum en voor tussen 15 en 50 procent uit zand bestaat, maar waarvan de precieze verhouding tussen de hoeveelheden zand, silt en lutum niet goed in woorden is uit te drukken.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigGrind",
+      "description": "Grond die voor meer dan 30 procent van het massa uit grind, voor 30 tot 50 procent uit zand en voor minder dan 20 procent uit silt plus lutum bestaat en niet veel organische stof bevat. ",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigVeen",
+      "description": "Grond die voor 15 tot 25 procent van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor tussen 70 en 85 procent uit silt plus zand en voor minder dan 7 procent uit lutum.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstSiltigeKlei",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 8 en 25 procent van de massa uit lutum, voor tussen 25 en 75 procent uit silt en voor minder dan 50 procent uit zand bestaat, maar waarvan de precieze verhouding tussen de hoeveelheden zand, silt en lutum niet goed in woorden is uit te drukken.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstSiltigZand",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 50 en 67,5 procent van de massa uit zand, voor maximaal 8 procent uit lutum en voor tussen 32,5 en 50 procent uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstZandigGrind",
+      "description": "Grond die voor meer dan 30 procent van het massa uit grind, voor meer dan 50 procent uit zand en voor minder dan 20 procent uit silt plus lutum bestaat en niet veel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakKleiigVeen",
+      "description": "Grond die voor 25 tot 70 procent van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor minder dan 70 procent uit silt plus zand en voor tussen 5 en 55 procent uit lutum.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakSiltigeKlei",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 50 procent van de massa uit lutum bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakSiltigZand",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor minimaal 90 procent van de massa uit zand, voor maximaal 5 procent uit lutum en voor maximaal 10 procent uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeKlei",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 17,5 en 25 procent van de massa uit lutum, voor meer dan 50 procent uit zand en voor de rest uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeLeem",
+      "description": "Grond die minder dan 30 procent grind en minder dan 15 procent organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 65 uit silt, voor maximaal 25 procent uit lutum en voor maximaal 15 procent uit zand bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigGrind",
+      "description": "Grond die voor meer dan 30 procent van het massa uit grind, voor minder dan 20 procent uit silt plus lutum en voor minder dan 10 procent uit zand bestaat en niet veel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigVeen",
+      "description": "Grond die voor 22,5 tot 40 procent van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor tussen 55 en 77,5 procent uit silt plus zand en voor minder dan 5 procent uit lutum.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

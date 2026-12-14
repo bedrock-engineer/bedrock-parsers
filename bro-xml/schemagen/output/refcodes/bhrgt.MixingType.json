@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:MixingType",
+  "name": "BHRGT_TypeVermenging",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AMixingType",
+  "codes": [
+    {
+      "code": "bioturbaat",
+      "description": "De grond is, kort na afzetting van het sediment, vermengd door de activiteit van gravende en borende dierlijke organismen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kryoturbaat",
+      "description": "De grond is, na afzetting van het sediment, vermengd door herhaaldelijk bevriezen en ontdooien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vervloeiing",
+      "description": "De grond is, na afzetting van het sediment, vermengd door een proces dat bodemvloeiing heet.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrg:MicaContentClass",
+  "name": "BHRG_Glimmergehalteklasse",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AMicaContentClass",
+  "codes": [
+    {
+      "code": "glimmersGeen",
+      "description": "Glimmers - dunne, plaatvormige sedimentdeeltjes met een goed herkenbaar glimmend oppervlak - komen niet voor.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "glimmerSpoor",
+      "description": "Glimmers - dunne, plaatvormige sedimentdeeltjes met een goed herkenbaar glimmend oppervlak - zijn aanwezig en maken tot 0,1 % van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "glimmerVeel",
+      "description": "Glimmers - dunne, plaatvormige sedimentdeeltjes met een goed herkenbaar glimmend oppervlak - maken 1 % of meer van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "glimmerWeinig",
+      "description": "Glimmers - dunne, plaatvormige sedimentdeeltjes met een goed herkenbaar glimmend oppervlak - maken tussen 0,1 en 1 % van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend of glimmers aanwezig zijn.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

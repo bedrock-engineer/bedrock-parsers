@@ -1,12 +1,12 @@
-"""Acceptance: each BRO type in types.json, against the real XML in bro-xml/testdata/<type>/.
+"""Acceptance: each BRO type in input/bro/, against the real XML in bro-xml/testdata/<type>/.
 
 - every document is valid against the XSD of the release it declares: the one
-  types.json names, or for a document saved under an older release, that release's;
+  input/bro/<type>.json names, or for a document saved under an older release, that release's;
 - parsing a document with the generated object schema leaves no element text unread,
   and no attribute but those in IGNORED_ATTRIBUTES;
 - what the parser produces is valid against the object schema;
-- the object schema is valid JSON Schema 2020-12 with the bro: vocabulary;
-- bro-xml/schemas/<type>.schema.json is what the generator writes.
+- the object schema is valid JSON Schema 2020-12 with the bro: keywords;
+- bro-xml/schemagen/output/schemas/<type>.schema.json is what the generator writes.
 """
 
 from __future__ import annotations
@@ -18,14 +18,9 @@ from pathlib import Path
 import pytest
 from bro_xml_parser import Parser
 from bro_xml_parser.parser import namespace_family
-from bro_xml_schemagen.types import (
-    BRO_XML,
-    SCHEMAS,
-    generate,
-    load_xsd,
-    meta_validator,
-    types,
-)
+from bro_xml_schemagen.download import load_xsd
+from bro_xml_schemagen.paths import BRO_XML, SCHEMAS
+from bro_xml_schemagen.schemas import generate, meta_validator, types
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import ValidationError
 from lxml import etree
@@ -43,13 +38,13 @@ GMD = "http://www.isotc211.org/2005/gmd"
 # one element's is meant.
 IGNORED_ATTRIBUTES = {
     # Document-local labels (BRO_0007). The few BRO stores as identifiers are read
-    # by a curation `id` patch.
+    # by the supplement's `ids`.
     f"{{{GML}}}id",
     # Always "simple": the only XLink type GML uses.
     f"{{{XLINK}}}type",
     # An xsi:nil element reads as null, like an absent one.
     f"{{{XSI}}}nil",
-    # The type of an untyped value (GLD's NamedValue values); the curation's
+    # The type of an untyped value (GLD's NamedValue values); the supplement's
     # `decode` patch says the same.
     f"{{{XSI}}}type",
     # Why an ISO element is empty: GLD's gmd:identificationInfo, whose content BRO's
@@ -68,7 +63,7 @@ NIL = f"{{{XSI}}}nil"
 
 def is_ignored(element, name: str) -> bool:
     """An attribute in IGNORED_ATTRIBUTES, or the codeSpace of an empty (xsi:nil)
-    code: a nil code reads as null, and its codelist is the schema's bro:domain."""
+    code: a nil code reads as null, and its code list is the schema's const codeSpace."""
     return (
         name in IGNORED_ATTRIBUTES
         or (element.tag, name) in IGNORED_ATTRIBUTES
@@ -218,11 +213,11 @@ def test_what_the_reader_produces_is_valid_against_the_object_schema(
 
 
 @pytest.mark.parametrize("name", list(types()))
-def test_the_object_schema_is_valid_against_the_bro_vocabulary(name, object_schemas):
+def test_the_object_schema_is_valid_against_the_bro_keywords(name, object_schemas):
     meta_validator().validate(object_schemas[name])
 
 
-def test_the_bro_vocabulary_rejects_a_misspelled_keyword():
+def test_the_bro_keywords_reject_a_misspelled_keyword():
     with pytest.raises(ValidationError):
         meta_validator().validate(
             {"type": "object", "properties": {"a": {"bro:dekode": "text"}}}

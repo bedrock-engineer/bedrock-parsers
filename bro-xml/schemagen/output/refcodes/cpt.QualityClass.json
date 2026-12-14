@@ -1,0 +1,62 @@
+{
+  "uri": "urn:bro:cpt:QualityClass",
+  "name": "CPT_QUALITY_CLASS",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Acpt%3AQualityClass",
+  "codes": [
+    {
+      "code": "klasse1",
+      "description": "Klasse 1 volgens volgens de bij 'sondeernorm' opgegeven norm",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klasse2",
+      "description": "Klasse 2 volgens volgens de bij 'sondeernorm' opgegeven norm",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klasse3",
+      "description": "Klasse 3 volgens volgens de bij 'sondeernorm' opgegeven norm",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klasse4",
+      "description": "Klasse 4 volgens volgens de bij 'sondeernorm' opgegeven norm",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klasse5",
+      "description": "Klasse 5 volgens volgens de bij 'sondeernorm' opgegeven norm",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klasse6",
+      "description": "Klasse 6 volgens volgens de bij 'sondeernorm' opgegeven norm",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klasse7",
+      "description": "Klasse 7 volgens volgens de bij 'sondeernorm' opgegeven norm",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nvt",
+      "description": "Klassen niet van toepassing (NEN 3680)",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Klasse onbekend",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "uri": "urn:bro:bhrg:ArchiveClass",
+  "name": "BHRG_Archiefklasse",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AArchiveClass",
+  "codes": [
+    {
+      "code": "aandeelOnbekend",
+      "description": "Het bestanddeel is aanwezig, maar het aandeel is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bijnaVolledigArchief",
+      "description": "Het bestanddeel komt bijna volledig voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Het bestanddeel komt niet voor.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grotendeelsArchief",
+      "description": "Het bestanddeel komt grotendeels voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "merendeelsArchief",
+      "description": "Het bestanddeel komt merendeels voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend of het bestanddeel aanwezig is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "spoorArchief",
+      "description": "Er komt een spoor van het bestanddeel voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstVeelArchief",
+      "description": "Het bestanddeel komt uiterst veel voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "veelArchief",
+      "description": "Het bestanddeel komt veel voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "weinigArchief",
+      "description": "Het bestanddeel komt weinig voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerVeelArchief",
+      "description": "Het bestanddeel komt zeer veel voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

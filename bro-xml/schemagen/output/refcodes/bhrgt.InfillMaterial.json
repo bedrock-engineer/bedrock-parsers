@@ -1,0 +1,56 @@
+{
+  "uri": "urn:bro:bhrgt:InfillMaterial",
+  "name": "BHRGT_Opvulmateriaal",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AInfillMaterial",
+  "codes": [
+    {
+      "code": "calciet",
+      "description": "Vast materiaal: neergeslagen koolzure kalk.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gips",
+      "description": "Vast materiaal: neergeslagen calciumsulfaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ijzeroxide",
+      "description": "Vast materiaal: neergeslagen ijzeroxide.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalk",
+      "description": "Los materiaal: ingespoelde kalk.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klei",
+      "description": "Los materiaal: ingespoelde klei. Onbekend of het een zwellend vermogen heeft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiZwellend",
+      "description": "Los materiaal: ingespoelde klei met smectiet (kleimineraal).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kwarts",
+      "description": "Vast materiaal: neergeslagen siliciumoxide.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zand",
+      "description": "Los materiaal: kwartskorrels met een grootte die tussen 63 µm en 2 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

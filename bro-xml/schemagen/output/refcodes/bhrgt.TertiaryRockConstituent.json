@@ -1,0 +1,62 @@
+{
+  "uri": "urn:bro:bhrgt:TertiaryRockConstituent",
+  "name": "BHRGT_BijzonderGesteentebestanddeel",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ATertiaryRockConstituent",
+  "codes": [
+    {
+      "code": "donkereMineralen",
+      "description": "Deeltjes die opaak en donker van kleur en minder hard dan kwarts zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fosfaatconcretie",
+      "description": "Concretie die in belangrijke mate uit fosfaat bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Geen bijzondere bestanddelen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "glauconiet",
+      "description": "Groene, groenige of bruine korrels die uit glauconiet of goethiet bestaan. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "glimmer",
+      "description": "Gladde plaatvormige deeltjes die meestal uit de mineralen muskoviet of biotiet bestaan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ijzersulfide",
+      "description": "Mineralen die uit ijzersulfide bestaan, vrijwel altijd pyriet of markasiet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mangaanconcretie",
+      "description": "Concretie die uit mangaanoxide bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siderietconcretie",
+      "description": "Concretie die uit sideriet bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vuursteenconcretie",
+      "description": "Concretie die uit vrijwel amorfe kwarts bestaat.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

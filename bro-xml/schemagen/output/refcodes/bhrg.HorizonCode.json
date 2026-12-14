@@ -1,0 +1,68 @@
+{
+  "uri": "urn:bro:bhrg:HorizonCode",
+  "name": "BHRG_Horizontcode",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AHorizonCode",
+  "codes": [
+    {
+      "code": "A",
+      "description": "Een horizont waarin de organische stof geheel of vrijwel geheel is omgezet (niet meer herkenbaar als resten van planten en dieren). Kenmerken niet nader gespecificeerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AB",
+      "description": "Geleidelijke overgang van een A- naar een B-horizont, van minerale samenstelling, waarin de organische stof geheel of vrijwel geheel is omgezet. Kenmerken niet nader gespecificeerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AC",
+      "description": "Geleidelijke overgang van een A- naar een C-horizont, met een minerale of moerige samenstelling. Kenmerken niet nader gespecificeerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AE",
+      "description": "Geleidelijke overgang van een A- naar een E-horizont, van minerale samenstelling, waarin de organische stof geheel of vrijwel geheel is omgezet en door het verticaal (soms lateraal) uitspoelen is verarmd aan kleimineralen en/of sesquioxyden. Kenmerken niet nader gespecificeerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "B",
+      "description": "Een minerale (soms moerige) inspoelingshorizont. Kenmerken niet nader gespecificeerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "BC",
+      "description": "Geleidelijke overgang van een B- naar een C-horizont, met minerale samenstelling. Kenmerken niet nader gespecificeerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "C",
+      "description": "Een moerige of minerale laag (vast gesteente uitgezonderd), die weinig of niet is veranderd door bodemvormende processen die een O-, A-, E- en B-horizont zouden kunnen doen ontstaan. Kenmerken niet nader gespecificeerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "E",
+      "description": "Een minerale horizont die door het verticaal (soms lateraal) uitspoelen is verarmd aan kleimineralen en/of sesquioxyden. Meestal heeft de E-horizont een lager humusgehalte dan de erboven liggende horizont. Deze eluviale horizont (vandaar de E) heet ook wel uitspoelingshorizont. Kenmerken niet nader gespecificeerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "EB",
+      "description": "Geleidelijke overgang van een E- naar een B-horizont, met een minerale samenstelling, deels verarmd door uitspoeling van kleimineralen en/of sesquioxyden. Kenmerken niet nader gespecificeerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "O",
+      "description": "Een moerige horizont, die boven een A- of een E-horizont ligt en die bestaat uit in een aeroob milieu opgehoopte resten van voornamelijk bovengrondse plantendelen in verschillende stadia van omzetting (strooisellaag). Kenmerken niet nader gespecificeerd.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

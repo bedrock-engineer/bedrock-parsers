@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrg:DeterminedHydrophysicalProperties",
+  "name": "BHRG_BepaaldeHydrofysischeEigenschappen",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ADeterminedHydrophysicalProperties",
+  "codes": [
+    {
+      "code": "geen",
+      "description": "Er zijn geen hydrofysische eigenschappen bepaald.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "standaard",
+      "description": "De verzadigde waterdoorlatendheid, de droge volumieke massa en de volumieke massa zijn bepaald, en de volumieke massa vaste delen is niet bepaald. Dit vereist een interval met een minimum lengte van 2 cm. De vereiste monsterkwaliteit is QM1, QM2 of QM3.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uitgebreid",
+      "description": "De verzadigde waterdoorlatendheid, de droge volumieke massa en de volumieke massa vaste delen zijn bepaald. Dit vereist een interval met een minimum lengte van 2 cm. De vereiste monsterkwaliteit is QM1, QM2 of QM3.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterdoorlatendheidMislukt",
+      "description": "De bepaling van de verzadigde waterdoorlatendheid is niet geslaagd. De droge volumieke massa, de volumieke massa en/of de volumieke massa vaste delen is bepaald. Dit vereist een interval met een minimum lengte van 2 cm. De monsterkwaliteit is gelijk aan QM1, QM2 of QM3.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

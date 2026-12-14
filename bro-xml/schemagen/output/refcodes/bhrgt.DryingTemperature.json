@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:DryingTemperature",
+  "name": "BHRGT_Droogtemperatuur",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADryingTemperature",
+  "codes": [
+    {
+      "code": "105graden",
+      "description": "Het watergehalte is bepaald door droging van het materiaal op 105 °C .",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "110graden",
+      "description": "Het watergehalte is bepaald door droging van het materiaal op 110 °C.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "70graden",
+      "description": "Het watergehalte is bepaald door droging van het materiaal op 70 °C. Deze temperatuur wordt gebruikt bij organisch materiaal. ",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

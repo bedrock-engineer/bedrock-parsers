@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrg:HydrologicalSetting",
+  "name": "BHRG_HydrologischeOmstandigheid",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AHydrologicalSetting",
+  "codes": [
+    {
+      "code": "inundatieRivierwater",
+      "description": "Het terrein is zo gelegen dat het periodiek onder water komt te staan door het binnendringen van rivierwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "inundatieZeewater",
+      "description": "Het terrein is zo gelegen dat het periodiek onder water komt te staan door het binnendringen van zeewater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kwelGeenWijst",
+      "description": "Het terrein is zo gelegen dat grondwater via kwel de wortelzone kan bereiken, maar het omhoogkomen van het grondwater is niet direct geassocieerd met een breuk in de ondergrond.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kwelWijst",
+      "description": "Het terrein is zo gelegen dat grondwater via kwel de wortelzone kan bereiken. Het omhoogkomen van zoet grondwater is direct geassocieerd met een breuk in de ondergrond.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

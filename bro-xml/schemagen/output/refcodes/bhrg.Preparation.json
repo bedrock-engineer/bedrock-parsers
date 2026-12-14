@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrg:Preparation",
+  "name": "BHRG_Voorbereiding",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3APreparation",
+  "codes": [
+    {
+      "code": "bevriezing",
+      "description": "De uitvoerder heeft voordat met boren is begonnen de ondergrond tot op een bepaalde diepte bevroren.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "De uitvoerder heeft geen voorbereidende werkzaamheden uitgevoerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "injectieDragendVermogen",
+      "description": "De uitvoerder heeft voordat met boren is begonnen de ondergrond tot op een bepaalde diepte geïnjecteerd met materiaal om het dragend vermogen te vergroten.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "injectieWaterdoorlatendheid",
+      "description": "De uitvoerder heeft voordat met boren is begonnen de ondergrond tot op een bepaalde diepte geïnjecteerd met materiaal om de waterdoorlatendheid te verkleinen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tijdelijkeVerbuizingVooraf",
+      "description": "De uitvoerder heeft voordat met boren is begonnen tot op een bepaalde diepte in de ondergrond een buis aangebracht.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vacuumconsolidatie",
+      "description": "De uitvoerder heeft voordat met boren is begonnen tot op een bepaalde diepte in de ondergrond vacuümconsolidatie toegepast.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verticaleDrainage",
+      "description": "De uitvoerder heeft voordat met boren is begonnen de ondergrond tot op een bepaalde diepte verticaal gedraineerd (strips, grindpalen, etc.).",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

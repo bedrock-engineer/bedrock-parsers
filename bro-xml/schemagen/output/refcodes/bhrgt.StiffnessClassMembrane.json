@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrgt:StiffnessClassMembrane",
+  "name": "BHRGT_StijfheidsklasseMembraan",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AStiffnessClassMembrane",
+  "codes": [
+    {
+      "code": "1400kPa",
+      "description": "Membraan met een stijfheid van ca. 1400 kPa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "1500kPa",
+      "description": "Membraan met een stijfheid van ca. 1500 kPa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "1600kPa",
+      "description": "Membraan met een stijfheid van ca. 1600 kPa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "1700kPa",
+      "description": "Membraan met een stijfheid van ca. 1700 kPa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "1800kPa",
+      "description": "Membraan met een stijfheid van ca. 1800 kPa.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,914 @@
+{
+  "uri": "urn:bro:bhrgt:Interbedding",
+  "name": "BHRGT_GelaagdeInhomogeniteit",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AInterbedding",
+  "codes": [
+    {
+      "code": "asVeelDikkeLaminae",
+      "description": "Vulkanische as maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "asWeinigDikkeLaminae",
+      "description": "Vulkanische as maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoollagen",
+      "description": "Bruinkool maakt minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolVeelDikkeLaminae",
+      "description": "Bruinkool maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolVeelDunneLaagjes",
+      "description": "Bruinkool maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolVeelDunneLaminae",
+      "description": "Bruinkool maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolVeelErgDunneLaagjes",
+      "description": "Bruinkool maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolWeinigDikkeLaminae",
+      "description": "Bruinkool maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolWeinigDunneLaagjes",
+      "description": "Bruinkool maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolWeinigDunneLaminae",
+      "description": "Bruinkool maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolWeinigErgDunneLaagjes",
+      "description": "Bruinkool maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "detrituslagen",
+      "description": "Detritus maakt minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "detritusVeelDikkeLaminae",
+      "description": "Detritus maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "detritusVeelDunneLaagjes",
+      "description": "Detritus maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "detritusVeelDunneLaminae",
+      "description": "Detritus maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "detritusVeelErgDunneLaagjes",
+      "description": "Detritus maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "detritusWeinigDikkeLaminae",
+      "description": "Detritus maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "detritusWeinigDunneLaagjes",
+      "description": "Detritus maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "detritusWeinigDunneLaminae",
+      "description": "Detritus maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "detritusWeinigErgDunneLaagjes",
+      "description": "Detritus maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindlagen",
+      "description": "Grind maakt minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grindVeelDunneLaagjes",
+      "description": "Grind maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindVeelErgDunneLaagjes",
+      "description": "Grind maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindWeinigDunneLaagjes",
+      "description": "Grind maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindWeinigErgDunneLaagjes",
+      "description": "Grind maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjalagen",
+      "description": "Gyttja maakt minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaVeelDikkeLaminae",
+      "description": "Gyttja maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaVeelDunneLaagjes",
+      "description": "Gyttja maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaVeelDunneLaminae",
+      "description": "Gyttja maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaVeelErgDunneLaagjes",
+      "description": "Gyttja maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaWeinigDikkeLaminae",
+      "description": "Gyttja maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaWeinigDunneLaagjes",
+      "description": "Gyttja maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaWeinigDunneLaminae",
+      "description": "Gyttja maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaWeinigErgDunneLaagjes",
+      "description": "Gyttja maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "humusVeelDikkeLaminae",
+      "description": "Humus maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "humusVeelDunneLaagjes",
+      "description": "Humus maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "humusVeelDunneLaminae",
+      "description": "Humus maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "humusVeelErgDunneLaagjes",
+      "description": "Humus maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "humusWeinigDikkeLaminae",
+      "description": "Humus maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "humusWeinigDunneLaagjes",
+      "description": "Humus maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "humusWeinigDunneLaminae",
+      "description": "Humus maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "humusWeinigErgDunneLaagjes",
+      "description": "Humus maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenVeelDikkeLaminae",
+      "description": "Kalksteen maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenVeelDunneLaagjes",
+      "description": "Kalksteen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenVeelDunneLaminae",
+      "description": "Kalksteen maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenVeelErgDunneLaagjes",
+      "description": "Kalksteen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenWeinigDikkeLaminae",
+      "description": "Kalksteen maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenWeinigDunneLaagjes",
+      "description": "Kalksteen maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenWeinigDunneLaminae",
+      "description": "Kalksteen maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenWeinigErgDunneLaagjes",
+      "description": "Kalksteen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkVeelDikkeLaminae",
+      "description": "Kalk maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkVeelDunneLaagjes",
+      "description": "Kalk maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkVeelDunneLaminae",
+      "description": "Kalk maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkVeelErgDunneLaagjes",
+      "description": "Kalk maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkWeinigDikkeLaminae",
+      "description": "Kalk maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkWeinigDunneLaagjes",
+      "description": "Kalk maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkWeinigDunneLaminae",
+      "description": "Kalk maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkWeinigErgDunneLaagjes",
+      "description": "Kalk maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjeslagen",
+      "description": "Keitjes maken minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesVeelDunneLaagjes",
+      "description": "Keitjes maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesWeinigDunneLaagjes",
+      "description": "Keitjes maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleilagen",
+      "description": "Klei maakt minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenVeelDikkeLaminae",
+      "description": "Kleisteen maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenVeelDunneLaagjes",
+      "description": "Kleisteen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenVeelDunneLaminae",
+      "description": "Kleisteen maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenVeelErgDunneLaagjes",
+      "description": "Kleisteen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenWeinigDikkeLaminae",
+      "description": "Kleisteen maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenWeinigDunneLaagjes",
+      "description": "Kleisteen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenWeinigDunneLaminae",
+      "description": "Kleisteen maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenWeinigErgDunneLaagjes",
+      "description": "Kleisteen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiVeelDikkeLaminae",
+      "description": "Klei maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiVeelDunneLaagjes",
+      "description": "Klei maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiVeelDunneLaminae",
+      "description": "Klei maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiVeelErgDunneLaagjes",
+      "description": "Klei maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiWeinigDikkeLaminae",
+      "description": "Klei maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiWeinigDunneLaagjes",
+      "description": "Klei maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiWeinigDunneLaminae",
+      "description": "Klei maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiWeinigErgDunneLaagjes",
+      "description": "Klei maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "leemlagen",
+      "description": "Leem maakt minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mergelVeelDikkeLaminae",
+      "description": "Mergel maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergelVeelDunneLaagjes",
+      "description": "Mergel maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergelVeelDunneLaminae",
+      "description": "Mergel maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergelVeelErgDunneLaagjes",
+      "description": "Mergel maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergelWeinigDikkeLaminae",
+      "description": "Mergel maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergelWeinigDunneLaagjes",
+      "description": "Mergel maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergelWeinigDunneLaminae",
+      "description": "Mergel maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergelWeinigErgDunneLaagjes",
+      "description": "Mergel maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oerlagen",
+      "description": "Oer maakt minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "oerVeelDikkeLaminae",
+      "description": "Oer maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oerVeelDunneLaagjes",
+      "description": "Oer maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oerVeelDunneLaminae",
+      "description": "Oer maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oerVeelErgDunneLaagjes",
+      "description": "Oer maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oerWeinigDikkeLaminae",
+      "description": "Oer maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oerWeinigDunneLaagjes",
+      "description": "Oer maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oerWeinigDunneLaminae",
+      "description": "Oer maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oerWeinigErgDunneLaagjes",
+      "description": "Oer maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaallagen",
+      "description": "Schelpmateriaal maakt minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaalVeelDikkeLaminae",
+      "description": "Schelpmateriaal maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaalVeelDunneLaagjes",
+      "description": "Schelpmateriaal maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaalVeelDunneLaminae",
+      "description": "Schelpmateriaal maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaalVeelErgDunneLaagjes",
+      "description": "Schelpmateriaal maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaalWeinigDikkeLaminae",
+      "description": "Schelpmateriaal maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaalWeinigDunneLaagjes",
+      "description": "Schelpmateriaal maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaalWeinigDunneLaminae",
+      "description": "Schelpmateriaal maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaalWeinigErgDunneLaagjes",
+      "description": "Schelpmateriaal maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenVeelDikkeLaminae",
+      "description": "Siltsteen maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenVeelDunneLaagjes",
+      "description": "Siltsteen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenVeelDunneLaminae",
+      "description": "Siltsteen maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenVeelErgDunneLaagjes",
+      "description": "Siltsteen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenWeinigDikkeLaminae",
+      "description": "Siltsteen maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenWeinigDunneLaagjes",
+      "description": "Siltsteen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenWeinigDunneLaminae",
+      "description": "Siltsteen maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenWeinigErgDunneLaagjes",
+      "description": "Siltsteen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltVeelDikkeLaminae",
+      "description": "Silt maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltVeelDunneLaagjes",
+      "description": "Silt maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltVeelDunneLaminae",
+      "description": "Silt maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltVeelErgDunneLaagjes",
+      "description": "Silt maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltWeinigDikkeLaminae",
+      "description": "Silt maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltWeinigDunneLaagjes",
+      "description": "Silt maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltWeinigDunneLaminae",
+      "description": "Silt maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltWeinigErgDunneLaagjes",
+      "description": "Silt maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenlagen",
+      "description": "Veen maakt minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "veenVeelDikkeLaminae",
+      "description": "Veen maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenVeelDunneLaagjes",
+      "description": "Veen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenVeelDunneLaminae",
+      "description": "Veen maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenVeelErgDunneLaagjes",
+      "description": "Veen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenWeinigDikkeLaminae",
+      "description": "Veen maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenWeinigDunneLaagjes",
+      "description": "Veen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenWeinigDunneLaminae",
+      "description": "Veen maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenWeinigErgDunneLaagjes",
+      "description": "Veen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vuursteenVeelDunneLaagjes",
+      "description": "Vuursteen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vuursteenVeelErgDunneLaagjes",
+      "description": "Vuursteen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vuursteenWeinigDunneLaagjes",
+      "description": "Vuursteen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vuursteenWeinigErgDunneLaagjes",
+      "description": "Vuursteen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandlagen",
+      "description": "Zand maakt minder dan 50% van het volume uit en komt voor in laminae, laagjes of lagen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenVeelDikkeLaminae",
+      "description": "Zandsteen maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenVeelDunneLaagjes",
+      "description": "Zandsteen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenVeelDunneLaminae",
+      "description": "Zandsteen maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenVeelErgDunneLaagjes",
+      "description": "Zandsteen maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenWeinigDikkeLaminae",
+      "description": "Zandsteen maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenWeinigDunneLaagjes",
+      "description": "Zandsteen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenWeinigDunneLaminae",
+      "description": "Zandsteen maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenWeinigErgDunneLaagjes",
+      "description": "Zandsteen maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandVeelDikkeLaminae",
+      "description": "Zand maakt 25 tot 50% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandVeelDunneLaagjes",
+      "description": "Zand maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandVeelDunneLaminae",
+      "description": "Zand maakt 25 tot 50% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandVeelErgDunneLaagjes",
+      "description": "Zand maakt 25 tot 50% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandWeinigDikkeLaminae",
+      "description": "Zand maakt 5 tot 25% van het volume uit en komt voor in laminae die tussen 6 en 20 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandWeinigDunneLaagjes",
+      "description": "Zand maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 60 en 200 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandWeinigDunneLaminae",
+      "description": "Zand maakt 5 tot 25% van het volume uit en komt voor in laminae die minder dan 6 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandWeinigErgDunneLaagjes",
+      "description": "Zand maakt 5 tot 25% van het volume uit en komt voor in laagjes die tussen 20 en 60 mm dik zijn.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

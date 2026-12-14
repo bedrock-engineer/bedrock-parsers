@@ -1,0 +1,962 @@
+{
+  "uri": "urn:bro:bhrg:ShellTaxon",
+  "name": "BHRG_SoortSchelp",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AShellTaxon",
+  "codes": [
+    {
+      "code": "abraAlba",
+      "description": "Witte dunschaal (Abra alba), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "abraSp",
+      "description": "Tweekleppigen van het geslacht Alba die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "acanthocardiaEchinata",
+      "description": "Gedoornde hartschelp (Acanthocardia echinata), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "acanthocardiaPaucicostata",
+      "description": "Tere hartschelp (Acanthocardia paucicostata), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "acilaCobboldiae",
+      "description": "Acila cobboldiae, uitgestorven mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "acilaSp",
+      "description": "Tweekleppigen van het geslacht Acila die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "acteonTornatilis",
+      "description": "Spoelhoren (Acteon tornatilis), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "aequipectenOpercularis",
+      "description": "Wijde mantel (Aequipecten opercularis), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "angulusBenedeni",
+      "description": "Angulus benedeni, uitgestorven mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "angulusSp",
+      "description": "Tweekleppigen van het geslacht Angulus, die niet op soort zijn gedetermineerd. Marien.  De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "anodontaSp",
+      "description": "Tweekleppigen van het geslacht Anodonta, die niet op soort zijn gedetermineerd; zoetwater. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "anomiaEphippium",
+      "description": "Paardenzadel (Anomia ephippium), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "anomiaSp",
+      "description": "Tweekleppigen van het geslacht Anomia die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "antalisSp",
+      "description": "Tweekleppigen van het geslacht Antalis die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "aporrhaisPespelecani",
+      "description": "Pelikaansvoet (Aporrhais pespelecani), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "arcaNoae",
+      "description": "Arca noae, mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "archimediellaTriplicata",
+      "description": "Archimediella triplicata, uitgestorven mariene gastropode bekend uit het Plioceen.  Geaccepteerd synoniem van Turitella triplicata en Turbo triplicatus. De waarde is  alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "arcopagiaCrassa",
+      "description": "Stevige platschelp (Arcopagia crassa), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "arcticaIslandica",
+      "description": "Noordkromp (Arctica islandica), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "asbjornseniaPygmaea",
+      "description": "Kleine platschelp (Asjornsenia pygmaea), mariene tweekleppige. Geaccepteerd synoniem  van Tellina pygmaeus en Angulus pygmaeus. De waarde is alleen van toepassing bij de  uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "astarteIncerta",
+      "description": "Astarte incerta, uitgestorven mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "astarteMontagui",
+      "description": "Driehoekige astarte (Astarte montagui), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "astartidae",
+      "description": "Tweekleppigen van de familie Astartidae die niet nader zijn gedetermineerd, marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "atrinaFragilis",
+      "description": "Atrina fragilis, mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "barneaCandida",
+      "description": "Witte boormossel (Barnea candida), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "barneaSp",
+      "description": "Tweekleppigen van het geslacht Barnea die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bithyniidae",
+      "description": "Tweekleppigen van de familie Bithyniidae (Diepslakken) die niet nader zijn gedetermineerd, zoetwater. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bittiumReticulatum",
+      "description": "Muizenkeutel (Bittium reticulatum), mariene gastropode.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "buccinumUndatum",
+      "description": "Wulk (Buccinum undatum), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "calliostomaSp",
+      "description": "Gastropoden van het geslacht Calliostoma die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "capulusUngaricus",
+      "description": "Hongaarse muts (Capulus ungaricus), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "carbonicolaSp",
+      "description": "Tweekleppigen van het fossiele geslacht Carbonicola, die niet op soort zijn gedetermineerd;  zoetwater. Bekend uit het Carboon. De waarde is alleen van toepassing bij de uitgebreide  beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "cerastodermaEdule",
+      "description": "Gewone kokkel (Cerastoderma edule), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "cerastodermaGlaucum",
+      "description": "Brakwaterkokkel (Cerastoderma glaucum), brakwater tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "cerastodermaSp",
+      "description": "Tweekleppigen van het geslacht Cerastoderma, die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "chameleaStriatula",
+      "description": "Gewone venusschelp (Chamelea striatula), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "chlamysSp",
+      "description": "Tweekleppigen van het geslacht Chamys, die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "corbiculaFluminea",
+      "description": "Aziatische korfmossel (Corbicula fluminea), zoetwater tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "corbiculaSp",
+      "description": "Tweekleppigen van het geslacht Corbicula, die niet op soort zijn gedetermineerd; zoetwater. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "crepidulaFornicata",
+      "description": "Muiltje (Crepidula fornicata), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "cylichnaCylindracea",
+      "description": "Valse oubliehoorn (Cylichna cylindracea), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "diplodontaRotundata",
+      "description": "Ronde komschelp (Diplodonta rotundata), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donaxVittatus",
+      "description": "Zaagje (Donax vittatus), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dosiniaExoleta",
+      "description": "Gewone artemisschelp (Dosinia exoleta), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dosiniaSp",
+      "description": "Tweekleppigen van het geslacht Dosinia, die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dreissenaSp",
+      "description": "Tweekleppigen van het geslacht Dreissena, die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ennuculaLaevigata",
+      "description": "Ennucula laevigata, uitgestorven mariene tweekleppige bekend uit het Plioceen. Geaccepteerd  synoniem van Leionucula laevigata. De waarde is alleen van toepassing bij de uitgebreide  beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ennuculaTenuis",
+      "description": "Dunne parelmoerneut (Ennucula tenuis), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ensisEnsis",
+      "description": "Kleine zwaardschede (Ensis ensis), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ensisSp",
+      "description": "Tweekleppigen van het geslacht Ensis, die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "epitoniumClathrus",
+      "description": "Gewone wenteltrap (Epitonium clathrus), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "euspiraCatena",
+      "description": "Grote tepelhoorn (Euspira catena), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "euspiraNitida",
+      "description": "Glanzende tepelhoorn (Euspira nitida), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "euspiraSp",
+      "description": "Gastropoden van het geslacht Euspira die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fabulinaFabula",
+      "description": "Rechtsgestreepte platschelp (Fabulina fabula), mariene tweekleppige. Geaccepteerd  synoniem van Tellina fabula. De waarde is alleen van toepassing bij de uitgebreide  beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gariSp",
+      "description": "Tweekleppigen van het geslacht Gari die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gastropoda",
+      "description": "Gastropoden die niet op geslacht zijn gedetermineerd.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "gibbulaSp",
+      "description": "Gastropoden van het geslacht Gibbula die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "glycymerisSp",
+      "description": "Tweekleppigen van het geslacht Glycymeris die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "heteranomiaSquamula",
+      "description": "Schilferige dekschelp (Heteranomia squamula), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "hiatellaArctica",
+      "description": "Noordse rotsboorder (Hiatella arctica), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "hydrobiidae",
+      "description": "Gastropoden van de familie Hydrobiidae die niet nader zijn gedetermineerd, marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lacunaSp",
+      "description": "Gastropoden van het geslacht Lacuna die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lacunaVincta",
+      "description": "Scheefhoren (Lacuna vincta), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "laevicardiumCrassum",
+      "description": "Noorse hartschelp (Laevicardium crassum), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "littorinaLittorea",
+      "description": "Alikruik (Littorina littorea), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "littorinaSp",
+      "description": "Gastropoden van het geslacht Littorina die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lucinaSp",
+      "description": "Tweekleppigen van het geslacht Lucina die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lucinellaDivaricata",
+      "description": "Dubbeltjesschelp (Lucinella divaricata), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lucinomaBorealis",
+      "description": "Noordse cirkelschelp (Lucinoma borealis), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lutrariaLutraria",
+      "description": "Gewone otterschelp (Lutraria lutraria), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lutrariaSp",
+      "description": "Tweekleppigen van het geslacht Lutraria die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lymnaeaSp",
+      "description": "Gastropoden van het geslacht Lymnaea die niet op soort zijn gedetermineerd; zoetwater. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "macomaBalthica",
+      "description": "Nonnetje (Macoma balthica), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "macomaCalcarea",
+      "description": "Ovaal nonnetje (Macoma calcarea), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "macomangulusTenuis",
+      "description": "Tere platschelp (Macomangulus tenuis), mariene tweekleppige. Geaccepteerd synoniem  van Angulus tenuis en Tellina tenuis. De waarde is alleen van toepassing bij de uitgebreide  beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "macomaObliqua",
+      "description": "Macoma obliqua, mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "macomaPraetenuis",
+      "description": "Macoma praetenuis, uitgestorven mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "macomaSp",
+      "description": "Tweekleppigen van het geslacht Macoma die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mactraSp",
+      "description": "Tweekleppigen van het geslacht Mactra die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mactraStultorum",
+      "description": "Grote strandschelp (Mactra stultorum), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "magallanaAngulata",
+      "description": "Japanse oester (Magallana angulata), mariene tweekleppige. Geaccepteerd synoniem van  Ostra angulata, Crassostrea angulata en Gryphaea angulata. De waarde is alleen van  toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mimachlamysVaria",
+      "description": "Bonte mantel (Mimachlamys varia), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "modiolusModiolus",
+      "description": "Paardenmossel (Modiolus modiolus), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "moerellaDonacina",
+      "description": "Stralende platschelp (Moerella donacina), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "myaArenaria",
+      "description": "Strandgaper (Mya arenaria), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "myaSp",
+      "description": "Tweekleppigen van het geslacht Mya die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "myaTruncata",
+      "description": "Afgeknotte gaper (Mya truncata), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mysiaUndata",
+      "description": "Zandschelp (Mysia undata), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mytilusEdulis",
+      "description": "Gewone mossel (Mytilus edulis), mariene tweekleppige.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naiadites",
+      "description": "Gastropoden van het uitgestorven geslacht Naiadites die niet op soort zijn gedetermineerd;  zoetwater. Bekend uit het Carboon. De waarde is alleen van toepassing bij de uitgebreide  beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nassariusSp",
+      "description": "Gastropoden van het geslacht Nassarius die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "neptuneaAntiqua",
+      "description": "Noordhoren (Neptunea antiqua), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nucellaLapillus",
+      "description": "Purperslak (Nucella lapillus), mariene gastropode. Geaccepteerd synoniem van Buccinum  lapillus. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nuculanaSp",
+      "description": "Tweekleppigen van het geslacht Nuculana die niet op soort zijn gedetermineerd; marien.  Geaccepteerd synoniem van Leda sp. De waarde is alleen van toepassing bij de uitgebreide  beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nuculaNitidosa",
+      "description": "Driehoekige parelmoerneut (Nucula nitidosa), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nuculaSp",
+      "description": "Tweekleppigen van het geslacht Nucula die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ocenebraErinaceus",
+      "description": "Geschubde stekelhoren (Ocenebra erinaceus), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ostreaEdulis",
+      "description": "Zeeuwse oester (Ostrea edulis), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ostreaSp",
+      "description": "Tweekleppigen van het geslacht Ostrea die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "paleogeneOstrea",
+      "description": "Fossiele tweekleppigen uit het Paleogeen van het geslacht Ostrea die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "palliolumSp",
+      "description": "Tweekleppigen van het geslacht Palliolum die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "palliolumTigerinum",
+      "description": "Tijgerpels (Palliolum tigerinum), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "parvicardiumExiguum",
+      "description": "Scheve hartschelp (Parvicardium exiguum), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "patellaPellucida",
+      "description": "Blauwgesteepte schaalhoren (Patella pellucida), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pectinidae",
+      "description": "Tweekleppigen van de familie Pectinidae die niet nader zijn gedetermineerd, marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "peringiaUlvae",
+      "description": "Wadslakje (Peringia ulvae), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "petricolariaPholadiformis",
+      "description": "Amerikaanse boormossel (Petricolaria pholadiformis), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pholasDactylus",
+      "description": "Pholade (Pholas dactylus), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pisidiumSp",
+      "description": "Tweekleppigen van het geslacht Pisidium die niet op soort zijn gedetermineerd; zoetwater. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "planorbisSp",
+      "description": "Gastropoden van het geslacht Planorbis die niet op soort zijn gedetermineerd; zoetwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pliothyrinaSowerbyana",
+      "description": "Pliothyrina sowerbyana, uitgestorven brachiopode, marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pododesmusPatelliformis",
+      "description": "Manteldekschelp (Pododesmus patelliformis), mariene tweekleppige. Geaccepteerd synoniem  van Monia patelliformis en Anomia patelliformis. De waarde is alleen van toepassing  bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "polititapesRhomboides",
+      "description": "Gevlamde tapijtschelp (Polititapes rhomboides), mariene tweekleppige. Geaccepteerd  synoniem van Polititapes virgineus en Venus rhomboides. De waarde is alleen van toepassing  bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "polititapesSenescens",
+      "description": "Grijze tapijtschelp (Polititapes senescens), uitgestorven mariene tweekleppige bekend  uit het Pleistoceen. Geaccepteerd synoniem van Venerupis senescens. De waarde is alleen  van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "propebelaTurricula",
+      "description": "Gewone trapgevel (Propebela turricula), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "retusaObtusa",
+      "description": "Oubliehoren (Retusa obtusa), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "rissoaSp",
+      "description": "Gastropoden van het geslacht Rissoa die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpMarien",
+      "description": "Mariene schelpen die niet op soort zijn gedetermineerd.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "schelpNietMarien",
+      "description": "Zoetwater en land schelpen die niet op soort zijn gedetermineerd.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "scrobiculariaPlana",
+      "description": "Platte slijkgaper (Scrobicularia plana), mariene tweekleppige.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "serripesGroenlandicus",
+      "description": "Serripes groenlandicus, mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "skeneopsisPlanorbis",
+      "description": "Zeeposthorentje (Skeneopsis planorbis), mariene gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "solenSp",
+      "description": "Tweekleppigen van het geslacht Solen die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sphaeriumSp",
+      "description": "Tweekleppigen van het geslacht Sphaerium die niet op soort zijn gedetermineerd; zoetwater. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "spisulaElliptica",
+      "description": "Ovale strandschelp (Spisula elliptica), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "spisulaSolida",
+      "description": "Stevige strandschelp (Spisula solida), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "spisulaSp",
+      "description": "Tweekleppigen van het geslacht Spisula die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "spisulaSubtruncata",
+      "description": "Halfgeknotte strandschelp (Spisula subtruncata), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "steromphalaCineraria",
+      "description": "Asgrauwe tolhoorn (Steromphala cineraria), mariene gastropode. Geaccepteerd synoniem  van Gibbula cineraria en Trochus cinerarius. De waarde is alleen van toepassing bij  de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "striarcaLactea",
+      "description": "Melkwitte arkschelp (Striarca lactea), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "succineaSp",
+      "description": "Gastropoden van het geslacht Succinea die niet op soort zijn gedetermineerd; land. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tellimyaFerruginosa",
+      "description": "Ovale zeeklitschelp (Tellimya ferruginosa), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tellinaSp",
+      "description": "Tweekleppigen van het geslacht Tellina die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "theodoxusSp",
+      "description": "Gastropoden van het geslacht Theodoxus die niet op soort zijn gedetermineerd; zoetwater. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "thraciaPhaseolina",
+      "description": "Papierschelp (Thracia phaseolina), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "thyasiraFlexuosa",
+      "description": "Golfschelp (Thyasira flexuosa), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "timocleaOvata",
+      "description": "Ovale venusschelp (Timoclea ovata), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tritiaNitida",
+      "description": "Grofgeribde fuikhoren (Nassarius reticulatus), mariene gastropode. Geaccepteerd synoniem  van Nassa nitida, Hinia nitida en Nassarius nitidus. De waarde is alleen van toepassing  bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tritiaReticulata",
+      "description": "Gevlochten fuikhoren (Tritia reticulata), mariene gastropode. Geaccepteerd synoniem  van Nassarius reticulatus, Hinia reticulata en Buccinum reticulatum. De waarde is  alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tritiaReticulataNitida",
+      "description": "Gevlochten of grofgeribde fuikhoren (Tritia reticulata of Tritia nitida), mariene  gastropode waarbij het onderscheid tussen beide soorten niet gemaakt is. Samengevoegd  geaccepteerd synoniem van Nassarius reticulatus, Hinia reticulata, Buccinum reticulatum,  Nassa nitida, Hinia nitida en Nassarius nitidus. De waarde is alleen van toepassing  bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tritiaSp",
+      "description": "Gastropoden van het geslacht Tritia die niet verder op soort zijn gedeterminieerd,  marien. Geaccepteerd synoniem van Hinia sp. De waarde is alleen van toepassing bij  de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tritiaVaricosa",
+      "description": "Kleine fuikhoren (Tritia varicosa), mariene gastropode. Geaccepteerd synoniem van  Nassarius pygmaeus, Hinia pygmaea en Hinia varicosa. De waarde is alleen van toepassing  bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "triviaSp",
+      "description": "Gastropoden van het geslacht Trivia die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "trochusSp",
+      "description": "Gastropoden van het geslacht Trochus die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "turritellaSp",
+      "description": "Gastropoden van het geslacht Turritella die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "turritellinellaTricarinata",
+      "description": "Penhoren (Turritellinella tricarinata), mariene gastropode. Geaccepteerd synoniem  van Turritella communis en Turbo tricarinatus. De waarde is alleen van toepassing  bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "unionidae",
+      "description": "Tweekleppigen van de familie Unionidae die niet nader zijn gedetermineerd, zoetwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "valvataSp",
+      "description": "Gastropoden van het geslacht Valvata die niet op soort zijn gedetermineerd; zoetwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "varicorbulaGibba",
+      "description": "Toegeknepen korfmossel (Varicorbula gibba), zoetwater tweekleppige. Geaccepteerd synoniem  van Corbula gibba. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "venericorPlanicosta",
+      "description": "Zwinkokkel (Venericor planicosta), uitgestorven mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "venerupisCorrugata",
+      "description": "Tapijtschelp (Venerupis corrugata), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "venerupisSp",
+      "description": "Tweekleppigen van het geslacht Venerupis die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "venusSp",
+      "description": "Tweekleppigen van het geslacht Venus die niet op soort zijn gedetermineerd; marien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "viviparusGlacialis",
+      "description": "Viviparus glacialis, uitgestorven zoetwater gastropode. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "yoldiaLanceolata",
+      "description": "Yoldia lanceolata, uitgestorven mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "yoldiaOblongoides",
+      "description": "Yoldia oblongoides, uitgestorven mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "yoldiaSp",
+      "description": "Tweekleppigen van het geslacht Yoldia die niet op soort zijn gedetermineerd; marien. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zirfaeaCrispata",
+      "description": "Ruwe boormossel (Zirfaea crispata), mariene tweekleppige. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

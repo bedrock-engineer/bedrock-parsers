@@ -1,0 +1,62 @@
+{
+  "uri": "urn:bro:gmw:TubePackingMaterial",
+  "name": "GMW_AanvulmateriaalBuis",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3ATubePackingMaterial",
+  "codes": [
+    {
+      "code": "bentoniet",
+      "description": "Als aanvulmateriaal is bentoniet gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bentonietFiltergrind",
+      "description": "Als aanvulmateriaal is bentoniet en filtergrind gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "boorgatmateriaal",
+      "description": "Als aanvulmateriaal is opgeboord materiaal gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "filtergrind",
+      "description": "Als aanvulmateriaal is filtergrind gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Er is geen aanvulmateriaal gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grind",
+      "description": "Als aanvulmateriaal is grind gebruikt, waarbij onbekend is welk type grind het betreft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grout",
+      "description": "Als aanvulmateriaal is grout gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend welk type aanvulmateriaal is gebruikt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "volgensGerelateerdeVerkenning",
+      "description": "Het aanvulmateriaal is vastgelegd in het booronderzoek van de gerelateerde verkenning(en).",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

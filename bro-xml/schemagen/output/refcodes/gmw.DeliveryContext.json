@@ -1,0 +1,68 @@
+{
+  "uri": "urn:bro:gmw:DeliveryContext",
+  "name": "GMW_KaderAanlevering",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3ADeliveryContext",
+  "codes": [
+    {
+      "code": "archiefoverdracht",
+      "description": "De gegevens zijn aangeleverd in het kader van archiefoverdracht.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "GBM",
+      "description": "De gegevens zijn aangeleverd in het kader van de wet gewasbeschermingsmiddelen en biociden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "KRW",
+      "description": "De gegevens zijn aangeleverd in het kader van de Kaderrichtlijn water.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "monitoringBijDrinkwaterwinning",
+      "description": "De gegevens zijn aangeleverd in het kader van monitoring van grondwater door drinkwaterbedrijven.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "NBW",
+      "description": "De gegevens zijn aangeleverd in het kader van de wet natuurbescherming.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "NR",
+      "description": "De gegevens zijn aangeleverd in het kader van de nitraatrichtlijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OGW",
+      "description": "De gegevens zijn aangeleverd in het kader van de ontgrondingenwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OW",
+      "description": "De gegevens zijn aangeleverd in het kader van de omgevingswet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "publiekeTaak",
+      "description": "De gegevens zijn aangeleverd in het kader van de publieke taakuitvoering.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "WW",
+      "description": "De gegevens zijn aangeleverd in het kader van de waterwet.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

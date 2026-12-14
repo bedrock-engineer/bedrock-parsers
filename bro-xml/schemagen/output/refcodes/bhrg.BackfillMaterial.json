@@ -1,0 +1,140 @@
+{
+  "uri": "urn:bro:bhrg:BackfillMaterial",
+  "name": "BHRG_Aanvulmateriaal",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ABackfillMaterial",
+  "codes": [
+    {
+      "code": "bentoniet",
+      "description": "Een mengsel van water en bentoniet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Er is geen materiaal gebruikt. Het gat is mogelijk vanzelf volgelopen met materiaal dat uit het gat of van het maaiveld afkomstig is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grind",
+      "description": "Grind dat gezeefd is en uit korrels bestaat met een grootte die tussen 2 en 6,3 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindZand",
+      "description": "Een mengsel van zand en grind dat gezeefd is en uit korrels bestaat met een grootte die tussen 63 ?m en 6,3 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindZandGrof",
+      "description": "Een mengsel van zand en grind dat gezeefd is en uit korrels bestaat met een grootte die tussen 0,63 en 6,3 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindZandOngezeefd",
+      "description": "Een mengsel van zand en grind dat niet gezeefd is. Deze categorie omvat onder meer materiaal dat wordt aangeduid met termen als metselzand en ophoogzand.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grout",
+      "description": "Een mengsel van cement en water zonder toeslag.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "groutBentoniet",
+      "description": "Een mengsel van cement en water met als toeslag bentoniet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiZwelklasse1",
+      "description": "Korrels die bestaan uit klei met een zwelvermogen van minimaal 80 % in zout water (NaCl 10.000 mg/l) en met een doorlatendheid die kleiner is dan 10-9 m/s. Aan dit materiaal is geen detecteerbare stof toegevoegd. Het materiaal is vergelijkbaar met Mikolit-B en wordt gebruikt onder omstandigheden die hoge eisen stellen aan het waterkerend vermogen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiZwelklasse1Detecteerbaar",
+      "description": "Korrels die bestaan uit klei met een zwelvermogen van minimaal 80 % in zout water (NaCl 10.000 mg/l) en met een doorlatendheid die kleiner is dan 10-9 m/s. Aan dit materiaal is een detecteerbare stof toegevoegd. Het materiaal is vergelijkbaar met Mikolit-B en wordt gebruikt onder omstandigheden die hoge eisen stellen aan het waterkerend vermogen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiZwelklasse2",
+      "description": "Korrels die bestaan die bestaan uit klei met een zwelvermogen van minimaal 30 % in zout water (NaCl 10.000 mg/l) en met een doorlatendheid die kleiner is dan 10-9 m/s. Aan dit materiaal is geen detecteerbare stof toegevoegd. Het materiaal is vergelijkbaar met Mikolit-300 en wordt gebruikt onder omstandigheden die standaard eisen stellen aan het waterkerend vermogen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiZwelklasse2Detecteerbaar",
+      "description": "Korrels die bestaan uit klei met een zwelvermogen van minimaal 30 % in zout water (NaCl 10.000 mg/l) en met een doorlatendheid die kleiner is dan 10-9 m/s. Aan dit materiaal is een detecteerbare stof toegevoegd. Het materiaal is vergelijkbaar met Mikolit-300 en wordt gebruikt onder omstandigheden die standaard eisen stellen aan het waterkerend vermogen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiZwelklasse3",
+      "description": "Korrels die bestaan uit klei met een zwelvermogen van minimaal 30 % in demi water en met een doorlatendheid die kleiner is dan 10-9 m/s. Aan dit materiaal is geen detecteerbare stof toegevoegd. Het materiaal is vergelijkbaar met Mikolit-00 en wordt gebruikt onder omstandigheden die lage eisen stellen aan het waterkerend vermogen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiZwelklasse3Detecteerbaar",
+      "description": "Korrels die bestaan uit klei met een zwelvermogen van minimaal 30 % in demi water en met een doorlatendheid die kleiner is dan 10-9 m/s. Aan dit materiaal is een detecteerbare stof toegevoegd. Het materiaal is vergelijkbaar met Mikolit-00 en wordt gebruikt onder omstandigheden die lage eisen stellen aan het waterkerend vermogen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiZwelklasseOnbekend",
+      "description": "Korrels die bestaan uit klei met een onbekend zwelvermogen. Aan dit materiaal is geen detecteerbare stof toegevoegd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiZwelklasseOnbekendDetecteerbaar",
+      "description": "Korrels die bestaan uit klei met een onbekend zwelvermogen, met een toevoeging van een detecteerbare stof.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verwijderdMateriaal",
+      "description": "Het gat is opgevuld met de opgeboorde grond of de weggegraven ondergrond.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wegverhardingsmateriaal",
+      "description": "Materiaal dat gebruikt is voor het verharden van wegen en erven; voorbeelden zijn asfalt, betonklinkers, klinkers, steenslag en tegels.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zand",
+      "description": "Zand dat gezeefd is en uit korrels bestaat met een grootte die tussen 63 ?m en 2 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandGrof",
+      "description": "Zand dat gezeefd is en uit korrels bestaat met een grootte die tussen 0,63 en 2 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandMiddelgrof",
+      "description": "Zand dat gezeefd is en uit korrels bestaat met een grootte die tussen 0,2 en 0,63 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandMiddelgrofGrof",
+      "description": "Zand dat gezeefd is en uit korrels bestaat met een grootte die tussen 0,2 en 2 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

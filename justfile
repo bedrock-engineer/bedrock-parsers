@@ -13,13 +13,17 @@ lint: lint-python
 # Format everything
 format: format-python
 
-# Regenerate bro-xml/schemas from BRO's XSDs and bro-xml/schemagen/types.json
+# Regenerate bro-xml/schemagen/output/schemas from BRO's XSDs and schemagen/input
 schemas *types:
-    uv run python -m bro_xml_schemagen {{types}}
+    uv run python -m bro_xml_schemagen.schemas {{types}}
 
 # Rewrite the expected output next to each document in bro-xml/testdata
 expected *types:
-    uv run python bro-xml/python/tests/test_expected.py {{types}}
+    uv run python bro-xml/python_parser/tests/test_expected.py {{types}}
+
+# Fetch the code lists the object schemas name into bro-xml/schemagen/output/refcodes
+refcodes:
+    uv run python -m bro_xml_schemagen.refcodes
 
 [group('python')]
 test-python:

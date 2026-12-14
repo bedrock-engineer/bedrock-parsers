@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrg:RemovalMethodCarbonate",
+  "name": "BHRG_VerwijderingsmethodeKalk",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ARemovalMethodCarbonate",
+  "codes": [
+    {
+      "code": "handmatig",
+      "description": "Koolzure kalk is handmatig verwijderd en enkel grove bestanddelen zijn verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HCL_0.5M",
+      "description": "Koolzure kalk is verwijderd met HCL (0,5 M).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietVerwijderd",
+      "description": "Koolzure kalk is niet verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

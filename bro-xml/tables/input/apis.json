@@ -1,0 +1,18 @@
+{
+  "$comment": "Per BRO type: its public REST API, where the corpus is sampled from.",
+  "cpt": {
+    "api": "https://publiek.broservices.nl/sr/cpt/v1"
+  },
+  "bhrgt": {
+    "api": "https://publiek.broservices.nl/sr/bhrgt/v2"
+  },
+  "bhrg": {
+    "api": "https://publiek.broservices.nl/sr/bhrg/v3"
+  },
+  "gmw": {
+    "api": "https://publiek.broservices.nl/gm/gmw/v1"
+  },
+  "gld": {
+    "api": "https://publiek.broservices.nl/gm/gld/v1"
+  }
+}

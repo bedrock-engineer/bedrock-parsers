@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:Sphericity",
+  "name": "BHRGT_Sfericiteit",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ASphericity",
+  "codes": [
+    {
+      "code": "bol",
+      "description": "De gemiddelde korrel is in alle richtingen ongeveer even lang.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "langwerpig",
+      "description": "De gemiddelde korrel is in twee van de drie richtingen ongeveer even lang, maar in de derde veel langer.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plat",
+      "description": "De gemiddelde korrel is in twee van de drie richtingen ongeveer even lang, maar in de derde veel korter.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:bhrgt:ConusType",
+  "name": "BHRGT_Conustype",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AConusType",
+  "codes": [
+    {
+      "code": "engelseConus60graden",
+      "description": "De Engelse conus is een lichte brede conus van 60 gr. en met een hoek van 60�. Wordt gebruikt voor slap materiaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zweedseConus30graden",
+      "description": "De Zweedse conus is een zware scherpe conus van 80 gr. en met een hoek van 30�. Wordt standaard gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

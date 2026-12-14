@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrg:Variegation",
+  "name": "BHRG_Bontheid",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AVariegation",
+  "codes": [
+    {
+      "code": "matigBont",
+      "description": "De fractie bestaat voor 90 tot 99 volumeprocent uit korrels die wit, doorschijnend of lichtgrijs zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigBontArchief",
+      "description": "De fractie is matig bont. Het is niet bekend hoe de bontheid is bepaald, en wat het precies betekent. De aanduiding moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "nietBont",
+      "description": "De fractie bestaat voor meer dan 99 volumeprocent uit korrels die wit, doorschijnend of lichtgrijs zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietBontArchief",
+      "description": "De fractie is niet bont. Het is niet bekend hoe de bontheid is bepaald, en wat het precies betekent. De aanduiding moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het aandeel kleurige korrels is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerBont",
+      "description": "De fractie bestaat voor minder dan 90 volumeprocent uit korrels die wit, doorschijnend of lichtgrijs zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerBontArchief",
+      "description": "De fractie is zeer bont. Het is niet bekend hoe de bontheid is bepaald, en wat het precies betekent. De aanduiding moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

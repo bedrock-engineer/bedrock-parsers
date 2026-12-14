@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrg:DiscontinuityType",
+  "name": "BHRG_TypeDiscontinuïteit",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ADiscontinuityType",
+  "codes": [
+    {
+      "code": "antropogeen",
+      "description": "Grensvlak in antropogene grond dat niet als laagscheiding kan worden beschreven.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "breuk",
+      "description": "Een vlak waarlangs lagen verzet zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ijswigInvulling",
+      "description": "De begrenzing van een (sub)verticaal wigvormig grondlichaam dat is opgebouwd uit verticaal tot subverticaal gelamineerd sediment en dat geassocieerd is met het voorkomen van een aantal trapsgewijs verlopende breukjes in het omringende materiaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "krimpscheur",
+      "description": "Een smalle, (sub)verticale wigvormige discontinuïteit in fijnkorrelige grond, die met andersoortig materiaal gevuld is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kryoturbatie",
+      "description": "Een discontinuïteit die uit grond bestaat dat na afzetting van het sediment, is vermengd  door herhaaldelijk bevriezen en ontdooien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "opbarsting",
+      "description": "Een of meer (sub)verticaal verlopende zandige aders, vingers of bolvormige structuren die dezelfde lithologie hebben als onderliggende lagen en lateraal begrensd zijn door naar boven toe convex afbuigende plooien. De structuren zijn enkele millimeters dik tot enkele centimeters in diameter.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandwig",
+      "description": "De begrenzing van een (sub)verticaal wigvormig grondlichaam dat uit verticaal tot subverticaal gelamineerd zand bestaat en dat geassocieerd is met het voorkomen van naar boven toe convex afbuigende plooien in het omringende, zandige, materiaal.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

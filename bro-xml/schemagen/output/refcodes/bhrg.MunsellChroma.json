@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrg:MunsellChroma",
+  "name": "BHRG_MunsellZuiverheid",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AMunsellChroma",
+  "codes": [
+    {
+      "code": "1",
+      "description": "De waarde van de zuiverheid is 1.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "2",
+      "description": "De waarde van de zuiverheid is 2.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "3",
+      "description": "De waarde van de zuiverheid is 3.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "4",
+      "description": "De waarde van de zuiverheid is 4.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "6",
+      "description": "De waarde van de zuiverheid is 6.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "8",
+      "description": "De waarde van de zuiverheid is 8.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

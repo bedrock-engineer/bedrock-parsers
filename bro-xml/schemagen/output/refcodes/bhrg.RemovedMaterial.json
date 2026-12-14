@@ -1,0 +1,74 @@
+{
+  "uri": "urn:bro:bhrg:RemovedMaterial",
+  "name": "BHRG_VerwijderdMateriaal",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ARemovedMaterial",
+  "codes": [
+    {
+      "code": "antropogeenNietStenigBestanddeel",
+      "description": "Voorafgaand aan de bepaling is niet-stenig antropogeen materiaal verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "antropogeenStenigBestanddeel",
+      "description": "Voorafgaand aan de bepaling is stenig antropogeen materiaal verwijderd en dat is licht stenig ophoogmateriaal, puin, stenen, verbrandingsresten en wegverhardingsmateriaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "botresten",
+      "description": "Er is voorafgaand aan de bepaling zijn botten, of resten daarvan, afkomstig van gewervelde dieren of mensen verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Er is voorafgaand aan de bepaling geen materiaal verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grind",
+      "description": "Voorafgaand aan de bepaling is grind en grover materiaal verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "houtskool",
+      "description": "Voorafgaand aan de bepaling zijn door verbranding verkoolde resten van hout verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ijzerconcreties",
+      "description": "Voorafgaand aan de bepaling zijn korrels of brokken samengesteld materiaal van neergeslagen ijzerverbindingen in een matrix van zand en/of grind, klei of silt, verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkconcreties",
+      "description": "Voorafgaand aan de bepaling zijn concreties die door carbonaat tot een geheel zijn verkit verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenHoutig",
+      "description": "Voorafgaand aan de bepaling zijn houtige, onverteerde resten van planten, zoals stammen en takken verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenNietHoutig",
+      "description": "Voorafgaand aan de bepaling zijn niet-houtige, onverteerde resten van planten, zoals worteltjes, rietstengels en bladeren verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaal",
+      "description": "Voorafgaand aan de bepaling zijn schelpen en resten van schelpen verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

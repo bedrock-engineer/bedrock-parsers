@@ -1,0 +1,62 @@
+{
+  "uri": "urn:bro:bhrg:VolumePercentageClass",
+  "name": "BHRG_VolumePercentageklasse",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AVolumePercentageClass",
+  "codes": [
+    {
+      "code": "aandeelOnbekend",
+      "description": "Het bestanddeel is aanwezig, maar het aandeel in het volume is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Het bestanddeel komt niet voor.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend of het bestanddeel aanwezig is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "spoorTot1",
+      "description": "Er komt een spoor voor en dat betekent dat het aandeel in het volume minder dan 1 procent is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstVeelMinstens50",
+      "description": "Er komt uiterst veel voor en dat betekent dat het aandeel in het volume minimaal 50 procent is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veel10tot30",
+      "description": "Er komt veel voor en dat betekent dat het aandeel in het volume minimaal 10 en minder dan 30 procent is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "weinig1tot10",
+      "description": "Er komt weinig voor en dat betekent dat het aandeel in het volume minimaal 1 en minder dan 10 procent is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerVeel30tot50",
+      "description": "Er komt zeer veel voor en dat betekent dat het aandeel in het volume minimaal 30 en minder dan 50 procent ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerVeelTotUiterstVeelMinstens30",
+      "description": "Er komt zeer veel tot uiterst veel voor en dat betekent dat het aandeel in het volume minstens 30 % is.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

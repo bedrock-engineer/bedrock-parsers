@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:cpt:CPTStandard",
+  "name": "CPT_STANDARD",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Acpt%3ACPTStandard",
+  "codes": [
+    {
+      "code": "ISO19901d8v2014",
+      "description": "ISO 19901-8:2014 Petroleum and natural gas industries - Specific requirements for offshore structures - Part 8: Marine soil investigations is een internationale norm overgenomen als Europese norm (EN-ISO 19901-8:2015) en als Nederlandse norm NEN-EN-ISO 19901-8:2015 Aardolie- en aardgasindustrie - Specifieke eisen voor buitengaatse constructies - Deel 8: Zeebodemonderzoeken. De procedure wordt gebruikt voor booronderzoek op zee en dat is aan de zeezijde van de UNCLOS-basislijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ISO22476D1",
+      "description": "NEN-EN-ISO 22476 deel 1",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ISO22476D12",
+      "description": "NEN-EN-ISO 22476 deel 12",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "NEN3680",
+      "description": "NEN 3680",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "NEN5140",
+      "description": "NEN 5140",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Sondeernorm onbekend",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

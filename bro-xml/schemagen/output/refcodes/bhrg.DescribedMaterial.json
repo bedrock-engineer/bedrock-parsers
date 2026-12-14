@@ -1,0 +1,14 @@
+{
+  "uri": "urn:bro:bhrg:DescribedMaterial",
+  "name": "BHRG_BeschrevenMateriaal",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ADescribedMaterial",
+  "codes": [
+    {
+      "code": "grond",
+      "description": "Het boorprofiel omvat alleen lagen die beschreven zijn als grond of bijzonder materiaal.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

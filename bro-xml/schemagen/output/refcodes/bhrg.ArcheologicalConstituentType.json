@@ -1,0 +1,92 @@
+{
+  "uri": "urn:bro:bhrg:ArcheologicalConstituentType",
+  "name": "BHRG_SoortArcheologischBestanddeel",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AArcheologicalConstituentType",
+  "codes": [
+    {
+      "code": "aardewerk",
+      "description": "Aardewerk en fragmenten van aardewerk, bijvoorbeeld potscherven of pijpenkoppen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "baksteen",
+      "description": "Baksteen en fragmenten van baksteen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "botOnverbrand",
+      "description": "Bot en fragmenten van bot die niet verbrand en al dan niet bewerkt zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "botVerbrand",
+      "description": "Bot en fragmenten van bot die verbrand en al dan niet bewerkt zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gebrokenKwarts",
+      "description": "Gebroken, hoekig gesteentegruis, enkele millimeters groot, dat herkend wordt als gebruikt voor de verschraling van klei voor het vervaardigen van keramische objecten, bijvoorbeeld potten.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "glas",
+      "description": "Glas en glasscherven.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "houtskoolBrokken",
+      "description": "Houtskoolresten die groter zijn dan 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "houtskoolSpikkels",
+      "description": "Houtskoolresten die kleiner zijn dan 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "metaal",
+      "description": "Metaalresten en metalen gebruiksvoorwerpen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "natuursteen",
+      "description": "Steen die herkend wordt als een door de mens behandeld of verwerkte brok gesteente.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verbrandeLeem",
+      "description": "Leem of klei die door blootstelling aan hitte geblakerd of gebakken is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verbrandingsresten",
+      "description": "Minerale verbrandingsresten en amorfe bijproducten van verbranding of verbranding of verhitting die niet uit leem bestaan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "visrest",
+      "description": "Delen van vissen die door de mens gebruikt zijn als voedsel.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vuursteenBewerkt",
+      "description": "Vuursteenfragmenten die herkend worden als het product van bewerking.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

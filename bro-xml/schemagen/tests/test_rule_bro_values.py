@@ -34,7 +34,7 @@ def test_a_yes_no_indication_is_a_boolean():
     )
 
     assert schema["properties"]["removed"]["bro:decode"] == "boolean"
-    assert schema["properties"]["removed"]["type"] == ["boolean", "null"]
+    assert schema["properties"]["removed"]["type"] == "boolean"
 
 
 def test_a_yes_no_unknown_indication_stays_text():
@@ -56,12 +56,10 @@ def test_a_partial_date_is_a_date_or_the_reason_it_is_unknown():
         "anyOf": [
             {"type": "string", "format": "bro-date"},
             {"$ref": "#/$defs/VoidReason"},
-            {"type": "null"},
         ],
         "bro:at": "./t:started",
         "bro:decode": "date",
         "bro:voidReason": "./t:voidReason",
-        "bro:occurs": "1..1",
     }
     assert schema["$defs"]["VoidReason"] == {
         "title": "VoidReason",

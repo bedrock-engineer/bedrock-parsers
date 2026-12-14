@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrg:TemporaryChange",
+  "name": "BHRG_TijdelijkeVerandering",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ATemporaryChange",
+  "codes": [
+    {
+      "code": "bevriezing",
+      "description": "Voor de start van het onderzoek was de ondergrond ten behoeve van andere werkzaamheden bevroren.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bouwput",
+      "description": "Voor de start van het onderzoek was de ondergrond ten behoeve van bouwwerkzaamheden uitgegraven.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bronbemaling",
+      "description": "Voor de start van het onderzoek was de grondwaterstand verlaagd ten behoeve van andere werkzaamheden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "injectie",
+      "description": "Voor de start van het onderzoek was er materiaal in de ondergrond geïnjecteerd ten behoeve van andere werkzaamheden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vacuumconsolidatie",
+      "description": "Voor de start van het onderzoek was er in de ondergrond vacuümconsolidatie toegepast ten behoeve van andere werkzaamheden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verticaleDrainage",
+      "description": "Voor de start van het onderzoek was de ondergrond tot op enige diepte verticaal gedraineerd (met strips, grindpalen, etc.) ten behoeve van andere werkzaamheden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "voorbelasting",
+      "description": "Voor de start van het onderzoek was de ondergrond voorbelast ten behoeve van andere werkzaamheden.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

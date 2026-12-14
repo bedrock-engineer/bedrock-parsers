@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:StopCriterionDetermination",
+  "name": "BHRGT_StopcriteriumBepaling",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AStopCriterionDetermination",
+  "codes": [
+    {
+      "code": "beperkingTechnisch",
+      "description": "De bepaling is voortijdig gestopt vanwege de beperkingen van het gebruikte apparaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "einddoel",
+      "description": "Het vooraf gestelde doel van de bepaling is bereikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "membraanLek",
+      "description": "De bepaling is voortijdig gestopt omdat het membraan tijdens de bepaling lek raakte.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

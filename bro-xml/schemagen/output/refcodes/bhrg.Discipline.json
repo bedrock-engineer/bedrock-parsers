@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrg:Discipline",
+  "name": "BHRG_Vakgebied",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ADiscipline",
+  "codes": [
+    {
+      "code": "geologie",
+      "description": "Booronderzoek uitgevoerd vanuit specialistisch geologische expertise.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geologieArcheologie",
+      "description": "Booronderzoek uitgevoerd vanuit specialistisch geologische expertise met ondersteuning vanuit archeologische expertise.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geologieArcheologieMilieukunde",
+      "description": "Booronderzoek uitgevoerd vanuit specialistisch geologische expertise met ondersteuning vanuit archeologische en milieukundige expertise.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geologieMilieukunde",
+      "description": "Booronderzoek uitgevoerd vanuit specialistisch geologische expertise met ondersteuning vanuit milieukundige expertise.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geotechniekArchief",
+      "description": "Booronderzoek uitgevoerd vanuit geotechnische expertise.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

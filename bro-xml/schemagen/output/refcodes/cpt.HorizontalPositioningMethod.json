@@ -1,0 +1,104 @@
+{
+  "uri": "urn:bro:cpt:HorizontalPositioningMethod",
+  "name": "CPT_HORIZONTAL_POS_METHOD",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Acpt%3AHorizontalPositioningMethod",
+  "codes": [
+    {
+      "code": "DGPS0tot100cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid of d.m.v. Differential Global Positioning System, afwijking kleiner dan 100 centimeter",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "DGPS100tot500cm",
+      "description": "Meting d.m.v. Global Positioning System of d.m.v. Differential Global Positioning System, afwijking tussen 100 en 500 centimeter",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "DGPS50tot200cm",
+      "description": "Meting d.m.v. Differential Global Positioning System, afwijking tussen 50 en 200 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GBKNOnbekend",
+      "description": "Locatie bepaald aan de hand van de grootschalige basiskaart van Nederland (tegenwoordig BGT), afwijking onbekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "GPS200tot1000cm",
+      "description": "Meting d.m.v. Global Positioning System, afwijking tussen 200 en 1000 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GPSOnbekend",
+      "description": "Meting d.m.v. Global Positioning System, afwijking onbekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kaartGrootschalig",
+      "description": "Locatie bepaald aan de hand van niet-digitale kaart, afwijking onbekend. Een grootschalige kaart is een kaart met een schaalgrootte niet kleiner dan 1:10.000 (bijvoorbeeld 1:500, 1:5.000 of 1:10.000)",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kaartKleinschalig",
+      "description": "Locatie bepaald aan de hand van niet-digitale kaart, afwijking onbekend. Een kleinschalige kaart is een kaart met een schaalgrootte kleiner dan 1:10.000 (bijvoorbeeld 1:25.000, 1:50.000 of 1:100.000)",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "landmetingOnbekend",
+      "description": "Meting d.m.v. landmeting, afwijking onbekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend op welke manier de locatie bepaald is",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS0tot2cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid, afwijking kleiner dan 2 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS10tot50cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid, zonder fix, afwijking tussen 10 en 50 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS2tot5cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid, afwijking tussen 2 en 5 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS5tot10cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid, afwijking tussen 5 en 10 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tachymetrie0tot10cm",
+      "description": "Meting d.m.v. tachymetrie, ook wel als landmeting of Total Station aangeduid, vanaf een referentiepunt dat geen NAP-peilmerk is, afwijking kleiner dan 10 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tachymetrie10tot50cm",
+      "description": "Meting d.m.v. tachymetrie, ook wel als landmeting of Total Station aangeduid, vanaf een referentiepunt dat geen NAP-peilmerk is, afwijking tussen 10 en 50 centimeter",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

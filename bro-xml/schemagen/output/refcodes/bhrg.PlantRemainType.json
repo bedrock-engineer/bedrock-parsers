@@ -1,0 +1,140 @@
+{
+  "uri": "urn:bro:bhrg:PlantRemainType",
+  "name": "BHRG_SoortPlantenrest",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3APlantRemainType",
+  "codes": [
+    {
+      "code": "detritus",
+      "description": "Verspoelde of anderszins verplaatste vezels of fragmenten van planten die dermate fijn zijn dat deze niet als houtig of niet houtig ingedeeld kunnen worden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "galigaan",
+      "description": "Roodbruine rondvormige holle stengelbasis met een typische doorsnede van millimeters tot een enkele centimeter. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "heide",
+      "description": "Roodbruine resten van worteltjes en takjes van heide: dunne, kronkelige, houtige resten van typisch centimeters lengte. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "menyanthes",
+      "description": "Oranje-bruine, lensvormige Menyantheszaden van enkele millimeters groot. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mos",
+      "description": "Zeer fijne bruinkleurige vezeltjes met een schilferig uiterlijk. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrest",
+      "description": "Onverteerde plantenresten afkomstig van planten die niet verder ingedeeld zijn: omvat de waarden plantenrestenHoutig en plantenrestenNietHoutig.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenHoutig",
+      "description": "Onverteerde plantenresten afkomstig van de houtig delen (stammen, takken of houtige wortels) van planten die niet verder ingedeeld zijn. Deze resten kunnen bestaan uit de gebroken fragmenten of uit doorsnedes van de houtige delen. De grootte varieert van millimeters tot enkele decimeters. Het materiaal kan zeer zacht tot zeer hard zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenHoutigBerk",
+      "description": "Onverteerde resten van de houtige delen (stammen of takken) van berken, te herkennen aan de kenmerkende witte bast. Deze resten kunnen bestaan uit de gebroken fragmenten of uit doorsnedes van de houtige delen. De grootte varieert meestal van centimeters tot enkele decimeters. Het materiaal kan zeer zacht tot hard zijn. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenHoutigEik",
+      "description": "Onverteerde resten van de houtige delen (stammen, takken, houtige wortels) van eiken, te herkennen aan de roodbruine tot gelige harde houtresten, of eikels. Deze resten kunnen bestaan uit de gebroken fragmenten of uit doorsnedes van de houtige delen. De grootte varieert meestal van centimeters tot enkele decimeters. Het materiaal is meestal vrij hard. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenHoutigEls",
+      "description": "Onverteerde resten van de houtige delen (stammen, takken, houtige wortels of wortelknollen) van elzen, te herkennen aan het roodbruine spinthout zonder waarneembare kern, of eivormige elzenproppen. Deze resten kunnen bestaan uit de gebroken fragmenten of uit doorsnedes van de houtige delen. De grootte varieert meestal van centimeters tot enkele decimeters. Het materiaal kan zeer zacht tot hard zijn. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenHoutigGeenBerkEikElsWilg",
+      "description": "Onverteerde plantenresten afkomstig van de houtig delen (stammen, takken of houtige wortels) van planten die niet afkomstig zijn van Berk, Els, Eik of Wilg. Deze resten kunnen bestaan uit de gebroken fragmenten of uit doorsnedes van de houtige delen. De grootte varieert van millimeters tot enkele decimeters. Het materiaal kan zeer zacht tot zeer hard zijn. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenHoutigWilg",
+      "description": "Onverteerde resten van de houtige delen (stammen, takken of houtige wortels) van wilgen, te herkennen aan geelwitte kleur. Deze resten kunnen bestaan uit de gebroken fragmenten of uit doorsnedes van de houtige delen. De grootte varieert meestal van centimeters tot enkele decimeters. Het materiaal kan zeer zacht tot zacht zijn. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenNietHoutig",
+      "description": "Niet-houtige, onverteerde resten van planten, zoals worteltjes, stengels, bladeren of vruchten die niet verder ingedeeld zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenNietHoutigBerk",
+      "description": "Onverteerde niet houtige resten van Berk, zoals bladeren of zaadjes. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenNietHoutigEik",
+      "description": "Onverteerde niet houtige resten van Eik, zoals eikels en symmetrisch gelobde bladeren. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenNietHoutigEls",
+      "description": "Onverteerde niet houtige resten van Els, zoals elzenkatjes en ovaalvormig dubbelgezaagd blad. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenNietHoutigWilg",
+      "description": "Onverteerde niet houtige resten van Wilg, zoals wilgenkatjes en spitse vingervormige bladeren. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "riet",
+      "description": "Geelkleurige resten van riet: glanzende, platte, fijne worteltjes, typisch millimeters groot en resten van bladeren, wortelstokken en stengels, typisch centimeters tot decimeters groot. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "scheuchzeria",
+      "description": "Platte, kronkelige, bruine lichtglanzende stengels met dicht op elkaar staande knopen met typisch een lengte van een of enkele centimeters. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenmos",
+      "description": "Gelige blaadjes en stengeltjes die typisch millimeters tot centimeters groot zijn. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wollegras",
+      "description": "Borstels van de basale bladscheden van eenarig wollegras: haren met typisch een lengte van een of enkele centimeters. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zegge",
+      "description": "Dunne worteltjes die typisch millimeters tot centimeters groot zijn, platte vooral brede bladresten die typisch millimeters tot centimeters lang zijn en licht geel tot bruin van kleur zijn. De waarde is alleen van toepassing bij de uitgebreide beschrijving.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

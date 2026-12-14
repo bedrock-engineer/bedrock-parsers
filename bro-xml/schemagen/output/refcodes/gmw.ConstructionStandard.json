@@ -1,0 +1,74 @@
+{
+  "uri": "urn:bro:gmw:ConstructionStandard",
+  "name": "GMW_KwaliteitsnormInrichting",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3AConstructionStandard",
+  "codes": [
+    {
+      "code": "BWsb",
+      "description": "De put is ingericht conform de richtlijnen in het standaardbestek van Brabant Water.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Er is geen kwaliteitsnorm gebruikt bij inrichting van de put.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "IBR",
+      "description": "De put is ingericht conform de richtlijnen van het Ingenieursbureau Rotterdam.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "NEN5104",
+      "description": "De put is ingericht conform NEN5104.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "NEN5744",
+      "description": "De put is ingericht conform NEN5744.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "NEN5766",
+      "description": "De put is ingericht conform NEN5766.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend of een kwaliteitsnorm is gebruikt bij inrichting van de put.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "RWSgwmon",
+      "description": "De put is ingericht volgens de richtlijn Rijkswaterstaat Normen voor grondwatermonitoring.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "SIKB2001v6.0",
+      "description": "De put is ingericht conform SIKB protocol 2001 versie 6.0.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "STOWAgwst",
+      "description": "De put is ingericht conform het STOWA Handboek meten van grondwaterstanden in peilbuizen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "VKB2001",
+      "description": "De put is ingericht conform VKB protocol 2001.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrgt:Bedding",
+  "name": "BHRGT_Gelaagdheid",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ABedding",
+  "codes": [
+    {
+      "code": "cmGelaagd",
+      "description": "De laag is opgebouwd uit laagjes met een dikte die van een of enkele centimeters. Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "dikGelamineerd",
+      "description": "De laag is opgebouwd uit laagjes met een dikte die tussen 6 en 20 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dmGelaagd",
+      "description": "De laag is opgebouwd uit laagjes met een dikte die van een of enkele decimeters. Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "dunGelaagd",
+      "description": "De laag is opgebouwd uit laagjes met een dikte die die tussen 60 en 200 mm ligt. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dunGelamineerd",
+      "description": "De laag is opgebouwd uit laagjes met een dikte die kleiner is dan 6 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ergDunGelaagd",
+      "description": "De laag is opgebouwd uit laagjes met een dikte die tussen 20 en 60 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mmGelaagd",
+      "description": "De laag is opgebouwd uit laagjes met een dikte die van een of enkele millimeters. Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

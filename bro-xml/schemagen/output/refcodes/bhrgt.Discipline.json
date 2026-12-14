@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrgt:Discipline",
+  "name": "BHRGT_Vakgebied",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADiscipline",
+  "codes": [
+    {
+      "code": "geotechniek",
+      "description": "Booronderzoek uitgevoerd vanuit geotechnische expertise.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geotechniekArcheologie",
+      "description": "Booronderzoek uitgevoerd vanuit geotechnische expertise met ondersteuning vanuit archeologische expertise.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geotechniekArcheologieMilieukunde",
+      "description": "Booronderzoek uitgevoerd vanuit geotechnische expertise met ondersteuning vanuit archeologische en milieukundige expertise.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geotechniekMilieukunde",
+      "description": "Booronderzoek uitgevoerd vanuit geotechnische expertise met ondersteuning vanuit milieukundige expertise.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

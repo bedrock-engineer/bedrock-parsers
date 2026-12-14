@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrgt:SampleQuality",
+  "name": "BHRGT_Monsterkwaliteit",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ASampleQuality",
+  "codes": [
+    {
+      "code": "QM1",
+      "description": "Gelaagdheid, interne structuur, consistentie en spanningstoestand intact (verandering door monstername reversibel). ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "QM2",
+      "description": "Gelaagdheid, interne structuur en consistentie intact. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "QM3",
+      "description": "Gelaagdheid, interne structuur intact. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "QM4",
+      "description": "Gelaagdheid intact. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "QM5",
+      "description": "Gelaagdheid niet intact. ",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

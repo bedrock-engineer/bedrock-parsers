@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:bhrgt:VoidDistribution",
+  "name": "BHRGT_Holteverdeling",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AVoidDistribution",
+  "codes": [
+    {
+      "code": "gelijkmatig",
+      "description": "Holtes komen in alle doorsnedes van een kern gelijkmatig verdeeld voor.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ongelijkmatig",
+      "description": "Holtes komen niet in alle doorsnedes van een kern gelijkmatig verdeeld voor.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

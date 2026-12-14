@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:Discolouration",
+  "name": "BHRGT_Verkleuring",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADiscolouration",
+  "codes": [
+    {
+      "code": "gedeeltelijkVerkleurd",
+      "description": "Het materiaal is verkleurd, maar niet door en door. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietVerkleurd",
+      "description": "Geen zichtbare verkleuring van gesteentemateriaal, eventueel met lichte verkleuring op discontinuïteitsvlakken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "volledigVerkleurd",
+      "description": "Het materiaal is door en door verkleurd.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrg:UsedMedium",
+  "name": "BHRG_GebruiktMedium",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AUsedMedium",
+  "codes": [
+    {
+      "code": "butanol",
+      "description": "In de bepaling is de vloeistof butanol gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gezuiverdWater",
+      "description": "In de bepaling is leidingwater gebruikt dat door destillatie, demineralisatie of ionisatie gezuiverd is van alle zouten en mineralen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "hexaan",
+      "description": "In de bepaling is de vloeistof hexaan gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "leidingwater",
+      "description": "In de bepaling is water gebruikt dat bestemd is voor menselijke consumptie en via leidingen wordt getransporteerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "SAR13water",
+      "description": "In de bepaling is zogenaamd SAR-water gebruikt met SAR waarde (sodium adsorption ratio) 13. De SAR waarde geeft de verhouding tussen natrium en calcium plus magnesium.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "spiritus",
+      "description": "In de bepaling is de vloeistof spiritus gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

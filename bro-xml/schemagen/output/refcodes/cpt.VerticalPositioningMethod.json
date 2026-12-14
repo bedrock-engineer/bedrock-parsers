@@ -1,0 +1,134 @@
+{
+  "uri": "urn:bro:cpt:VerticalPositioningMethod",
+  "name": "CPT_VERTICAL_POS_METHOD",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Acpt%3AVerticalPositioningMethod",
+  "codes": [
+    {
+      "code": "AHN1",
+      "description": "Positie bepaald m.b.v. Actueel Hoogtebestand Nederland, versie 1 van 1996-2003",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "AHN2",
+      "description": "Positie bepaald d.m.v. Actueel Hoogtebestand Nederland, versie 2 van 2007-2012",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AHN3",
+      "description": "Positie bepaald m.b.v. Actueel Hoogtebestand Nederland, versie 3 van 2014-2019",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AHNOnbekend",
+      "description": "Positie bepaald m.b.v. Actueel Hoogtebestand Nederland, versie onbekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "DGPS0tot10cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid, afwijking kleiner dan 10 centimeter",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Er is geen positie bepaald",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "GPSOnbekend",
+      "description": "Meting d.m.v. Global Positioning System, afwijking onbekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kaartGrootschalig",
+      "description": "Locatie bepaald aan de hand van niet-digitale kaart, afwijking onbekend. Een grootschalige kaart is een kaart met een schaalgrootte niet kleiner dan 1:10.000 (bijvoorbeeld 1:500, 1:5.000 of 1:10.000)",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kaartKleinschalig",
+      "description": "Locatie bepaald aan de hand van niet-digitale kaart, afwijking onbekend. Een kleinschalige kaart is een kaart met een schaalgrootte kleiner dan 1:10.000 (bijvoorbeeld 1:25.000, 1:50.000 of 1:100.000)",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kaartOnbekend",
+      "description": "Positie bepaald aan de hand van niet-digitale kaart, afwijking onbekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "landmetingOnbekend",
+      "description": "Meting d.m.v. landmeting, afwijking onbekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend op welke manier de verticale positie bepaald is",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS0tot4cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid, afwijking kleiner dan 4 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS10tot20cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid, zonder fix, afwijking tussen 10 en 20 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS20tot100cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid, zonder fix, afwijking tussen 20 en 100 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS4tot10cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid, afwijking tussen 4 en 10 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tachymetrie0tot10cm",
+      "description": "Meting d.m.v. tachymetrie, ook wel als landmeting of Total Station aangeduid, vanaf een referentiepunt dat geen NAP-peilmerk is, afwijking kleiner dan 10 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tachymetrie10tot50cm",
+      "description": "Meting d.m.v. tachymetrie, ook wel als landmeting of Total Station aangeduid, vanaf een referentiepunt dat geen NAP-peilmerk is, afwijking tussen 10 en 50 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterpassing0tot2cm",
+      "description": "Meting d.m.v. waterpassing vanaf een NAP-peilmerk, afwijking kleiner dan 2 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterpassing2tot4cm",
+      "description": "Meting d.m.v. waterpassing vanaf een NAP-peilmerk, afwijking tussen 2 en 4 centimeter",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterpassing4tot10cm",
+      "description": "Meting d.m.v. waterpassing vanaf een NAP-peilmerk, afwijking tussen 4 en 10 centimeter",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

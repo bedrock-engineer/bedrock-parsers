@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrgt:PeatTensileStrength",
+  "name": "BHRGT_TreksterkteVeen",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3APeatTensileStrength",
+  "codes": [
+    {
+      "code": "geen",
+      "description": "De vezels grijpen niet in elkaar. Monsters zonder treksterkte geven geen weerstand bij het uit elkaar trekken, de vezels zijn te klein of afwezig om in elkaar te haken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "hoog",
+      "description": "De vezels grijpen sterk in elkaar. Bij monsters met een hoge treksterkte wordt veel weerstand gevoeld bij het uit elkaar trekken. De vezels vormen een netwerk of mat. Bij het uit elkaar trekken breken of knappen vezels.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "laag",
+      "description": "De vezels grijpen iets in elkaar. Bij monsters met een lage treksterkte glijden de vezels langs elkaar zonder veel weerstand. Dit komt voor bij monster die veel kleine vezels hebben en enkele grote vezels.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matig",
+      "description": "De vezels grijpen in elkaar. Bij monsters met een matige treksterkte wordt weerstand gevoeld bij het uit elkaar trekken van de grond. De vezels blijven aan elkaar haken en vormen een netwerk dat de grond ondersteunt",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

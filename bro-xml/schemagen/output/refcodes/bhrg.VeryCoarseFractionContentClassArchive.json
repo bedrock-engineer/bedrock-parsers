@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrg:VeryCoarseFractionContentClassArchive",
+  "name": "BHRG_ZeerGroveFractieGehalteklasseArchief",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AVeryCoarseFractionContentClassArchive",
+  "codes": [
+    {
+      "code": "geen",
+      "description": "De grond bevat geen zeer grove korrels.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keienAandeelOnbekend",
+      "description": "Keien zijn aanwezig, maar het aandeel is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keienWeinigTotVeelArchief",
+      "description": "Keien komen weinig tot veel voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keienZeerVeelArchief",
+      "description": "Keien komen zeer veel voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesAandeelOnbekend",
+      "description": "Keitjes zijn aanwezig, maar het aandeel is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesWeinigTotVeelArchief",
+      "description": "Keitje komen weinig tot veel voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesZeerVeelArchief",
+      "description": "Keitjes komen zeer veel voor. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. De hoeveelheid moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

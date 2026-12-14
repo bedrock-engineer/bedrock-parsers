@@ -1,4 +1,4 @@
-"""A code: text with a `codeSpace` attribute naming its codelist."""
+"""A code: text with a `codeSpace` attribute naming its code list."""
 
 from bro_xml_schemagen import object_schema
 
@@ -17,17 +17,16 @@ CODES = """
 </xs:complexType>"""
 
 
-def test_a_code_whose_codespace_is_fixed_names_its_codelist():
+def test_a_code_whose_codespace_is_fixed_has_that_codespace_as_a_const():
     schema = object_schema(
         root('<xs:element name="soil" type="t:SoilType"/>', types=CODES), "Root"
     )
 
     assert schema["properties"]["soil"] == {
-        "anyOf": [{"$ref": "#/$defs/Coded"}, {"type": "null"}],
+        "$ref": "#/$defs/Coded",
+        "properties": {"codeSpace": {"const": "urn:bro:test:SoilType"}},
         "bro:at": "./t:soil",
         "bro:decode": "code",
-        "bro:domain": "urn:bro:test:SoilType",
-        "bro:occurs": "1..1",
     }
     assert schema["$defs"]["Coded"] == {
         "title": "Coded",
@@ -38,13 +37,16 @@ def test_a_code_whose_codespace_is_fixed_names_its_codelist():
     }
 
 
-def test_a_code_with_an_open_codespace_has_no_codelist():
+def test_a_code_with_an_open_codespace_has_no_code_list():
     schema = object_schema(
         root('<xs:element name="kind" type="t:Code"/>', types=CODES), "Root"
     )
 
-    assert schema["properties"]["kind"]["bro:decode"] == "code"
-    assert "bro:domain" not in schema["properties"]["kind"]
+    assert schema["properties"]["kind"] == {
+        "$ref": "#/$defs/Coded",
+        "bro:at": "./t:kind",
+        "bro:decode": "code",
+    }
 
 
 def test_an_iso_code_list_value_stays_text():

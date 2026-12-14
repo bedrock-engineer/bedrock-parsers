@@ -20,7 +20,7 @@ def test_the_root_names_the_format_version():
     assert schema["bro:format"] == FORMAT
 
 
-def test_a_bro_definition_is_the_description_and_its_explanation_bro_explanation():
+def test_a_bro_definition_is_the_description_and_its_explanation_a_second_paragraph():
     schema = object_schema(
         root(
             documented(
@@ -32,15 +32,15 @@ def test_a_bro_definition_is_the_description_and_its_explanation_bro_explanation
     )
 
     depth = schema["properties"]["depth"]
-    assert depth["description"] == "The depth of the layer."
-    assert depth["bro:explanation"] == "Measured from the surface."
+    assert (
+        depth["description"] == "The depth of the layer.\n\nMeasured from the surface."
+    )
 
 
 def test_other_documentation_is_the_description_whole():
     schema = object_schema(root(documented("How deep it is.")), "Root")
 
     assert schema["properties"]["depth"]["description"] == "How deep it is."
-    assert "bro:explanation" not in schema["properties"]["depth"]
 
 
 def test_two_fields_with_the_same_name_are_an_error():

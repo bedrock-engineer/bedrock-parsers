@@ -1,0 +1,68 @@
+{
+  "uri": "urn:bro:cpt:StopCriterion",
+  "name": "CPT_STOP_CRITERION",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Acpt%3AStopCriterion",
+  "codes": [
+    {
+      "code": "bezwijkrisico",
+      "description": "Risico op bezwijken / knikken",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "conusweerstand",
+      "description": "Maximale conusweerstand bereikt",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "einddiepte",
+      "description": "Einddiepte bereikt",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "hellingshoek",
+      "description": "Maximale hellingshoek bereikt",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "obstakel",
+      "description": "Obstakel geraakt",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "De reden is onbekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "storing",
+      "description": "Er is een storing opgetreden",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterspanning",
+      "description": "Maximale waterspanning bereikt",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wegdrukkracht",
+      "description": "Maximale wegdrukkracht bereikt",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wrijvingsweerstand",
+      "description": "Maximale wrijvingsweerstand bereikt",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

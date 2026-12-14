@@ -1,0 +1,104 @@
+{
+  "uri": "urn:bro:gmw:EventName",
+  "name": "GMW_NaamGebeurtenis",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3AEventName",
+  "codes": [
+    {
+      "code": "beschermconstructieVeranderd",
+      "description": "Het aanbrengen van een beschermconstructie of het vervangen van de bestaande door een ander type.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "buisdeelIngeplaatst",
+      "description": "Het repareren van één of meer monitoringbuizen door het inplaatsen van een stijgbuisdeel met een kleinere diameter.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "buisIngekort",
+      "description": "De lengte van het stijgbuisdeel van één of meer monitoringbuizen is gewijzigd door het inkorten ervan, eventueel in combinatie met het aanbrengen van een beschermconstructie of het vervangen van de bestaande door een ander type.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "buisOpgelengd",
+      "description": "De lengte van het stijgbuisdeel van één of meer monitoringbuizen is gewijzigd door het oplengen ervan, eventueel in combinatie met het aanbrengen van een beschermconstructie of het vervangen van de bestaande door een ander type.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "buisstatusVeranderd",
+      "description": "Van één of meer buizen in een grondwatermonitoringput is vastgesteld dat de (fysieke) status veranderd is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "eigenaarVeranderd",
+      "description": "De eigenaar van de grondwatermonitoringput is veranderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "elektrodestatusVeranderd",
+      "description": "Van één of meer elektrodes is vastgesteld dat de (fysieke) status veranderd is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "maaiveldVerlegd",
+      "description": "Het maaiveld bij de put is gewijzigd door ophoging of afgraving, en is daarom opnieuw vastgesteld.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nieuweBepalingMaaiveld",
+      "description": "De maaiveldpositie bij de put is mogelijk veranderd door een natuurlijk proces en is daarom opnieuw vastgesteld.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nieuweBepalingPosities",
+      "description": "De posities van de put en het maaiveld zijn mogelijk veranderd door een natuurlijk proces en zijn daarom opnieuw vastgesteld.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nieuweInmetingMaaiveld",
+      "description": "Wanneer gegevens uit een meetronde niet passen onder de overige 11 tussentijdse gebeurtenissen dan blijft deze gebeurtenis over als \"rest optie\" wanneer alleen de maaiveldpositie opnieuw is gemeten.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nieuweInmetingPosities",
+      "description": "Wanneer gegevens uit een meetronde niet passen onder de overige 11 tussentijdse gebeurtenissen dan blijft deze gebeurtenis over als \"rest optie\" wanneer de hoogte bovenkantbuis opnieuw is gemeten en optioneel ook de maaiveldpositie.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onderhouderVeranderd",
+      "description": "De onderhoudende instantie van de grondwatermonitoringput is gewijzigd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "putIngericht",
+      "description": null,
+      "imbro": false,
+      "imbroA": false
+    },
+    {
+      "code": "putOpgeruimd",
+      "description": null,
+      "imbro": false,
+      "imbroA": false
+    },
+    {
+      "code": "verkenningenAchterafRegistreren",
+      "description": "Deze gebeurtenis maakt het mogelijk om achteraf een/meerdere verkenning(en) 'toe te voegen' aan de grondwatermonitoringput.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

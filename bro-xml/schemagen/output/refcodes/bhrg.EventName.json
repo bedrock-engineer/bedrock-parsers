@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrg:EventName",
+  "name": "BHRG_NaamGebeurtenis",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AEventName",
+  "codes": [
+    {
+      "code": "eindGerapporteerd",
+      "description": "Er is na de rapportage van een of meerdere deelonderzoeken een volgend deelonderzoek gerapporteerd, en dat is het rapport waarmee het onderzoek wordt gecompleteerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "startGerapporteerd",
+      "description": "Het eerste deel van het onderzoek is gerapporteerd, maar daarmee is het onderzoek nog niet compleet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "volledigGerapporteerd",
+      "description": "Het onderzoek is in een keer volledig gerapporteerd.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

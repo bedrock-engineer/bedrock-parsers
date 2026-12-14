@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:gmw:ElectrodePackingMaterial",
+  "name": "GMW_AanvulmateriaalElektrode",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3AElectrodePackingMaterial",
+  "codes": [
+    {
+      "code": "filtergrind",
+      "description": "Als aanvulmateriaal is filtergrind gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klei",
+      "description": "Als aanvulmateriaal is klei gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend welk type aanvulmateriaal is gebruikt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "volgensGerelateerdeVerkenning",
+      "description": "Het aanvulmateriaal is vastgelegd in het booronderzoek van de gerelateerde verkenning(en).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zand",
+      "description": "Als aanvulmateriaal is zand gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

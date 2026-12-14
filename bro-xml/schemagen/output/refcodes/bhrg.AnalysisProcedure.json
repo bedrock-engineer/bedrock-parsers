@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:bhrg:AnalysisProcedure",
+  "name": "BHRG_Analyseprocedure",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AAnalysisProcedure",
+  "codes": [
+    {
+      "code": "GDNpraktijkrichtlijnv2023",
+      "description": "De boormonsteranalyse is uitgevoerd conform de praktijkrichtlijn van de Geologische Dienst Nederland, versie 2023.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "De boormonsteranalyse is niet volgens een praktijkrichtlijn uitgevoerd.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

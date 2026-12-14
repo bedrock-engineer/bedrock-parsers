@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrgt:StrengthClass",
+  "name": "BHRGT_Sterkteklasse",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AStrengthClass",
+  "codes": [
+    {
+      "code": "matigSterk",
+      "description": "Het gesteente kan met een zakmes niet worden geschild of geschraapt. Een gesteentemonster kan worden gebroken met een enkele ferme slag met een geologenhamer. Komt overeen met een uniaxiale druksterkte van 25 tot 50 MPa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterk",
+      "description": "Het gesteente breekt pas na enkele slagen met een geologenhamer. Komt overeen met een uniaxiale druksterkte van 50 tot 100 MPa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstSterk",
+      "description": "Met een geologenhamer kunnen alleen fragmenten van het gesteente worden afgeslagen. Komt overeen met een uniaxiale druksterkte groter dan 250 MPa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstZwak",
+      "description": "Het gesteente kan met een duimnagel worden ingedrukt. Komt overeen met een uniaxiale druksterkte van 0,6 tot 1 MPa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerSterk",
+      "description": "Het gesteente breekt na meerdere slagen met een geologenhamer. Komt overeen met een uniaxiale druksterkte van 100 tot 250 MPa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerZwak",
+      "description": "Het gesteente verkruimelt bij een slag met de punt van een geologenhamer. kan met een zakmes worden geschild. Komt overeen met een uniaxiale druksterkte van 1 tot 5 MPa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwak",
+      "description": "Het gesteente kan met enige moeite met een zakmes worden geschild. Met de punt van een geologenhamer kunnen er deuken in worden geslagen. Komt overeen met een uniaxiale druksterkte van 5 tot 25 MPa.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}
