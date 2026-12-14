@@ -1,0 +1,114 @@
+"""The curation: what the XSD cannot say, patched in by output field path."""
+
+import pytest
+from bro_xml_schemagen import Curation, object_schema
+
+from .xsd import gml_root, root
+
+LAYER = """
+<xs:complexType name="Layer">
+  <xs:sequence>
+    <xs:element name="top" type="xs:decimal"/>
+    <xs:element name="remark" type="xs:string" minOccurs="0"/>
+  </xs:sequence>
+</xs:complexType>"""
+
+
+def curated(xsd, data: dict) -> dict:
+    return object_schema(xsd, "Root", curation=Curation.from_json(data))
+
+
+def test_a_not_used_field_is_left_out():
+    schema = curated(
+        root('<xs:element name="layer" type="t:Layer"/>', types=LAYER),
+        {"notUsed": {"source": "a citation", "fields": ["layer.remark"]}},
+    )
+
+    assert list(schema["properties"]["layer"]["properties"]) == ["top"]
+
+
+def test_an_element_patch_reads_an_open_slot_as_the_element_named():
+    schema = curated(
+        gml_root(
+            '<xs:element name="phenomenonTime" type="gml:TimeObjectPropertyType"/>'
+        ),
+        {"patches": {"phenomenonTime": {"element": "gml:TimeInstant"}}},
+    )
+
+    phenomenon_time = schema["properties"]["phenomenonTime"]
+    assert phenomenon_time["bro:at"] == "./t:phenomenonTime/gml:TimeInstant"
+    assert list(phenomenon_time["properties"]) == ["timePosition"]
+
+
+def test_an_element_patch_takes_the_alternative_as_walked_in_place():
+    """In place the walk knows `t:Quality` is already above `quality`, so it stops
+    there; a fresh walk of `t:Category` would go one level deeper."""
+    schema = curated(
+        root(
+            '<xs:element name="qualifier" type="t:Quality"/>',
+            types="""
+            <xs:element name="Category">
+              <xs:complexType><xs:sequence>
+                <xs:element name="value" type="xs:string"/>
+                <xs:element name="quality" type="t:Quality" minOccurs="0"/>
+              </xs:sequence></xs:complexType>
+            </xs:element>
+            <xs:element name="Text" type="xs:string"/>
+            <xs:complexType name="Quality">
+              <xs:choice><xs:element ref="t:Category"/><xs:element ref="t:Text"/></xs:choice>
+            </xs:complexType>""",
+        ),
+        {"patches": {"qualifier": {"element": "t:Category"}}},
+    )
+
+    qualifier = schema["properties"]["qualifier"]
+    assert qualifier["bro:at"] == "./t:qualifier/t:Category"
+    assert qualifier["properties"]["quality"]["bro:decode"] == "text"
+
+
+def test_a_decode_patch_types_an_untyped_leaf():
+    schema = curated(
+        root('<xs:element name="value" type="xs:anyType"/>'),
+        {"patches": {"value": {"decode": "integer"}}},
+    )
+
+    assert schema["properties"]["value"]["bro:decode"] == "integer"
+    assert schema["properties"]["value"]["type"] == ["integer", "null"]
+
+
+def test_an_id_patch_reads_the_gml_id_first():
+    schema = curated(
+        gml_root('<xs:element name="resultTime" type="gml:TimeInstantPropertyType"/>'),
+        {"patches": {"resultTime": {"id": True}}},
+    )
+
+    result_time = schema["properties"]["resultTime"]
+    assert list(result_time["properties"]) == ["id", "timePosition"]
+    assert result_time["properties"]["id"]["bro:at"] == "./@gml:id"
+    assert result_time["required"][0] == "id"
+
+
+def test_a_patch_that_matches_no_field_is_an_error():
+    with pytest.raises(ValueError, match="matches no field: layer.bottom"):
+        curated(
+            root('<xs:element name="layer" type="t:Layer"/>', types=LAYER),
+            {"patches": {"layer.bottom": {"decode": "text"}}},
+        )
+
+
+def test_a_not_used_field_that_matches_no_field_is_an_error():
+    with pytest.raises(ValueError, match="matches no field: layer.bottom"):
+        curated(
+            root('<xs:element name="layer" type="t:Layer"/>', types=LAYER),
+            {"notUsed": {"source": "a citation", "fields": ["layer.bottom"]}},
+        )
+
+
+def test_an_element_patch_naming_no_global_element_is_an_error():
+    with pytest.raises(ValueError, match="No global element gml:TimeMoment"):
+        curated(
+            gml_root(
+                '<xs:element name="phenomenonTime" type="gml:TimeObjectPropertyType"/>'
+            ),
+            {"patches": {"phenomenonTime": {"element": "gml:TimeMoment"}}},
+        )

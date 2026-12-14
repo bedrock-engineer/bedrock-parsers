@@ -1,17 +1,23 @@
 {
-  "$comment": "The only hand-written input to the object schemas: per BRO type, the XSD BRO issues and the registration object in it, and the SWE record of each CSV block. Documents link a block to its record as cptcommon/1.0, which BRO no longer serves; the records are the same in 1.1.",
+  "$comment": "Per BRO type: the XSD BRO issues and the registration object in it (the element inside dispatchDocument). Everything else the XSD cannot say is in curation/<type>.json.",
   "cpt": {
     "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd",
-    "registrationObject": "CPT_O",
-    "records": {
-      "ConePenetrationTestResultType": {
-        "href": "https://schema.broservices.nl/xsd/cptcommon/1.1/cpttestresult_record.xml",
-        "name": "ConePenetrationTestResultRecord"
-      },
-      "DissipationTestResultType": {
-        "href": "https://schema.broservices.nl/xsd/cptcommon/1.1/dissipationtestresult_record.xml",
-        "name": "DissipationTestResultRecord"
-      }
-    }
+    "registrationObject": "CPT_O"
+  },
+  "bhrgt": {
+    "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd",
+    "registrationObject": "BHR_GT_O"
+  },
+  "bhrg": {
+    "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd",
+    "registrationObject": "BHR_G_O"
+  },
+  "gmw": {
+    "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd",
+    "registrationObject": "GMW_PPO"
+  },
+  "gld": {
+    "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd",
+    "registrationObject": "GLD_O"
   }
 }

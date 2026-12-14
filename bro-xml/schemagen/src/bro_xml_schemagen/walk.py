@@ -8,8 +8,12 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from xmlschema.validators import XsdAnyElement, XsdElement, XsdGroup
+
+if TYPE_CHECKING:
+    from .rules.columns import Record
 
 XSD = "http://www.w3.org/2001/XMLSchema"
 
@@ -31,6 +35,8 @@ class Element:
     min_occurs: int
     max_occurs: int | None
     nillable: bool = False
+    global_: bool = False
+    """A global element, which the content model includes by `ref`."""
     type_name: str | None = None
     """The element's type, in Clark notation (`{uri}local`); None when anonymous."""
     type_ancestry: tuple[str, ...] = ()
@@ -70,6 +76,12 @@ class Element:
     decoder: dict | None = None
     """Read the element with this `bro:decoder`, from its parent node."""
 
+    # Set by the curation.
+    record: Record | None = None
+    """The SWE record of a DataArray (a CSV block): its columns."""
+    read_id: bool = False
+    """Read the element's `gml:id` into an `id` field."""
+
     @property
     def clark(self) -> str:
         return f"{{{self.namespace}}}{self.name}"
@@ -94,6 +106,7 @@ def _element(
         min_occurs=min_occurs,
         max_occurs=max_occurs,
         nillable=bool(xsd_element.nillable),
+        global_=xsd_element.ref is not None or xsd_element.is_global(),
         type_name=xsd_type.name,
         type_ancestry=_ancestry(xsd_type),
         documentation=_documentation(xsd_element),
@@ -129,7 +142,7 @@ def _element(
         return element
     content = xsd_type.content
     if isinstance(content, XsdGroup):
-        element.choice = content.model == "choice"
+        element.choice = _model(content) == "choice"
         element.children, element.wildcard = _group(
             content, path + ((xsd_type.name,) if xsd_type.name else ())
         )
@@ -162,6 +175,21 @@ def _group(group: XsdGroup, path: tuple) -> tuple[list[Element], bool]:
         for child in children:
             child.max_occurs = None
     return children, wildcard
+
+
+def _model(group: XsdGroup) -> str:
+    """The group's model, looking through groups that hold one other group and
+    nothing else: extending a type wraps its content in a sequence, so a type that
+    extends a choice (BRO's partial date, with a `nilReason` added) is still a choice.
+    A group that repeats is not looked through."""
+    while (
+        len(group) == 1
+        and isinstance(group[0], XsdGroup)
+        and group[0].max_occurs is not None
+        and group[0].max_occurs <= 1
+    ):
+        group = group[0]
+    return group.model
 
 
 def _substitutes(head: XsdElement) -> list[XsdElement]:
@@ -213,8 +241,11 @@ def _simple(simple_type) -> tuple[str, tuple[str, ...], tuple[str, ...]]:
 
 
 def _documentation(xsd_element: XsdElement) -> str | None:
-    annotation = xsd_element.annotation
-    if annotation is None or not annotation.documentation:
-        return None
-    text = "\n".join(d.text or "" for d in annotation.documentation).strip()
-    return text or None
+    """The element's own documentation, else that of the global element it refers to."""
+    for declaration in (xsd_element, xsd_element.ref):
+        annotation = declaration.annotation if declaration is not None else None
+        if annotation is not None and annotation.documentation:
+            text = "\n".join(d.text or "" for d in annotation.documentation).strip()
+            if text:
+                return text
+    return None

@@ -11,6 +11,8 @@ from typing import Any
 
 from lxml import etree
 
+FORMAT_MAJOR = 1
+"""The major version of the object schema format (`bro:format`) this parser reads."""
 SENTINEL = -999999
 DECIMAL = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
 INTEGER = re.compile(r"[+-]?\d+")
@@ -91,6 +93,11 @@ class Parser:
     """Parses BRO XML documents of one type with that type's object schema."""
 
     def __init__(self, schema: dict):
+        version = schema.get("bro:format", "")
+        if version.split(".")[0] != str(FORMAT_MAJOR):
+            raise ValueError(
+                f"Object schema format {version or 'unknown'}: this parser reads {FORMAT_MAJOR}.x"
+            )
         self.schema = schema
         self.latitude_first = set(schema.get("bro:latitudeFirst", []))
         self.namespaces: dict[str, str] = dict(schema["bro:namespaces"])
@@ -108,7 +115,7 @@ class Parser:
         if not start:
             raise ValueError("Root element not found: dispatchDocument")
         self.warnings = []
-        value, _ = self.object(start[0], self.schema, root=True)
+        value, _ = self.object(start[0], self.schema)
         return {**value, "warnings": self.warnings}
 
     # XPath
@@ -146,21 +153,11 @@ class Parser:
             return self.array(own, schema)
         return self.object(own, schema)
 
-    def object(self, node, schema: dict, root: bool = False) -> tuple[Any, bool]:
+    def object(self, node, schema: dict) -> tuple[Any, bool]:
+        """Every property, read or not: one missing is null, or [] for an array."""
         out = {}
         for key, field in schema["properties"].items():
-            value, found = self.run(node, field)
-            if found:
-                out[key] = value
-                continue
-            presence = field.get("bro:presence", "optional")
-            if presence == "required":
-                if root:
-                    raise ValueError(f"Required field missing or invalid: {key}")
-                return None, False
-            if presence == "omit":
-                continue
-            out[key] = value
+            out[key], _ = self.run(node, field)
         return out, True
 
     def array(self, node, schema: dict) -> tuple[list, bool]:
@@ -169,13 +166,8 @@ class Parser:
         out = []
         for item_node in items:
             value, found = self.run(item_node, item)
-            if not found:
-                if "bro:decode" not in item or item["bro:decode"] == "gmlLocation":
-                    self.warnings.append(
-                        f'Dropped an item from array "{schema["bro:each"]}": required data was missing'
-                    )
-                continue
-            out.append(value)
+            if found:
+                out.append(value)
         return out, len(items) > 0
 
     def leaf(self, node, schema: dict) -> tuple[Any, bool]:
@@ -275,24 +267,13 @@ class Parser:
             self.warnings.append(
                 f'CSV block declares record "{declared}", expected "{record["name"]}"'
             )
-        columns: list[dict | None] = list(spec["columns"])
-        if "flags" in spec:
-            by_name = {c["name"]: c for c in spec["columns"]}
-            flags = spec["flags"]
-            columns = [
-                by_name.get(etree.QName(flag).localname)
-                if (self.text(flag) or "").lower() == flags["includeWhen"]
-                else None
-                for flag in self.all(node, flags["flags"])
-            ]
+        columns = spec["columns"]
         row_separator = self.separator(node, spec.get("rowSeparator"))
         column_separator = self.separator(node, spec.get("colSeparator"))
         decimal = self.separator(node, spec.get("decimalSeparator"))
         if isinstance(decimal, str) and decimal != ".":
             columns = [
-                {**c, "decimal": decimal}
-                if c and c["type"] in ("number", "integer")
-                else c
+                {**c, "decimal": decimal} if c["type"] in ("number", "integer") else c
                 for c in columns
             ]
         rows = decode_rows(
@@ -304,19 +285,15 @@ class Parser:
         stated = self.text_at(node, spec["count"]) if "count" in spec else None
         if stated is not None and to_int(stated) != len(rows):
             self.warnings.append(f"CSV block states {stated} rows, decoded {len(rows)}")
-        if "sortBy" in spec:
-            key = spec["sortBy"]
-            rows.sort(key=lambda r: r.get(key) or 0)
         return rows
 
 
 def decode_rows(
-    text: str | None, columns: list[dict | None], row_separator, column_separator: str
+    text: str | None, columns: list[dict], row_separator, column_separator: str
 ) -> list[dict]:
     """Split CSV text into rows and cells; read each column's cell by position."""
     if not text or text.strip() == "":
         return []
-    required = sum(1 for c in columns if c)
     trimmed = text.strip()
     rows = (
         row_separator.split(trimmed)
@@ -328,18 +305,15 @@ def decode_rows(
         if row.strip() == "":
             continue
         cells = row.split(column_separator)
-        if len(cells) < required:
+        if len(cells) < len(columns):
             continue
         record = {}
-        for i, column in enumerate(columns):
-            if column is None:
-                continue
-            cell = cells[i] if i < len(cells) else None
-            if cell is not None and "decimal" in column:
+        for column, cell in zip(columns, cells):
+            if "decimal" in column:
                 cell = cell.replace(column["decimal"], ".")
             record[column["name"]] = (
                 None
-                if cell is None or is_nil_cell(cell, column)
+                if is_nil_cell(cell, column)
                 else CELLS[column.get("type", "number")](cell)
             )
         out.append(record)

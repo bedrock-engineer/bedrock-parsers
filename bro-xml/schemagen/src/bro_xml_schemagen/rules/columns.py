@@ -1,10 +1,11 @@
 """SWE DataArray: BRO's CSV-in-XML blocks.
 
-The XSD types every block as a generic `swe:DataArrayType`. Only the SWE
-`DataRecord` BRO publishes next to the XSD says what the columns are, and only the
-documents link a block to its record. So `types.json` names the record for each
-DataArray type, and the record's columns (name, cell type, unit, nil values) are
-copied into the schema: a parser needs nothing else.
+The XSD types every block as a generic `swe:DataArrayType` (BHR-GT uses one
+type for all six of its blocks). Only the SWE `DataRecord` BRO publishes next to
+the XSD says what the columns are, and only the documents link a block to its
+record. So the curation names the record of each block (a `columns` patch), and
+the record's columns (name, cell type, unit, nil values) are copied into the
+schema: a parser needs nothing else.
 """
 
 from __future__ import annotations
@@ -82,41 +83,35 @@ def row_schema(name: str, columns: list[dict]) -> dict:
     }
 
 
-def rule_for(records: dict[str, Record]):
-    """The rule, with the records `types.json` names, keyed by DataArray type local name."""
-
-    def rule(element: Element) -> Element:
-        if DATA_ARRAY not in element.type_ancestry or element.type_name == DATA_ARRAY:
-            return element
-        type_name = (element.type_name or "").rsplit("}", 1)[-1]
-        record = records.get(type_name)
-        if record is None:
-            raise ValueError(
-                f"{element.clark}: no SWE record for DataArray type {type_name} in types.json"
-            )
-        columns = record_columns(record)
-        at = f"./{element.clark}{element.step}"
-        values = [c for c in element.children if ENCODED_VALUES in c.type_ancestry]
-        encoding = f"{at}/{{{SWE}}}encoding/{{{SWE}}}TextEncoding"
-        element.children = []
-        element.decoder = {
-            "name": "columns",
-            "values": " | ".join(f"{at}/{v.clark}" for v in values),
-            "record": {
-                "href": record.href,
-                "name": record.name,
-                "at": f"{at}/{{{SWE}}}elementType/@name",
-            },
-            "rowSeparator": {"attr": f"{encoding}/@blockSeparator", "default": ";"},
-            "colSeparator": {"attr": f"{encoding}/@tokenSeparator", "default": ","},
-            "decimalSeparator": {
-                "attr": f"{encoding}/@decimalSeparator",
-                "default": ".",
-            },
-            "count": f"{at}/{{{SWE}}}elementCount/{{{SWE}}}Count/{{{SWE}}}value",
-            "columns": columns,
-        }
-        element.defs[record.name] = row_schema(record.name, columns)
+def rule(element: Element) -> Element:
+    if DATA_ARRAY not in element.type_ancestry or element.type_name == DATA_ARRAY:
         return element
-
-    return rule
+    record = element.record
+    if record is None:
+        raise ValueError(
+            f"{element.clark}: a DataArray needs a columns patch naming its SWE record"
+        )
+    columns = record_columns(record)
+    at = f"./{element.clark}{element.step}"
+    values = [c for c in element.children if ENCODED_VALUES in c.type_ancestry]
+    encoding = f"{at}/{{{SWE}}}encoding/{{{SWE}}}TextEncoding"
+    element.children = []
+    element.decoder = {
+        "name": "columns",
+        "values": " | ".join(f"{at}/{v.clark}" for v in values),
+        "record": {
+            "href": record.href,
+            "name": record.name,
+            "at": f"{at}/{{{SWE}}}elementType/@name",
+        },
+        "rowSeparator": {"attr": f"{encoding}/@blockSeparator", "default": ";"},
+        "colSeparator": {"attr": f"{encoding}/@tokenSeparator", "default": ","},
+        "decimalSeparator": {
+            "attr": f"{encoding}/@decimalSeparator",
+            "default": ".",
+        },
+        "count": f"{at}/{{{SWE}}}elementCount/{{{SWE}}}Count/{{{SWE}}}value",
+        "columns": columns,
+    }
+    element.defs[record.name] = row_schema(record.name, columns)
+    return element

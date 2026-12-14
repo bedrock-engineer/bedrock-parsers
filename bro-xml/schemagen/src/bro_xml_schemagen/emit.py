@@ -8,6 +8,7 @@ from .walk import Element
 
 JSON_SCHEMA = "https://json-schema.org/draft/2020-12/schema"
 CLARK = re.compile(r"\{([^}]+)\}([\w.-]+)")
+GML_ID = "./@{http://www.opengis.net/gml/3.2}id"
 
 INTEGER_TYPES = {
     "integer",
@@ -92,6 +93,28 @@ def field_name(element: Element) -> str:
     return local[:1].lower() + local[1:]
 
 
+def documented(element: Element) -> dict:
+    """The XSD documentation as `description`. BRO's annotations (generated from its
+    UML model) read "Definition: ... Explanation: ...": the definition is the
+    description and the explanation goes in `bro:explanation`. Other annotations
+    (the OGC profiles') are the description whole."""
+    if not element.documentation:
+        return {}
+
+    def tidy(text: str) -> str:
+        return re.sub(r"\s+", " ", text).strip()
+
+    before, _, definition = element.documentation.partition("Definition:")
+    if not definition or tidy(before):
+        return {"description": tidy(element.documentation)}
+    # Older XSDs start the explanation on a new line, newer ones on the same.
+    description, _, explanation = definition.partition("Explanation:")
+    return {
+        "description": tidy(description),
+        **({"bro:explanation": tidy(explanation)} if tidy(explanation) else {}),
+    }
+
+
 def cardinality(element: Element) -> str:
     return f"{element.min_occurs}..{'*' if element.max_occurs is None else element.max_occurs}"
 
@@ -117,6 +140,12 @@ class Emitter:
     def step(self, element: Element) -> str:
         return self.qualify(f"./{element.clark}{element.step}")
 
+    def add_defs(self, defs: dict) -> None:
+        for name, schema in defs.items():
+            if self.defs.get(name, schema) != schema:
+                raise ValueError(f"Two different $defs are named {name}")
+            self.defs[name] = schema
+
     def document(self, root: Element) -> dict:
         body = self.object(root, nullable=False)
         return (
@@ -129,8 +158,11 @@ class Emitter:
         properties: dict[str, dict] = {}
         for child in element.children:
             key = field_name(child)
-            if key not in properties:
-                properties[key] = self.node(child)
+            if key in properties:
+                raise ValueError(
+                    f"{element.clark}: two fields are named {key} ({child.clark})"
+                )
+            properties[key] = self.node(child)
         return {
             "type": ["object", "null"] if nullable else "object",
             "properties": properties,
@@ -139,8 +171,17 @@ class Emitter:
         }
 
     def node(self, element: Element) -> dict:
+        schema = {**documented(element), **self.content(element)}
+        if element.read_id:
+            if schema["type"] == "array":
+                schema["items"] = self.with_id(schema["items"])
+            else:
+                schema = self.with_id(schema)
+        return schema
+
+    def content(self, element: Element) -> dict:
         if element.decoder is not None:
-            self.defs.update(element.defs)
+            self.add_defs(element.defs)
             return {
                 "type": "array",
                 "items": {"$ref": f"#/$defs/{element.decoder['record']['name']}"},
@@ -175,8 +216,8 @@ class Emitter:
         decode = element.decode or builtin_decode(element)
         if decode in DEF_OF_DECODE:
             name = DEF_OF_DECODE[decode]
-            self.defs[name] = SHARED_DEFS[name]
-        self.defs.update(element.defs)
+            self.add_defs({name: SHARED_DEFS[name]})
+        self.add_defs(element.defs)
         if "bro:voidReason" in element.keywords:
             schema = {
                 "anyOf": [
@@ -192,6 +233,19 @@ class Emitter:
         schema["bro:decode"] = decode
         schema.update(self.qualify(element.keywords))
         return {**schema, **self.occurs(element)}
+
+    def with_id(self, schema: dict) -> dict:
+        """The object schema with an `id` field first, read from its `gml:id`."""
+        id_field = {
+            "type": ["string", "null"],
+            "bro:at": self.qualify(GML_ID),
+            "bro:decode": "text",
+        }
+        return {
+            **schema,
+            "properties": {"id": id_field, **schema["properties"]},
+            "required": ["id", *schema["required"]],
+        }
 
     def occurs(self, element: Element) -> dict:
         return {

@@ -3,7 +3,7 @@ name = "bro-xml-schemagen"
 version = "0.1.0"
 description = "Generates the BRO XML object schemas from BRO's XSDs"
 requires-python = ">=3.12"
-dependencies = ["lxml>=5", "xmlschema>=4"]
+dependencies = ["jsonschema>=4.25", "lxml>=5", "xmlschema>=4"]
 
 [build-system]
 requires = ["uv_build>=0.13,<0.14"]

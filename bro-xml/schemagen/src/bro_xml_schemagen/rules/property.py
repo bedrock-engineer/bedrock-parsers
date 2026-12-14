@@ -4,7 +4,10 @@ wraps: the role's name, the object's fields, at `./om:resultTime/gml:TimeInstant
 
 A property is recognised by GML's association attributes (`xlink:href`,
 `nilReason`) and a single object inside, so a BRO element that merely holds one
-child keeps its own level.
+child keeps its own level. BRO's WaterML profile drops those attributes
+(`wml2:point`, `wml2:metadata`), so an element without attributes of its own whose
+only content is one global object, included by `ref` as GML's encoding rule has a
+property hold its object, is a property too.
 """
 
 from __future__ import annotations
@@ -21,8 +24,19 @@ def rule(element: Element) -> Element:
     ):
         return element
     inner = element.children[0]
-    if inner.repeats or not has_association_attributes(element):
+    if inner.repeats or not (
+        has_association_attributes(element) or holds_an_object(element, inner)
+    ):
         return element
+    return unwrap(element, inner)
+
+
+def holds_an_object(element: Element, inner: Element) -> bool:
+    return not element.attributes and inner.global_ and bool(inner.children)
+
+
+def unwrap(element: Element, inner: Element) -> Element:
+    """Read `element` as the object `inner` it wraps."""
     element.step += f"/{inner.clark}{inner.step}"
     element.children = inner.children
     element.attributes = inner.attributes

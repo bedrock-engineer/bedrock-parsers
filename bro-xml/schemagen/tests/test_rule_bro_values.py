@@ -70,3 +70,25 @@ def test_a_partial_date_is_a_date_or_the_reason_it_is_unknown():
         "required": ["voidReason"],
         "additionalProperties": False,
     }
+
+
+def test_a_partial_date_extended_with_an_attribute_is_still_a_partial_date():
+    """BHR-G adds a `nilReason` to some partial dates; the extension wraps the
+    choice in a sequence."""
+    schema = object_schema(
+        root(
+            """
+            <xs:element name="started">
+              <xs:complexType><xs:complexContent>
+                <xs:extension base="t:PartialDate">
+                  <xs:attribute name="nilReason" type="xs:string"/>
+                </xs:extension>
+              </xs:complexContent></xs:complexType>
+            </xs:element>""",
+            types=PARTIAL_DATE,
+        ),
+        "Root",
+    )
+
+    assert schema["properties"]["started"]["bro:decode"] == "date"
+    assert schema["properties"]["started"]["bro:voidReason"] == "./t:voidReason"

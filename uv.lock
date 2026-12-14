@@ -68,12 +68,14 @@ name = "bro-xml-schemagen"
 version = "0.1.0"
 source = { editable = "bro-xml/schemagen" }
 dependencies = [
+    { name = "jsonschema" },
     { name = "lxml" },
     { name = "xmlschema" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "jsonschema", specifier = ">=4.25" },
     { name = "lxml", specifier = ">=5" },
     { name = "xmlschema", specifier = ">=4" },
 ]
