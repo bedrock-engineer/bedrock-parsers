@@ -47,7 +47,7 @@ def select(versions: list[dict], target: tuple[int, int] | None) -> dict | None:
 
 
 def domains(node) -> set[str]:
-    """The codelist of every code in a schema: the codeSpace it fixes."""
+    """The code list of every code in a schema: the codeSpace it fixes."""
     if isinstance(node, dict):
         code_space = node.get("properties", {}).get("codeSpace", {})
         found = {code_space["const"]} if "const" in code_space else set()

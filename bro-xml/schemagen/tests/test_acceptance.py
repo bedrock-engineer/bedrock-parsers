@@ -1,11 +1,11 @@
-"""Acceptance: each BRO type in registration_types.json, against the real XML in bro-xml/testdata/<type>/.
+"""Acceptance: each BRO type in input/bro/, against the real XML in bro-xml/testdata/<type>/.
 
 - every document is valid against the XSD of the release it declares: the one
-  registration_types.json names, or for a document saved under an older release, that release's;
+  input/bro/<type>.json names, or for a document saved under an older release, that release's;
 - parsing a document with the generated object schema leaves no element text unread,
   and no attribute but those in IGNORED_ATTRIBUTES;
 - what the parser produces is valid against the object schema;
-- the object schema is valid JSON Schema 2020-12 with the bro: vocabulary;
+- the object schema is valid JSON Schema 2020-12 with the bro: keywords;
 - bro-xml/schemagen/output/schemas/<type>.schema.json is what the generator writes.
 """
 
@@ -63,7 +63,7 @@ NIL = f"{{{XSI}}}nil"
 
 def is_ignored(element, name: str) -> bool:
     """An attribute in IGNORED_ATTRIBUTES, or the codeSpace of an empty (xsi:nil)
-    code: a nil code reads as null, and its codelist is the schema's bro:domain."""
+    code: a nil code reads as null, and its code list is the schema's const codeSpace."""
     return (
         name in IGNORED_ATTRIBUTES
         or (element.tag, name) in IGNORED_ATTRIBUTES
@@ -213,11 +213,11 @@ def test_what_the_reader_produces_is_valid_against_the_object_schema(
 
 
 @pytest.mark.parametrize("name", list(types()))
-def test_the_object_schema_is_valid_against_the_bro_vocabulary(name, object_schemas):
+def test_the_object_schema_is_valid_against_the_bro_keywords(name, object_schemas):
     meta_validator().validate(object_schemas[name])
 
 
-def test_the_bro_vocabulary_rejects_a_misspelled_keyword():
+def test_the_bro_keywords_reject_a_misspelled_keyword():
     with pytest.raises(ValidationError):
         meta_validator().validate(
             {"type": "object", "properties": {"a": {"bro:dekode": "text"}}}

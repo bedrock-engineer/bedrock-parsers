@@ -1,6 +1,6 @@
 """Code: text with a `codeSpace` attribute, as GML's `CodeWithAuthorityType`.
 
-BRO fixes the `codeSpace` of each coded element to its codelist's URN, which
+BRO fixes the `codeSpace` of each coded element to its code list's URN, which
 the schema states as a `const` codeSpace. ISO 19139's code list values (`gmd:CI_RoleCode`, with
 `codeList` and `codeListValue`) are not codes in this sense and stay text.
 """

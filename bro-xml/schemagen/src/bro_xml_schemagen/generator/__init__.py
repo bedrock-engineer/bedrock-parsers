@@ -3,7 +3,8 @@ It reads no files and opens no connections: what BRO publishes beside the XSD
 comes in as arguments.
 
 Three stages: `walk` turns the XSD into a neutral element tree, the `rules` rewrite
-the XSD idioms BRO and the OGC standards use, and `emit` writes the schema.
+the XSD idioms BRO and the OGC standards use, and `emit` turns the tree into the
+schema, a dict. `schemas` writes it to a file.
 """
 
 from __future__ import annotations

@@ -1,0 +1,5 @@
+{
+  "$comment": "BRO's XSD for BHR-G and the registration object in it (the element inside dispatchDocument). BRO publishes nothing about BHR-G beside its XSD that the generator needs.",
+  "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd",
+  "registrationObject": "BHR_G_O"
+}

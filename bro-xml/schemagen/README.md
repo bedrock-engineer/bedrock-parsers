@@ -3,7 +3,7 @@
 Generates the object schema of each BRO type from the XSD BRO issues: JSON Schema 2020-12 plus `bro:` keywords that say where each value sits in the XML and how its text is decoded. The parsers interpret these schemas, so they need no knowledge of CPT, GMW or any other type.
 
 ```
-just schemas          # every type in input/registration_types.json
+just schemas          # every type in input/bro/
 just schemas cpt      # one type
 just refcodes         # the code lists the schemas name, from BRO's refcodes API
 ```
@@ -13,24 +13,23 @@ The XSDs and SWE records are downloaded once into `.cache/bro-xsd/` at the repo 
 ## How it works
 
 ```
-registration_types.json ──► dscpt-messages.xsd ──► walk ──► rules ──► emit ──► output/schemas/cpt.schema.json
-                             (+ 2 SWE records)                 ▲                     │
-                                                               │                     ▼
-                                                 bro/cpt.json ──┘   bro-xml/testdata/cpt/*.xml ──► parser ──► nested JSON
+bro/cpt.json ──► xsd: dscpt-messages.xsd ──► walk ──► rules ──► emit ──► output/schemas/cpt.schema.json
+     │              (+ 2 SWE records)                    ▲                     │
+     └── supplement ─────────────────────────────────────┘                     ▼
+                                                  bro-xml/testdata/cpt/*.xml ──► parser ──► nested JSON
 ```
 
 - **walk** turns the XSD into a neutral element tree. It knows XSD, not BRO or GML; xmlschema resolves imports, groups, extensions and substitution groups.
 - **rules** rewrite the idioms BRO and the OGC standards use, one module per idiom.
 - **supplement** patches in what BRO publishes beside the XSD, by output field path, as the rules run.
-- **emit** writes the tree as JSON Schema with `bro:` keywords, and the XSD documentation as `description`. Plain JSON Schema says what each value may be: `null` only when the XSD lets the element be absent or nil, `minItems`/`maxItems` from its occurrence, a code's fixed codeSpace as a `const`. The `bro:` keywords only say where a value sits in the XML and how its text is decoded. The result is checked against `bro.meta.schema.json` before it is written.
+- **emit** turns the tree into JSON Schema with `bro:` keywords, as a dict (no file I/O), and the XSD documentation as `description`. Plain JSON Schema says what each value may be: `null` only when the XSD lets the element be absent or nil, `minItems`/`maxItems` from its occurrence, a code's fixed codeSpace as a `const`. The `bro:` keywords only say where a value sits in the XML and how its text is decoded. `schemas/` then checks the result against `bro.meta.schema.json` and writes it to `output/schemas/`.
 
 ```
 bro-xml/
 ├── schemagen/
 │   ├── input/
-│   │   ├── registration_types.json    per type: the XSD, the registration object
-│   │   ├── crs.json                   every type: the CRSs a location can be in, and their axis order
-│   │   └── bro/<type>.json            per type: what BRO publishes beside the XSD, each with its source
+│   │   ├── bro/<type>.json            per type: the XSD, the registration object, and what BRO publishes beside the XSD
+│   │   └── crs.json                   every type: the CRSs a location can be in, and their axis order
 │   ├── src/bro_xml_schemagen/
 │   │   ├── generator/                 XSD → object schema; reads no files, opens no connections
 │   │   │   ├── walk.py                  XSD → element tree
@@ -40,7 +39,7 @@ bro-xml/
 │   │   │   │   ├── substitution.py        abstract element → the elements that may stand in for it
 │   │   │   │   ├── property.py            GML property element → the object it wraps
 │   │   │   │   ├── point.py               gml:Point → {x, y, epsg}, x east whatever the CRS
-│   │   │   │   ├── code.py                codeSpace → {code, codeSpace}, the codelist as a const codeSpace
+│   │   │   │   ├── code.py                codeSpace → {code, codeSpace}, the code list as a const codeSpace
 │   │   │   │   ├── measure.py             fixed uom → a number in that unit (bro:unit)
 │   │   │   │   ├── yes_no.py              ja/nee → boolean
 │   │   │   │   ├── partial_date.py        date | yearMonth | year | voidReason → one date
@@ -52,7 +51,7 @@ bro-xml/
 │   │   ├── download.py                downloads, cached in .cache/ at the repo root
 │   │   └── paths.py                   where it reads and writes
 │   ├── tests/
-│   ├── vocabulary/
+│   ├── keywords/
 │   │   ├── bro.meta.schema.json       checks every bro: keyword; rejects unknown ones
 │   │   └── READER.md                  what a reader does with each bro: keyword
 │   └── output/                        generated, committed: the contract
@@ -67,11 +66,11 @@ bro-xml/
 
 All input files hold BRO's facts, not our choices: what BRO publishes in or beside its XSD.
 
-`input/registration_types.json` gives, per BRO type, the XSD URL and the registration object element in it (`CPT_O`: the element inside `<dispatchDocument>`). The registration object is named rather than found: a messages XSD has several elements that stand in for `brocom:RegistrationObject` (`CPT_O`, `CPT_O_DP`). The generator checks that the one named does.
+`input/bro/<type>.json`, one file per BRO type, starts with the XSD URL (`xsd`) and the registration object element in it (`registrationObject`: `CPT_O`, the element inside `<dispatchDocument>`). A type is generated because its file is there. The registration object is named rather than found: a messages XSD has several elements that stand in for `brocom:RegistrationObject` (`CPT_O`, `CPT_O_DP`). The generator checks that the one named does.
 
 `input/crs.json` lists the CRSs a BRO location can be in, and what each `gml:pos` value is, in order: RD (EPSG:28992) easting first, ETRS89 (EPSG:4258) and WGS84 (EPSG:4326) latitude first. The XSD types `srsName` as `anyURI`; BRO's catalogue (§5.2.8 Coördinatenpaar) names these three and their notation for every type. Every schema with a location carries it as the root's `bro:crs`, and `Location.epsg` is one of its codes. A parser reads only these, and orders each point so `x` is the easting or longitude; a point in any other CRS is null, with a warning.
 
-`input/bro/<type>.json`, the supplement, holds what BRO publishes beside its XSD. Each section is one kind of fact, with the `source` that states it (`description`, and `url` when there is one: a catalogue section, an interface description, BRO's own documents), and names the fields it applies to by their path of output field names from the registration object (`conePenetrometerSurvey.conePenetrationTest.phenomenonTime`):
+The rest of `input/bro/<type>.json`, the supplement, holds what BRO publishes beside its XSD. Each section is one kind of fact, with the `source` that states it (`description`, and `url` when there is one: a catalogue section, an interface description, BRO's own documents), and names the fields it applies to by their path of output field names from the registration object (`conePenetrometerSurvey.conePenetrationTest.phenomenonTime`):
 
 | Section | What it says |
 |---|---|
@@ -125,7 +124,7 @@ The schema follows the XSD, except where the supplement says otherwise:
 - `tests/test_schemas.py`: the registration object check.
 - `tests/test_supplement.py`, `test_emit.py`: the same, for each section of the supplement and for what emit adds (the format version, the XSD documentation, the name collisions).
 - `bro-xml/python_parser/tests/test_parser.py`: the parser against small hand-written schemas (the format version, missing fields, attributes).
-- `tests/test_acceptance.py`, for each type in `registration_types.json` and each document in `bro-xml/testdata/<type>/`:
+- `tests/test_acceptance.py`, for each type in `input/bro/` and each document in `bro-xml/testdata/<type>/`:
   - the document is valid against the XSD of the release it declares. BRO's API serves every registration in the current release, but files saved earlier keep theirs: `bhrg/BHR000000398575.xml` is BHR-G 3.1, which orders `NITGCode` differently from 3.2. The parser reads both, since it finds elements by name.
   - parsing it leaves no element text unread, and no attribute but the few the test lists with a reason (`gml:id` labels, `xlink:type`, `xsi:nil`, the SWE record link);
   - the parser's output is valid against the object schema, without warnings;

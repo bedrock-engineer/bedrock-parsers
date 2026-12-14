@@ -1,4 +1,4 @@
-"""The checks on registration_types.json."""
+"""The check on the registration object each input/bro/<type>.json names."""
 
 import pytest
 import xmlschema

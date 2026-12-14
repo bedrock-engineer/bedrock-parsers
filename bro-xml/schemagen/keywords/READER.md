@@ -88,7 +88,7 @@ field at `./@gml:id`.
 
 What the value may be is plain JSON Schema, which a reader does not need: whether
 it can be `null` (only when the XSD lets the element be absent or nil), an array's
-`minItems` and `maxItems`, a code's codeSpace as a `const` (its codelist's URN),
+`minItems` and `maxItems`, a code's codeSpace as a `const` (its code list's URN),
 and `description` (the definition and explanation from the element's
 `xs:documentation` in the XSD, in Dutch as BRO writes them). Output from a valid
 document is valid against the schema.

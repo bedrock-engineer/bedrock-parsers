@@ -11,7 +11,7 @@ the XSDs, BRO's supplement or Python:
 
 ```
 BRO XSDs + supplement ──► schemagen (Python, dev time) ──► schemagen/output/schemas/<type>.schema.json   ← the contract
-                                                              │   (+ schemagen/vocabulary/, testdata/)
+                                                              │   (+ schemagen/keywords/, testdata/)
         ┌──────────────────────┬──────────────────────┬───────┴──────────────┬──────────────────┐
    TypeScript              Python                 Rust                  Relational projection   Refcodes
    codegen: producers      reader interprets      codegen: structs      Parquet + Frictionless
@@ -80,9 +80,9 @@ no `bro:presence`, no `flags` or `sortBy`, the `id` field, and one keyword prefi
   cost, generate `TypedDict`s instead of, or as well as, the models. Pydantic's
   core is fast enough that a 945 × 25 CPT block is no problem.
 
-The root README puts Pydantic after the *relational* schema. Both can exist:
+The root README puts Pydantic after the *layout*. Both can exist:
 nested models from the object schema describe what the parser returns, and flat
-row models from the relational schema describe the tables.
+row models from the layout describe the tables.
 
 ### Rust
 

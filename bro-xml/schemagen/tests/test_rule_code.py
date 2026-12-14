@@ -1,4 +1,4 @@
-"""A code: text with a `codeSpace` attribute naming its codelist."""
+"""A code: text with a `codeSpace` attribute naming its code list."""
 
 from bro_xml_schemagen import object_schema
 
@@ -37,7 +37,7 @@ def test_a_code_whose_codespace_is_fixed_has_that_codespace_as_a_const():
     }
 
 
-def test_a_code_with_an_open_codespace_has_no_codelist():
+def test_a_code_with_an_open_codespace_has_no_code_list():
     schema = object_schema(
         root('<xs:element name="kind" type="t:Code"/>', types=CODES), "Root"
     )

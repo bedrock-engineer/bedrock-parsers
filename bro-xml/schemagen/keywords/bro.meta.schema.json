@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:bro-xml:vocabulary:meta-schema",
+  "$id": "urn:bro-xml:keywords:meta-schema",
   "$dynamicAnchor": "meta",
   "title": "Object schema",
   "description": "JSON Schema 2020-12 plus the bro: keywords. Plain JSON Schema describes the parsed value in full (its type, whether it can be null, an array's bounds, a code's codeSpace); the bro: keywords only say where each value sits in a BRO XML document and how its text is decoded. Every subschema is checked, and a bro: keyword not listed here is an error.",

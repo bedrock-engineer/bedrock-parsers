@@ -1,5 +1,7 @@
 {
-  "$comment": "What BRO publishes about BHR-GT beside its XSD, each with where BRO says so. Everything else is generated from the XSD.",
+  "$comment": "BRO's XSD for BHR-GT, the registration object in it (the element inside dispatchDocument), and what BRO publishes about BHR-GT beside its XSD, each with where BRO says so. Everything else is generated from the XSD.",
+  "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd",
+  "registrationObject": "BHR_GT_O",
   "records": {
     "source": {
       "description": "BRO publishes a SWE DataRecord for each of the six CSV blocks of the lab analysis next to the XSD, and documents name each block's record (swe:elementType/@name, @xlink:href). The XSD types all six as one bhrgtcom:DataArrayType.",

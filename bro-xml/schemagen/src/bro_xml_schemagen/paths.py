@@ -6,11 +6,10 @@ SCHEMAGEN = Path(__file__).resolve().parents[2]
 BRO_XML = SCHEMAGEN.parent
 
 INPUT = SCHEMAGEN / "input"
-REGISTRATION_TYPES = INPUT / "registration_types.json"
 CRS = INPUT / "crs.json"
-SUPPLEMENTS = INPUT / "bro"
+TYPES = INPUT / "bro"
 
-META_SCHEMA = SCHEMAGEN / "vocabulary" / "bro.meta.schema.json"
+META_SCHEMA = SCHEMAGEN / "keywords" / "bro.meta.schema.json"
 
 OUTPUT = SCHEMAGEN / "output"
 SCHEMAS = OUTPUT / "schemas"

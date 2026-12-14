@@ -247,7 +247,7 @@ class Emitter:
         else:
             value = dict(LEAF_VALUES[decode])
             if "bro:domain" in keywords:
-                # The codelist the XSD fixes: the codeSpace every value carries.
+                # The code list the XSD fixes: the codeSpace every value carries.
                 value["properties"] = {
                     "codeSpace": {"const": keywords.pop("bro:domain")}
                 }

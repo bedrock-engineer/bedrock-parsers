@@ -1,5 +1,7 @@
 {
-  "$comment": "What BRO publishes about CPT beside its XSD, each with where BRO says so. The observations are generated from the XSD (cptcommon restricts O&M).",
+  "$comment": "BRO's XSD for CPT, the registration object in it (the element inside dispatchDocument), and what BRO publishes about CPT beside its XSD, each with where BRO says so. The observations are generated from the XSD (cptcommon restricts O&M).",
+  "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd",
+  "registrationObject": "CPT_O",
   "records": {
     "source": {
       "description": "BRO publishes a SWE DataRecord for each CSV block next to the XSD, and every document links its block to one by swe:elementType/@name and @xlink:href. Documents link cptcommon/1.0, which BRO no longer serves; the records are the same in 1.1.",
@@ -18,7 +20,7 @@
   },
   "elements": {
     "source": {
-      "description": "BRO's CPT documents: phenomenonTime, open in O&M, always holds a gml:TimeInstant (bro-xml/testdata/cpt, the 97 CPTs of the tables corpus)."
+      "description": "BRO's CPT documents: phenomenonTime, open in O&M, always holds a gml:TimeInstant."
     },
     "fields": {
       "conePenetrometerSurvey.conePenetrationTest.phenomenonTime": "gml:TimeInstant",
