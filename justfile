@@ -21,10 +21,6 @@ schemas *types:
 expected *types:
     uv run python bro-xml/python/tests/test_expected.py {{types}}
 
-# Regenerate bro-xml/contracts from bro-xml/manifests
-contracts:
-    uv run bro-xml/scripts/generate_contracts_mo.py --apply
-
 [group('python')]
 test-python:
     uv run pytest
