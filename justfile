@@ -17,6 +17,10 @@ format: format-python
 schemas *types:
     uv run python -m bro_xml_schemagen {{types}}
 
+# Rewrite the expected output next to each document in bro-xml/testdata
+expected *types:
+    uv run python bro-xml/python/tests/test_expected.py {{types}}
+
 # Regenerate bro-xml/contracts from bro-xml/manifests
 contracts:
     uv run bro-xml/scripts/generate_contracts_mo.py --apply
