@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrg:RelativeAbundanceClass",
+  "name": "BHRG_Associatieaandeelklasse",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ARelativeAbundanceClass",
+  "codes": [
+    {
+      "code": "aandeelOnbekend",
+      "description": "Het bestanddeel is aanwezig, maar het aandeel in de associatie is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "spoorTot1",
+      "description": "Er komt een spoor van het bestanddeel voor, en dat betekent dat het aandeel in de associatie minder dan 1 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstVeelMinstens75",
+      "description": "Het bestanddeel komt weinig voor, en dat betekent dat het aandeel in de associatie minstens 75 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "veel25tot50",
+      "description": "Het bestanddeel komt weinig voor, en dat betekent dat het aandeel in de associatie minimaal 25 en minder dan 50 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "weinig1tot25",
+      "description": "Het bestanddeel komt weinig voor, en dat betekent dat het aandeel in de associatie minimaal 1 en minder dan 25 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerVeel50tot75",
+      "description": "Het bestanddeel komt weinig voor, en dat betekent dat het aandeel in de associatie minimaal 50 en minder dan 75 % is.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

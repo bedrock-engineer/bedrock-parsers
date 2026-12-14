@@ -1,0 +1,86 @@
+{
+  "uri": "urn:bro:bhrg:AnimalFossilType",
+  "name": "BHRG_SoortDierfossiel",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AAnimalFossilType",
+  "codes": [
+    {
+      "code": "balanus",
+      "description": "Resten van zeepokken, een groep van sedentair levende kreeftachtigen die met name in getijdengebieden leven en een kegelvormige, uit kalkplaatjes opgebouwde schaal vormen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bryozoa",
+      "description": "Resten van bryozoa of mosdiertjes, een groep van sedentair levende, kolonievormende ongewervelde dieren die in brak- en zoutwater voorkomen. De individuen zijn typisch 0,5 mm groot en vormen een kalkig of hoornachtig skelet in de vorm van een bekertje of buisje.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ditrupa",
+      "description": "Fossiele resten van de schaal van een mariene borstelworm. De buisvormige schalen lopen enigszins spits toe en zijn licht gebogen. Vertonen een sterke gelijkenis met een slagtand van een olifant, vandaar de in de volksmond gehanteerde naam Olifantstandjes.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "foraminifeer",
+      "description": "Resten van foraminiferen, eencellige mariene organismen die een veelal kalkig schaaltje vormen dat typisch in grootte varieert tussen 0,1 en 5 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "haaientand",
+      "description": "Haaientanden of de herkenbare resten daarvan, al dan niet gefossiliseerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lingula",
+      "description": "Schelpen of schelpresten van Lingula, een levend fossiel dat al sinds het Siluur of mogelijk ouder bestaat. Lingula komt tegenwoordig specifiek voor in brak water. De schelpen kunnen herkend worden aan de vorm en het ontbreken van groeven of tanden op de schalen die het sluiten van de schelphelften ondersteunen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ostracode",
+      "description": "Schildjes van ostracoden, ook wel mosselkreeftjes, zijn gemaakt van chitine en meestal verkalkt. Variëren sterk in vorm en versiering met een grootte van meestal 0,1 tot 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "visrest",
+      "description": "Resten van wervels, graten of andere delen van vissen. Vaak donkerbruin tot zwart van kleur, relatief licht van gewicht (veel lichter dan bot).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeeEgelEchinocardium",
+      "description": "Schalen of fragmenten van een soort uit het genus Echinocardium, een zee-egelgroep die veel voorkomt als gravende zee-egel. Een van de soorten is de Echinocardium cordatum, bekend als de zeeklit. Deze kan tot ongeveer 6 cm groot worden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeeEgelEchinocyamus",
+      "description": "Schalen of fragmenten van Echinocyamus pusillus, ook wel het zeeboontje genaamd, een vrij platte zee-egel uit de Noordzee met een maximale grootte van ongeveer 1 cm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeeEgelNietGespecificeerd",
+      "description": "Zee-egelschalen of fragmenten daarvan, niet toe te wijzen aan een specifieke soort.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeeEgelStekel",
+      "description": "Zee-egelstekels of fragmenten daarvan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zoogdiertand",
+      "description": "Fossiele of recente tanden of kiezen van zoogdieren, bijvoorbeeld muizen, koeien of mammoeten.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrg:CurrentProcess",
+  "name": "BHRG_ActueelProces",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ACurrentProcess",
+  "codes": [
+    {
+      "code": "geulverlegging",
+      "description": "Er komen lateraal migrerende geulen voor.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geulvorming",
+      "description": "Er vindt vorming of verdieping van geulen plaats door uitschuring van de waterbodem.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "piping",
+      "description": "Water stroomt onder een dijk of ander grondlichaam door om binnendijks aan het oppervlak te komen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "scheurvorming",
+      "description": "De (kleiige of venige) bovengrond is dermate uitgedroogd dat er scheurvorming optreedt, meestal in een polygoon-patroon.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verstuiving",
+      "description": "Er vindt verstuiving plaats wanneer het hard waait (levend stuifzand).",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

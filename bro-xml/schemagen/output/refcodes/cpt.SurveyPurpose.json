@@ -1,0 +1,62 @@
+{
+  "uri": "urn:bro:cpt:SurveyPurpose",
+  "name": "CPT_SURVEY_PURPOSE",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Acpt%3ASurveyPurpose",
+  "codes": [
+    {
+      "code": "bouwwerkConstructie",
+      "description": "Onderzoek met als doel eigenschappen van de ondergrond rondom bouwwerken en constructies te verkennen",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "controleOnderzoek",
+      "description": "Onderzoek met als doel om veranderingen in de ondergrond t.g.v. werkzaamheden te verkennen. Betreffend onderzoek heeft veelal een lokaal karakter. Vaak is voorafgaand aan de werkzaamheden al in een ander kader informatie ingewonnen om de verandering te kunnen beoordelen",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "infrastructuurLand",
+      "description": "Onderzoek met als doel eigenschappen van de ondergrond rondom wegen, spoorwegen, fiets- en voetpaden te verkennen",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "infrastructuurWater",
+      "description": "Onderzoek met als doel eigenschappen van de ondergrond in waterwegen te verkennen",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "milieuonderzoek",
+      "description": "Onderzoek met als doel eigenschappen van de ondergrond te verkennen met een milieu hygiënische (natuurlijke of niet natuurlijke) achtergrond",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het doel waarvoor het onderzoek is uitgevoerd is niet bekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "overigOnderzoek",
+      "description": "Onderzoeken niet behorend tot bovengenoemde categorieën",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vergunning",
+      "description": "Onderzoek met als doel een vergunning te onderbouwen",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterkering",
+      "description": "Onderzoek met als doel eigenschappen van de ondergrond rondom waterkeringen te verkennen",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

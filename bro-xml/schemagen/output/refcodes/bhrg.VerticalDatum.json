@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrg:VerticalDatum",
+  "name": "BHRG_VerticaalReferentievlak",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AVerticalDatum",
+  "codes": [
+    {
+      "code": "LAT",
+      "description": "Laagst mogelijke waterstand gebaseerd op de stand van zon en maan (Lowest Astronomical Tide).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "MSL",
+      "description": "Gemiddeld zeeniveau (Mean Sea Level).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "NAP",
+      "description": "Normaal Amsterdams Peil.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

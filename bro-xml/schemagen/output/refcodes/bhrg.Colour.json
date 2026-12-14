@@ -1,0 +1,884 @@
+{
+  "uri": "urn:bro:bhrg:Colour",
+  "name": "BHRG_Kleur",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AColour",
+  "codes": [
+    {
+      "code": "blauw",
+      "description": "Blauw omvat de Munsellkleur 5B 5/6 (moderate blue).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "blauwBruin",
+      "description": "BlauwBruin zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "blauwGrijs",
+      "description": "BlauwGrijs omvat de Munsellkleuren 10B 5/1, 10B 6/1 , 5B 5/1, 5B 6/1, 5PB 5/1, 5PB 6/1 (bluish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "blauwGroen",
+      "description": "BlauwGroen omvat de Munsellkleuren 5BG 4/6 (moderate blue green) en 5BG 5/2 (grayish blue green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "blauwWit",
+      "description": "BlauwWit omvat de Munsellkleur 5B 9/1 (bluish white).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "blauwZwart",
+      "description": "BlauwZwart omvat de Munsellkleuren 10B 2.5/1, 5B 2.5/1 en 5PB 2.5/1 (bluish black).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruin",
+      "description": "Bruin omvat de Munsellkleuren 10YR 4/3, 10YR 5/3, 7.5YR 4/2, 7.5YR 4/3, 7.5YR 4/4, 7.5YR 5/2, 7.5YR 5/3, 7.5YR 5/4 (brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinBlauw",
+      "description": "BruinBlauw zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruinGeel",
+      "description": "BruinGeel omvat de Munsellkleuren 10YR 6/6 en 10YR 6/8 (brownish yellow).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinGrijs",
+      "description": "BruinGrijs zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruinGroen",
+      "description": "BruinGroen zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruinOranje",
+      "description": "BruinOranje zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruinPaars",
+      "description": "BruinPaars zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruinRood",
+      "description": "BruinRood omvat de Munsellkleuren 10R 3/2, 10R 3/3, 10R 3/4, 5R 3/2, 5R 3/3, 5R 3/4, 7.5R 3/2, 7.5R 3/3 en 7.5R 3/4 (dusky red).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinWit",
+      "description": "BruinWit zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruinZwart",
+      "description": "BruinZwart omvat de Munsellkleur 5YR 2/1 (brownish black).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerblauw",
+      "description": "Donkerblauw zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkerblauwGrijs",
+      "description": "DonkerblauwGrijs omvat de Munsellkleuren 10B 4/1, 5B 4/1, 5PB 4/1 (dark bluish gray), 5B 3/1 en 5PB 3/1, 10B 3/1 (very dark bluish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerblauwGroen",
+      "description": "DonkerblauwGroen omvat de Munsellkleur 5BG 3/2 (dusky blue green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerbruin",
+      "description": "Donkerbruin omvat de Munsellkleuren 10YR 3/3, 7.5YR 3/2, 7.5YR 3/3 en 7.5YR 3/4 (dark brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerbruinGeel",
+      "description": "DonkerbruinGeel zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkerbruinGrijs",
+      "description": "DonkerbruinGrijs zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkerbruinGroen",
+      "description": "DonkerbruinGroen zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkerbruinRood",
+      "description": "DonkerbruinRood omvat de Munsellkleuren 10R 2.5/2, 2.5YR 2.5/2, 5R 2.5/2, 5R 2.5/3, 5R 2.5/4, 7.5R 2.5/2, 7.5R 2.5/3 en 7.5R 2.5/4 (very dusky red).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerbruinZwart",
+      "description": "DonkerbruinZwart zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkergeel",
+      "description": "Donkergeel zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkergeelBruin",
+      "description": "DonkergeelBruin omvat de Munsellkleuren 10YR 3/4, 10YR 3/6, 10YR 4/4 en 10YR 4/6 (dark yellowish brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkergeelGrijs",
+      "description": "DonkergeelGrijs zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkergeelGroen",
+      "description": "DonkergeelGroen omvat de Munsellkleur 10GY 4/4 (dark yellowish green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkergrijs",
+      "description": "Donkergrijs omvat de Munsellkleuren 10YR 4/1, 2.5Y 4/1, 5Y 4/1, 5YR 4/1, 7.5YR 4/1, N 4/ (dark gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkergrijsBlauw",
+      "description": "DonkergrijsBlauw zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkergrijsBruin",
+      "description": "DonkergrijsBruin omvat de Munsellkleuren 10YR 4/2, 2.5Y 4/2 (dark grayish brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkergrijsGeel",
+      "description": "DonkergrijsGeel zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkergrijsGroen",
+      "description": "DonkergrijsGroen omvat de Munsellkleuren 5GY 3/2 (very dark grayish green), 5GY 4/2 (dark grayish green) en 10GY 3/2 (dusky yellowish green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkergrijsOlijf",
+      "description": "DonkergrijsOlijf omvat de Munsellkleuren 10Y 3/2 (very dark grayish olive) en 10Y 4/2 (dark grayish olive).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkergrijsRood",
+      "description": "DonkergrijsRood zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkergroen",
+      "description": "Donkergroen zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkergroenGeel",
+      "description": "DonkergroenGeel omvat de Munsellkleur 10Y 6/6 (dark greenish yellow).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkergroenGrijs",
+      "description": "DonkergroenGrijs omvat de Munsellkleuren 10GY 4/1, 10BG 4/1, 10G 4/1, 10Y 4/1, 5BG 4/1, 5G 4/1, 5GY 4/1 (dark greenish gray) en 5G 3/1 (very dark greenish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkergroenZwart",
+      "description": "DonkergroenZwart omvat de Munsellkleuren 10Y 3/1 en 5GY 3/1, 10GY 3/1, 5G 3/1 (very dark greenish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerolijf",
+      "description": "Donkerolijf omvat de Munsellkleur 10Y 3/4 (dark olive).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerolijfBruin",
+      "description": "DonkerolijfBruin omvat de Munsellkleuren 2.5Y 3/3 (dark olive brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerolijfGrijs",
+      "description": "DonkerolijfGrijs omvat de Munsellkleur 5Y 3/2 (dark olive gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerolijfGroen",
+      "description": "DonkerolijfGroen omvat de Munsellkleuren 5GY 3/4 (dark olive green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkeroranjeBruin",
+      "description": "DonkeroranjeBruin zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "donkerpaars",
+      "description": "Donkerpaars omvat de Munsellkleuren 5P 2/2 en 5RP 2/2 (very dusky purple).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerpaarsRood",
+      "description": "DonkerpaarsRood omvat de Munsellkleur 10R 2/2 (very dusky red).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerrood",
+      "description": "Donkerrood omvat de Munsellkleuren 10R 3/6, 2.5YR 3/6, 5R 2.5/6, 5R 3/6, 5R 3/8, 7.5R 3/6 en 7.5R 3/8 (dark red).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerroodBruin",
+      "description": "DonkerroodBruin omvat de Munsellkleuren 2.5YR 2.5/3, 2.5YR 2.5/4, 2.5YR 3/3, 2.5YR 3/4 , 5YR 2.5/2, 5YR 3/2, 5YR 3/3, 5YR 3/4 (dark reddish brown), 5YR 2/2 (dusky brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerroodGrijs",
+      "description": "DonkerroodGrijs omvat de Munsellkleuren 10R 3/1, 10R 4/1, 2.5YR 3/1, 2.5YR 4/1, 5R 3/1, 5R 4/1, 5YR 4/2, 7.5R 3/1 en 7.5R 4/1 (dark reddish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geel",
+      "description": "Geel omvat de Munsellkleuren 10YR 7/6, 10YR 7/8, 10YR 8/6, 10YR 8/8, 2.5Y 7/6, 2.5Y 7/8, 2.5Y 8/6, 2.5Y 8/8, 5Y 7/6, 5Y 7/8, 5Y 8/6 en 5Y 8/8 (yellow).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geelBlauw",
+      "description": "GeelBlauw zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geelBruin",
+      "description": "GeelBruin omvat de Munsellkleuren 10YR 5/4, 10YR 5/6 en 10YR 5/8 (yellowish brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geelGrijs",
+      "description": "GeelGrijs zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geelGroen",
+      "description": "GeelGroen omvat de Munsellkleuren 10GY 6/4 (moderate yellowish green) en 5GY 7/4 (moderate yellow green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geelRood",
+      "description": "GeelRood omvat de Munsellkleuren 5YR 4/6, 5YR 5/6 en 5YR 5/8 (yellowish red).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grijs",
+      "description": "Grijs omvat de Munsellkleuren 10YR 5/1, 10YR 6/1, 2.5Y 5/1, 2.5Y 6/1, 5Y 5/1, 5Y 6/1, 5YR 5/1, 5YR 6/1, 7.5YR 5/1, 7.5YR 6/1, N 5/ en N 6/ (gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grijsBlauw",
+      "description": "GrijsBlauw omvat de Munsellkleuren 5PB 3/2 (dusky blue) en 5PB 5/2 (grayish blue).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grijsBruin",
+      "description": "GrijsBruin omvat de Munsellkleuren 10YR 5/2 en 2.5Y 5/2 (grayish brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grijsGeel",
+      "description": "GrijsGeel zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grijsGroen",
+      "description": "GrijsGroen omvat de Munsellkleuren 5G 4/2, 5G 5/2, 5GY 5/2, 5GY 5/2 (grayish green) en 10G 4/2, 10GY 5/2 (grayish green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grijsOlijf",
+      "description": "GrijsOlijf omvat de Munsellkleuren 10Y 5/2 (grayish olive).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grijsOranje",
+      "description": "GrijsOranje zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grijsPaars",
+      "description": "GrijsPaars omvat de Munsellkleuren 5P 4/2 (grayish purple) en 5RP 4/2 (grayish red purple).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grijsRood",
+      "description": "GrijsRood omvat de Munsellkleuren 10R 4/2, 10R 4/3, 10R 4/4, 10R 5/2, 10R 5/3, 10R 5/4, 2.5YR 4/2, 2.5YR 5/2, 5R 4/2, 5R 4/3, 5R 4/4, 5R 5/2, 5R 5/3, 5R 5/4, 7.5R 4/2, 7.5R 4/3, 7.5R 4/4, 7.5R 5/2, 7.5R 5/3 en 7.5R 5/4 (weak red).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grijsWit",
+      "description": "GrijsWit zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "groen",
+      "description": "Groen omvat de Munsellkleuren 5G 5/6 (moderate green) en 5G 6/6 (brilliant green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "groenBruin",
+      "description": "GroenBruin zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "groenGeel",
+      "description": "GroenGeel omvat de Munsellkleur 10Y 7/4 (moderate greenish yellow).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "groenGrijs",
+      "description": "GroenGrijs omvat de Munsellkleuren 10BG 5/1, 10BG 6/1, 10G 5/1, 10G 6/1, 10GY 5/1, 10GY 6/1, 10Y 5/1, 10Y 6/1, 5BG 5/1, 5BG 6/1, 5G 5/1, 5G 6/1, 5GY 5/1 en 5GY 6/1 (greenish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "groenRood",
+      "description": "GroenRood zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "groenWit",
+      "description": "GroenWit zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "groenZwart",
+      "description": "GroenZwart omvat de Munsellkleuren 10BG 2.5/1, 5G 2/1, 10G 2.5/1, 5GY 2/1, 10GY 2.5/1, 10Y 2.5/1, 5BG 2.5/1, 5G 2.5/1 en 5GY 2.5/1 (greenish black).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtblauw",
+      "description": "Lichtblauw omvat de Munsellkleur 5B 7/6 (light blue).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtblauwGrijs",
+      "description": "LichtblauwGrijs omvat de Munsellkleuren 10B 7/1, 10B 8/1, 5B 7/1, 5B 8/1, 5PB 7/1 en 5PB 8/1 (light bluish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtblauwGroen",
+      "description": "LichtblauwGroen omvat de Munsellkleuren 5BG 6/6 (light blue green) en 5BG 7/2 (pale blue green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtbruin",
+      "description": "Lichtbruin omvat de Munsellkleuren 7.5YR 6/3 en 7.5YR 6/4 (light brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtbruinGeel",
+      "description": "LichtbruinGeel zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "lichtbruinGrijs",
+      "description": "LichtbruinGrijs omvat de Munsellkleuren 10YR 6/2 en 2.5Y 6/2 (light brownish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgeel",
+      "description": "Lichtgeel zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgeelBruin",
+      "description": "LichtgeelBruin omvat de Munsellkleuren 10YR 6/4, 2.5Y 6/3 en 2.5Y 6/4 (light yellowish brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgeelGrijs",
+      "description": "LichtgeelGrijs zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgeelGroen",
+      "description": "LichtgeelGroen omvat de Munsellkleur 5GY 6/4 en 10GY 7/2 (pale yellowish green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgeelRoze",
+      "description": "LichtgeelRoze omvat de Munsellkleuren 7.5YR 9.5/2 en 7.5YR 9/2 (pale yellowish pink).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgrijs",
+      "description": "Lichtgrijs omvat de Munsellkleuren 10YR 7/1, 10YR 7/2, 2.5Y 7/1, 2.5Y 7/2, 5Y 7/1, 5Y 7/2, 5YR 7/1, 7.5YR 7/1 en N 7/ (light gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgrijsBlauw",
+      "description": "LichtgrijsBlauw omvat de Munsellkleuren 5B 6/2 en 5PB 7/2 (pale blue).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgrijsBruin",
+      "description": "LichtgrijsBruin omvat de Munsellkleuren 10YR 6/3, 2.5Y 7/3, 2.5Y 7/4, 2.5Y 8/2, 2.5Y 8/3 en 2.5Y 8/4 (pale brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgrijsGeel",
+      "description": "LichtgrijsGeel omvat de Munsellkleuren 2.5Y 8.5/2, 5Y 7/3, 5Y 7/4, 5Y 8/2, 5Y 8/3 en 5Y 8/4 (pale yellow).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgrijsGroen",
+      "description": "LichtgrijsGroen omvat de Munsellkleuren 5G 6/2, 5G 7/2, 5G 8/2, 10G 6/2 (pale green), 5GY 7/2 (grayish yellow green), 10G 8/2 (very pale green) en 5GY 6/2 (light grayish green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgrijsOlijf",
+      "description": "LichtgrijsOlijf omvat de Munsellkleuren 10Y 6/2 (light grayish olive), 10Y 6/4, 5Y 6/3 en 5Y 6/4 (pale olive).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgrijsRood",
+      "description": "LichtgrijsRood omvat de Munsellkleuren 10R 6/2, 10R 6/3, 10R 6/4, 10R 7/2, 10R 7/3, 10R 7/4, 2.5YR 6/2, 2.5YR 7/2, 5R 6/2, 5R 6/3, 5R 6/4, 5R 7/2, 5R 7/3, 5R 7/4, 7.5R 6/2, 7.5R 6/3, 7.5R 6/4, 7.5R 7/2, 7.5R 7/3 en 7.5R 7/4 (pale red).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgrijsRoze",
+      "description": "LichtgrijsRoze omvat de Munsellkleur 5RP 8/2 (pale pink).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgrijsWit",
+      "description": "LichtgrijsWit zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgroen",
+      "description": "Lichtgroen omvat de Munsellkleur 5G 7/4 (light green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgroenGeel",
+      "description": "LichtgroenGeel omvat de Munsellkleur 10Y 8/2 (pale greenish yellow).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtgroenGrijs",
+      "description": "LichtgroenGrijs omvat de Munsellkleuren 10BG 7/1, 10BG 8/1, 10G 7/1, 10G 8/1, 10GY 7/1, 10GY 8/1, 10Y 7/1, 10Y 8/1, 5BG 7/1, 5BG 8/1, 5G 7/1, 5G 8/1, 5GY 7/1 en 5GY 8/1 (light greenish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtolijf",
+      "description": "Lichtolijf omvat de Munsellkleur 10Y 5/4 (light olive).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtolijfBruin",
+      "description": "LichtolijfBruin omvat de Munsellkleuren 2.5Y 5/3, 2.5Y 5/4, 2.5Y 5/6 en 2.5Y 5/8 (light olive brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtolijfGrijs",
+      "description": "LichtolijfGrijs omvat de Munsellkleur 5Y 6/2 (light olive gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtolijfGroen",
+      "description": "LichtolijfGroen omvat de Munsellkleuren 5GY 5/4 (light olive green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtOranje",
+      "description": "LichtOranje zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "lichtoranjeGeel",
+      "description": "LichtoranjeGeel omvat de Munsellkleuren 10YR 9.5/2 en 10YR 9/2 (pale orange yellow).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtpaars",
+      "description": "Lichtpaars omvat de Munsellkleuren 5P 6/2 (pale red purple) en 5RP 6/2 (pale red purple).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtrood",
+      "description": "Lichtrood omvat de Munsellkleuren 10R 6/6, 10R 6/8, 10R 7/6, 10R 7/8, 2.5YR 6/6, 2.5YR 6/8, 2.5YR 7/6, 2.5YR 7/8, 5R 6/6, 5R 6/8, 5R 7/6, 5R 7/8, 7.5R 6/6, 7.5R 6/8, 7.5R 7/6 en 7.5R 7/8 (light red).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtroodBruin",
+      "description": "LichtroodBruin omvat de Munsellkleuren 2.5YR 6/3, 2.5YR 6/4, 2.5YR 7/3, 2.5YR 7/4, 5YR 6/3 en 5YR 6/4 (light reddish brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtroodGeel",
+      "description": "LichtroodGeel zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "lichtroodGrijs",
+      "description": "LichtroodGrijs omvat de Munsellkleuren 2.5YR 7/1 (light reddish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtroze",
+      "description": "Lichtroze omvat de Munsellkleuren 5R 8/2, 5R 8/3, 5R 8/4, 7.5R 8/2, 7.5R 8/3 en 7.5R 8/4 (light pink).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "lichtwitGrijs",
+      "description": "LichtwitGrijs zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "olijf",
+      "description": "Olijf omvat de Munsellkleuren 10Y 4/4, 5Y 4/3, 5Y 4/4, 5Y 5/3, 5Y 5/4 en 5Y 5/6 (olive).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "olijfBruin",
+      "description": "OlijfBruin omvat de Munsellkleuren 2.5Y 4/3, 2.5Y 4/4 en 2.5Y 4/6 (olive brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "olijfGeel",
+      "description": "OlijfGeel omvat de Munsellkleuren 2.5Y 6/6, 2.5Y 6/8, 5Y 6/6 en 5Y 6/8 (olive yellow).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "olijfGrijs",
+      "description": "OlijfGrijs omvat de Munsellkleuren 5Y 4/2 en 5Y 5/2 (olive gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "olijfGroen",
+      "description": "OlijfGroen omvat de Munsellkleur 5GY 4/4 (olive green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "olijfZwart",
+      "description": "OlijfZwart omvat de Munsellkleur 5Y 2/1 (olive black).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "De kleur is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "oranje",
+      "description": "Oranje zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "oranjeBlauw",
+      "description": "OranjeBlauw zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "oranjeBruin",
+      "description": "OranjeBruin omvat de Munsellkleuren 7.5YR 4/6, 7.5YR 5/6 en 7.5YR 5/8 (strong brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oranjeGeel",
+      "description": "OranjeGeel zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "oranjeGrijs",
+      "description": "OranjeGrijs zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "oranjeGroen",
+      "description": "OranjeGroen zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "oranjeRood",
+      "description": "OranjeRood zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "paars",
+      "description": "Paars zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "paarsGrijs",
+      "description": "PaarsGrijs zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "rood",
+      "description": "Rood omvat de Munsellkleuren 10R 4/6, 10R 4/8, 10R 5/6, 10R 5/8, 2.5YR 4/6, 2.5YR 4/8, 2.5YR 5/6, 2.5YR 5/8, 5R 4/6, 5R 4/8, 5R 5/6, 5R 5/8, 7.5R 4/6, 7.5R 4/8, 7.5R 5/6 en 7.5R 5/8 (red).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "roodBruin",
+      "description": "RoodBruin omvat de Munsellkleuren 2.5YR 4/3, 2.5YR 4/4, 2.5YR 5/3, 2.5YR 5/4, 5YR 4/3, 5YR 4/4, 5YR 5/3 en 5YR 5/4 (reddish brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "roodGeel",
+      "description": "RoodGeel omvat de Munsellkleuren 5YR 6/6, 5YR 6/8, 5YR 7/6, 5YR 7/8, 7.5YR 6/6, 7.5YR 6/8, 7.5YR 7/6, 7.5YR 7/8 en 7.5YR 8/6 (reddish yellow).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "roodGrijs",
+      "description": "RoodGrijs omvat de Munsellkleuren 10R 5/1, 10R 6/1, 2.5YR 5/1, 2.5YR 6/1, 5R 5/1, 5R 6/1, 5YR 5/2, 7.5R 5/1 en 7.5R 6/1 (reddish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "roodZwart",
+      "description": "RoodZwart omvat de Munsellkleuren 10R 2.5/1 en 2.5YR 2.5/1 (reddish black).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "roze",
+      "description": "Roze omvat de Munsellkleuren 10R 8/3, 10R 8/4, 2.5YR 8/3, 2.5YR 8/4, 5YR 7/3, 5YR 7/4, 5YR 8/3, 5YR 8/4, 7.5YR 7/3, 7.5YR 7/4, 7.5YR 8/3 en 7.5YR 8/4 (pink).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "rozeGrijs",
+      "description": "RozeGrijs omvat de Munsellkleuren 10R 7/1, 5R 7/1, 5YR 6/2, 5YR 7/2, 7.5R 7/1, 7.5YR 6/2, 7.5YR 7/2 (pinkish gray) en 5YR 8/1 (pinkish gray).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "rozeWit",
+      "description": "RozeWit omvat de Munsellkleuren 10R 8/2, 2.5YR 8/2, 5YR 8/2, 7.5YR 8.5/2 en 7.5YR 8/2 (pinkish white).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wit",
+      "description": "Wit omvat de Munsellkleuren 10R 8/1, 10YR 8.5/1, 10YR 8/1, 10YR 9.5/1, 10YR 9/1, 2.5Y 8.5/1, 2.5Y 8/1, 2.5Y 9.5/1, 2.5Y 9/1, 2.5YR 8/1, 5R 8/1, 5Y 8/1, 5YR 8/1, 7.5R 8/1, 7.5YR 8.5/1, 7.5YR 8/1, 7.5YR 9.5/1, 7.5YR 9/1, N 8.5/, N 8/ en N 9/, N9.5/ (white).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "witBlauw",
+      "description": "WitBlauw omvat de Munsellkleur 5B 8/2 (very pale blue).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "witBruin",
+      "description": "WitBruin omvat de Munsellkleuren 10YR 7/3, 10YR 7/4, 10YR 8.5/2, 10YR 8/2, 10YR 8/3, en 10YR 8/4 (very pale brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "witGeel",
+      "description": "WitGeel omvat de Munsellkleuren 2.5Y 9.5/2 en 2.5Y 9/2 (very pale yellow).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "witGrijs",
+      "description": "WitGrijs zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwart",
+      "description": "Zwart omvat de Munsellkleuren 10YR 2/1, 2.5Y 2.5/1, 5Y 2.5/1, 5Y 2.5/2, 5YR 2.5/1, N 1/ en 7.5YR 2.5/1 (black).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwartBlauw",
+      "description": "ZwartBlauw zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwartBruin",
+      "description": "ZwartBruin omvat de Munsellkleuren 10YR 2/2 (very dark brown), 10YR 3/2, 2.5Y 3/2 very dark grayish brown, 7.5YR 2.5/2 en 7.5YR 2.5/3 (very dark brown).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwartGeel",
+      "description": "ZwartGeel zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwartGrijs",
+      "description": "ZwartGrijs omvat de Munsellkleuren 10YR 3/1, 2.5Y 3/1, 5Y 3/1, 5YR 3/1, 7.5YR 3/1 en N 3/ (very dark gray), N 2/ (grayish black).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwartGroen",
+      "description": "ZwartGroen omvat de Munsellkleuren 10BG 3/1, 10G 3/1, 10GY 3/1, 5BG 3/1 (very dark greenish gray), 5G 2.5/2 en 5G 3/2 (very dark grayish green).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwartOlijf",
+      "description": "ZwartOlijf omvat de Munsellkleuren 10Y 3/2 (very dark grayish olive).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwartRood",
+      "description": "ZwartRood omvat de Munsellkleuren 5R 2.5/1, 7.5R 2.5/1 (reddish black), 5R 2/2 (blackish red) en 5R 2/6 (very dark red).",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

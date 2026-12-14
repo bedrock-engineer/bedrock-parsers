@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:CoordinateTransformation",
+  "name": "Coordinaattransformatie",
+  "version": "3.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3ACoordinateTransformation",
+  "codes": [
+    {
+      "code": "7parameterTransformatie",
+      "description": "De gegevens zijn getransformeerd van WGS84 naar ETRS89, gebruikmakend van de 7-parameter transformatie. De transformatieparameters zijn afkomstig van de Dienst der Hydrografie en zijn tijdsafhankelijk. Voor elk jaar is een parameterset beschikbaar voor de berekening van coördinaten in ETRS89 in Nederland, waarna een transformatieprocedure naar de juiste dag volgt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "7parameterTransformatie1989",
+      "description": "De gegevens zijn getransformeerd van WGS84 naar ETRS89, gebruikmakend van de 7-parameter transformatie. De transformatieparameters zijn afkomstig van de Dienst der Hydrografie en zijn tijdsafhankelijk. Bij transformatie is gebruik gemaakt van de parameterset 1989.0.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietGetransformeerd",
+      "description": "De gegevens zijn aangeleverd in ETRS89; transformatie was niet nodig.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RDNAPTRANS2008",
+      "description": "De gegevens zijn getransformeerd van RD naar ETRS89, gebruikmakend van de transformatie RDNAPTRANS™, versie 2008. RDNAPTRANS™ is de officiële transformatie tussen RD/NAP en ETRS89 afkomstig van het Kadaster.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RDNAPTRANS2008MV0",
+      "description": "De gegevens zijn getransformeerd van RD naar ETRS89, gebruikmakend van de Transformatie RDNAPTRANS™, versie 2008. De positie van het aardoppervlak is onbekend, bij transformatie is uitgegaan van 0 m NAP. RDNAPTRANS™ is de officiële transformatie tussen RD/NAP en ETRS89 afkomstig van het Kadaster.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "RDNAPTRANS2018",
+      "description": "De gegevens zijn getransformeerd van RD naar ETRS89, gebruikmakend van de transformatie RDNAPTRANS™, versie 2018. RDNAPTRANS™ is de officiële transformatie tussen RD/NAP en ETRS89 afkomstig van het Kadaster, Rijkswaterstaat en de Dienst der Hydrografie van de Koninklijke Marine in het samenwerkingsverband NSGI (Nederlandse Samenwerking Geodetische Infrastructuur).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RDNAPTRANS2018MV0",
+      "description": "De gegevens zijn getransformeerd van RD naar ETRS89, gebruikmakend van de Transformatie RDNAPTRANS™, versie 2008. De positie van het aardoppervlak is onbekend, bij transformatie is uitgegaan van 0 m NAP. RDNAPTRANS™ is de officiële transformatie tussen RD/NAP en ETRS89 afkomstig van het Kadaster.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:WallFrictionCorrectionMethod",
+  "name": "BHRGT_Wandwrijvingcorrectiemethode",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AWallFrictionCorrectionMethod",
+  "codes": [
+    {
+      "code": "nietToegepast",
+      "description": "De verticale spanning is niet gecorrigeerd voor wrijving in de ring.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wrijvingAangenomen",
+      "description": "De verticale spanning is gecorrigeerd voor wrijving in de ring. De wrijving is een aangenomen waarde op basis van het Protocol laboratoriumproeven voor grondonderzoek aan waterkeringen, 2016.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wrijvingBepaald",
+      "description": "De verticale spanning is gecorrigeerd voor wrijving in de ring. De wandwrijving is (automatisch) bepaald.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

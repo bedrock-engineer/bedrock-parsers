@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:DescribedMaterial",
+  "name": "BHRGT_BeschrevenMateriaal",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADescribedMaterial",
+  "codes": [
+    {
+      "code": "gesteente",
+      "description": "Het boorprofiel omvat alleen lagen die beschreven zijn als gesteente.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grond",
+      "description": "Het boorprofiel omvat alleen lagen die beschreven zijn als grond of bijzonder materiaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grondGesteente",
+      "description": "Het boorprofiel omvat lagen die beschreven zijn als grond of bijzonder materiaal zowel als lagen die beschreven zijn als gesteente. ",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

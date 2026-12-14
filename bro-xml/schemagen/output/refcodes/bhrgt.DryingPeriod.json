@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:DryingPeriod",
+  "name": "BHRGT_Droogtijd",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADryingPeriod",
+  "codes": [
+    {
+      "code": "16tot24uur",
+      "description": "Het materiaal is tussen de 16 en 24 uur gedroogd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "24uurEnLanger",
+      "description": "Het materiaal is langer dan 24 uur gedroogd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "stabieleMassa",
+      "description": "Het materiaal is gedroogd tot het materiaal een stabiele massa heeft en dat is wanneer de massa van het materiaal niet meer veranderd na een uur drogen.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

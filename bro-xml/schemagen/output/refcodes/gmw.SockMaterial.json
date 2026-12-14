@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:gmw:SockMaterial",
+  "name": "GMW_Kousmateriaal",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3ASockMaterial",
+  "codes": [
+    {
+      "code": "geen",
+      "description": "Er is geen filterkous aanwezig.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kopergaas",
+      "description": "Het filter is voorzien van een filterkous van kopergaas.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nylon",
+      "description": "Het filter is voorzien van een filterkous van nylon.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend of een filterkous is gebruikt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "pp",
+      "description": "Het filter is voorzien van een filterkous van polypropyleen.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

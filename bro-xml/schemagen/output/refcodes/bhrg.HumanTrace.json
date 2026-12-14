@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrg:HumanTrace",
+  "name": "BHRG_MenselijkSpoor",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AHumanTrace",
+  "codes": [
+    {
+      "code": "graafSpoor",
+      "description": "Verstoring die wordt herkend als het gevolg van graven door de mens.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "hoefSpoor",
+      "description": "Verstoring die wordt herkend als het gevolg van de indruk van een poot van een hoefdier, dat waarschijnlijk als vee gehouden is (komt voor in kleiige afzettingen).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ploegSpoor",
+      "description": "Verstoring die wordt herkend als het gevolg van ploegen.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

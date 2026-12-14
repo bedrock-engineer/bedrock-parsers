@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrgt:SizeFraction",
+  "name": "BHRGT_Groottefractie",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ASizeFraction",
+  "codes": [
+    {
+      "code": "grind",
+      "description": "De fractie met een korrelgrootte van 2 tot 63 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keien",
+      "description": "De fractie met een korrelgrootte van 200 tot 630 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjes",
+      "description": "De fractie met een korrelgrootte van 63 tot 200 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zand",
+      "description": "De fractie met een korrelgrootte van 0,063 tot 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

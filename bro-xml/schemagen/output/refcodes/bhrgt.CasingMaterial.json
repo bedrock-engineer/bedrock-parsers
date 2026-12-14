@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrgt:CasingMaterial",
+  "name": "BHRGT_Buismateriaal",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ACasingMaterial",
+  "codes": [
+    {
+      "code": "pe",
+      "description": "De buis bestaat uit polyethyleen, waarbij onbekend is of het high density of low density polyethyleen betreft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "peHighDensity",
+      "description": "De buis bestaat uit high density polyethyleen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "peLowDensity",
+      "description": "De buis bestaat uit low density polyethyleen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pePvc",
+      "description": "De buis bestaat uit polyethyleen en pvc, waarbij onbekend is of het high density of low density polyethyleen betreft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "staal",
+      "description": "De buis bestaat uit staal, waarbij onbekend is welk type staal het betreft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "staalGegalvaniseerd",
+      "description": "De buis bestaat uit gegalvaniseerd staal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "staalRoestvrij",
+      "description": "De buis bestaat uit roestvrij staal.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

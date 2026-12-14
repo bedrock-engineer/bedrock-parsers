@@ -1,0 +1,152 @@
+{
+  "uri": "urn:bro:bhrgt:RockType",
+  "name": "BHRGT_SoortGesteente",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ARockType",
+  "codes": [
+    {
+      "code": "breccie",
+      "description": "Het gesteente bestaat voor meer dan 50% uit grove, hoekige korrels met een mediaan groter dan 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "conglomeraat",
+      "description": "Het gesteente bestaat voor meer dan 50% uit grove, afgeronde korrels met een mediaan groter dan 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "conglomeraatFijneMatrix",
+      "description": "Het gesteente bestaat uit grove, afgeronde korrels die elkaar raken met daartussen fijnkorrelig materiaal. De mediaan van de grove fractie is groter dan 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "conglomeraatZandig",
+      "description": "Het gesteente bestaat uit grove, afgeronde korrels die elkaar raken met daartussen fijner grofkorrelig materiaal. De mediaan van de grove fractie is groter dan 2 mm en de mediaan van de fijnere fractie ligt tussen 0,063 en 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dolomiet",
+      "description": "Het gesteente bestaat voor meer dan 95% uit calcium-magnesiumcarbonaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gips",
+      "description": "Het gesteente bestaat voor meer dan 95% uit calciumsulfaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenFijnkorrelig",
+      "description": "Het gesteente bestaat voor meer dan 50% uit korrels van koolzure kalk waarvan de mediaan kleiner is dan 0,063 mm. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenGrofkorrelig",
+      "description": "Het gesteente bestaat voor meer dan 50% uit korrels van koolzure kalk waarvan de mediaan tussen 0,063 en 2 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenHardsteen",
+      "description": "Het gesteente bestaat voor meer dan 50% uit koolzure kalk en korrels zijn niet (meer) herkenbaar.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteen",
+      "description": "Het gesteente bestaat uit siliciklastisch materiaal waarvan de korrels niet met een loep zichtbaar zijn en een mes niet krassen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenZandig",
+      "description": "Het gesteente bestaat voor 50-95% uit siliciklastisch materiaal waarvan de korrels niet met een loep zichtbaar zijn en een mes niet krassen, met daarin grovere deeltjes met een mediaan die tussen de 0,063 en 2 mm ligt. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergel",
+      "description": "Fijn- of grofkorrelige kalksteen die voor meer dan 95% uit koolzure kalk bestaat, in Limburg voorkomt en waarin veel resten van fossielen te zien zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergelKleiig",
+      "description": "Een mengsel dat voor 50 tot 95% uit mergel bestaat en voor het overige uit niet-kalkig materiaal, waarvan de korrels niet met een loep zichtbaar zijn en een mes niet krassen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergelSiltig",
+      "description": "Een mengsel dat voor 50 tot 95% uit mergel bestaat en voor het overige uit niet-kalkig materiaal, waarvan de korrels niet met een loupe zichtbaar zijn en een mes krassen of knarsen tussen de tanden. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mergelZandig",
+      "description": "Een mengsel dat voor 50 tot 95% uit mergel bestaat en voor het overige uit niet-kalkig materiaal, waarvan de korrels een mediaan tussen de 0,063 en 2 mm hebben. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteen",
+      "description": "Het gesteente bestaat uit siliciklastisch materiaal en dat bestaat voor meer dan 95 % uit korrels die kleiner zijn dan 0,063 mm en die een mes krassen of tussen de tanden knarsen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenZandig",
+      "description": "Het gesteente bestaat uit siliciklastisch materiaal en dat bestaat voor 50-95% uit korrels die kleiner zijn dan 0,063 mm en die een mes krassen en verder uit grovere korrels waarvan de mediaan tussen de 0,063 en 2 mm ligt; de grovere korrels raken elkaar niet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "steenkool",
+      "description": "Het gesteente bestaat uit zwart, amorf organisch materiaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "steenzout",
+      "description": "Het gesteente bestaat uit kristallijn zout.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vuursteen",
+      "description": "Het gesteente bestaat uit microkristallijne, opake kwarts.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteen",
+      "description": "Het gesteente bestaat uit siliciklastisch materiaal en dat bestaat voor meer dan 95% uit kwartskorrels met een mediaan die tussen 0,063 en 2 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenKleiig",
+      "description": "Het gesteente bestaat uit siliciklastisch materiaal en dat bestaat voor 50 tot 95% uit kwartskorrels met een mediaan die tussen 0,063 en 2 mm ligt en voor het overige uit materiaal, waarvan de korrels niet met een loep zichtbaar zijn en die een mes niet krassen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenKwartsietisch",
+      "description": "Het gesteente bestaat uit kwartskorrels met een mediaan groter dan 0,063 mm en verder alleen uit kwarts cement. Bij doorslaan loopt de breuk veelal door de kwartskorrels heen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenSiltig",
+      "description": "Het gesteente bestaat uit siliciklastisch materiaal en bestaat voor 50 tot 95% uit kwartskorrels met een mediaan die tussen 0,063 en 2 mm ligt en voor het overige uit materiaal, waarvan de korrels niet met een loep zichtbaar zijn en een mes krassen.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

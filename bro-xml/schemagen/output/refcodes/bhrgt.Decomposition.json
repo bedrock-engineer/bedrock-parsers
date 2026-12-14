@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:Decomposition",
+  "name": "BHRGT_Omzetting",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADecomposition",
+  "codes": [
+    {
+      "code": "gedeeltelijkOmgezet",
+      "description": "Een deel van de mineralen is omgezet. Bijvoorbeeld veldspaten in kleimineralen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietOmgezet",
+      "description": "Geen zichtbare omzetting van gesteentemateriaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "volledigOmgezet",
+      "description": "Alle mineralen zijn omgezet.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

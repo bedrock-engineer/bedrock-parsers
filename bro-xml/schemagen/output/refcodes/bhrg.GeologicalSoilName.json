@@ -1,0 +1,482 @@
+{
+  "uri": "urn:bro:bhrg:GeologicalSoilName",
+  "name": "BHRG_GeologischeGrondsoort",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AGeologicalSoilName",
+  "codes": [
+    {
+      "code": "asVulkanisch",
+      "description": "Een bijzondere grond, grond die uit vulkanisch materiaal met een korrelgrootte kleiner dan 4 mm bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "blokken",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit blokken, voor een onbepaald deel uit minder grof mineraal materiaal bestaat en een onbepaald deel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolNietGespecificeerd",
+      "description": "Een organische grond, grond die niet veel schelpmateriaal bevat en waarvan de minerale fractie (grind, zand, lutum, silt) voor minder dan 30 % van de massa uit grind bestaat, en als die twee bestanddelen worden uitgesloten, voor meer dan 15 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "detritusNietGespecificeerd",
+      "description": "Een organische grond, grond die niet veel schelpmateriaal bevat en waarvan de minerale fractie (grind, zand, lutum, silt) voor minder dan 30 % van de massa uit grind bestaat, en als die twee bestanddelen worden uitgesloten, voor meer dan 15 % van de massa uit organische stof die vezelig is en geen samenhang vertoont bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "diatomiet",
+      "description": "Een bijzondere grond, grond die vrijwel volledig uit de kiezelskeletjes van diatomeeën bestaat, wittig en veelal dun gelaagd of gelamineerd is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dy",
+      "description": "Een bijzondere grond, grond die vrijwel volledig uit organische stof bestaat, amorf en zwartig is en een geleiachtige consistentie heeft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindNietGespecificeerd",
+      "description": "Een grindrijke grond, grond die niet veel schelpmateriaal bevat, waarvan de minerale  fractie (grind, zand, lutum, silt) voor minimaal 30 % van de massa uit grind bestaat  en weinig organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaNietGespecificeerd",
+      "description": "Een organische grond, grond die niet veel schelpmateriaal bevat en waarvan de minerale fractie (grind, zand, lutum, silt) voor minder dan 30 % van de massa uit grind bestaat, en als die twee bestanddelen worden uitgesloten, voor meer dan 15 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "ijzeroer",
+      "description": "Een bijzondere grond, grond die vrijwel volledig uit ijzeroer bestaat, geelbruin tot bruinrood is en zeer samenhangend is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkgyttja",
+      "description": "Een bijzondere grond, grond die vrijwel volledig uit kalk bestaat, wittig tot gelig is en een pasta-achtige consistentie heeft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keien",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit de zeer grove  fractie (groter dan 63 mm) bestaat, en waarvan de zeer grove fractie voor meer dan  50 % uit keien bestaat. De rest van de grond, als de zeer grove fractie wordt uitgesloten,  bevat geen waarneembare bijmenging.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienMetGrind",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit keien en voor de rest vooral uit grind bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienMetKlei",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit keien en voor de rest vooral uit klei bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienMetSilt",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit keien en voor de rest vooral uit silt bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienMetZand",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit keien en voor de rest vooral uit zand bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienNietGespecificeerd",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit de zeer grove fractie (groter dan 63 mm) bestaat, en waarvan de zeer grove fractie voor meer dan 50 % uit keitjes bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keitjes",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit de zeer grove  fractie (groter dan 63 mm) bestaat, en waarvan de zeer grove fractie voor meer dan  50 % uit keitjes bestaat. De rest van de grond, als de zeer grove fractie wordt uitgesloten,  bevat geen waarneembare bijmenging.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesMetGrind",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit keitjes en voor de rest vooral uit grind bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesMetKlei",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit keitjes en voor de rest vooral uit klei bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesMetSilt",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit keitjes en voor de rest vooral uit silt bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesMetZand",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit keitjes en voor de rest vooral uit zand bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesNietGespecificeerd",
+      "description": "Een zeer grove grond, grond die voor meer dan 50 % van de massa uit de zeer grove  fractie (groter dan 63 mm) bestaat, en waarvan de zeer grove fractie voor meer dan  50 % uit keitjes bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigZand",
+      "description": "Een grindarme minerale grond, grond die die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor minimaal 82,5 % van de massa uit zand, voor meer dan 5 tot maximaal 8 % uit lutum en voor maximaal 12,5 % uit silt bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiNietGespecificeerd",
+      "description": "Een grindarme minerale grond, grond die niet veel schelpmateriaal bevat, waarvan de minerale fractie (grind, zand, lutum, silt) voor minder dan 30 % van de massa uit grind bestaat en weinig organische stof bevat, en als die drie bestanddelen worden uitgesloten, voor meer dan 8 % van de massa uit lutum bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "leemNietGespecificeerd",
+      "description": "Een grindarme minerale grond, grond die niet veel schelpmateriaal bevat, waarvan de minerale fractie (grind, zand, lutum, silt) voor minder dan 30 % van de massa uit grind bestaat en weinig organische stof bevat, en waarvan de precieze verhouding tussen de hoeveelheden zand, lutum en silt niet goed in woorden is uit te drukken.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigSiltigeKlei",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 35 tot maximaal 50 % van de massa uit lutum bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigSiltigZand",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor minimaal 82,5 en minder dan 90 % van de massa uit zand, voor maximaal 5 % uit lutum en voor tussen 10 en 17,5 % uit silt bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigZandigeKlei",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 12 tot maximaal 17,5 % van de massa uit lutum, voor 50 % of meer uit zand en voor de rest uit silt bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigZandigeSchelpen",
+      "description": "Een schelprijke grond, grond die voor minimaal 30 % van de massa uit schelpen en schelpfragmenten (groter dan of gelijk aan 2 mm) bestaat, voor meer dan 10 tot maximaal 30 % uit zand en voor minder dan of gelijk aan 20 % uit silt plus lutum bestaat. Daarnaast kan er organisch materiaal aanwezig zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigZandigGrind",
+      "description": "Een grindrijke minerale grond, grond die voor meer dan 50 % van de massa uit grind, voor maximaal 20 % uit silt plus lutum en voor meer dan 10 tot maximaal 30 % uit zand bestaat, en niet veel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigZandigSchelpmateriaal",
+      "description": "Een schelprijke grond, grond die voor meer dan 50 % van het volume uit schelpmateriaal, voor maximaal 20 % uit silt plus lutum en voor meer dan 10 tot maximaal 30 % uit zand plus grind bestaat, en niet veel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalarmeBruinkool",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 35 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat, voor maximaal 30 % uit lutum en voor maximaal 65 % uit silt plus zand.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalarmeDetritus",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 35 % van de massa uit organische stof die vezelig is en geen samenhang vertoont bestaat, voor maximaal 30 % uit lutum en voor maximaal 65 % uit silt plus zand.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalarmeGyttja",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 35 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, voor maximaal 30 % uit lutum en voor maximaal 65 % uit silt plus zand.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalarmVeen",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 35 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor maximaal 30 % uit lutum en voor maximaal 65 % uit silt plus zand.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schelpen",
+      "description": "Een schelprijke grond, grond die voor 100 % van de niet-organische massa uit schelpen en schelpfragmenten (groter dan of gelijk aan 2 mm) bestaat. Daarnaast kan er organisch materiaal aanwezig zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "schelpenNietGespecificeerd",
+      "description": "Een schelprijke grond, grond die voor minimaal 30 % van de massa uit schelpen en schelpfragmenten (groter dan of gelijk aan 2 mm) bestaat en niet veel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "schelpmateriaal",
+      "description": "Een schelprijke grond, grond die voor 100 % van het volume uit schelpmateriaal bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltigeSchelpen",
+      "description": "Een schelprijke grond, grond die voor minimaal 30 % van de massa uit schelpen en schelpfragmenten (groter dan of gelijk aan 2 mm) bestaat, voor minder dan 50 % uit zand en voor meer dan 20 % uit silt plus lutum bestaat. Daarnaast kan er organisch materiaal aanwezig zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "siltigGrind",
+      "description": "Een grindrijke minerale grond, grond die voor minimaal 30 % van de massa uit grind, voor meer dan 20 % uit silt plus lutum en voor minder dan 50 % uit zand bestaat, en niet veel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltigSchelpmateriaal",
+      "description": "Een schelprijke grond, grond die voor minimaal 30 % van het volume uit schelpmateriaal, voor meer dan 20 % uit silt plus lutum en voor minder dan 50 % uit zand plus grind bestaat en niet veel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkKleiigeBruinkool",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 15 tot 45 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat en ingekoold is, voor minder dan 77,5 % uit silt plus zand en voor tussen 7 en 70 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkKleiigeDetritus",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 15 tot 45 % van de massa uit organische stof die vezelig is en geen samenhang vertoont bestaat, voor minder dan 77,5 % uit silt plus zand en voor tussen 7 en 70 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkKleiigeGyttja",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 15 tot 45 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, voor minder dan 77,5 % uit silt plus zand en voor tussen 7 en 70 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkKleiigVeen",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 15 tot 45 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor minder dan 77,5 % uit silt plus zand en voor tussen 7 en 70 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkSiltigeKlei",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 25 tot maximaal 35 % van de massa uit lutum bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkSiltigZand",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor minimaal 67,5 en minder dan 82,5 % van de massa uit zand, voor maximaal 8 % uit lutum en voor tussen 17,5 en 32,5 % uit silt bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeBruinkool",
+      "description": "Een organische grond, grond die minder dan 30 % grind en schelpmateriaal bevat en voor 15 tot 25 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat en ingekoold is, voor tussen 70 en 85 % uit silt plus zand en voor minder dan 7 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeDetritus",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 15 tot 25 % van de massa uit organische stof die vezelig is en geen samenhang vertoont bestaat, voor tussen 70 en 85 % uit silt plus zand en voor minder dan 7 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeGyttja",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 15 tot 25 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, voor tussen 70 en 85 % uit silt plus zand en voor minder dan 7 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeKlei",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 8 tot maximaal 12 % van de massa uit lutum, voor 50 % of meer uit zand en voor de rest uit silt bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeLeem",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 42 % uit silt, voor maximaal 20 % uit lutum en voor meer dan 15 en minder dan 50 % uit zand bestaat, maar waarvan de precieze verhouding tussen de hoeveelheden zand, silt en lutum niet goed in woorden is uit te drukken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeSchelpen",
+      "description": "Een schelprijke grond, grond die voor minimaal 30 % van de massa uit schelpen en schelpfragmenten (groter dan of gelijk aan 2 mm) bestaat, voor meer dan 30 tot maximaal 50 % uit zand en voor minder dan of gelijk aan 20 % uit silt plus lutum bestaat. Daarnaast kan er organisch materiaal aanwezig zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigGrind",
+      "description": "Een grindrijke minerale grond, grond die voor minimaal 30 % van de massa uit grind, voor meer dan 30 tot maximaal 50 % uit zand en voor maximaal 20 % uit silt plus lutum bestaat, en niet veel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigSchelpmateriaal",
+      "description": "Een schelprijke grond, grond die voor minimaal 30 % van het volume uit schelpmateriaal, voor meer dan 30 tot maximaal 50 % uit zand plus grind en voor maximaal 20 % uit silt plus lutum bestaat, en niet veel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigVeen",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 15 tot 25 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor tussen 70 en 85 % uit silt plus zand en voor minder dan 7 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstSiltigeKlei",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 8 en 25 % van de massa uit lutum, voor tussen 25 en 75 % uit silt en voor minder dan 50 % uit zand bestaat, maar waarvan de precieze verhouding tussen de hoeveelheden zand, silt en lutum niet goed in woorden is uit te drukken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstSiltigZand",
+      "description": "Een grindarme minerale grond, grond die die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor minimaal 50 en minder dan 67,5 % van de massa uit zand, voor maximaal 8 % uit lutum en voor tussen 32,5 en 50 % uit silt bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstZandigeSchelpen",
+      "description": "Een schelprijke grond, grond die voor minimaal 30 % van de massa uit schelpen en schelpfragmenten (groter dan of gelijk aan 2 mm) bestaat, voor meer dan 50 % uit zand en voor minder dan of gelijk aan 20 % uit silt plus lutum bestaat. Daarnaast kan er organisch materiaal aanwezig zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstZandigGrind",
+      "description": "Een grindrijke minerale grond, grond die voor minimaal 30 % van de massa uit grind, voor meer dan 50 % uit zand en voor minder dan 20 % uit silt plus lutum bestaat, en niet veel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstZandigSchelpmateriaal",
+      "description": "Een schelprijke grond, grond die voor minimaal 30 % van het volume uit schelpmateriaal, voor meer dan 50 % uit zand plus grind en voor maximaal 20 % uit silt plus lutum bestaat, en niet veel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenNietGespecificeerd",
+      "description": "Een organische grond, grond die niet veel schelpmateriaal bevat en waarvan de minerale fractie (grind, zand, lutum, silt) voor minder dan 30 % van de massa uit grind bestaat, en als die twee bestanddelen worden uitgesloten, voor meer dan 15 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zand",
+      "description": "Een grindarme minerale grond, grond die voor 100 % uit zand bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandNietGespecificeerd",
+      "description": "Een grindarme minerale grond, grond die niet veel schelpmateriaal bevat, waarvan de minerale fractie (grind, zand, lutum, silt) voor minder dan 30 % van de massa uit grind bestaat en weinig organische stof bevat, en als die drie bestanddelen worden uitgesloten, voor meer dan 50 % van de massa uit zand en minder dan of gelijk aan 8% uit lutum bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakKleiigeBruinkool",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 25 tot 70 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat, voor minder dan 70 % uit silt plus zand en voor tussen 5 en 55 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakKleiigeDetritus",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 25 tot 70 % van de massa uit organische stof die vezelig is en geen samenhang vertoont bestaat, voor minder dan 70 % uit silt plus zand en voor tussen 5 en 55 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakKleiigeGyttja",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 25 tot 70 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, voor minder dan 70 % uit silt plus zand en voor tussen 5 en 55 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakKleiigVeen",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 25 tot 70 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor minder dan 70 % uit silt plus zand en voor tussen 5 en 55 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakSiltigeKlei",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 50 % van de massa uit lutum bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakSiltigZand",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor minimaal 90 % van de massa uit zand, voor maximaal 5 % uit lutum en voor maximaal 10 % uit silt bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeBruinkool",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 22,5 tot 40 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat en ingekoold is, voor tussen 55 en 77,5 % uit silt plus zand en voor minder dan 5 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeDetritus",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 22,5 tot 40 % van de massa uit organische stof die vezelig is en geen samenhang vertoont bestaat, voor tussen 55 en 77,5 % uit silt plus zand en voor minder dan 5 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeGyttja",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 22,5 tot 40 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, voor tussen 55 en 77,5 % uit silt plus zand en voor minder dan 5 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeKlei",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 17,5 tot maximaal 25 % van de massa uit lutum, voor 50 % of meer uit zand en voor de rest uit silt bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeLeem",
+      "description": "Een grindarme minerale grond, grond die minder dan 30 % grind en minder dan 30 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 65 uit silt, voor maximaal 25 % uit lutum en voor maximaal 15 % uit zand bestaat, maar waarvan de precieze verhouding tussen de hoeveelheden zand, silt en lutum niet goed in woorden is uit te drukken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeSchelpen",
+      "description": "Een schelprijke grond, grond die voor minimaal 30 % van de massa uit schelpen en schelpfragmenten (groter dan of gelijk aan 2 mm) bestaat, voor maximaal 10 % uit zand en voor minder dan of gelijk aan 20 % uit silt plus lutum bestaat. Daarnaast kan er organisch materiaal aanwezig zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigGrind",
+      "description": "Een grindrijke minerale grond, grond die voor minimaal 70 % van de massa uit grind, voor minimaal 20 % uit silt plus lutum en voor maximaal 10 % uit zand bestaat, en niet veel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigSchelpmateriaal",
+      "description": "Een schelprijke grond, grond die voor minimaal 70 % van het volume uit schelpmateriaal (schelpengruis, schelpfragmenten en/of hele schelpen), voor maximaal 20 % uit silt plus lutum en voor maximaal 10 % uit zand plus grind bestaat, en niet veel organische stof bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigVeen",
+      "description": "Een organische grond, grond die minder dan 30 % grind plus schelpmateriaal bevat en die, als die twee bestanddelen worden uitgesloten, voor 22,5 tot 40 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor tussen 55 en 77,5 % uit silt plus zand en voor minder dan 5 % uit lutum.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

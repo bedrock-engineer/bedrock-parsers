@@ -30,8 +30,6 @@ def test_a_measure_whose_unit_is_fixed_is_a_quantity_in_that_unit():
         "bro:at": "./t:depth",
         "bro:decode": "quantity",
         "bro:unit": "m",
-        "bro:occurs": "1..1",
-        "bro:nillable": True,
     }
 
 
@@ -40,9 +38,6 @@ def test_a_measure_with_an_open_unit_carries_its_unit_in_the_value():
         root('<xs:element name="value" type="t:Measure"/>', types=MEASURES), "Root"
     )
 
-    assert schema["properties"]["value"]["anyOf"] == [
-        {"$ref": "#/$defs/Measure"},
-        {"type": "null"},
-    ]
+    assert schema["properties"]["value"]["$ref"] == "#/$defs/Measure"
     assert schema["properties"]["value"]["bro:decode"] == "measure"
     assert "Measure" in schema["$defs"]

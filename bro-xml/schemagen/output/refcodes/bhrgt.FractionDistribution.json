@@ -1,0 +1,62 @@
+{
+  "uri": "urn:bro:bhrgt:FractionDistribution",
+  "name": "BHRGT_Fractieverdeling",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AFractionDistribution",
+  "codes": [
+    {
+      "code": "basisBasis",
+      "description": "De fractie kleiner dan  63µm is niet onderverdeeld; de fractie groter dan  63µm is niet onderverdeeld.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "basisStandaard",
+      "description": "De fractie kleiner dan  63µm is niet onderverdeeld; de fractie groter dan 63µm is op de standaardmanier onderverdeeld (in de fracties 63-90µm, 90-125µm, 125-180µm, 180-250µm, 250-355µm, 355-500µm, 500-710µm, 710-1000µm, 1000-1400µm, 1400µm-2mm, 2-4mm, 4-8mm, 8-16mm, 16-31,5mm, 31,5mm-63mm, groter dan 63mm).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "basisUitgebreid",
+      "description": "De fractie kleiner dan  63µm is niet onderverdeeld; de fractie groter dan 63µm is op de uitgebreide manier onderverdeeld en dat betekent dat de standaardverdeling is uitgebreid met 1 tot 6 extra fracties (bij volledige uitbreiding in de fracties 63-75µm, 75-90µm, 90-106µm, 106-125µm, 125-150µm, 150-180µm, 180-212µm, 212-250µm, 250-355µm, 355-500µm, 500-710µm, 710-1000µm, 1000-1400µm, 1400µm-2mm, 2-4mm, 4-5,6mm, 5,6-8mm, 8-11,2mm, 11,2-16mm, 16-31,5mm, 31,5mm-63mm, groter dan 63mm).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "standaardBasis",
+      "description": "De fractie kleiner dan  63µm is op de standaardmanier onderverdeeld (in de fracties 0-2µm, 2-32µm, 32-50µm, 50-63µm); de fractie groter dan 63µm is niet onderverdeeld.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "standaardStandaard",
+      "description": "De fractie kleiner dan  63µm is op de standaardmanier onderverdeeld (in de fracties 0-2µm, 2-32µm, 32-50µm, 50-63µm); de fractie groter dan 63µm is op de standaardmanier onderverdeeld (in de fracties 63-90µm, 90-125µm, 125-180µm, 180-250µm, 250-355µm, 355-500µm, 500-710µm, 710-1000µm, 1000-1400µm, 1400µm-2mm, 2-4mm, 4-8mm, 8-16mm, 16-31,5mm, 31,5mm-63mm, groter dan 63mm).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "standaardUitgebreid",
+      "description": "De fractie kleiner dan  63µm is op de standaardmanier onderverdeeld (in de fracties 0-2µm, 2-32µm, 32-50µm, 50-63µm); de fractie groter dan 63µm is op de uitgebreide manier onderverdeeld en dat betekent dat de standaardverdeling is uitgebreid met 1 tot 6 extra fracties (bij volledige uitbreiding in de fracties 63-75µm, 75-90µm, 90-106µm, 106-125µm, 125-150µm, 150-180µm, 180-212µm, 212-250µm, 250-355µm, 355-500µm, 500-710µm, 710-1000µm, 1000-1400µm, 1400µm-2mm, 2-4mm, 4-5,6mm, 5,6-8mm, 8-11,2mm, 11,2-16mm, 16-31,5mm, 31,5mm-63mm, groter dan 63mm).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uitgebreidBasis",
+      "description": "De fractie  kleiner dan  63µm is op de uitgebreide manier onderverdeeld (in de fracties 0-2µm, 2-4µm, 4-8µm, 8-16µm, 16-32µm, 32-50µm, 50-63µm); de fractie groter dan 63µm is niet onderverdeeld.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uitgebreidStandaard",
+      "description": "De fractie kleiner dan  63µm is op de uitgebreide manier onderverdeeld (in de fracties 0-2µm, 2-4µm, 4-8µm, 8-16µm, 16-32µm, 32-50µm, 50-63µm); de fractie groter dan 63µm is op de standaardmanier onderverdeeld (in de fracties 63-90µm, 90-125µm, 125-180µm, 180-250µm, 250-355µm, 355-500µm, 500-710µm, 710-1000µm, 1000-1400µm, 1400µm-2mm, 2-4mm, 4-8mm, 8-16mm, 16-31,5mm, 31,5mm-63mm, groter dan 63mm).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uitgebreidUitgebreid",
+      "description": "De fractie kleiner dan  63µm is op de uitgebreide manier onderverdeeld (in de fracties 0-2µm, 2-4µm, 4-8µm, 8-16µm, 16-32µm, 32-50µm, 50-63µm); de fractie groter dan 63µm is op de uitgebreide manier onderverdeeld en dat betekent dat de standaardverdeling is uitgebreid met 1 tot 6 extra fracties (bij volledige uitbreiding in de fracties 63-75µm, 75-90µm, 90-106µm, 106-125µm, 125-150µm, 150-180µm, 180-212µm, 212-250µm, 250-355µm, 355-500µm, 500-710µm, 710-1000µm, 1000-1400µm, 1400µm-2mm, 2-4mm, 4-5,6mm, 5,6-8mm, 8-11,2mm, 11,2-16mm, 16-31,5mm, 31,5mm-63mm, groter dan 63mm).",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:bhrg:SedimentaryPhenomenon",
+  "name": "BHRG_SedimentairFenomeen",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ASedimentaryPhenomenon",
+  "codes": [
+    {
+      "code": "dropClast",
+      "description": "Een geïsoleerde klast bestaande uit klei of leem die de laag eronder heeft ingedrukt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dropStone",
+      "description": "Een geïsoleerde klast variërend in grootte van grind tot keitje in meer fijnkorrelige grond, die de laag eronder heeft ingedrukt.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

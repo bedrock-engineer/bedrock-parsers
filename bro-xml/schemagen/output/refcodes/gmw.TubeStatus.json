@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:gmw:TubeStatus",
+  "name": "GMW_Buisstatus",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3ATubeStatus",
+  "codes": [
+    {
+      "code": "gebruiksklaar",
+      "description": "De buis is klaar voor grondwatermonitoring.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietGebruiksklaar",
+      "description": "De buis is niet klaar voor grondwatermonitoring.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend wat de status van de buis is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbruikbaar",
+      "description": "De buis is nooit meer bruikbaar voor grondwatermonitoring.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

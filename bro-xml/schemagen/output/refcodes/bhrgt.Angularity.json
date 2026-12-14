@@ -1,0 +1,62 @@
+{
+  "uri": "urn:bro:bhrgt:Angularity",
+  "name": "BHRGT_Hoekigheid",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AAngularity",
+  "codes": [
+    {
+      "code": "afgerond",
+      "description": "Oppervlak egaal met alleen enkele uithollingen of vlakke stukken of alleen gladde convexe oppervlakten.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "afgerondZeerAfgerond",
+      "description": "Oppervlak volledig egaal, of egaal met alleen enkele uithollingen of vlakke stukken of alleen gladde convexe oppervlakten. ",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "hoekig",
+      "description": "Weinig afgeronde hoeken of randen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "hoekigZeerHoekig",
+      "description": "Geen of weinig afgeronde hoeken of randen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "subhoekig",
+      "description": "Onregelmatig oppervlak, waarbij de primaire hoeken en randen nog zichtbaar zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "subhoekigSubrond",
+      "description": "Oppervlak onregelmatig en al dan niet egaal, waarbij de primaire hoeken en randen nog zichtbaar zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "subrond",
+      "description": "Oppervlak egaal maar onregelmatig, waarbij de primaire hoeken en randen nog zichtbaar zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerAfgerond",
+      "description": "Oppervlak egaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerHoekig",
+      "description": "Geen afgeronde hoeken of randen.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

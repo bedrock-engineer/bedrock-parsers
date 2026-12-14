@@ -1,30 +1,22 @@
 [tool.uv.workspace]
-members = ["*/python", "*/schemagen"]
+members = ["bro-xml/python_parser", "bro-xml/schemagen", "bro-xml/tables"]
 
 [tool.uv.sources]
 bro-xml-schemagen = { workspace = true }
 bro-xml-parser = { workspace = true }
+bro-xml-tables = { workspace = true }
 
 [dependency-groups]
 dev = [
     "bro-xml-schemagen",
     "bro-xml-parser",
+    "bro-xml-tables",
     "jsonschema>=4.25",
-    "marimo>=0.26.1",
-    "pydantic==2.14.4",
-    "pydantic-settings==2.16.4",
     "pytest>=9",
-    "pyyaml>=6",
     "ruff>=0.14",
 ]
 
-[tool.ruff.lint.per-file-ignores]
-# marimo shows a cell's last expression and ends every cell with `return`
-"*_mo.py" = ["B018", "PLR1711", "RET501"]
-
 [tool.pytest.ini_options]
-testpaths = ["*/python", "*/scripts", "*/schemagen"]
-# marimo notebooks hold their own tests
-python_files = ["test_*.py", "*_mo.py"]
+testpaths = ["bro-xml/python_parser", "bro-xml/schemagen", "bro-xml/tables"]
 # every package has its own tests/ folder, so test module names repeat
 addopts = ["--import-mode=importlib"]

@@ -1,0 +1,56 @@
+{
+  "uri": "urn:bro:bhrg:DeliveryContext",
+  "name": "BHRG_KaderAanlevering",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ADeliveryContext",
+  "codes": [
+    {
+      "code": "archiefoverdracht",
+      "description": "De gegevens zijn aangeleverd in het kader van archiefoverdracht.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "MBW",
+      "description": "De gegevens zijn aangeleverd in het kader van de Mijnbouwwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ONW",
+      "description": "De gegevens zijn aangeleverd in het kader van de Ontgrondingenwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OW",
+      "description": "De gegevens zijn aangeleverd in het kader van de omgevingswet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "publiekeTaak",
+      "description": "De gegevens zijn aangeleverd in het kader van de publieke taakuitvoering, zonder nadere specificering.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RO",
+      "description": "De gegevens zijn aangeleverd in het kader van de wet ruimtelijke ordening.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "WABO",
+      "description": "De gegevens zijn aangeleverd in het kader van de Wet algemene bepalingen omgevingsrecht",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "WW",
+      "description": "De gegevens zijn aangeleverd in het kader van de Waterwet.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

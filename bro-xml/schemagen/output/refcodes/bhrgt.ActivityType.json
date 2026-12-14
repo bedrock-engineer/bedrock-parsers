@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrgt:ActivityType",
+  "name": "BHRGT_TypeIngreep",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AActivityType",
+  "codes": [
+    {
+      "code": "gecontroleerdAangebracht",
+      "description": "Opgebracht materiaal dat tot een bepaalde graad verdicht is (engineered fill).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geroerd",
+      "description": "De natuurlijke samenhang van de grond is door ploegen of andere vormen van omwoelen verstoord.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "losGestort",
+      "description": "Opgebracht materiaal dat los gestort is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietBepaald",
+      "description": "De wijze waarop de mens in de opbouw van de ondergrond heeft ingegrepen, kon niet worden bepaald.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend op welke wijze de mens in de opbouw van de ondergrond heeft ingegrepen.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

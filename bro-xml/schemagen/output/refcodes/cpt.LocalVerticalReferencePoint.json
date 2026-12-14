@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:cpt:LocalVerticalReferencePoint",
+  "name": "CPT_LOCAL_VERT_REF_POINT",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Acpt%3ALocalVerticalReferencePoint",
+  "codes": [
+    {
+      "code": "maaiveld",
+      "description": "Het oppervlak van de vaste aarde, daar waar de aarde niet bedekt is met water. Het maaiveld vormt de grens tussen de ondergrond en de bovengrond",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterbodem",
+      "description": "De bodem van het waterlichaam. Deze vormt de grens tussen de ondergrond en de bovengrond, daar waar de aarde bedekt is met water",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

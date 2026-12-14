@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:cpt:DeliveryContext",
+  "name": "CPT_DELIVERY_CONTEXT",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Acpt%3ADeliveryContext",
+  "codes": [
+    {
+      "code": "archiefoverdracht",
+      "description": "De gegevens zijn aangeleverd in het kader van archiefoverdracht",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "MBW",
+      "description": "De gegevens zijn aangeleverd in het kader van de Mijnbouwwet",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "publiekeTaak",
+      "description": "De gegevens zijn aangeleverd in het kader van de publieke taakuitvoering, zonder nadere specificering",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "WW",
+      "description": "De gegevens zijn aangeleverd in het kader van de Waterwet",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

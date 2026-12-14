@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrg:SamplingProcedure",
+  "name": "BHRG_Bemonsteringsprocedure",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ASamplingProcedure",
+  "codes": [
+    {
+      "code": "ISO22475d1v2006",
+      "description": "NEN-EN-ISO 22475-1:2006 Methoden voor monsterneming en grondwatermeting - Deel 1: Technische grondslagen voor de uitvoering. Een internationale norm geaccepteerd door Nederland en Europa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ISO22475d1v2021",
+      "description": "NEN-EN-ISO 22475-1:2021 Methoden voor monsterneming en grondwatermeting - Deel 1: Technische grondslagen voor de uitvoering. Een internationale norm geaccepteerd door Nederland en Europa.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend onder welke afspraken het bemonsteren is uitgevoerd.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

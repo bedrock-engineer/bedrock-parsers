@@ -1,0 +1,134 @@
+{
+  "uri": "urn:bro:bhrg:SpecialMaterial",
+  "name": "BHRG_BijzonderMateriaal",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ASpecialMaterial",
+  "codes": [
+    {
+      "code": "betonOngebroken",
+      "description": "Antropogeen materiaal: beton dat niet als puin wordt geclassificeerd, bijvoorbeeld een betonplaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "breuksteen",
+      "description": "Antropogeen materiaal: stenen van natuurlijk materiaal die gebruikt zijn als ballast of stortsteen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geotextiel",
+      "description": "Antropogeen materiaal: textiel en folies die gebruikt worden in grondverbetering en meestal uit kunststof bestaan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "houtGebruikt",
+      "description": "Antropogeen materiaal: hout of houtig materiaal dat door de mens gebruikt is. Voorbeelden zijn rijsmatten, funderingspalen, beschoeiingen, scheepswrakken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "houtskool",
+      "description": "Antropogeen materiaal: door verbranding verkoolde resten van hout, meestal gebroken stukjes.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "huisvuil",
+      "description": "Antropogeen materiaal: niet nader omschreven huishoudelijk afval.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkGemaakt",
+      "description": "Antropogeen materiaal: op kalk gebaseerd materiaal van menselijke makelij zoals gebluste kalk of als hulpstof herkenbare kalk.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mijnsteen",
+      "description": "Antropogeen materiaal: stenen van natuurlijk materiaal die het bijproduct zijn van  mijnbouw.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ophoogmateriaalLichtKunststof",
+      "description": "Antropogeen materiaal: ophoogmateriaal met een laag soortelijk gewicht dat vooral uit plastics en soortgelijke kunststoffen bestaat, met als voorbeeld geëxpandeerd polystyreen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ophoogmateriaalLichtStenig",
+      "description": "Antropogeen materiaal: ophoogmateriaal met een laag soortelijk gewicht dat uit stenig materiaal van menselijke makelij bestaat. Voorbeelden zijn bims, geëxpandeerde kleikorrels, flugsand, schuimbeton en schuimglas.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenresten",
+      "description": "Natuurlijk materiaal: de onverteerde resten van planten, zoals stammen, takken, wortels, rietstengels en bladeren.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenHoutig",
+      "description": "Natuurlijk materiaal: de houtige, onverteerde resten van planten, zoals stammen, takken en houtige wortels.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "plantenrestenNietHoutig",
+      "description": "Natuurlijk materiaal: de niet-houtige, onverteerde resten van planten, zoals worteltjes, rietstengels en bladeren.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "puin",
+      "description": "Antropogeen materiaal: bouw- en sloopafval, veelal een mengsel van stenige materialen die door de mens gemaakt of bewerkt zijn; soilmix, een mengsel van de grond ter plaatse met een materiaal als cement of waterglas, wordt ook hiertoe gerekend.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "soilmix",
+      "description": "Antropogeen materiaal: een mengsel van de grond ter plaatse met een materiaal als cement of waterglas; wordt bijvoorbeeld als grondverbetering gebruikt voor grondkeringen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verbrandingsresten",
+      "description": "Antropogeen bestanddeel: minerale verbrandingsresten met een diameter die varieert van kleiner dan 63 μm tot groter dan 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verbrandingsrestenFijn",
+      "description": "Antropogeen materiaal: minerale verbrandingsresten met een diameter vergelijkbaar met die van silt en lutum (kleiner dan 63 μm).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verbrandingsrestenGrof",
+      "description": "Antropogeen materiaal: minerale verbrandingsresten met een diameter groter dan 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verbrandingsrestenMiddelgrof",
+      "description": "Antropogeen materiaal: minerale verbrandingsresten met een diameter vergelijkbaar met die zand (0,063 tot 2 mm).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wegverhardingsmateriaal",
+      "description": "Antropogeen materiaal: materiaal dat gebruikt is voor het verharden van wegen en erven. Voorbeelden zijn asfalt, betonklinkers, klinkers, steenslag en tegels.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwerfkeiVerweerd",
+      "description": "Natuurlijk materiaal: een zo verweerde zwerfkei dat het materiaal volledig vergruisd is en doorboord kan worden.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrg:VeryCoarseFractionContentClass",
+  "name": "BHRG_ZeerGroveFractieGehalteklasse",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AVeryCoarseFractionContentClass",
+  "codes": [
+    {
+      "code": "geenZeerGroveFractie",
+      "description": "De grond bevat geen zeer grove korrels.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienWeinigTotVeel",
+      "description": "De grond bestaat voor tussen 1 en 30 % van de massa uit zeer grove korrels en dat zijn vooral keien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienZeerVeel",
+      "description": "De grond bestaat voor tussen 30 en 50 % van de massa uit zeer grove korrels en dat zijn vooral keien.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesWeinigTotVeel",
+      "description": "De grond bestaat voor tussen 1 en 30 % van de massa uit zeer grove korrels en dat zijn vooral keitjes.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesZeerVeel",
+      "description": "De grond bestaat voor tussen 30 en 50 % van de massa uit zeer grove korrels en dat zijn vooral keitjes.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend of de grond zeer grove korrels bevat.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

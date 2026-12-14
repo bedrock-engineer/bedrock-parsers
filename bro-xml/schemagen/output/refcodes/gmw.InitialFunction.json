@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:gmw:InitialFunction",
+  "name": "GMW_InitiëleFunctie",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3AInitialFunction",
+  "codes": [
+    {
+      "code": "brandput",
+      "description": "De put is initiëel ingericht voor het onttrekken van bluswater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kwaliteit",
+      "description": "De put is initiëel ingericht voor het monitoring van de grondwatersamenstelling.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kwaliteitStand",
+      "description": "De put is initiëel ingericht voor het monitoren van zowel de grondwaterstand als de grondwatersamenstelling.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend voor welke functie de put initiëel is ingericht.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onttrekking",
+      "description": "De put is initiëel ingericht voor grondwateronttrekking.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "stand",
+      "description": "De put is initiëel ingericht voor het monitoring van de grondwaterstand.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

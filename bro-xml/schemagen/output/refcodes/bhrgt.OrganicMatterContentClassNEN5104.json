@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrgt:OrganicMatterContentClassNEN5104",
+  "name": "BHRGT_OrganischestofgehalteklasseNEN5104",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AOrganicMatterContentClassNEN5104",
+  "codes": [
+    {
+      "code": "matigHumeus",
+      "description": "Organische stof maakt tussen 2,5 en 8 procent van de massa uit, tenzij de grond als een klei is benoemd dan kan het aandeel tot 16 procent bedragen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "nietHumeus",
+      "description": "Organische stof is niet aanwezig.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkHumeus",
+      "description": "Organische stof maakt tussen 8 en 16 procent van de massa uit, tenzij de grond als een klei is benoemd dan kan het aandeel tot 30 procent bedragen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakHumeus",
+      "description": "Organische stof is aanwezig en maakt minder dan 2,5 procent van de massa uit, tenzij de grond als een klei is benoemd dan kan het aandeel tot 5 procent bedragen.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

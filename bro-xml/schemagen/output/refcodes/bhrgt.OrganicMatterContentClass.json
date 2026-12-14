@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:OrganicMatterContentClass",
+  "name": "BHRGT_Organischestofgehalteklasse",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AOrganicMatterContentClass",
+  "codes": [
+    {
+      "code": "nietOrganisch",
+      "description": "Organische stof is niet aanwezig.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkOrganisch",
+      "description": "Organische stof is waarneembaar aanwezig en heeft voelbaar geen invloed op het gedrag van de grond.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakOrganisch",
+      "description": "Organische stof is waarneembaar aanwezig en heeft voelbaar geen invloed op het gedrag van de grond.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

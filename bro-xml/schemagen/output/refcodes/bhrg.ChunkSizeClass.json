@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrg:ChunkSizeClass",
+  "name": "BHRG_GrootteklasseBrokje",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AChunkSizeClass",
+  "codes": [
+    {
+      "code": "ergKlein",
+      "description": "De grootte is kleiner dan of gelijk aan 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "groot",
+      "description": "De grootte is groter dan 63 en kleiner dan of gelijk aan 200 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klein",
+      "description": "De grootte is groter dan 2 en kleiner dan of gelijk aan 6,3 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vrijGroot",
+      "description": "De grootte is groter dan 20 en kleiner dan of gelijk aan 63 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vrijKlein",
+      "description": "De grootte is groter dan 6,3 en kleiner dan of gelijk aan 20 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerGroot",
+      "description": "De grootte is groter dan 200 mm.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

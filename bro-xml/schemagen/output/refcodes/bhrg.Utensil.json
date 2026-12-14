@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrg:Utensil",
+  "name": "BHRG_Hulpmiddel",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AUtensil",
+  "codes": [
+    {
+      "code": "beeldanalyseapparaat",
+      "description": "Voor het bepalen van de grootte en de vorm van zandkorrels is een beeldanalyseapparaat (image analyser) gebruikt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "binoculair",
+      "description": "Voor het bepalen van de kleur van zandkorrels is een binoculair gebruikt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "binoculairBeeldanalyseapparaat",
+      "description": "Voor het bepalen van de kleur van zandkorrels is een binoculair gebruikt en voor het bepalen van de grootte en de vorm van zandkorrels is een beeldanalyseapparaat (image analyser) gebruikt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "binoculairVergelijkingsmicroscoop",
+      "description": "Voor het bepalen van de kleur van zandkorrels is een binoculair gebruikt en voor het bepalen van de grootte en de vorm van zandkorrels is een vergelijkingsmicroscoop gebruikt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "binoculairVergelijkingsmicroscoopBeeldanalyseapparaat",
+      "description": "Voor het bepalen van de kleur van zandkorrels is een binoculair gebruikt en voor het bepalen van de grootte en de vorm van zandkorrels is een vergelijkingsmicroscoop en een beeldanalyseapparaat (image analyser) gebruikt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "vergelijkingsmicroscoop",
+      "description": "Voor het bepalen van de grootte en de vorm van zandkorrels is een vergelijkingsmicroscoop gebruikt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "vergelijkingsmicroscoopBeeldanalyseapparaat",
+      "description": "Voor het bepalen van de grootte en de vorm van zandkorrels is een vergelijkingsmicroscoop en een beeldanalyseapparaat (image analyser) gebruikt.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "uri": "urn:bro:bhrg:LandscapeElement",
+  "name": "BHRG_Landschapselement",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ALandscapeElement",
+  "codes": [
+    {
+      "code": "beekdal",
+      "description": "Natuurlijk landschapselement. Een lager gelegen gebied buiten het rivieren- en kustgebied waardoor een beek stroomt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "berm",
+      "description": "Menselijk landschapselement. Strook grond langs een weg die onder meer steun geeft aan het weglichaam.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "daliegat",
+      "description": "Menselijk landschapselement. Cirkelvormige depressie van twee á vijf meter doorsnede waar kalkrijke klei is gewonnen die gebruikt werd voor de verbetering van (nu verdwenen) veenland.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dekzandrug",
+      "description": "Natuurlijk landschapselement. Terreinverheffing met flauwe helling, die grotendeels onder arctische omstandigheden in het Weichselien door de wind zijn gevormd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "eenmanses",
+      "description": "Menselijk landschapselement. Veelal bolgelegen akker, vanaf de middeleeuwen ontstaan op zandgronden door toebrengen van een mengsel van plaggen en mest.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "esker",
+      "description": "Natuurlijk landschapselement. Heuvelrug gevormd door het smeltwater van landijs. Deze rug kan zowel in een tunnel onder het landijs tot afzetting zijn gekomen als tussen afsmeltende landijsblokken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gegravenWater",
+      "description": "Menselijk landschapselement. Door mensen gegraven of aangelegde watergang, zoals een sloot, gracht of kanaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gemoerneerdTerrein",
+      "description": "Menselijk landschapselement. Onregelmatig hobbelig, terrein ontstaan door delving van zout veen. De ontstane putten werden daarna gedempt met uitgegraven klei.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "getijdeGeul",
+      "description": "Natuurlijk landschapselement. Bij laagwater droogvallende geul in een getijdengebied.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "getijdePlaat",
+      "description": "Natuurlijk landschapselement. Bij laagwater droogvallende plaat in een getijdengebied.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geulInactief",
+      "description": "Natuurlijk landschapselement. Geul die nog verbinding heeft met de actieve geul maar waarin het water niet meer doorstroomt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "greppel",
+      "description": "Menselijk landschapselement. Niet watervoerende, smalle en ondiepe gegraven geul voor waterafvoer vanuit de kavel naar de sloot.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "helling",
+      "description": "Natuurlijk landschapselement. Schuin oplopend of aflopend vlak in een landschap.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "houtwal",
+      "description": "Menselijk of halfnatuurlijk landschapselement. Natuurlijk begroeide wal met bomen en struiken als erfafscheiding en scheiding tussen weilanden en akkers.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "koebosje",
+      "description": "Menselijk landschapselement. Klein, met bomen begroeid en vaak met een ringsloot omzoomd stuk land waar in het verleden ziek vee begraven werd. Meestal gelegen aan de rand van een weide.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kolk",
+      "description": "Natuurlijk landschapselement. Poel ontstaan door rondkolkend water tijdens dijkdoorbraak.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kreekrug",
+      "description": "Natuurlijk landschapselement. Zandige rug in het zeekleilandschap ontstaan door inversie van het landschap.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kustduin",
+      "description": "Natuurlijk of half natuurlijk landschapselement. Duin die gelegen is in het huidige kustgebied.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kwelder",
+      "description": "Natuurlijk landschapselement. Begroeide buitendijkse landaanwas die bij een gemiddeld hoogwater niet meer onderloopt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "landduin",
+      "description": "Natuurlijk of half natuurlijk landschapselement. Duinvorm in hoger gelegen zandgebieden, veelal ontstaan door ontbossing en overbegrazing.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "meer",
+      "description": "Natuurlijk of menselijk landschapselement. Door land omringde watervlakte.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oeverwal",
+      "description": "Natuurlijk landschapselement. Een langgerekte hoogte langs een (voormalige) rivier.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oudeBewoningsplaats",
+      "description": "Menselijk landschapselement. Plaats waar vroegere bewoning heeft plaatsgevonden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pingoruine",
+      "description": "Natuurlijk landschapselement. Cirkel- tot ovaalvormige depressies, omgeven door een vrijwel gesloten walletje. Ontstaan onder arctische omstandigheden, onder invloed van bodemijs.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "poel",
+      "description": "Natuurlijk of menselijk landschapselement. Niet-lijnvormig waterelement zonder aan- of afvoer van water. Omvat ook dobbes.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "rabat",
+      "description": "Menselijk landschapselement. Opgehoogde plantstrook voor bomen in natte gebieden. Het ophogen van het rabat gebeurt met de grond die vrijkomt bij het graven van waterafvoerende greppels.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "restgeulDroog",
+      "description": "Natuurlijk landschapselement. Lijnvormige laagte ontstaan door opvulling van een kreekrug of rivier.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "restgeulWater",
+      "description": "Natuurlijk landschapselement. Watervoerende geul die niet meer verbonden is met een actief systeem.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "restRandNietVerveend",
+      "description": "Menselijk landschapselement. Hoogveenrand die niet verveend is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "rivierduinBegraven",
+      "description": "Natuurlijk landschapselement. Voormalig rivierduin dat overdekt is door later gevormde grond en uitsteekt boven de omgeving.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "rivierduinNietBegraven",
+      "description": "Natuurlijk landschapselement. Rivierduin dat niet overdekt is en waarvan de vorming nog niet voltooid hoeft te zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "rivierterras",
+      "description": "Natuurlijk landschapselement. Restant van een vroegere riviervlakte die door tektonische en klimatologische processen hoger ligt dan de huidige rivierbedding.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "strand",
+      "description": "Natuurlijk landschapselement. Zandige strook met weinig of geen vegetatie direct grenzend aan de zee. Het strand loopt deels onder bij hoogwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "strandwal",
+      "description": "Natuurlijk landschapselement. Door de zee tot boven het hoogwater niveau opgeworpen zandbank. Strandwallen liggen evenwijdig aan (voormalige) kustlijnen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uiterwaarde",
+      "description": "Natuurlijk landschapselement. Grond gelegen tussen de bedding van actieve rivieren en de winterdijk. Uiterwaarden liggen door binnendijkse opslibbing hoger dan de aangrenzende buitendijkse gebieden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ven",
+      "description": "Natuurlijk landschapselement. Ondiep meer in een zandgebied.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandbank",
+      "description": "Natuurlijk zeebodemelement. Ondiepe banken van zand die vaak ontstaan in de branding nabij een strand.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandgolf",
+      "description": "Natuurlijk zeebodemelement. Golf van zand die over de bodem van de zee migreert, vaak meters hoog en breed en met een lengte van honderden meters.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zetwal",
+      "description": "Menselijk landschapselement. Vaak smalle, langgerekte strook grond in het veengebied, waar het uitgebaggerde veen op te drogen werd gelegd om er turven van te maken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zinkgat",
+      "description": "Natuurlijk landschapselement. Verticaal gat in kalksteen van enkele meters breed en diep, dat vaak opgevuld is met lokaal hellingmateriaal.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

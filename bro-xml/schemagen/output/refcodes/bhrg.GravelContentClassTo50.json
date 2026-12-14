@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrg:GravelContentClassTo50",
+  "name": "BHRG_GrindgehalteklasseTot50",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AGravelContentClassTo50",
+  "codes": [
+    {
+      "code": "ietsGrindhoudendVerbraeck",
+      "description": "Grind is aanwezig en maakt minder dan 10 % van de massa uit. Een klasse naar de indeling van Verbraeck.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigGrindhoudendVerbraeck",
+      "description": "Grind maakt minimaal 10 en minder dan 20 % van de massa uit. Een klasse naar de indeling van Verbraeck.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend of grind aanwezig is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkGrindhoudendVerbraeck",
+      "description": "Grind maakt minimaal 20 en minder dan 50 % van de massa uit. Een klasse naar de indeling van Verbraeck.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

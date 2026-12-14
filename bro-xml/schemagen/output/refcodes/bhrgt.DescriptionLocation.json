@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrgt:DescriptionLocation",
+  "name": "BHRGT_Beschrijflocatie",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADescriptionLocation",
+  "codes": [
+    {
+      "code": "lab",
+      "description": "De monsters zijn beschreven in een beschrijfruimte. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "De plek waar de monsters zijn beschreven is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "veld",
+      "description": "De monsters zijn beschreven in het veld, direct na monstername. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veldlab",
+      "description": "De monsters zijn beschreven in een container aan boord van een schip of een daarmee vergelijkbare ruimte, direct na monstername.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

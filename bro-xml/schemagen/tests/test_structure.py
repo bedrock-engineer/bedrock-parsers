@@ -22,23 +22,16 @@ def test_an_element_with_element_content_is_a_nullable_object():
     assert schema["properties"]["layer"] == {
         "type": ["object", "null"],
         "properties": {
-            "top": {
-                "type": ["number", "null"],
-                "bro:at": "./t:top",
-                "bro:decode": "number",
-                "bro:occurs": "1..1",
-            },
+            "top": {"type": "number", "bro:at": "./t:top", "bro:decode": "number"},
             "description": {
                 "type": ["string", "null"],
                 "bro:at": "./t:description",
                 "bro:decode": "text",
-                "bro:occurs": "0..1",
             },
         },
         "required": ["top", "description"],
         "additionalProperties": False,
         "bro:at": "./t:layer",
-        "bro:occurs": "0..1",
     }
 
 
@@ -57,19 +50,34 @@ def test_a_repeating_element_is_an_array_read_from_each_occurrence():
     layer = schema["properties"]["layer"]
     assert layer["type"] == "array"
     assert layer["bro:each"] == "./t:layer"
-    assert layer["bro:occurs"] == "1..*"
+    assert layer["minItems"] == 1
+    assert "maxItems" not in layer
     assert layer["items"]["type"] == "object"
     assert "bro:at" not in layer["items"]
     assert schema["properties"]["remark"] == {
         "type": "array",
         "bro:each": "./t:remark",
-        "items": {
-            "type": ["string", "null"],
-            "bro:decode": "text",
-            "bro:occurs": "0..3",
-        },
-        "bro:occurs": "0..3",
+        "items": {"type": "string", "bro:decode": "text"},
+        "maxItems": 3,
     }
+
+
+def test_a_nillable_repeating_element_sets_no_minimum():
+    """O&M's `sampledFeature` is 1..unbounded but nillable, and CPTs send one nil
+    occurrence: it holds no item, so the array may be empty."""
+    schema = object_schema(
+        root(
+            """
+            <xs:element name="feature" type="xs:string" maxOccurs="unbounded" nillable="true"/>
+            <xs:element name="layer" type="xs:string" maxOccurs="unbounded"/>
+            """
+        ),
+        "Root",
+    )
+
+    assert "minItems" not in schema["properties"]["feature"]
+    assert schema["properties"]["feature"]["items"]["type"] == ["string", "null"]
+    assert schema["properties"]["layer"]["minItems"] == 1
 
 
 def test_nested_sequences_and_choices_flatten_into_one_object():
@@ -87,8 +95,14 @@ def test_nested_sequences_and_choices_flatten_into_one_object():
         "Root",
     )
 
-    occurs = {key: value["bro:occurs"] for key, value in schema["properties"].items()}
-    assert occurs == {"a": "1..1", "b": "0..1", "c": "0..1", "d": "1..*"}
+    properties = schema["properties"]
+    # A choice's elements may each be absent: they can be null.
+    assert {key: properties[key]["type"] for key in "abc"} == {
+        "a": "string",
+        "b": ["string", "null"],
+        "c": ["string", "null"],
+    }
+    assert properties["d"]["minItems"] == 1
 
 
 def test_an_extension_has_its_base_type_fields_first():

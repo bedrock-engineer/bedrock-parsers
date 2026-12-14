@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrgt:GravelMedianClass",
+  "name": "BHRGT_Grindmediaanklasse",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AGravelMedianClass",
+  "codes": [
+    {
+      "code": "fijn",
+      "description": "De grindmediaan is gelijk aan of groter dan 2 mm en kleiner dan 6,3 mm. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fijnNEN5104",
+      "description": "De grindmediaan is gelijk aan of groter dan 2 mm en kleiner dan 5,6 mm. Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grof",
+      "description": "De grindmediaan is gelijk aan of groter dan 20 mm en kleiner dan 63 mm. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigGrofNEN5104",
+      "description": "De grindmediaan is gelijk aan of groter dan 5,6 mm en kleiner dan 16 mm. Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "middelgrof",
+      "description": "De grindmediaan is gelijk aan of groter dan 6,3 mm en kleiner dan 20 mm. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerGrofNEN5104",
+      "description": "De grindmediaan is gelijk aan of groter dan 16 mm en kleiner dan 63 mm. Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

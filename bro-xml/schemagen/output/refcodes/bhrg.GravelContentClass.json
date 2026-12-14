@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrg:GravelContentClass",
+  "name": "BHRG_Grindgehalteklasse",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AGravelContentClass",
+  "codes": [
+    {
+      "code": "grindig",
+      "description": "Grind is aanwezig, maar het aandeel in de massa is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigGrindig",
+      "description": "Grind maakt tussen 5 en 15 % van de massa uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietGrindig",
+      "description": "Grind is niet aanwezig.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend of grind aanwezig is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkGrindig",
+      "description": "Grind maakt tussen 15 en 30 % van de massa uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakGrindig",
+      "description": "Grind is aanwezig en maakt minder dan 5 % van de massa uit.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

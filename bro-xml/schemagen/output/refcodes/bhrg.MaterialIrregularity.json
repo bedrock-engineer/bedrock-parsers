@@ -1,0 +1,56 @@
+{
+  "uri": "urn:bro:bhrg:MaterialIrregularity",
+  "name": "BHRG_BijzonderheidMateriaal",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AMaterialIrregularity",
+  "codes": [
+    {
+      "code": "aggregatie",
+      "description": "Het onderzochte materiaal is nadat het uit de ondergrond is genomen, bijvoorbeeld door droging, enigszins geaggregeerd (verkit). Er zijn brokjes aanwezig die meestal, maar niet altijd eenvoudig verpulverd kunnen worden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "desintegratie",
+      "description": "Het onderzochte materiaal is na droging in de oven op 105 of 110 °C gedesintegreerd. Dit kan wijzen op een bijzondere samenstelling van het materiaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gelaagd",
+      "description": "Het onderzochte materiaal is gelaagd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gescheurd",
+      "description": "Het onderzochte materiaal is gescheurd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "insluiting",
+      "description": "In het onderzochte materiaal komen 1 of meer insluitingen voor, bijvoorbeeld een grindkorrel, schelp, een stukje puin, hout of een klei- of leemkluit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verkleuring",
+      "description": "Het onderzochte materiaal is na droging in de oven op 105 of 110 °C van kleur veranderd. Dit kan wijzen op een bijzondere samenstelling van het materiaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wormgat",
+      "description": "In het onderzochte materiaal komen 1 of meer wormgaten voor.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wortelgang",
+      "description": "In het onderzochte materiaal komen 1 of meer wortelgangen voor.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

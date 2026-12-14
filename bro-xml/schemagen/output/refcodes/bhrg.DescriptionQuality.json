@@ -1,0 +1,62 @@
+{
+  "uri": "urn:bro:bhrg:DescriptionQuality",
+  "name": "BHRG_Beschrijfkwaliteit",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ADescriptionQuality",
+  "codes": [
+    {
+      "code": "archeologischStandaardArchief",
+      "description": "De grond is op een standaard manier beschreven volgens de Archeologische Standaard Boorbeschrijvingsmethode (ASB) tot en met versie 1.1, voor zowel geroerde als ongeroerde boormonsters.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "fysischGeografischStandaardArchief",
+      "description": "De grond is op een standaard manier beschreven volgens de procedure 'Berendsen en Stouthamer', met eventueel extra aspecten die geen onderdeel uitmaken van de procedure. De grond is geclassificeerd volgens deze methode. Wanneer de grond niet geclassificeerd kan worden is het bijzonder materiaal. Er zijn eventueel extra aspecten beschreven die geen onderdeel uitmaken van de procedure, het is niet bekend volgens welke procedure deze aspecten zijn beschreven. Met verschillen in monsterkwaliteit is bij de beschrijving niet consequent rekening gehouden.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geologischNEN5104Archief",
+      "description": "De grond is beschreven op basis van NEN 5104, met eventueel extra aspecten die geen onderdeel uitmaken van de procedure. Met verschillen in monsterkwaliteit is bij de beschrijving niet consequent rekening gehouden. GeologischNEN5104Archief beslaat een breed spectrum in de mate van detail.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geologischStandaardArchief",
+      "description": "De grond is op een standaard manier beschreven volgens de Standaard Boor Beschrijvingsmethode (SBB) tot en met versie 5.3, voor zowel geroerde als ongeroerde boormonsters.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geologischStandaardGeroerd",
+      "description": "De grond is beschreven volgens de eisen in SBB6:2020 gesteld aan een standaard geologische beschrijving van geroerde boormonsters.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geologischStandaardOngeroerd",
+      "description": "De grond is beschreven volgens de eisen in SBB6:2020 gesteld aan een standaard geologische beschrijving die is gemaakt van ongeroerde boormonsters.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geologischUitgebreidArchief",
+      "description": "De grond is op een uitgebreide manier beschreven volgens de Standaard Boor Beschrijvingsmethode (SBB) tot en met versie 5.3, voor zowel geroerde als ongeroerde boormonsters.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geologischUitgebreidGeroerd",
+      "description": "De grond is beschreven volgens de eisen in SBB6:2020 gesteld aan een uitgebreide geologische beschrijving van geroerde boormonsters.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geologischUitgebreidOngeroerd",
+      "description": "De grond is beschreven volgens de eisen in SBB6:2020 gesteld aan een uitgebreide geologische beschrijving die is gemaakt van ongeroerde boormonsters.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrgt:GravelContentClassNEN5104",
+  "name": "BHRGT_GrindgehalteklasseNEN5104",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AGravelContentClassNEN5104",
+  "codes": [
+    {
+      "code": "matigGrindig",
+      "description": "Grind maakt tussen 5 en 15 procent van de massa uit.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "nietGrindig",
+      "description": "Grind is niet aanwezig.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkGrindig",
+      "description": "Grind maakt tussen 15 en 30 procent van de massa uit.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakGrindig",
+      "description": "Grind is aanwezig en maakt minder dan 5 procent van de massa uit.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "uri": "urn:bro:bhrg:SandSorting",
+  "name": "BHRG_Zandspreiding",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ASandSorting",
+  "codes": [
+    {
+      "code": "matigGroot",
+      "description": "Zand waarvan meer dan 90 % van de korrels binnen drie aansluitende zandmediaanklassen valt en de zandmediaan in de middelste van de drie zandmediaanklassen ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigGrootNEN5104",
+      "description": "Zand met een matig grote variatie in grootte van de zandkorrels. De gelijkmatigheidscoefficient D60/D10 (de verhouding tussen de korrelgrootten waarbij respectievelijk 60 % en 10 % van de massa van de zandfractie kleiner is) is groter dan of gelijk aan 2,2 en kleiner dan 3,0.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigKlein",
+      "description": "Zand waarvan meer dan 90 % van de korrels binnen twee aansluitende zandmediaanklassen valt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigKleinNEN5104",
+      "description": "Zand met een matig kleine variatie in grootte van de zandkorrels. De gelijkmatigheidscoefficient D60/D10 (de verhouding tussen de korrelgrootten waarbij respectievelijk 60 % en 10 % van de massa van de zandfractie kleiner is) is groter dan of gelijk aan 1,8 en kleiner dan 2,2.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigNEN5104",
+      "description": "Zand met een matige variatie in grootte van de zandkorrels: omvat de waarden matigKleinNEN5104 en matigGrootNEN5104. De gelijkmatigheidscoefficient D60/D10 (de verhouding tussen de korrelgrootten waarbij respectievelijk 60 % en 10 % van de massa van de zandfractie kleiner is) is groter dan of gelijk aan 1,8 en kleiner dan 3,0.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "De spreiding van de korrelgrootte van de zandfractie is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "tweetoppig",
+      "description": "Zand waarvan de korrels tot twee populaties horen die meestal niet in aaneensluitende zandmediaanklassen liggen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerGroot",
+      "description": "Zand waarvan minder dan 90 % van de korrels binnen drie aansluitende zandmediaanklassen valt en de zandmediaan niet in de middelste van de drie zandmediaanklassen ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerGrootNEN5104",
+      "description": "Zand met een zeer grote variatie in grootte van de zandkorrels. De gelijkmatigheidscoefficient D60/D10 (de verhouding tussen de korrelgrootten waarbij respectievelijk 60 % en 10 % van de massa van de zandfractie kleiner is) groter is dan of gelijk aan 3,0.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerKlein",
+      "description": "Zand waarvan meer dan 90 % van de korrels binnen dezelfde zandmediaanklasse valt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerKleinNEN5104",
+      "description": "Zand met een matig kleine variatie in grootte van de zandkorrels. De gelijkmatigheidscoefficient D60/D10 (de verhouding tussen de korrelgrootten waarbij respectievelijk 60 % en 10 % van de massa van de zandfractie kleiner is) is groter dan of gelijk aan 1,0 en kleiner dan 1,8.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

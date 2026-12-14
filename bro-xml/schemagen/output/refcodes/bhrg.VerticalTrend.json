@@ -1,0 +1,248 @@
+{
+  "uri": "urn:bro:bhrg:VerticalTrend",
+  "name": "BHRG_VerticaleTrend",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AVerticalTrend",
+  "codes": [
+    {
+      "code": "bovenkantAmorf",
+      "description": "De laag is aan de bovenkant amorf. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bovenkantGrindig",
+      "description": "De laag is aan de bovenkant grindig. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bovenkantGrof",
+      "description": "De laag is aan de bovenkant grof. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bovenkantHumeus",
+      "description": "De laag is aan de bovenkant humeus. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bovenkantKalkloos",
+      "description": "De laag is aan de bovenkant kalkloos. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bovenkantKleiig",
+      "description": "De laag is aan de bovenkant kleiig. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bovenkantSchelphoudend",
+      "description": "De laag is aan de bovenkant schelphoudend. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bovenkantSiltig",
+      "description": "De laag is aan de bovenkant siltig. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bovenkantZandig",
+      "description": "De laag is aan de bovenkant zandig. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geenTrend",
+      "description": "De laag vertoond geen waarneembare geleidelijke verticale verandering.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenFijner",
+      "description": "De laag vertoond een verticale trend waarbij deze naar boven toe fijner wordt wat zich uit in meerdere kenmerken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenGrover",
+      "description": "De laag vertoond een verticale trend waarbij deze naar boven toe grover wordt wat zich uit in meerdere kenmerken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMeerGlauconiet",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het aandeel glauconiet toeneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMeerGlimmer",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het aandeel glimmers toeneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMeerGrind",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het grindgehalte toeneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMeerKalk",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het kalkgehalte toeneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMeerLutum",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het lutumgehalte toeneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMeerOrganischMateriaal",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het organisch stofgehalte toeneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMeerPlanten",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het aandeel plantenresten toeneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMeerSchelpen",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het schelpenmateriaalgehalte toeneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMeerSilt",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het siltgehalte toeneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMeerZand",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het zandgehalte toeneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMinderGlauconiet",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het aandeel glauconiet afneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMinderGlimmer",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het aandeel glimmers afneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMinderGrind",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het grindgehalte afneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMinderKalk",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het kalkgehalte afneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMinderLutum",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het lutumgehalte afneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMinderOrganischMateriaal",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het organisch stofgehalte afneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMinderPlanten",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het aandeel plantenresten afneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMinderSchelpen",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het schelpmateriaalgehalte afneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMinderSilt",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het siltgehalte afneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "naarBovenMinderZand",
+      "description": "De laag vertoond een verticale trend waarbij naar boven toe het zandgehalte afneemt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onderkantAmorf",
+      "description": "De laag is aan de onderkant amorf. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onderkantGrindig",
+      "description": "De laag is aan de onderkant grindig. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onderkantGrof",
+      "description": "De laag is aan de onderkant grof. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onderkantHumeus",
+      "description": "De laag is aan de onderkant humeus. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onderkantKleiig",
+      "description": "De laag is aan de onderkant kleiig. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onderkantSchelphoudend",
+      "description": "De laag is aan de onderkant schelphoudend. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onderkantSiltig",
+      "description": "De laag is aan de onderkant siltig. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onderkantZandig",
+      "description": "De laag is aan de onderkant zandig. Er is geen sprake van een geleidelijke overgang.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

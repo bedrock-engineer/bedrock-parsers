@@ -1,0 +1,98 @@
+{
+  "uri": "urn:bro:bhrg:SurveyPurpose",
+  "name": "BHRG_KaderInwinning",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ASurveyPurpose",
+  "codes": [
+    {
+      "code": "afstudeerOnderzoek",
+      "description": "Afstudeeronderzoek uitgevoerd in het kader van een academische opleiding, onder begeleiding en verantwoordelijkheid van een universitair docent.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "BROModel",
+      "description": "Onderzoek uitgevoerd voor het maken en onderhouden van een geologisch model in de basisregistratie ondergrond.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gebiedsmodelBeheerGrondwater",
+      "description": "Onderzoek uitgevoerd voor het maken van een model van de hydrogeologische opbouw van de ondergrond van een bepaald gebied ten behoeve van het grondwaterbeheer.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gebiedsmodelGebruikGrondwater",
+      "description": "Onderzoek uitgevoerd voor het maken van een model van de hydrogeologische opbouw van de ondergrond van een bepaald gebied ten behoeve van grondwatergebruik.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gebiedsmodelGebruikOndergrond",
+      "description": "Onderzoek uitgevoerd voor het maken van een model van de geologische opbouw van de ondergrond van een bepaald gebied ten behoeve van het gebruik van de ondergrond anders dan voor grondwatergebruik.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gebiedsmodelOntgronding",
+      "description": "Onderzoek uitgevoerd voor het maken van een model van de geologische opbouw van de ondergrond van een bepaald gebied ten behoeve van ontgronding.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gebiedsmodelOrdeningOndergrond",
+      "description": "Onderzoek uitgevoerd voor het maken van een model van de (hydro)geologische opbouw van de ondergrond van een bepaald gebied ten behoeve van ordeningsvraagstukken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geotechnischOnderzoek",
+      "description": "Onderzoek met als hoofddoel de geotechnische eigenschappen en gedrag van de ondergrond te bepalen. Waarbij ook aspecten ten behoeve van de (hydro)geologische opbouw van de ondergrond zijn bepaald.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grondwaterMonitoringGebruik",
+      "description": "Onderzoek uitgevoerd voor het bepalen van de (hydro)geologische opbouw van de ondergrond ten behoeve van de aanleg van een grondwatermonitoringput, een grondwaterontrekkingsput, een infiltratieput of een gesloten of open WKO-installatie: omvat de IMBRO-waarden gebiedsmodelGebruikGrondwater, locatieModelGebruikGrondwater en locatieModelMonitoringGrondwater.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "locatieModelGebruikGrondwater",
+      "description": "Onderzoek uitgevoerd voor het bepalen van de (hydro)geologische opbouw van de ondergrond op een bepaalde locatie en ten behoeve van de aanleg van een grondwaterontrekkingsput, een infiltratieput of een gesloten of open WKO-installatie.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "locatieModelGebruikOndergrond",
+      "description": "Onderzoek uitgevoerd voor het bepalen van de geologische opbouw van de ondergrond op een bepaalde locatie en ten behoeve van de aanleg van constructies voor het gebruik van de ondergrond dat zich niet beperkt tot het grondwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "locatieModelMonitoringGrondwater",
+      "description": "Onderzoek uitgevoerd voor het bepalen van de (hydro)geologische opbouw van de ondergrond op een bepaalde locatie en ten behoeve van de aanleg van een grondwatermonitoringput.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend voor welk doel het onderzoek is uitgevoerd.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "opleidingsOnderzoek",
+      "description": "Onderzoek uitgevoerd in het kader van een academische opleiding, onder intensieve begeleiding en verantwoordelijkheid van een universitair docent.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "specialistischOnderzoek",
+      "description": "Onderzoek uitgevoerd om gegevens in te winnen in het kader van wetenschappelijk onderzoek.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrgt:CarbonateContentClass",
+  "name": "BHRGT_Kalkgehalteklasse",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ACarbonateContentClass",
+  "codes": [
+    {
+      "code": "kalkarmNEN5104",
+      "description": "Geeft hoorbare en niet zichtbare opbruising of duidelijk hoorbare korte opbruising bij het toevoegen van verdund zoutzuur (10 % HCl). Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kalkhoudend",
+      "description": "Bruist waarneembaar, maar niet aanhoudend op bij het toevoegen van verdund zoutzuur (10 % HCl). Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkloos",
+      "description": "Bruist niet op bij het toevoegen van verdund zoutzuur (10 % HCl). Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkloosNEN5104",
+      "description": "Geeft geen zichtbare of hoorbare opbruising bij het toevoegen van verdund zoutzuur (10 % HCl). Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kalkrijk",
+      "description": "Bruist sterk en aanhoudend op bij het toevoegen van verdund zoutzuur (10 % HCl). Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalkrijkNEN5104",
+      "description": "Bruist sterk en aanhoudend op bij het toevoegen van verdund zoutzuur (10 % HCl). Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakKalkhoudend",
+      "description": "Bruist zwak of sporadisch op bij het toevoegen van verdund zoutzuur (10 % HCl). Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "uri": "urn:bro:bhrgt:SoilUse",
+  "name": "BHRGT_Bodemgebruik",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ASoilUse",
+  "codes": [
+    {
+      "code": "akker",
+      "description": "Terrein in landelijk gebied in gebruik voor akkerbouw of vollegrondstuinbouw.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "boomgaard",
+      "description": "Terrein in landelijk gebied in gebruik als boomgaard. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "boomkwekerij",
+      "description": "Terrein in landelijk gebied in gebruik als boomkwekerij.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bos",
+      "description": "Terrein in landelijk gebied dat bedekt is met bos.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gebruikInTransitie",
+      "description": "Terrein dat niet-verhard is en nog niet werkelijk in gebruik omdat men het gebruik van het terrein aan het veranderen is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geenBodemgebruik",
+      "description": "Terrein met verhard oppervlak.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "glastuinbouw",
+      "description": "Terrein in landelijk gebied in gebruik voor tuinbouw onder glas.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grasland",
+      "description": "Terrein of een kleiner stuk grond (grasland, wegberm, dijk) in landelijk gebied dat voor korte of lange tijd met gras begroeid is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "natuurGeenVegetatie",
+      "description": "Terrein in landelijk gebied dat in gebruik is als natuurterrein zonder vegetatie, bijvoorbeeld stranden, wadplaten of stuifzandgebieden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "natuurKorteVegetatie",
+      "description": "Terrein in landelijk gebied dat in gebruik is als natuurterrein en begroeid is met heide, riet of andere korte vegetatie.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietLandelijkBomen",
+      "description": "Terrein in niet-landelijk gebied dat overwegend met bomen is begroeid (plantsoenen, singels, begraafplaatsen, volkstuinen en campings).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietLandelijkGras",
+      "description": "Terrein in niet-landelijk gebied dat overwegend met gras is begroeid (bijv. parken, golfbanen, sportparken, grasstroken en een grasveld bij zwembaden).",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

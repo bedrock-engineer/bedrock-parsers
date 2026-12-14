@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrgt:OrganicSoilConsistency",
+  "name": "BHRGT_ConsistentieOrganischeGrond",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AOrganicSoilConsistency",
+  "codes": [
+    {
+      "code": "matigSlap",
+      "description": "De grond loopt met knijpen nog goed tussen de vingers door.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigStevig",
+      "description": "De grond is met stevig knijpen nog juist tussen de vingers door te krijgen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "slap",
+      "description": "De grond loopt met knijpen zeer gemakkelijk tussen de vingers door.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "stevig",
+      "description": "De grond is ook met stevig knijpen niet tussen de vingers door te krijgen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vast",
+      "description": "De grond is nog met de nagel in te drukken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerSlap",
+      "description": "De grond loopt zonder knijpen tussen de vingers door.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

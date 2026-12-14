@@ -1,0 +1,86 @@
+{
+  "uri": "urn:bro:bhrg:FineSoilConsistency",
+  "name": "BHRG_ConsistentieFijneGrond",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AFineSoilConsistency",
+  "codes": [
+    {
+      "code": "hardNEN5104",
+      "description": "Grond waar met een mes in kan worden gesneden. Een klasse uit de indeling van Karim en de Ruyter (1993), gebruikt onder de Standaard Boor Beschrijvingsmethode tot en met versie 5.3.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigSlapNEN5104",
+      "description": "Grond die bij knijpen nog goed tussen de vingers door loopt. Een klasse uit de indeling van De Bakker en Schelling (1966), gebruikt onder de Standaard Boor Beschrijvingsmethode tot en met versie 5.3.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigStevigNEN5104",
+      "description": "Grond die met stevig knijpen nog juist tussen de vingers door te krijgen is. Een klasse uit de indeling van De Bakker en Schelling (1966), gebruikt onder de Standaard Boor Beschrijvingsmethode tot en met versie 5.3.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "slap",
+      "description": "Grond waar een vinger tot 10 mm kan worden gedrukt en die met lichte druk van de vingers kan worden verkneed. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "slapNEN5104",
+      "description": "Grond die bij knijpen zeer gemakkelijk tussen de vingers door loopt. Een klasse uit de indeling van De Bakker en Schelling (1966), gebruikt onder de Standaard Boor Beschrijvingsmethode tot en met versie 5.3.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "stevig",
+      "description": "Grond die met de duim gemakkelijk kan worden ingedrukt en niet met de vingers kan worden verkneed, maar wel tot 3 mm dikke strengen kan worden uitgerold zonder te breken of te verkruimelen. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "stevigNEN5104",
+      "description": "Grond die niet tussen de vingers door te krijgen is. Een klasse uit de indeling van De Bakker en Schelling (1966), gebruikt onder de Standaard Boor Beschrijvingsmethode tot en met versie 5.3.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "stijf",
+      "description": "Grond waar met de duim een ondiepe voor in kan worden gemaakt en die verkruimelt en breekt wanneer de grond tot 3 mm dikke strengen wordt uitgerold, maar nog vochtig genoeg is om weer tot een bol te worden gekneed. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerHardNEN5104",
+      "description": "Grond waar met een mes met moeite in kan worden gesneden. Een klasse uit de indeling van Karim en de Ruyter (1993), gebruikt onder de Standaard Boor Beschrijvingsmethode tot en met versie 5.3.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerSlap",
+      "description": "Grond waar een vinger gemakkelijk tot 25 mm in kan worden gedrukt en die tussen de vingers door loopt wanneer de hand wordt samengeknepen. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerSlapNEN5104",
+      "description": "Grond die zonder knijpen tussen de vingers door loopt. Een klasse uit de indeling van De Bakker en Schelling (1966), gebruikt onder de Standaard Boor Beschrijvingsmethode tot en met versie 5.3.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerStevigNEN5104",
+      "description": "Grond met de duimnagel in te drukken is. Een klasse uit de indeling van Karim en de Ruyter (1993), gebruikt onder de Standaard Boor Beschrijvingsmethode tot en met versie 5.3.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerStijf",
+      "description": "Grond waar nog net een kerf in kan worden gemaakt met de nagel van de duim. De grond kan niet meer worden vervormd en verkruimelt onder druk. Vaak is deze grond uitgedroogd. De grond heeft meestal een lichte kleur. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

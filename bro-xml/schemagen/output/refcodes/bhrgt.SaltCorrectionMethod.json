@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:SaltCorrectionMethod",
+  "name": "BHRGT_Zoutcorrectiemethode",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ASaltCorrectionMethod",
+  "codes": [
+    {
+      "code": "nietToegepast",
+      "description": "Het watergehalte is niet gecorrigeerd voor het gehalte aan opgeloste zouten.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zoutgehalteAangenomen",
+      "description": "Het watergehalte is gecorrigeerd voor het gehalte aan opgeloste zouten. Het zoutgehalte van het poriënwater is een aangenomen waarde.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zoutgehalteBepaald",
+      "description": "Het watergehalte is gecorrigeerd voor het gehalte aan opgeloste zouten. Het zoutgehalte van het poriënwater is bepaald.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

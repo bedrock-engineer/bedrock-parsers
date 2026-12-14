@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:gmw:WellStability",
+  "name": "GMW_Putstabiliteit",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3AWellStability",
+  "codes": [
+    {
+      "code": "instabiel",
+      "description": "De put beweegt in gelijke of ongelijke mate mee met het maaiveld.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Of en hoe de put beweegt met een verandering van de maaiveldpositie is onbekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "stabielNAP",
+      "description": "De put beweegt niet mee met een veranderend maaiveld.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

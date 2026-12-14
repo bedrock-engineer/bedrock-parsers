@@ -1,0 +1,74 @@
+{
+  "uri": "urn:bro:bhrg:OrganicSoilTexture",
+  "name": "BHRG_TextuurOrganischeGrond",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AOrganicSoilTexture",
+  "codes": [
+    {
+      "code": "amorf",
+      "description": "Geen zichtbare plantaardige structuur, sponsachtige consistentie. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "amorfNietGespecificeerd",
+      "description": "Vergane plantenresten. Het is niet bekend in welke mate de plantenresten zijn verteerd.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigAmorfNEN5104",
+      "description": "Matig vergane plantenresten, de structuur is nog zichtbaar. Bij handpersen glijdt veel van het veen tussen de vingers door en het uitgeknepen water is troebel. Een klasse ontleend aan Von Post (1961).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "pseudoVezelig",
+      "description": "Mengsel van vezels met een lengte kleiner dan 1 mm en amorfe massa. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pseudoVezeligFijn",
+      "description": "Mengsel van vezels en amorfe massa. Er is geen onderscheid gemaakt tussen fijne en grove vezels (fijnVezelig en grofVezelig). Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pseudoVezeligGrof",
+      "description": "Mengsel van vezels met een lengte of diameter groter dan 1 mm en amorfe massa. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkAmorfNEN5104",
+      "description": "Zeer sterk vergane plantenresten, structuur ontbreekt geheel. Bij handpersen glijdt het grootste deel van het veen tussen de vingers door. Een klasse ontleend aan Von Post (1961).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "vezelig",
+      "description": "Vezelige structuur, eenvoudig te herkennen plantaardige structuur, behoudt enige sterkte. Er is geen onderscheid gemaakt tussen fijne en grove vezels (fijnVezelig en grofVezelig). Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vezeligFijn",
+      "description": "Vezelige structuur, vezels met een lengte kleiner dan 1 mm, eenvoudig te herkennen plantaardige structuur, behoudt enige sterkte. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vezeligGrof",
+      "description": "Vezelige structuur, vezels met een lengte of diameter groter dan 1 mm, eenvoudig te herkennen plantaardige structuur, behoudt enige sterkte. Een klasse onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakAmorfNEN5104",
+      "description": "Niet tot zwak vergane plantenresten. Bij handpersen ontwijkt geen veen tussen de vingers en het uitgeperste water is kleurloos tot troebel. Een klasse ontleend aan Von Post (1961).",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}
