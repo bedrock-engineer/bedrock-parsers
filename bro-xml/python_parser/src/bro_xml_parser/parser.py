@@ -7,7 +7,6 @@ Schema plus the `bro:` keywords, so everything type-specific is in the schema.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Iterator
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -128,18 +127,28 @@ def namespace_family(uri: str) -> str:
 
 
 def quoted(text: str) -> str:
-    """The text for a warning: in quotes, and cut off after 60 characters."""
+    """The text for a warning: in quotes, on one line, and cut off after 60 characters."""
+    text = " ".join(text.split())
     return f'"{text}"' if len(text) <= 60 else f'"{text[:60]}…"'
 
 
-def counted(problems: Iterable[tuple[str, str]]) -> list[str]:
-    """One warning for each problem, with how often it occurs and where first."""
-    places: dict[str, list[str]] = {}
-    for problem, place in problems:
-        places.setdefault(problem, []).append(place)
-    return [
-        f"{p}: {len(found)}, the first is {found[0]}" for p, found in places.items()
-    ]
+def steps(node, start, *, positions: bool) -> str:
+    """The path from `start` to an element or attribute, by local names. With
+    `positions`, an element that occurs more than once in its parent has its number,
+    from 1: `dissipationTest[2]/disResult`."""
+    names = []
+    if isinstance(node, str):
+        names.append(f"@{etree.QName(node.attrname).localname}")
+        node = node.getparent()
+    while node is not start:
+        name = etree.QName(node).localname
+        if positions:
+            before = sum(1 for _ in node.itersiblings(node.tag, preceding=True))
+            if before or next(node.itersiblings(node.tag), None) is not None:
+                name += f"[{before + 1}]"
+        names.append(name)
+        node = node.getparent()
+    return "/".join(reversed(names)) or etree.QName(start).localname
 
 
 class NotTheRegistrationObject(ValueError):
@@ -165,7 +174,11 @@ class Parser:
         self.schema = schema
         self.crs: dict[str, dict] = schema.get("bro:crs", {})
         self.namespaces: dict[str, str] = dict(schema["bro:namespaces"])
-        self.warnings: list[str] = []
+        # The element that holds the BRO entry. Paths in warnings start below it.
+        self.start: Any = None
+        # What could not be read: how often, and the text and node of the first one, by
+        # problem and path without positions.
+        self.problems: dict[tuple[str, str], list] = {}
         # The elements of the file whose text was read, and those a schema node is at.
         self.read: set = set()
         self.reached: set = set()
@@ -186,29 +199,46 @@ class Parser:
         found = etree.QName(start[0]).localname
         if expected and found not in expected:
             raise NotTheRegistrationObject(found, expected)
-        self.warnings, self.read, self.reached = [], set(), set()
+        self.start = start[0]
+        self.problems, self.read, self.reached = {}, set(), set()
+        value, _ = self.object(self.start, self.schema)
+        self.find_unread(self.start)
+        warnings = self.warnings()
         if len(start) > 1:
-            self.warnings.append(
-                f"The document holds {len(start)} BRO entries, only the first was read"
+            warnings.insert(
+                0,
+                f"The document holds {len(start)} BRO entries, only the first was read",
             )
-        value, _ = self.object(start[0], self.schema)
-        self.warnings += counted(self.unread(start[0]))
-        return {**value, "warnings": self.warnings}
+        return {**value, "warnings": warnings}
 
-    def unread(self, element, path: str = "") -> Iterator[tuple[str, str]]:
-        """Each text in `element` that was not read, as (what, the text): of an element
-        that is not in the schema, or that occurs more often than the schema says. An
-        element in which nothing was read counts once, with all the text inside it."""
+    # Warnings
+
+    def warn(self, problem: str, example: str, node) -> None:
+        """Record that something at `node` could not be read. `example` is its text."""
+        key = (problem, steps(node, self.start, positions=False))
+        self.problems.setdefault(key, [0, example, node])[0] += 1
+
+    def warnings(self) -> list[str]:
+        """One warning for each problem at each path, with the place of the first one."""
+        return [
+            f"{problem}: {f'{times} times, the first is ' if times > 1 else ''}"
+            f"{example} at {steps(node, self.start, positions=True)}"
+            for (problem, _), (times, example, node) in self.problems.items()
+        ]
+
+    def find_unread(self, element) -> None:
+        """Warn about each text in `element` that was not read: of an element that is
+        not in the schema, or that occurs more often than the schema says. An element in
+        which nothing was read counts once, with all the text inside it."""
         if element in self.read:
             return
         if text := (element.text or "").strip():
-            yield f"Text not read at {path or '.'}", quoted(text)
+            self.warn("Text not read", quoted(text), element)
         for child in element.iterchildren("*"):
-            child_path = f"{path}/{etree.QName(child).localname}".lstrip("/")
             if any(e in self.read or e in self.reached for e in child.iter("*")):
-                yield from self.unread(child, child_path)
+                self.find_unread(child)
             elif text := child.xpath("normalize-space()"):
-                yield f"Elements not read at {child_path}", quoted(text)
+                self.warn("Element not read", quoted(text), child)
 
     # XPath
 
@@ -282,58 +312,59 @@ class Parser:
             if "bro:voidReason" in schema:
                 reason = self.text_at(node, schema["bro:voidReason"])
                 return (
-                    {"voidReason": reason} if reason is not None else self.date(raw)
+                    {"voidReason": reason}
+                    if reason is not None
+                    else self.date(raw, node)
                 ), True
-            return self.date(raw), found
+            return self.date(raw, node), found
         if decode == "number":
-            return self.number(raw, to_float, "float"), found
+            return self.number(raw, to_float, "float", node), found
         if decode == "integer":
-            return self.number(raw, to_int, "integer"), found
+            return self.number(raw, to_int, "integer", node), found
         if decode == "boolean":
             value = parse_boolean(raw)
             if found and value is None:
-                self.warnings.append(f'Failed to parse boolean value: "{raw}"')
+                self.warn("Failed to parse boolean value", quoted(raw), node)
             return value, found
         if decode == "code":
             if raw is None:
                 return None, False
             code_space = self.text_at(node, "@codeSpace")
             if code_space is None:
-                self.warnings.append(f'Coded value "{raw}" has no codeSpace attribute')
+                self.warn("Code without a codeSpace attribute", quoted(raw), node)
                 return None, True
             return {"code": raw, "codeSpace": code_space}, True
         if decode in ("measure", "quantity"):
-            value = self.number(raw, to_float, "float")
+            value = self.number(raw, to_float, "float", node)
             uom = self.text_at(node, "@uom")
             if value is None:
                 return None, found
             if decode == "measure":
                 if uom is None:
-                    self.warnings.append(f'Measured value "{raw}" has no uom attribute')
+                    self.warn("Number without a uom attribute", quoted(raw), node)
                     return None, found
                 return {"value": value, "uom": uom}, found
             unit = schema["bro:unit"]
             if uom != unit:
-                found_unit = "none" if uom is None else f'"{uom}"'
-                self.warnings.append(
-                    f'Expected unit "{unit}" but found {found_unit} for value "{raw}"'
-                )
+                found_unit = "no unit" if uom is None else f'unit "{uom}"'
+                problem = f'Number with {found_unit} instead of "{unit}"'
+                self.warn(problem, quoted(raw), node)
                 return None, found
             return value, found
         raise ValueError(f"Unknown decode: {decode}")
 
-    def number(self, raw: str | None, parse, kind: str):
+    def number(self, raw: str | None, parse, kind: str, node):
         if is_missing_number(raw):
             return None
         value = parse(raw)
         if value is None:
-            self.warnings.append(f'Failed to parse {kind} value: "{raw}"')
+            self.warn(f"Failed to parse {kind} value", quoted(raw), node)
         return value
 
-    def date(self, raw: str | None) -> str | None:
+    def date(self, raw: str | None, node) -> str | None:
         value = parse_date(raw)
         if raw is not None and value is None:
-            self.warnings.append(f'Failed to parse date value: "{raw}"')
+            self.warn("Failed to parse date value", quoted(raw), node)
         return value
 
     def location(self, node) -> dict | None:
@@ -345,22 +376,21 @@ class Parser:
         position = self.text_at(node, ".//gml:pos")
         if not srs:
             if position is not None:
-                self.warnings.append(f'Location "{position}" has no srsName')
+                self.warn("Location without a srsName", quoted(position), node)
             return None
         code = epsg(srs)
         if code not in self.crs:
-            self.warnings.append(f'Location CRS "{srs}" is not one BRO allows')
+            self.warn("Location in a CRS that BRO does not allow", quoted(srs), node)
             return None
         if position is None:
             return None
         coordinates = [to_float(c) for c in WHITESPACE.split(position)]
         if len(coordinates) < 2 or None in coordinates[:2]:
-            self.warnings.append(f'Location "{position}" is not two coordinates')
+            self.warn("Location that is not two coordinates", quoted(position), node)
             return None
         if len(coordinates) > 2:
-            self.warnings.append(
-                f'Location "{position}" has more than two coordinates, only the first two were read'
-            )
+            problem = "Location of which only the first two coordinates were read"
+            self.warn(problem, quoted(position), node)
         first, second = coordinates[:2]
         if self.crs[code]["pos"][0] in EASTWARD:
             return {"x": first, "y": second, "epsg": code}
@@ -386,11 +416,12 @@ class Parser:
 
     def columns(self, node, spec: dict, items: dict) -> list[dict]:
         record = spec["record"]
+        values = self.first(node, spec["values"])
+        block = node if values is None else values
         declared = self.text_at(node, record["at"])
         if declared is not None and declared != record["name"]:
-            self.warnings.append(
-                f'CSV block declares record "{declared}", expected "{record["name"]}"'
-            )
+            problem = f'CSV block with another record than "{record["name"]}"'
+            self.warn(problem, quoted(declared), block)
         cells = self.resolve(items)["properties"]
         columns = [column(name, cells[name]) for name in spec["columns"]]
         row_separator = self.separator(node, spec.get("rowSeparator"))
@@ -401,16 +432,18 @@ class Parser:
                 {**c, "decimal": decimal} if c["type"] in ("number", "integer") else c
                 for c in columns
             ]
-        rows, warnings = decode_rows(
-            self.text_at(node, spec["values"]),
+        rows, problems = decode_rows(
+            self.text(values),
             columns,
             WHITESPACE if row_separator is None else row_separator,
             column_separator if isinstance(column_separator, str) else ",",
         )
-        self.warnings += warnings
+        for problem, example in problems:
+            self.warn(problem, example, block)
         stated = self.text_at(node, spec["count"]) if "count" in spec else None
         if stated is not None and to_int(stated) != len(rows):
-            self.warnings.append(f"CSV block states {stated} rows, decoded {len(rows)}")
+            example = f"{len(rows)} instead of {quoted(stated)}"
+            self.warn("CSV block with another number of rows", example, block)
         return rows
 
 
@@ -423,9 +456,9 @@ def column(name: str, cell: dict) -> dict:
 
 def decode_rows(
     text: str | None, columns: list[dict], row_separator, column_separator: str
-) -> tuple[list[dict], list[str]]:
+) -> tuple[list[dict], list[tuple[str, str]]]:
     """Split CSV text into rows and cells, and read each column's cell by position:
-    the rows, and a warning for each way in which cells could not be read."""
+    the rows, and each problem with a row or cell, as (problem, which one)."""
     if not text or text.strip() == "":
         return [], []
     trimmed = text.strip()
@@ -439,11 +472,11 @@ def decode_rows(
     for number, row in enumerate((r for r in rows if r.strip()), start=1):
         cells = row.split(column_separator)
         if len(cells) < len(columns):
-            problem = f"CSV rows with fewer than {len(columns)} cells, left out"
+            problem = f"CSV row with fewer than {len(columns)} cells, left out"
             problems.append((problem, f"row {number}"))
             continue
         if any(cell.strip() for cell in cells[len(columns) :]):
-            problem = f"CSV rows with more than {len(columns)} cells, the rest left out"
+            problem = f"CSV row with more than {len(columns)} cells, the rest left out"
             problems.append((problem, f"row {number}"))
         record = {}
         for column, raw in zip(columns, cells):
@@ -451,8 +484,8 @@ def decode_rows(
             cell = raw.replace(column["decimal"], ".") if "decimal" in column else raw
             value = None if is_nil_cell(cell, column) else CELLS[kind](cell)
             if value is None and cell.strip() and not is_nil_cell(cell, column):
-                problem = f'Cells in CSV column "{column["name"]}" not of type {kind}'
+                problem = f'Cell in CSV column "{column["name"]}" not of type {kind}'
                 problems.append((problem, f"{quoted(raw.strip())} in row {number}"))
             record[column["name"]] = value
         out.append(record)
-    return out, counted(problems)
+    return out, problems
