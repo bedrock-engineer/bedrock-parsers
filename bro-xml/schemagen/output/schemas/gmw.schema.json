@@ -40,6 +40,7 @@
     }
   },
   "type": "object",
+  "bro:type": "dsgmw:GMW_PPOType",
   "properties": {
     "broId": {
       "type": "string",
@@ -193,6 +194,7 @@
         "object",
         "null"
       ],
+      "bro:type": "gmwcom:DeliveredLocationType",
       "properties": {
         "location": {
           "$ref": "#/$defs/Location",
@@ -222,6 +224,7 @@
         "object",
         "null"
       ],
+      "bro:type": "gmwcom:DeliveredVerticalPositionType",
       "properties": {
         "localVerticalReferencePoint": {
           "$ref": "#/$defs/Coded",
@@ -285,6 +288,7 @@
         "object",
         "null"
       ],
+      "bro:type": "brocom:StandardizedLocationType",
       "properties": {
         "location": {
           "$ref": "#/$defs/Location",
@@ -312,6 +316,7 @@
     "registrationHistory": {
       "description": "De geschiedenis van het bodemonderzoek in de registratie ondergrond.",
       "type": "object",
+      "bro:type": "brocom:RegistrationHistoryType",
       "properties": {
         "objectRegistrationTime": {
           "type": "string",
@@ -423,6 +428,7 @@
     },
     "wellHistory": {
       "type": "object",
+      "bro:type": "dsgmw:WellHistoryType",
       "properties": {
         "wellConstructionDate": {
           "anyOf": [
@@ -460,6 +466,7 @@
           "bro:each": "./dsgmw:intermediateEvent",
           "items": {
             "type": "object",
+            "bro:type": "dsgmw:IntermediateEventType",
             "properties": {
               "eventName": {
                 "$ref": "#/$defs/Coded",
@@ -490,12 +497,14 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "dsgmw:EventDataType",
                 "properties": {
                   "tubeData": {
                     "type": "array",
                     "bro:each": "./dsgmw:tubeData",
                     "items": {
                       "type": "object",
+                      "bro:type": "dsgmw:TubeDataType",
                       "properties": {
                         "tubeNumber": {
                           "type": "integer",
@@ -692,6 +701,7 @@
                     "bro:each": "./dsgmw:electrodeData",
                     "items": {
                       "type": "object",
+                      "bro:type": "dsgmw:ElectrodeDataType",
                       "properties": {
                         "tubeNumber": {
                           "type": "integer",
@@ -750,6 +760,7 @@
                       "object",
                       "null"
                     ],
+                    "bro:type": "dsgmw:WellDataType",
                     "properties": {
                       "owner": {
                         "type": [
@@ -826,12 +837,14 @@
                     "bro:each": "./dsgmw:survey/dsgmw:Survey",
                     "items": {
                       "type": "object",
+                      "bro:type": "dsgmw:SurveyType",
                       "properties": {
                         "geotechnicalCPTSurveyData": {
                           "type": [
                             "object",
                             "null"
                           ],
+                          "bro:type": "dsgmw:GeotechnicalCPTSurveyDataType",
                           "properties": {
                             "broId": {
                               "type": "string",
@@ -850,6 +863,7 @@
                             "object",
                             "null"
                           ],
+                          "bro:type": "dsgmw:BoreholeResearchDataType",
                           "properties": {
                             "broId": {
                               "type": "string",
@@ -904,6 +918,7 @@
       "bro:each": "./dsgmw:monitoringTube",
       "items": {
         "type": "object",
+        "bro:type": "dsgmw:MonitoringTubeType",
         "properties": {
           "tubeNumber": {
             "type": "integer",
@@ -1003,6 +1018,7 @@
           },
           "materialUsed": {
             "type": "object",
+            "bro:type": "gmwcom:MaterialUsedType",
             "properties": {
               "tubePackingMaterial": {
                 "$ref": "#/$defs/Coded",
@@ -1045,6 +1061,7 @@
           },
           "screen": {
             "type": "object",
+            "bro:type": "dsgmw:ScreenType",
             "properties": {
               "screenLength": {
                 "type": [
@@ -1113,6 +1130,7 @@
           },
           "plainTubePart": {
             "type": "object",
+            "bro:type": "gmwcom:PlainTubePartType",
             "properties": {
               "plainTubePartLength": {
                 "type": [
@@ -1135,6 +1153,7 @@
               "object",
               "null"
             ],
+            "bro:type": "gmwcom:SedimentSumpType",
             "properties": {
               "sedimentSumpLength": {
                 "type": [
@@ -1157,6 +1176,7 @@
               "object",
               "null"
             ],
+            "bro:type": "gmwcom:InsertedPartType",
             "properties": {
               "insertedPartLength": {
                 "type": "number",
@@ -1194,6 +1214,7 @@
             "bro:each": "./dsgmw:geoOhmCable",
             "items": {
               "type": "object",
+              "bro:type": "dsgmw:GeoOhmCableType",
               "properties": {
                 "cableNumber": {
                   "type": "integer",
@@ -1213,6 +1234,7 @@
                   "bro:each": "./dsgmw:electrode",
                   "items": {
                     "type": "object",
+                    "bro:type": "gmwcom:ElectrodeType",
                     "properties": {
                       "electrodeNumber": {
                         "type": "integer",
@@ -1311,12 +1333,14 @@
       "bro:each": "./dsgmw:survey/gmwcom:Survey",
       "items": {
         "type": "object",
+        "bro:type": "gmwcom:SurveyType",
         "properties": {
           "boreholeResearch": {
             "type": [
               "object",
               "null"
             ],
+            "bro:type": "gmwcom:BoreholeResearchType",
             "properties": {
               "broId": {
                 "type": "string",
@@ -1335,6 +1359,7 @@
               "object",
               "null"
             ],
+            "bro:type": "gmwcom:GeotechnicalCPTSurveyType",
             "properties": {
               "broId": {
                 "type": "string",

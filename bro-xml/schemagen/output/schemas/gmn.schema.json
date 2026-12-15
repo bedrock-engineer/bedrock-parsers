@@ -17,6 +17,7 @@
     "dsgmn": "http://www.broservices.nl/xsd/dsgmn/1.0"
   },
   "type": "object",
+  "bro:type": "dsgmn:GMN_POType",
   "properties": {
     "broId": {
       "type": "string",
@@ -94,6 +95,7 @@
     "monitoringNetHistory": {
       "description": "Het geheel van gebeurtenissen dat de geschiedenis van het grondwatermonitoringnet in de werkelijkheid beschrijft.",
       "type": "object",
+      "bro:type": "dsgmn:MonitoringNetHistoryType",
       "properties": {
         "startDateMonitoring": {
           "description": "De datum die het begin aangeeft van de periode waarin het monitoren van het grondwater plaatsvindt.",
@@ -134,6 +136,7 @@
           "bro:each": "./dsgmn:intermediateEvent",
           "items": {
             "type": "object",
+            "bro:type": "dsgmn:IntermediateEventType",
             "properties": {
               "eventName": {
                 "description": "De benaming van de tussentijdse gebeurtenis.\n\nHet gegeven staat niet in een brondocument. In de basisregistratie ondergrond wordt het gegeven afgeleid op het moment dat het betreffende brondocument (voor het toevoegen van een meetpunt, het beëindigen van een meetpunt of het vervangen van de verwijzing naar een monitoringbuis) wordt aangeleverd.",
@@ -191,6 +194,7 @@
     "registrationHistory": {
       "description": "De gegevens die de geschiedenis van het object in de registratie ondergrond markeren.De gegevens worden geautomatiseerd door de basisregistratie ondergrond gegenereerd.",
       "type": "object",
+      "bro:type": "brocom:RegistrationHistoryType",
       "properties": {
         "objectRegistrationTime": {
           "type": "string",
@@ -305,6 +309,7 @@
       "bro:each": "./dsgmn:measuringPoint/dsgmn:MeasuringPoint",
       "items": {
         "type": "object",
+        "bro:type": "dsgmn:MeasuringPointType",
         "properties": {
           "measuringPointCode": {
             "description": "Het door de bronhouder aangeleverde identificerend gegeven van het meetpunt.",
@@ -350,6 +355,7 @@
             "bro:each": "./dsgmn:monitoringTube/dsgmn:GroundwaterMonitoringTube",
             "items": {
               "type": "object",
+              "bro:type": "dsgmn:GroundwaterMonitoringTubeType",
               "properties": {
                 "broId": {
                   "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond.",

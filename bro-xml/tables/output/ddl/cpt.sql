@@ -21,12 +21,12 @@ comment on column cpt.document.namespace is 'The namespace of the registration o
 comment on column cpt.document.xml is 'The document as delivered, compressed with zstd.';
 comment on column cpt.document.sha256 is 'SHA-256 of the uncompressed document; a reload skips a document whose hash is unchanged.';
 
-create table if not exists cpt.layout (
+create table if not exists cpt.relational_schema (
   sha256 text not null,
   object_schema text not null,
   created_at timestamptz not null default now()
 );
-comment on table cpt.layout is 'The layout the tables of this schema follow. A different layout means rebuilding them from document.';
+comment on table cpt.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from document.';
 
 create table cpt.geotechnical_cpt_survey (
   bro_id text not null,
@@ -36,108 +36,35 @@ create table cpt.geotechnical_cpt_survey (
   quality_regime text not null,
   delivery_context text not null,
   survey_purpose text not null,
-  research_report_date text not null,
+  research_report_date text,
+  research_report_date_void_reason text,
   cpt_standard text not null,
   additional_investigation_performed text not null,
-  research_operator text,
-  primary key (bro_id),
-  foreign key (bro_id) references cpt.document (bro_id) on delete cascade
-);
-
-create table cpt.standardized_location (
-  bro_id text not null,
-  location geometry(Point) not null,
+  standardized_location geometry(Point) not null,
   coordinate_transformation text not null,
-  primary key (bro_id),
-  foreign key (bro_id) references cpt.geotechnical_cpt_survey (bro_id) on delete cascade
-);
-
-create index on cpt.standardized_location using gist (location);
-
-create table cpt.delivered_location (
-  bro_id text not null,
-  location geometry(Point) not null,
-  horizontal_positioning_date text not null,
+  research_operator text,
+  delivered_location geometry(Point) not null,
+  horizontal_positioning_date text,
+  horizontal_positioning_date_void_reason text,
   horizontal_positioning_method text not null,
   horizontal_positioning_operator text,
-  primary key (bro_id),
-  foreign key (bro_id) references cpt.geotechnical_cpt_survey (bro_id) on delete cascade
-);
-
-create index on cpt.delivered_location using gist (location);
-
-create table cpt.delivered_vertical_position (
-  bro_id text not null,
   local_vertical_reference_point text not null,
-  vertical_offset double precision,
+  delivered_vertical_position_offset double precision,
   water_depth double precision,
   vertical_datum text not null,
   vertical_positioning_date text,
+  vertical_positioning_date_void_reason text,
   vertical_positioning_method text not null,
   vertical_positioning_operator text,
-  primary key (bro_id),
-  foreign key (bro_id) references cpt.geotechnical_cpt_survey (bro_id) on delete cascade
-);
-
-comment on column cpt.delivered_vertical_position.vertical_offset is '[m]';
-
-comment on column cpt.delivered_vertical_position.water_depth is '[m]';
-
-create table cpt.additional_investigation (
-  bro_id text not null,
-  investigation_date text not null,
-  conditions text,
-  surface_description text,
-  groundwater_level double precision,
-  primary key (bro_id),
-  foreign key (bro_id) references cpt.geotechnical_cpt_survey (bro_id) on delete cascade
-);
-
-comment on column cpt.additional_investigation.groundwater_level is '[m]';
-
-create table cpt.removed_layer (
-  bro_id text not null,
-  seq integer not null,
-  sequence_number integer not null,
-  upper_boundary double precision not null,
-  lower_boundary double precision not null,
-  description text not null,
-  primary key (bro_id, seq),
-  foreign key (bro_id) references cpt.additional_investigation (bro_id) on delete cascade
-);
-
-comment on column cpt.removed_layer.upper_boundary is '[m]';
-
-comment on column cpt.removed_layer.lower_boundary is '[m]';
-
-create table cpt.cone_penetrometer_survey (
-  bro_id text not null,
   dissipation_test_performed boolean not null,
-  final_processing_date text not null,
+  final_processing_date text,
+  final_processing_date_void_reason text,
   cpt_method text not null,
   quality_class text not null,
   stop_criterion text not null,
   sensor_azimuth double precision,
-  primary key (bro_id),
-  foreign key (bro_id) references cpt.geotechnical_cpt_survey (bro_id) on delete cascade
-);
-
-comment on column cpt.cone_penetrometer_survey.sensor_azimuth is '[deg]';
-
-create table cpt.trajectory (
-  bro_id text not null,
   predrilled_depth double precision,
   final_depth double precision not null,
-  primary key (bro_id),
-  foreign key (bro_id) references cpt.cone_penetrometer_survey (bro_id) on delete cascade
-);
-
-comment on column cpt.trajectory.predrilled_depth is '[m]';
-
-comment on column cpt.trajectory.final_depth is '[m]';
-
-create table cpt.cone_penetrometer (
-  bro_id text not null,
   description text not null,
   cone_penetrometer_type text not null,
   cone_surface_area double precision,
@@ -146,21 +73,109 @@ create table cpt.cone_penetrometer (
   cone_to_friction_sleeve_distance double precision,
   friction_sleeve_surface_area double precision,
   friction_sleeve_surface_quotient double precision,
+  phenomenon_time text not null,
+  result_time text not null,
+  interruption_processing_performed text not null,
+  expert_correction_performed text not null,
+  signal_processing_performed text not null,
+  object_registration_time text not null,
+  registration_status text not null,
+  latest_addition_time text,
+  registration_completion_time text,
+  corrected boolean not null,
+  latest_correction_time text,
+  under_review boolean not null,
+  under_review_time text,
+  deregistered boolean not null,
+  deregistration_time text,
+  reregistered boolean not null,
+  reregistration_time text,
   primary key (bro_id),
-  foreign key (bro_id) references cpt.cone_penetrometer_survey (bro_id) on delete cascade
+  check (num_nonnulls(research_report_date, research_report_date_void_reason) = 1),
+  check (num_nonnulls(horizontal_positioning_date, horizontal_positioning_date_void_reason) = 1),
+  check (num_nonnulls(vertical_positioning_date, vertical_positioning_date_void_reason) <= 1),
+  check (num_nonnulls(final_processing_date, final_processing_date_void_reason) = 1),
+  foreign key (bro_id) references cpt.document (bro_id) on delete cascade
 );
 
-comment on column cpt.cone_penetrometer.cone_surface_area is '[mm2]';
+comment on column cpt.geotechnical_cpt_survey.delivery_context is '[urn:bro:cpt:DeliveryContext]';
 
-comment on column cpt.cone_penetrometer.cone_diameter is '[mm]';
+comment on column cpt.geotechnical_cpt_survey.survey_purpose is '[urn:bro:cpt:SurveyPurpose]';
 
-comment on column cpt.cone_penetrometer.cone_surface_quotient is '[1]';
+comment on column cpt.geotechnical_cpt_survey.cpt_standard is '[urn:bro:cpt:CPTStandard]';
 
-comment on column cpt.cone_penetrometer.cone_to_friction_sleeve_distance is '[mm]';
+comment on column cpt.geotechnical_cpt_survey.coordinate_transformation is '[urn:bro:CoordinateTransformation]';
 
-comment on column cpt.cone_penetrometer.friction_sleeve_surface_area is '[mm2]';
+comment on column cpt.geotechnical_cpt_survey.horizontal_positioning_method is '[urn:bro:cpt:HorizontalPositioningMethod]';
 
-comment on column cpt.cone_penetrometer.friction_sleeve_surface_quotient is '[1]';
+comment on column cpt.geotechnical_cpt_survey.local_vertical_reference_point is '[urn:bro:cpt:LocalVerticalReferencePoint]';
+
+comment on column cpt.geotechnical_cpt_survey.delivered_vertical_position_offset is '[m]';
+
+comment on column cpt.geotechnical_cpt_survey.water_depth is '[m]';
+
+comment on column cpt.geotechnical_cpt_survey.vertical_datum is '[urn:bro:cpt:VerticalDatum]';
+
+comment on column cpt.geotechnical_cpt_survey.vertical_positioning_method is '[urn:bro:cpt:VerticalPositioningMethod]';
+
+comment on column cpt.geotechnical_cpt_survey.cpt_method is '[urn:bro:cpt:CPTMethod]';
+
+comment on column cpt.geotechnical_cpt_survey.quality_class is '[urn:bro:cpt:QualityClass]';
+
+comment on column cpt.geotechnical_cpt_survey.stop_criterion is '[urn:bro:cpt:StopCriterion]';
+
+comment on column cpt.geotechnical_cpt_survey.sensor_azimuth is '[deg]';
+
+comment on column cpt.geotechnical_cpt_survey.predrilled_depth is '[m]';
+
+comment on column cpt.geotechnical_cpt_survey.final_depth is '[m]';
+
+comment on column cpt.geotechnical_cpt_survey.cone_surface_area is '[mm2]';
+
+comment on column cpt.geotechnical_cpt_survey.cone_diameter is '[mm]';
+
+comment on column cpt.geotechnical_cpt_survey.cone_surface_quotient is '[1]';
+
+comment on column cpt.geotechnical_cpt_survey.cone_to_friction_sleeve_distance is '[mm]';
+
+comment on column cpt.geotechnical_cpt_survey.friction_sleeve_surface_area is '[mm2]';
+
+comment on column cpt.geotechnical_cpt_survey.friction_sleeve_surface_quotient is '[1]';
+
+comment on column cpt.geotechnical_cpt_survey.registration_status is '[urn:bro:RegistrationStatus]';
+
+create index on cpt.geotechnical_cpt_survey using gist (standardized_location);
+
+create index on cpt.geotechnical_cpt_survey using gist (delivered_location);
+
+create table cpt.additional_investigation (
+  bro_id text not null,
+  investigation_date text,
+  investigation_date_void_reason text,
+  conditions text,
+  surface_description text,
+  groundwater_level double precision,
+  primary key (bro_id),
+  foreign key (bro_id) references cpt.geotechnical_cpt_survey (bro_id) on delete cascade,
+  check (num_nonnulls(investigation_date, investigation_date_void_reason) = 1)
+);
+
+comment on column cpt.additional_investigation.groundwater_level is '[m]';
+
+create table cpt.removed_layer (
+  bro_id text not null,
+  removed_layer_index integer not null,
+  sequence_number integer not null,
+  upper_boundary double precision not null,
+  lower_boundary double precision not null,
+  description text not null,
+  primary key (bro_id, removed_layer_index),
+  foreign key (bro_id) references cpt.additional_investigation (bro_id) on delete cascade
+);
+
+comment on column cpt.removed_layer.upper_boundary is '[m]';
+
+comment on column cpt.removed_layer.lower_boundary is '[m]';
 
 create table cpt.zero_load_measurement (
   bro_id text not null,
@@ -183,7 +198,7 @@ create table cpt.zero_load_measurement (
   pore_pressure_u3_before double precision,
   pore_pressure_u3_after double precision,
   primary key (bro_id),
-  foreign key (bro_id) references cpt.cone_penetrometer (bro_id) on delete cascade
+  foreign key (bro_id) references cpt.geotechnical_cpt_survey (bro_id) on delete cascade
 );
 
 comment on column cpt.zero_load_measurement.cone_resistance_before is '[MPa]';
@@ -222,17 +237,9 @@ comment on column cpt.zero_load_measurement.pore_pressure_u3_before is '[MPa]';
 
 comment on column cpt.zero_load_measurement.pore_pressure_u3_after is '[MPa]';
 
-create table cpt.cone_penetration_test (
-  bro_id text not null,
-  phenomenon_time text not null,
-  result_time text not null,
-  primary key (bro_id),
-  foreign key (bro_id) references cpt.cone_penetrometer_survey (bro_id) on delete cascade
-);
-
 create table cpt.cone_penetration_test_result (
   bro_id text not null,
-  seq integer not null,
+  cone_penetration_test_result_index integer not null,
   penetration_length double precision,
   depth double precision,
   elapsed_time double precision,
@@ -258,8 +265,8 @@ create table cpt.cone_penetration_test_result (
   pore_pressure_u2 double precision,
   pore_pressure_u3 double precision,
   friction_ratio double precision,
-  primary key (bro_id, seq),
-  foreign key (bro_id) references cpt.cone_penetration_test (bro_id) on delete cascade
+  primary key (bro_id, cone_penetration_test_result_index),
+  foreign key (bro_id) references cpt.geotechnical_cpt_survey (bro_id) on delete cascade
 );
 
 comment on column cpt.cone_penetration_test_result.penetration_length is '[m]';
@@ -314,27 +321,27 @@ comment on column cpt.cone_penetration_test_result.friction_ratio is '[%]';
 
 create table cpt.dissipation_test (
   bro_id text not null,
-  seq integer not null,
+  dissipation_test_index integer not null,
   phenomenon_time text not null,
   result_time text not null,
   penetration_length double precision not null,
-  primary key (bro_id, seq),
-  foreign key (bro_id) references cpt.cone_penetrometer_survey (bro_id) on delete cascade
+  primary key (bro_id, dissipation_test_index),
+  foreign key (bro_id) references cpt.geotechnical_cpt_survey (bro_id) on delete cascade
 );
 
 comment on column cpt.dissipation_test.penetration_length is '[m]';
 
 create table cpt.dissipation_test_result (
   bro_id text not null,
-  seq integer not null,
-  dissipation_test_seq integer not null,
+  dissipation_test_index integer not null,
+  dissipation_test_result_index integer not null,
   elapsed_time double precision,
   cone_resistance double precision,
   pore_pressure_u1 double precision,
   pore_pressure_u2 double precision,
   pore_pressure_u3 double precision,
-  primary key (bro_id, seq),
-  foreign key (bro_id, dissipation_test_seq) references cpt.dissipation_test (bro_id, seq) on delete cascade
+  primary key (bro_id, dissipation_test_index, dissipation_test_result_index),
+  foreign key (bro_id, dissipation_test_index) references cpt.dissipation_test (bro_id, dissipation_test_index) on delete cascade
 );
 
 comment on column cpt.dissipation_test_result.elapsed_time is '[s]';
@@ -346,17 +353,6 @@ comment on column cpt.dissipation_test_result.pore_pressure_u1 is '[MPa]';
 comment on column cpt.dissipation_test_result.pore_pressure_u2 is '[MPa]';
 
 comment on column cpt.dissipation_test_result.pore_pressure_u3 is '[MPa]';
-
-create index on cpt.dissipation_test_result (bro_id, dissipation_test_seq);
-
-create table cpt.procedure (
-  bro_id text not null,
-  interruption_processing_performed text not null,
-  expert_correction_performed text not null,
-  signal_processing_performed text not null,
-  primary key (bro_id),
-  foreign key (bro_id) references cpt.cone_penetrometer_survey (bro_id) on delete cascade
-);
 
 create table cpt.parameters (
   bro_id text not null,
@@ -386,25 +382,7 @@ create table cpt.parameters (
   pore_pressure_u3 boolean not null,
   friction_ratio boolean not null,
   primary key (bro_id),
-  foreign key (bro_id) references cpt.cone_penetrometer_survey (bro_id) on delete cascade
-);
-
-create table cpt.registration_history (
-  bro_id text not null,
-  object_registration_time text not null,
-  registration_status text not null,
-  latest_addition_time text,
-  registration_completion_time text,
-  corrected boolean not null,
-  latest_correction_time text,
-  under_review boolean not null,
-  under_review_time text,
-  deregistered boolean not null,
-  deregistration_time text,
-  reregistered boolean not null,
-  reregistration_time text,
-  primary key (bro_id),
   foreign key (bro_id) references cpt.geotechnical_cpt_survey (bro_id) on delete cascade
 );
 
-insert into cpt.layout (sha256, object_schema) values ('ae17b5f38e2151cf57549c9e0e93d5895c6d5139f6458356bb0021aec01cd02a', '{"registrationObject": "CPT_O", "version": "1.1.1", "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"}');
+insert into cpt.relational_schema (sha256, object_schema) values ('a3bdd7061cc53bc88ec6cd23f2d215c58dba98cce048f5b10f71bc331db31c1a', '{"registrationObject": "CPT_O", "version": "1.1.1", "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"}');

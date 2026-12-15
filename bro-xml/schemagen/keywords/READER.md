@@ -60,6 +60,7 @@ and `null` for everything else.
 
 An **object** reads each of its `properties` in order and always has every key:
 a property that was not found has its empty value. An object counts as found.
+Its `bro:type`, the XSD type, is not for reading: a reader ignores it.
 
 An **array** selects its item nodes with `bro:each` and reads `items` from each.
 An item that is not found (a leaf item without text) is skipped. The array counts

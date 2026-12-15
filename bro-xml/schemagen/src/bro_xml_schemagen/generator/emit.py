@@ -183,6 +183,13 @@ class Emitter:
             properties[key] = self.node(child)
         return {
             "type": ["object", "null"] if null else "object",
+            # The XSD type: objects in different places with the same type are
+            # the same kind of object (BHR-G's soil in a layer and a thin stratum).
+            **(
+                {"bro:type": self.qualify(element.type_name)}
+                if element.type_name
+                else {}
+            ),
             "properties": properties,
             "required": list(properties),
             "additionalProperties": False,

@@ -18,6 +18,7 @@
     "dsfrd": "http://www.broservices.nl/xsd/dsfrd/1.0"
   },
   "type": "object",
+  "bro:type": "dsfrd:FRD_OType",
   "properties": {
     "broId": {
       "type": "string",
@@ -94,6 +95,7 @@
     "registrationHistory": {
       "description": "De gegevens die de geschiedenis van het object in de registratie ondergrond markeren.\n\nDe gegevens staan niet in een brondocument, maar worden automatisch door de basisregistratie ondergrond gegenereerd.",
       "type": "object",
+      "bro:type": "brocom:RegistrationHistoryType",
       "properties": {
         "objectRegistrationTime": {
           "type": "string",
@@ -208,6 +210,7 @@
       "bro:each": "./dsfrd:groundwaterMonitoringNet/frdcom:GroundwaterMonitoringNet",
       "items": {
         "type": "object",
+        "bro:type": "frdcom:GroundwaterMonitoringNetType",
         "properties": {
           "broId": {
             "description": "De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.",
@@ -224,6 +227,7 @@
     },
     "groundwaterMonitoringTube": {
       "type": "object",
+      "bro:type": "frdcom:MonitoringTubeType",
       "properties": {
         "broId": {
           "description": "De identificatie van de grondwatermonitoringbuis in de basisregistratie ondergrond.",
@@ -250,6 +254,7 @@
       "bro:each": "./dsfrd:instrumentConfiguration/frdcom:InstrumentConfiguration",
       "items": {
         "type": "object",
+        "bro:type": "frdcom:InstrumentConfigurationType",
         "properties": {
           "instrumentConfigurationID": {
             "description": "Het door de bronhouder aangeleverde identificerend gegeven van de instrumentconfiguratie",
@@ -338,6 +343,7 @@
       "bro:each": "./dsfrd:measurementConfiguration/frdcom:MeasurementConfiguration",
       "items": {
         "type": "object",
+        "bro:type": "frdcom:MeasurementConfigurationType",
         "properties": {
           "measurementConfigurationID": {
             "description": "Het door de bronhouder aangeleverde identificerend gegeven van de meetconfiguratie",
@@ -348,10 +354,12 @@
           "measurementPair": {
             "description": "De samenstelling van het paar meetelektrodes.",
             "type": "object",
+            "bro:type": "frdcom:ElectrodePairType",
             "properties": {
               "electrode1": {
                 "description": "De eerste elektrode van een elektrodepaar.",
                 "type": "object",
+                "bro:type": "frdcom:GMWElectrodeReferenceType",
                 "properties": {
                   "cableNumber": {
                     "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
@@ -376,6 +384,7 @@
               "electrode2": {
                 "description": "De tweede elektrode van een elektrodepaar.",
                 "type": "object",
+                "bro:type": "frdcom:GMWElectrodeReferenceType",
                 "properties": {
                   "cableNumber": {
                     "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
@@ -411,10 +420,12 @@
               "object",
               "null"
             ],
+            "bro:type": "frdcom:ElectrodePairType",
             "properties": {
               "electrode1": {
                 "description": "De eerste elektrode van een elektrodepaar.",
                 "type": "object",
+                "bro:type": "frdcom:GMWElectrodeReferenceType",
                 "properties": {
                   "cableNumber": {
                     "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
@@ -439,6 +450,7 @@
               "electrode2": {
                 "description": "De tweede elektrode van een elektrodepaar.",
                 "type": "object",
+                "bro:type": "frdcom:GMWElectrodeReferenceType",
                 "properties": {
                   "cableNumber": {
                     "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
@@ -482,6 +494,7 @@
       "bro:each": "./dsfrd:relatedElectromagneticMeasurement/frdcom:ElectromagneticMeasurement",
       "items": {
         "type": "object",
+        "bro:type": "frdcom:ElectromagneticMeasurementType",
         "properties": {
           "measurementDate": {
             "description": "De datum waarop de meting is uitgevoerd.",
@@ -496,6 +509,7 @@
               "object",
               "null"
             ],
+            "bro:type": "brocom:OrganizationType",
             "properties": {
               "chamberOfCommerceNumber": {
                 "type": [
@@ -590,6 +604,7 @@
           },
           "relatedCalculatedApparentFormationResistance": {
             "type": "object",
+            "bro:type": "frdcom:CalculatedApparentFormationResistanceType",
             "properties": {
               "calculationOperator": {
                 "description": "Het KvK-nummer van de onderneming of de maatschappelijke activiteit van de rechtspersoon die voor de bronhouder geldt als verantwoordelijk voor de uitvoering van de berekening van de schijnbare formatieweerstand, of het equivalent daarvan in een handelsregister van een andere lidstaat van de Europese Unie dan Nederland.\n\nHet gegeven wordt alleen uitgeleverd aan de dataleverancier en de bronhouder.",
@@ -597,6 +612,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "brocom:OrganizationType",
                 "properties": {
                   "chamberOfCommerceNumber": {
                     "type": [
@@ -700,6 +716,7 @@
       "bro:each": "./dsfrd:relatedGeoElectricMeasurement/frdcom:GeoElectricMeasurement",
       "items": {
         "type": "object",
+        "bro:type": "frdcom:GeoElectricMeasurementType",
         "properties": {
           "measurementDate": {
             "description": "De datum waarop de meting is uitgevoerd.\n\nDeze datum is voor gebruikers de belangrijkste datum, omdat dit de datum is waarop meetwaarden betrekking hebben.",
@@ -714,6 +731,7 @@
               "object",
               "null"
             ],
+            "bro:type": "brocom:OrganizationType",
             "properties": {
               "chamberOfCommerceNumber": {
                 "type": [
@@ -774,6 +792,7 @@
             "bro:each": "./frdcom:measure",
             "items": {
               "type": "object",
+              "bro:type": "frdcom:GeoElectricMeasurementValueType",
               "properties": {
                 "resistance": {
                   "description": "De weerstand is de gemeten weerstand over een meetpaar.",
@@ -804,6 +823,7 @@
               "object",
               "null"
             ],
+            "bro:type": "frdcom:CalculatedApparentFormationResistanceType",
             "properties": {
               "calculationOperator": {
                 "description": "Het KvK-nummer van de onderneming of de maatschappelijke activiteit van de rechtspersoon die voor de bronhouder geldt als verantwoordelijk voor de uitvoering van de berekening van de schijnbare formatieweerstand, of het equivalent daarvan in een handelsregister van een andere lidstaat van de Europese Unie dan Nederland.\n\nHet gegeven wordt alleen uitgeleverd aan de dataleverancier en de bronhouder.",
@@ -811,6 +831,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "brocom:OrganizationType",
                 "properties": {
                   "chamberOfCommerceNumber": {
                     "type": [

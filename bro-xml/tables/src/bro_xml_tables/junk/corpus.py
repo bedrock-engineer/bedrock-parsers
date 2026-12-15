@@ -2,13 +2,13 @@
 
 The sample is reproducible: a seeded set of small areas across the Netherlands and
 its sea, searched through the API's characteristics (a summary per object), from
-which documents are picked for the reasons the profile needs: both quality regimes,
+which documents are picked for the cases the tests need: both quality regimes,
 the deepest, those with dissipation tests, corrected and deregistered ones. The
 manifest (`bro-xml/testdata/corpus/<type>.json`) lists every document with its reasons. The
 documents are committed with it as one zstd-compressed tar (`<type>.tar.zst`), so
 tests read the same documents offline even after BRO corrects them, and BRO's
 characteristics of each (`<type>.characteristics.json`), its own summary of the
-object, to reconcile the tables with.
+object.
 
 The API always serves the current XSD release, so older releases come only from
 files saved earlier, such as those in `bro-xml/testdata/<type>/`.
@@ -231,7 +231,7 @@ def write_corpus(name: str) -> None:
 
 def searched_characteristics(name: str) -> dict[str, dict[str, str]]:
     """BRO's summaries of every object the sampling's searches returned, by BRO-ID:
-    an independent account of each object to reconcile the tables with."""
+    an independent account of each object."""
     result: dict[str, dict[str, str]] = {}
     for path in sorted((CACHE / "bro-corpus" / name / "searches").glob("*.xml")):
         for c in parse_characteristics(path.read_text(encoding="utf-8")):

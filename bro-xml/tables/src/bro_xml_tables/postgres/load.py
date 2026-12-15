@@ -11,10 +11,9 @@ Per batch of documents, in one transaction:
 3. a deregistered object (`BRO_DO`) stays a `document` row without data;
 4. the rest is parsed, projected and appended to each table with binary COPY.
 
-The schema is created on first use, with the views in `tables/views/<type>.sql`.
-When the layout differs from the one the tables were built with, the tables are
-dropped, created anew and refilled from the documents already stored, and the
-views are made again: no document needs to be fetched again.
+The schema is created on first use. When the relational schema differs from the one the
+tables were built with, the tables are dropped, created anew and refilled from the
+documents already stored: no document needs to be fetched again.
 """
 
 from __future__ import annotations
@@ -31,10 +30,10 @@ import zstandard
 from bro_xml_parser import NotTheRegistrationObject, Parser
 from lxml import etree
 
-from .ddl import document_ddl, drop_tables_ddl, layout_hash, tables_ddl
-from .layout import Layout, build
-from .paths import VIEWS, object_schema
-from .project import arrow, project
+from ..paths import object_schema
+from ..project import arrow, project
+from ..relational_schema import RelationalSchema, build
+from .ddl import document_ddl, drop_tables_ddl, relational_schema_hash, tables_ddl
 
 BATCH = 200
 BROCOM = "http://www.broservices.nl/xsd/brocommon/3.0"
@@ -64,56 +63,62 @@ def execute(connection, sql: str) -> None:
             cursor.execute(statement)
 
 
-def prepare(connection, layout: Layout, parser: Parser) -> None:
-    """Create the schema, or rebuild its tables when the layout changed."""
-    schema = layout.schema
-    execute(connection, document_ddl(schema))
+def prepare(connection, relational_schema: RelationalSchema, parser: Parser) -> None:
+    """Create the schema, or rebuild its tables when the relational schema changed."""
+    postgres_schema = relational_schema.postgres_schema
+    execute(connection, document_ddl(postgres_schema))
     with connection.cursor() as cursor:
-        cursor.execute(f"select sha256 from {schema}.layout")
+        cursor.execute(f"select sha256 from {postgres_schema}.relational_schema")
         current = cursor.fetchone()
-    if current and current[0] == layout_hash(layout):
+    if current and current[0] == relational_schema_hash(relational_schema):
         return
     with connection.cursor() as cursor:
         cursor.execute(
             "select table_name from information_schema.tables where table_schema = $1 "
-            "and table_type = 'BASE TABLE' and table_name not in ('document', 'layout')",
-            parameters=(schema,),
+            "and table_type = 'BASE TABLE' and table_name not in ('document', 'relational_schema')",
+            parameters=(postgres_schema,),
         )
         existing = [row[0] for row in cursor.fetchall()]
-    execute(connection, drop_tables_ddl(existing, schema))
-    execute(connection, f"delete from {schema}.layout;\n" + tables_ddl(layout))
-    rebuild(connection, layout, parser)
-    views = VIEWS / f"{layout.type}.sql"
-    if views.exists():
-        execute(connection, views.read_text(encoding="utf-8"))
+    execute(connection, drop_tables_ddl(existing, postgres_schema))
+    execute(
+        connection,
+        f"delete from {postgres_schema}.relational_schema;\n"
+        + tables_ddl(relational_schema),
+    )
+    rebuild(connection, relational_schema, parser)
 
 
-def rebuild(connection, layout: Layout, parser: Parser) -> None:
+def rebuild(connection, relational_schema: RelationalSchema, parser: Parser) -> None:
     """Refill the tables from the documents stored in `document`."""
-    schema = layout.schema
+    postgres_schema = relational_schema.postgres_schema
     decompressor = zstandard.ZstdDecompressor()
     with connection.cursor() as cursor:
         cursor.execute(
-            f"select bro_id, xml from {schema}.document where not deregistered"
+            f"select bro_id, xml from {postgres_schema}.document where not deregistered"
         )
         stored = cursor.fetchall()
     rows: dict[str, list[dict]] = {}
     for bro_id, xml in stored:
         for name, table_rows in project(
-            layout, parser.parse(decompressor.decompress(xml)), bro_id
+            relational_schema, parser.parse(decompressor.decompress(xml)), bro_id
         ).items():
             rows.setdefault(name, []).extend(table_rows)
-    append(connection, layout, arrow(layout, rows))
+    append(connection, relational_schema, arrow(relational_schema, rows))
 
 
-def append(connection, layout: Layout, tables: dict[str, pa.Table]) -> dict[str, int]:
+def append(
+    connection, relational_schema: RelationalSchema, tables: dict[str, pa.Table]
+) -> dict[str, int]:
     counts = {}
     with connection.cursor() as cursor:
-        for table in layout.tables:
+        for table in relational_schema.tables:
             data = tables[table.name]
             if data.num_rows:
                 cursor.adbc_ingest(
-                    table.name, data, mode="append", db_schema_name=layout.schema
+                    table.name,
+                    data,
+                    mode="append",
+                    db_schema_name=relational_schema.postgres_schema,
                 )
             counts[table.name] = data.num_rows
     return counts
@@ -134,14 +139,14 @@ def load(
     sources: Iterable[tuple[str, bytes]],
     batch: int = BATCH,
 ) -> Report:
-    layout = build(name)
+    relational_schema = build(name)
     parser = Parser(object_schema(name))
     expected = object_schema(name)["bro:source"]["registrationObject"]
     report = Report()
     compressor = zstandard.ZstdCompressor(level=9)
-    schema = layout.schema
+    postgres_schema = relational_schema.postgres_schema
     with adbc.connect(uri) as connection:
-        prepare(connection, layout, parser)
+        prepare(connection, relational_schema, parser)
         connection.commit()
         pending: list[tuple[str, bytes]] = []
 
@@ -149,7 +154,7 @@ def load(
             documents: list[dict] = []
             rows: dict[str, list[dict]] = {}
             with connection.cursor() as cursor:
-                cursor.execute(f"select bro_id, sha256 from {schema}.document")
+                cursor.execute(f"select bro_id, sha256 from {postgres_schema}.document")
                 known = dict(cursor.fetchall())
             for source, xml in pending:
                 sha256 = hashlib.sha256(xml).hexdigest()
@@ -199,23 +204,25 @@ def load(
                     report.deregistered += 1
                     continue
                 report.loaded += 1
-                for table, table_rows in project(layout, parsed, bro_id).items():
+                for table, table_rows in project(
+                    relational_schema, parsed, bro_id
+                ).items():
                     rows.setdefault(table, []).extend(table_rows)
             if documents:
                 ids = pa.array([d["bro_id"] for d in documents])
                 with connection.cursor() as cursor:
                     cursor.execute(
-                        f"delete from {schema}.document where bro_id = any($1)",
+                        f"delete from {postgres_schema}.document where bro_id = any($1)",
                         parameters=(ids.to_pylist(),),
                     )
                     cursor.adbc_ingest(
                         "document",
                         pa.Table.from_pylist(documents, schema=DOCUMENT),
                         mode="append",
-                        db_schema_name=schema,
+                        db_schema_name=postgres_schema,
                     )
                 for table, count in append(
-                    connection, layout, arrow(layout, rows)
+                    connection, relational_schema, arrow(relational_schema, rows)
                 ).items():
                     report.rows[table] = report.rows.get(table, 0) + count
             connection.commit()

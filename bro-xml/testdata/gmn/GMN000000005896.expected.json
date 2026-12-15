@@ -1,0 +1,41 @@
+{
+  "broId": "GMN000000005896",
+  "deliveryAccountableParty": "20168636",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO",
+  "name": "51020047 Zeeland Hoek BRO",
+  "deliveryContext": {"code": "waterwetPeilbeheer", "codeSpace": "urn:bro:gmn:DeliveryContext"},
+  "monitoringPurpose": {"code": "natuurbeheer", "codeSpace": "urn:bro:gmn:MonitoringPurpose"},
+  "groundwaterAspect": {"code": "kwantiteit", "codeSpace": "urn:bro:gmn:GroundwaterAspect"},
+  "monitoringNetHistory": {
+    "startDateMonitoring": "2026-01-08",
+    "endDateMonitoring": null,
+    "intermediateEvent": []
+  },
+  "registrationHistory": {
+    "objectRegistrationTime": "2026-01-13T09:16:40+01:00",
+    "registrationStatus": {"code": "geregistreerd", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": null,
+    "registrationCompletionTime": null,
+    "corrected": false,
+    "latestCorrectionTime": null,
+    "underReview": true,
+    "underReviewTime": "2026-09-24T13:40:17+02:00",
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "measuringPoint": [
+    {
+      "measuringPointCode": "f8c8de79-a738-401a-bf87-48da00999dff",
+      "startDate": "2026-01-08",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000063119", "tubeNumber": 1, "startDate": "2026-01-08", "endDate": null}
+      ]
+    }
+  ],
+  "warnings": []
+}

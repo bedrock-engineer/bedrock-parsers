@@ -1,0 +1,65 @@
+{
+  "broId": "GMN000000004456",
+  "deliveryAccountableParty": "51048329",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO/A",
+  "name": "Zandwinning Losser BRO",
+  "deliveryContext": {"code": "kaderrichtlijnWater", "codeSpace": "urn:bro:gmn:DeliveryContext"},
+  "monitoringPurpose": {"code": "gevolgenOnttrekkingKwantiteit", "codeSpace": "urn:bro:gmn:MonitoringPurpose"},
+  "groundwaterAspect": {"code": "kwantiteit", "codeSpace": "urn:bro:gmn:GroundwaterAspect"},
+  "monitoringNetHistory": {
+    "startDateMonitoring": "2023-09-01",
+    "endDateMonitoring": null,
+    "intermediateEvent": []
+  },
+  "registrationHistory": {
+    "objectRegistrationTime": "2025-07-31T15:52:55+02:00",
+    "registrationStatus": {"code": "geregistreerd", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": null,
+    "registrationCompletionTime": null,
+    "corrected": false,
+    "latestCorrectionTime": null,
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "measuringPoint": [
+    {
+      "measuringPointCode": "acdd9563-8605-44c3-a32f-690ab317834f",
+      "startDate": "2023-09-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000099251", "tubeNumber": 1, "startDate": "2023-09-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "9fcdc440-6101-486c-8683-4cf5af521f6a",
+      "startDate": "2023-09-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000099254", "tubeNumber": 1, "startDate": "2023-09-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "f7eebbf2-fe98-4b02-a747-1ce31cc86d0d",
+      "startDate": "2023-09-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000099252", "tubeNumber": 1, "startDate": "2023-09-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "2e2718fc-be13-4e67-a0e0-63434f4c10e6",
+      "startDate": "2023-09-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000099253", "tubeNumber": 1, "startDate": "2023-09-01", "endDate": null}
+      ]
+    }
+  ],
+  "warnings": []
+}

@@ -37,7 +37,7 @@ def _():
     - The JSON schema of a BRO type decides its tables, not the data. Every CPT gives the same tables.
     - What is always there becomes columns. Lists of objects, and most objects that can be absent, get their own table.
     - What every BRO type shares goes into one table for all of them: `bro.location` and `bro.registration_history`.
-    - Every value in the test documents ends up in a table, except the `offset` of a GMW, which is always 0.
+    - Every value in the test documents ends up in a table.
     """)
 
 
@@ -430,7 +430,14 @@ def _():
 
 
 @app.cell(hide_code=True)
-def _(BRO_TYPES, LOCATION_OBJECTS, bro_schemas, column_parts, snake_case):
+def _(
+    BRO_TYPES,
+    LOCATION_OBJECTS,
+    bro_schemas,
+    column_parts,
+    is_in_shared_table,
+    snake_case,
+):
     TYPES_WITH_LOCATION = [
         bro_type
         for bro_type in BRO_TYPES
@@ -496,10 +503,7 @@ def _(BRO_TYPES, LOCATION_OBJECTS, bro_schemas, column_parts, snake_case):
         for object_name in LOCATION_OBJECTS:
             fields = bro_schemas[bro_type]["properties"][object_name]["properties"]
             for field_name, field in fields.items():
-                if field_name.endswith("Operator"):
-                    continue
-                # a GMW has both, and its offset is always 0
-                if field_name == "offset" and "groundLevelPosition" in fields:
+                if not is_in_shared_table((object_name, field_name), field, fields):
                     continue
                 for column, sql in column_parts(
                     snake_case(object_name if field_name == "location" else field_name),
@@ -507,9 +511,6 @@ def _(BRO_TYPES, LOCATION_OBJECTS, bro_schemas, column_parts, snake_case):
                     f"registration_object.{object_name}.{field_name}",
                     object_name,
                 ):
-                    if field_name == "groundLevelPosition":
-                        offset = f"registration_object.{object_name}.offset"
-                        sql = f"CASE WHEN {offset} <> 0 THEN error('a GMW with an offset') ELSE {sql} END"
                     columns.append(
                         {
                             "from": f"{object_name}.{field_name}",
@@ -686,7 +687,7 @@ def _(FULL_SETS, create_location_table, full_sets_dir, location_sql):
     def insert_full_set(bro_type, main_table):
         if bro_type == "gmw":
             own_columns = [
-                "CASE WHEN vertical.\"offset\" <> 0 THEN error('a GMW with an offset') ELSE vertical.ground_level_position END AS ground_level_position",
+                "vertical.ground_level_position",
                 "vertical.ground_level_positioning_method",
             ]
         else:
@@ -935,11 +936,6 @@ def _(
                 "in bro.registration_history": registration_history_value_counts[
                     bro_type
                 ],
-                "offset left out": sum(
-                    "groundLevelPosition"
-                    in (document.get("deliveredVerticalPosition") or {})
-                    for document in bro_documents[bro_type]
-                ),
             }
             for bro_type in BRO_TYPES
         ]
@@ -950,7 +946,6 @@ def _(
                 "in its own tables",
                 "in bro.location",
                 "in bro.registration_history",
-                "offset left out",
             )
         ).alias("lost")
     )
@@ -963,7 +958,6 @@ def _(
                     if (value_check["lost"] == 0).all()
                     else "**Values are lost**, see the last column."
                 )
-                + " Only the `offset` of a GMW is left out on purpose: it is always 0, because a GMW has its height in `groundLevelPosition`. Loading stops if it ever isn't 0."
             ),
             value_check,
         ]
@@ -1259,13 +1253,10 @@ def _(
     mo.vstack(
         [
             mo.md(
-                "**Only one column of the GeoPackages is not in our tables, although the XML has it:** the `offset` of a GMW, which is always 0."
-                if [
-                    (bro_type, column)
-                    for bro_type, compared in gpkg_comparisons.items()
-                    for column in compared["left_out"]
-                ]
-                == [("gmw", "delivered_vertical_position.offset")]
+                "**Every column of the GeoPackages that the XML has is in our tables.**"
+                if not any(
+                    compared["left_out"] for compared in gpkg_comparisons.values()
+                )
                 else "**Our tables miss columns that the XML has**, see `left out by us`."
             ),
             mo.ui.table(
@@ -1343,6 +1334,9 @@ def _():
         "gld": "Groundwater level measurements in a GMW",
         "bhrgt": "Geotechnical borehole",
         "bhrg": "Geological borehole",
+        "gmn": "Groundwater monitoring network",
+        "gar": "Groundwater composition measured in a GMW",
+        "frd": "Formation resistance measured along a GMW",
     }
     bro_xml_dir = mo.notebook_dir().parent
 
@@ -1529,7 +1523,7 @@ def _(is_list, occurs, shape_of, value_kind):
         "deliveredVerticalPosition",
     ]
 
-    def is_in_shared_table(path, schema_node):
+    def is_in_shared_table(path, schema_node, siblings):
         """Whether a table in the schema bro holds this field, or everything inside this object."""
         if path[0] == "registrationHistory":
             return True
@@ -1537,9 +1531,12 @@ def _(is_list, occurs, shape_of, value_kind):
             return False
         if len(path) == 1:
             return all(
-                is_in_shared_table((*path, name), field)
+                is_in_shared_table((*path, name), field, schema_node["properties"])
                 for name, field in schema_node["properties"].items()
             )
+        # the offset is the ground level, unless the object has that too (GMW)
+        if path[1] == "offset" and "groundLevelPosition" in siblings:
+            return False
         return not path[1].endswith("Operator")
 
     def snake_case(name):
@@ -1547,9 +1544,18 @@ def _(is_list, occurs, shape_of, value_kind):
             r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", name
         ).lower()
 
+    def own_fields(path, object_node):
+        """The fields of an object that no table in the schema bro holds."""
+        fields = object_node["properties"]
+        return [
+            field
+            for name, field in fields.items()
+            if not is_in_shared_table((*path, name), field, fields)
+        ]
+
     def becomes_table(path, object_node):
-        fields = object_node["properties"].values()
-        if path in ALWAYS_PRESENT_TABLE_PATHS:
+        fields = own_fields(path, object_node)
+        if ".".join(path) in ALWAYS_PRESENT_TABLE_PATHS:
             return True
         if occurs(object_node) != "0..1" or len(fields) == 1:
             return False
@@ -1566,12 +1572,12 @@ def _(is_list, occurs, shape_of, value_kind):
                 contents = field["items"] if is_list(field) else field
                 if (
                     value_kind(contents)
-                    or is_in_shared_table(path, field)
+                    or is_in_shared_table(path, field, object_node["properties"])
                     or ".".join(path) in LISTS_WITHOUT_TABLE
                 ):
                     continue
                 gets_table.setdefault((name, shape_of(contents)), []).append(
-                    is_list(field) or becomes_table(".".join(path), field)
+                    is_list(field) or becomes_table(path, field)
                 )
                 visit(contents, path)
 
@@ -1609,7 +1615,7 @@ def _(is_list, occurs, shape_of, value_kind):
             for name, field in object_node["properties"].items():
                 path = (*object_path, name)
                 inside = (*path_in_table, name)
-                if is_in_shared_table(path, field):
+                if is_in_shared_table(path, field, object_node["properties"]):
                     continue
                 if is_list(field):
                     if ".".join(path) in LISTS_WITHOUT_TABLE:
@@ -1622,13 +1628,10 @@ def _(is_list, occurs, shape_of, value_kind):
                         )
                 elif value_kind(field):
                     table["values"].append((inside, field))
-                elif (
-                    becomes_table(".".join(path), field)
-                    or (name, shape_of(field)) in repeated
-                ):
+                elif becomes_table(path, field) or (name, shape_of(field)) in repeated:
                     add_table(path, field, table, occurs(field), from_list=False)
                 else:
-                    if occurs(field) == "0..1" and len(field["properties"]) > 1:
+                    if occurs(field) == "0..1" and len(own_fields(path, field)) > 1:
                         table["objects_as_columns"].append(inside)
                     collect_fields(field, path, inside, table)
 
@@ -1786,7 +1789,13 @@ def _(is_list, occurs, shape_of, value_kind):
             table["paths"] = document_paths(table)
         return tables
 
-    return LISTS_WITHOUT_TABLE, LOCATION_OBJECTS, plan_tables, snake_case
+    return (
+        LISTS_WITHOUT_TABLE,
+        LOCATION_OBJECTS,
+        is_in_shared_table,
+        plan_tables,
+        snake_case,
+    )
 
 
 @app.cell(hide_code=True)

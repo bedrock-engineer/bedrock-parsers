@@ -41,6 +41,7 @@
     }
   },
   "type": "object",
+  "bro:type": "dsbhrgt:BHR_GT_OType",
   "properties": {
     "broId": {
       "type": "string",
@@ -138,6 +139,7 @@
         "object",
         "null"
       ],
+      "bro:type": "brocom:OrganizationType",
       "properties": {
         "chamberOfCommerceNumber": {
           "type": [
@@ -173,6 +175,7 @@
     },
     "registrationHistory": {
       "type": "object",
+      "bro:type": "brocom:RegistrationHistoryType",
       "properties": {
         "objectRegistrationTime": {
           "type": "string",
@@ -284,6 +287,7 @@
     },
     "reportHistory": {
       "type": "object",
+      "bro:type": "dsbhrgt:ReportHistoryType",
       "properties": {
         "reportStartDate": {
           "anyOf": [
@@ -321,6 +325,7 @@
           "bro:each": "./dsbhrgt:intermediateEvent",
           "items": {
             "type": "object",
+            "bro:type": "dsbhrgt:IntermediateEventType",
             "properties": {
               "eventName": {
                 "$ref": "#/$defs/Coded",
@@ -365,6 +370,7 @@
     },
     "deliveredLocation": {
       "type": "object",
+      "bro:type": "bhrgtcom:DeliveredLocationType",
       "properties": {
         "location": {
           "$ref": "#/$defs/Location",
@@ -400,6 +406,7 @@
             "object",
             "null"
           ],
+          "bro:type": "brocom:OrganizationType",
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [
@@ -437,6 +444,7 @@
     },
     "deliveredVerticalPosition": {
       "type": "object",
+      "bro:type": "bhrgtcom:DeliveredVerticalPositionType",
       "properties": {
         "localVerticalReferencePoint": {
           "$ref": "#/$defs/Coded",
@@ -509,6 +517,7 @@
             "object",
             "null"
           ],
+          "bro:type": "brocom:OrganizationType",
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [
@@ -549,6 +558,7 @@
     },
     "standardizedLocation": {
       "type": "object",
+      "bro:type": "brocom:StandardizedLocationType",
       "properties": {
         "location": {
           "$ref": "#/$defs/Location",
@@ -575,6 +585,7 @@
     },
     "boring": {
       "type": "object",
+      "bro:type": "bhrgtcom:BoringType",
       "properties": {
         "boringStartDate": {
           "anyOf": [
@@ -609,6 +620,7 @@
             "object",
             "null"
           ],
+          "bro:type": "brocom:OrganizationType",
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [
@@ -798,6 +810,7 @@
           "bro:each": "./bhrgtcom:excavatedLayer",
           "items": {
             "type": "object",
+            "bro:type": "bhrgtcom:ExcavatedLayerType",
             "properties": {
               "upperBoundary": {
                 "type": "number",
@@ -835,6 +848,7 @@
           "bro:each": "./bhrgtcom:boredInterval",
           "items": {
             "type": "object",
+            "bro:type": "bhrgtcom:BoredIntervalType",
             "properties": {
               "beginDepth": {
                 "type": "number",
@@ -883,6 +897,7 @@
           "bro:each": "./bhrgtcom:boringVelocity",
           "items": {
             "type": "object",
+            "bro:type": "bhrgtcom:BoringVelocityType",
             "properties": {
               "elapsedTime": {
                 "type": "number",
@@ -909,6 +924,7 @@
           "bro:each": "./bhrgtcom:sampledInterval",
           "items": {
             "type": "object",
+            "bro:type": "bhrgtcom:SampledIntervalType",
             "properties": {
               "beginDepth": {
                 "description": "De diepte waarop het bemonsterde interval begint.",
@@ -972,6 +988,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:SamplerType",
                 "properties": {
                   "samplerType": {
                     "description": "Het apparaat dat gebruikt is voor het nemen van kernen en steekmonsters getypeerd naar de onderdelen die de kwaliteit van de bemonstering beïnvloeden.",
@@ -1102,6 +1119,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:CoreRecoveryType",
                 "properties": {
                   "totalCoreRecovery": {
                     "type": "number",
@@ -1156,6 +1174,7 @@
           "bro:each": "./bhrgtcom:contaminatedInterval",
           "items": {
             "type": "object",
+            "bro:type": "bhrgtcom:ContaminatedIntervalType",
             "properties": {
               "beginDepth": {
                 "type": "number",
@@ -1182,6 +1201,7 @@
           "bro:each": "./bhrgtcom:completedInterval",
           "items": {
             "type": "object",
+            "bro:type": "bhrgtcom:CompletedIntervalType",
             "properties": {
               "beginDepth": {
                 "type": "number",
@@ -1306,6 +1326,7 @@
         "object",
         "null"
       ],
+      "bro:type": "bhrgtcom:SiteCharacteristicType",
       "properties": {
         "soilUse": {
           "description": "Het doel waarvoor de bodem waarop de locatie van het booronderzoek ligt in gebruik is.\n\nBij bodemgebruik wordt onderscheid gemaakt tussen bodemgebruik in landelijk gebied en dat is agrarisch gebruik en natuur, en bodemgebruik in niet-landelijk (stedelijk) gebied.",
@@ -1375,6 +1396,7 @@
         "object",
         "null"
       ],
+      "bro:type": "bhrgtcom:FluidMudLayerType",
       "properties": {
         "thickness": {
           "type": "number",
@@ -1448,6 +1470,7 @@
         "object",
         "null"
       ],
+      "bro:type": "bhrgtcom:BoreholeSampleDescriptionType",
       "properties": {
         "descriptionReportDate": {
           "anyOf": [
@@ -1483,6 +1506,7 @@
             "object",
             "null"
           ],
+          "bro:type": "brocom:OrganizationType",
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [
@@ -1513,6 +1537,7 @@
           "bro:each": "./bhrgtcom:descriptiveBoreholeLog",
           "items": {
             "type": "object",
+            "bro:type": "bhrgtcom:DescriptiveBoreholeLogType",
             "properties": {
               "descriptionQuality": {
                 "$ref": "#/$defs/Coded",
@@ -1597,6 +1622,7 @@
                 "bro:each": "./bhrgtcom:layer",
                 "items": {
                   "type": "object",
+                  "bro:type": "bhrgtcom:LayerType",
                   "properties": {
                     "upperBoundary": {
                       "type": "number",
@@ -1737,6 +1763,7 @@
                         "object",
                         "null"
                       ],
+                      "bro:type": "bhrgtcom:SoilType",
                       "properties": {
                         "geotechnicalSoilName": {
                           "description": "De naam van de grondsoort vanuit geotechnisch perspectief.\n\nDe namen van grondsoorten zijn het resultaat van de afspraken die zijn vastgelegd in de beschrijfprocedure NEN-EN-ISO 14688-1.",
@@ -2205,6 +2232,7 @@
                             "object",
                             "null"
                           ],
+                          "bro:type": "bhrgtcom:GrainshapeType",
                           "properties": {
                             "sizeFraction": {
                               "$ref": "#/$defs/Coded",
@@ -2310,6 +2338,7 @@
                         "object",
                         "null"
                       ],
+                      "bro:type": "bhrgtcom:RockType",
                       "properties": {
                         "rockType": {
                           "description": "De naam van het gesteente.\n\nHet gesteente dat in Nederland binnen het bereik van geotechnisch booronderzoek valt is uitsluitend sedimentair gesteente.",
@@ -2492,6 +2521,7 @@
                             "object",
                             "null"
                           ],
+                          "bro:type": "bhrgtcom:WeatheringDegreeType",
                           "properties": {
                             "discolouration": {
                               "$ref": "#/$defs/Coded",
@@ -2579,6 +2609,7 @@
                 "bro:each": "./bhrgtcom:notDescribedInterval",
                 "items": {
                   "type": "object",
+                  "bro:type": "bhrgtcom:NotDescribedIntervalType",
                   "properties": {
                     "beginDepth": {
                       "type": "number",
@@ -2616,6 +2647,7 @@
                 "bro:each": "./bhrgtcom:postSedimentaryDiscontinuity",
                 "items": {
                   "type": "object",
+                  "bro:type": "bhrgtcom:PostSedimentaryDiscontinuityType",
                   "properties": {
                     "beginDepth": {
                       "description": "De diepte waarop de discontinuïteit begint.",
@@ -2768,6 +2800,7 @@
         "object",
         "null"
       ],
+      "bro:type": "bhrgtcom:BoreholeSampleAnalysisType",
       "properties": {
         "analysisReportDate": {
           "type": "string",
@@ -2790,6 +2823,7 @@
             "object",
             "null"
           ],
+          "bro:type": "brocom:OrganizationType",
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [
@@ -2820,6 +2854,7 @@
           "bro:each": "./bhrgtcom:investigatedInterval",
           "items": {
             "type": "object",
+            "bro:type": "bhrgtcom:InvestigatedIntervalType",
             "properties": {
               "beginDepth": {
                 "type": "number",
@@ -2889,6 +2924,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:InvestigatedMaterialType",
                 "properties": {
                   "specialMaterial": {
                     "anyOf": [
@@ -3041,6 +3077,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:SettlementCharacteristicsDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.",
@@ -3166,6 +3203,7 @@
                       "object",
                       "null"
                     ],
+                    "bro:type": "bhrgtcom:SaturationStageAtCompressionType",
                     "properties": {
                       "porousDiscWet": {
                         "description": "De aanduiding die aangeeft of de poreuze stenen voor plaatsing in het apparaat nat zijn gemaakt.\n\nDe bepaling wordt standaard met natte stenen uitgevoerd. Wanneer verwacht wordt dat het materiaal door opname van water zal gaan zwellen worden droge poreuze stenen gebruikt voordat het apparaat wordt gevuld met water.",
@@ -3250,6 +3288,7 @@
                     "bro:each": "./bhrgtcom:determinationStep",
                     "items": {
                       "type": "object",
+                      "bro:type": "bhrgtcom:DeterminationStepType",
                       "properties": {
                         "stepNumber": {
                           "type": "integer",
@@ -3418,6 +3457,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:MaximumUndrainedShearStrengthDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "$ref": "#/$defs/Coded",
@@ -3510,6 +3550,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:ParticleSizeDistributionDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "$ref": "#/$defs/Coded",
@@ -3652,6 +3693,7 @@
                   "basicParticleSizeDistribution": {
                     "description": "De verdeling in een fijne en een grove fractie, die de basis voor iedere verdere indeling is.",
                     "type": "object",
+                    "bro:type": "bhrgtcom:BasicParticleSizeDistributionType",
                     "properties": {
                       "fractionSmaller63um": {
                         "type": "number",
@@ -3670,6 +3712,7 @@
                           "object",
                           "null"
                         ],
+                        "bro:type": "bhrgtcom:StandardDistributionFractionSmaller63umType",
                         "properties": {
                           "fraction0to2um": {
                             "description": "Het aandeel van de korrels met een diameter van 0 tot 2 µm in de massa van het materiaal.",
@@ -3714,6 +3757,7 @@
                           "object",
                           "null"
                         ],
+                        "bro:type": "bhrgtcom:DetailedDistributionFractionSmaller63umType",
                         "properties": {
                           "fraction0to2um": {
                             "type": "number",
@@ -3775,6 +3819,7 @@
                           "object",
                           "null"
                         ],
+                        "bro:type": "bhrgtcom:StandardDistributionFractionLarger63umType",
                         "properties": {
                           "fraction63to90um": {
                             "description": "Het aandeel van de korrels met een diameter van 63 tot 90 µm in de massa van het materiaal.",
@@ -3963,6 +4008,7 @@
                           "object",
                           "null"
                         ],
+                        "bro:type": "bhrgtcom:DetailedDistributionFractionLarger63umType",
                         "properties": {
                           "fraction63to90um": {
                             "type": [
@@ -4306,6 +4352,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:WaterContentDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.",
@@ -4368,6 +4415,7 @@
                     "bro:each": "./bhrgtcom:determinationResult",
                     "items": {
                       "type": "object",
+                      "bro:type": "bhrgtcom:DeterminationResultType",
                       "properties": {
                         "waterContent": {
                           "type": "number",
@@ -4448,6 +4496,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:OrganicMatterContentDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "$ref": "#/$defs/Coded",
@@ -4528,6 +4577,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:CarbonateContentDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "$ref": "#/$defs/Coded",
@@ -4599,6 +4649,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:VolumetricMassDensityDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.",
@@ -4671,6 +4722,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:VolumetricMassDensitySolidsDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.\n\nDe metingen worden altijd uitgevoerd aan gedroogd materiaal conform 17892-3.",
@@ -4771,6 +4823,7 @@
                 "bro:each": "./bhrgtcom:shearStressChangeDuringLoadingDetermination/bhrgtcom:ShearStressChangeDuringLoadingDetermination",
                 "items": {
                   "type": "object",
+                  "bro:type": "bhrgtcom:ShearStressChangeDuringLoadingDeterminationType",
                   "properties": {
                     "determinationProcedure": {
                       "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.",
@@ -4927,6 +4980,7 @@
                     "membraneCorrection": {
                       "description": "De correctie van de invloed van het membraan op het resultaat.",
                       "type": "object",
+                      "bro:type": "bhrgtcom:MembraneCorrectionType",
                       "properties": {
                         "correctionMethod": {
                           "$ref": "#/$defs/Coded",
@@ -4969,6 +5023,7 @@
                         "object",
                         "null"
                       ],
+                      "bro:type": "bhrgtcom:DrainageStripCorrectionType",
                       "properties": {
                         "correctionMethod": {
                           "$ref": "#/$defs/Coded",
@@ -5015,6 +5070,7 @@
                         "object",
                         "null"
                       ],
+                      "bro:type": "bhrgtcom:MadeSpecimenForLoadingType",
                       "properties": {
                         "makingMethod": {
                           "$ref": "#/$defs/Coded",
@@ -5069,6 +5125,7 @@
                         "object",
                         "null"
                       ],
+                      "bro:type": "bhrgtcom:SaturationStageAtLoadingType",
                       "properties": {
                         "porousDiscWet": {
                           "description": "De aanduiding die aangeeft of natte poreuze stenen zijn gebruikt.\n\nDe bepaling wordt standaard met natte, oppervlakkig afgedroogde stenen uitgevoerd. Wanneer men verwacht dat het materiaal door opname van water zal gaan zwellen worden droge poreuze stenen gebruikt.",
@@ -5175,6 +5232,7 @@
                         "object",
                         "null"
                       ],
+                      "bro:type": "bhrgtcom:ConsolidationStageAtLoadingType",
                       "properties": {
                         "drainageTwoSided": {
                           "type": "boolean",
@@ -5265,6 +5323,7 @@
                     "loadStage": {
                       "description": "De fase in de bepaling waarin het proefstuk wordt belast.",
                       "type": "object",
+                      "bro:type": "bhrgtcom:LoadStageType",
                       "properties": {
                         "deformationRate": {
                           "type": "number",
@@ -5361,6 +5420,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:ShearStressChangeDuringHorizontalDeformationDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.",
@@ -5519,6 +5579,7 @@
                       "object",
                       "null"
                     ],
+                    "bro:type": "bhrgtcom:MadeSpecimenForHorizontalDeformationType",
                     "properties": {
                       "makingMethod": {
                         "$ref": "#/$defs/Coded",
@@ -5554,6 +5615,7 @@
                   "consolidationStageAtHorizontalDeformation": {
                     "description": "De fase in de bepaling waarin het proefstuk wordt geconsolideerd.",
                     "type": "object",
+                    "bro:type": "bhrgtcom:ConsolidationStageAtHorizontalDeformationType",
                     "properties": {
                       "pedestalFixed": {
                         "type": "boolean",
@@ -5565,6 +5627,7 @@
                         "bro:each": "./bhrgtcom:consolidationStep",
                         "items": {
                           "type": "object",
+                          "bro:type": "bhrgtcom:ConsolidationStepType",
                           "properties": {
                             "stepNumber": {
                               "type": "integer",
@@ -5631,6 +5694,7 @@
                   "shearStage": {
                     "description": "De fase in de bepaling waarin het proefstuk horizontaal wordt vervormd.",
                     "type": "object",
+                    "bro:type": "bhrgtcom:ShearStageType",
                     "properties": {
                       "deformationRate": {
                         "description": "De vervormingssnelheid die het proefstuk is opgelegd.",
@@ -5719,6 +5783,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:ConsistencyLimitsDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "$ref": "#/$defs/Coded",
@@ -5819,6 +5884,7 @@
                     "bro:each": "./bhrgtcom:plasticityAtSpecificWaterContent",
                     "items": {
                       "type": "object",
+                      "bro:type": "bhrgtcom:PlasticityAtSpecificWaterContentType",
                       "properties": {
                         "waterContent": {
                           "description": "De verhouding tussen de hoeveelheid water en de hoeveelheid droge stof uitgedrukt in massaprocenten.",
@@ -5877,6 +5943,7 @@
                   "object",
                   "null"
                 ],
+                "bro:type": "bhrgtcom:SaturatedPermeabilityDeterminationType",
                 "properties": {
                   "determinationProcedure": {
                     "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.",
@@ -6052,6 +6119,7 @@
                     "bro:each": "./bhrgtcom:saturatedPermeabilityAtSpecificDensity",
                     "items": {
                       "type": "object",
+                      "bro:type": "bhrgtcom:SaturatedPermeabilityAtSpecificDensityType",
                       "properties": {
                         "dryVolumetricMassDensity": {
                           "description": "De massa van het ovendroge materiaal per eenheid van volume.\n\nIn de bodemkunde wordt voor het begrip droge volumieke massa het begrip droge bulkdichtheid gebruikt. De twee termen zijn synoniem.",
@@ -6082,6 +6150,7 @@
                       "object",
                       "null"
                     ],
+                    "bro:type": "bhrgtcom:SaturatedPermeabilityAtSpecificLoadType",
                     "properties": {
                       "load": {
                         "description": "De hoeveelheid druk die op het proefstuk is aangebracht.\n\nDe druk die wordt opgelegd volgt uit de opdracht. In bepaalde gevallen wil men een druk die overeenkomt met de druk op de in-situ diepte en in andere gevallen wil men een druk die past bij een hypothetische situatie, bijvoorbeeld na de realisatie van een bepaalde constructie.",

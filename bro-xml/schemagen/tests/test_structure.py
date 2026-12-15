@@ -21,6 +21,7 @@ def test_an_element_with_element_content_is_a_nullable_object():
 
     assert schema["properties"]["layer"] == {
         "type": ["object", "null"],
+        "bro:type": "t:Layer",
         "properties": {
             "top": {"type": "number", "bro:at": "./t:top", "bro:decode": "number"},
             "description": {
@@ -33,6 +34,27 @@ def test_an_element_with_element_content_is_a_nullable_object():
         "additionalProperties": False,
         "bro:at": "./t:layer",
     }
+
+
+def test_an_object_names_its_xsd_type_the_same_wherever_it_occurs():
+    schema = object_schema(
+        root(
+            """
+            <xs:element name="layer" type="t:Layer"/>
+            <xs:element name="lens" type="t:Layer"/>
+            <xs:element name="note">
+              <xs:complexType><xs:sequence>
+                <xs:element name="text" type="xs:string"/>
+              </xs:sequence></xs:complexType>
+            </xs:element>""",
+            types=LAYER,
+        ),
+        "Root",
+    )
+    fields = schema["properties"]
+    assert fields["layer"]["bro:type"] == fields["lens"]["bro:type"] == "t:Layer"
+    # an anonymous type has no name to give
+    assert "bro:type" not in fields["note"]
 
 
 def test_a_repeating_element_is_an_array_read_from_each_occurrence():

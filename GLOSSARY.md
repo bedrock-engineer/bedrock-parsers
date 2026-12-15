@@ -72,13 +72,14 @@ level: the height where the ground starts. The code stays Dutch in the tables; i
 English text, write "bottom of the water".
 _Avoid_: bed, surface.
 
-**Layout**:
+**Relational schema**:
 The source-native tables of one BRO type, with their columns, keys, relations
-and per-column metadata such as units and code lists. Derived from the object
-schema by a fixed convention plus the choices, in
-`bro-xml/tables/output/layouts/<type>.json`; the DDL is generated from it. For
-AGS it comes from the data dictionary.
-_Avoid_: relational schema, data model.
+and per-column metadata such as units and code lists: the tabular counterpart of
+the object schema. Derived from the object schema by a fixed convention plus the
+choices, in `bro-xml/tables/output/relational_schemas/<type>.json`; the DDL is
+generated from it. For AGS it comes from the data dictionary. The Postgres schema
+its tables live in (`cpt`) is its `postgres_schema`.
+_Avoid_: layout (too generic), data model, schema on its own.
 
 **Supplement**:
 What BRO publishes beside its XSD and the generator is told: which element fills a

@@ -80,9 +80,9 @@ no `bro:presence`, no `flags` or `sortBy`, the `id` field, and one keyword prefi
   cost, generate `TypedDict`s instead of, or as well as, the models. Pydantic's
   core is fast enough that a 945 × 25 CPT block is no problem.
 
-The root README puts Pydantic after the *layout*. Both can exist:
+The root README puts Pydantic after the *relational schema*. Both can exist:
 nested models from the object schema describe what the parser returns, and flat
-row models from the layout describe the tables.
+row models from the relational schema describe the tables.
 
 ### Rust
 

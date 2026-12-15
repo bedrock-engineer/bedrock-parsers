@@ -21,25 +21,22 @@ bro-xml/
 │       ├── schemas/<type>.schema.json    just schemas
 │       └── refcodes/<domain>.json        BRO's code lists the schemas name (just refcodes)
 ├── python_parser/                     reads BRO/XML with an object schema (bro_xml_parser)
-├── tables/                            object schema → layout → Postgres
+├── tables/                            object schema → relational schema → Postgres
 │   ├── input/
-│   │   ├── apis.json                    per type: BRO's REST API, where the corpus is sampled from
-│   │   └── choices/<type>.json          ours: table names, fields left out (each with its reason)
+│   │   └── choices/<type>.json          ours: which objects are tables, names, fields left out (each with its reason)
 │   ├── src/  tests/
-│   ├── views/<type>.sql                by hand: the views engineers open
 │   └── output/                         generated and committed
-│       ├── layouts/<type>.json           uv run bro-tables layout <type>
-│       ├── ddl/<type>.sql                uv run bro-tables layout <type>
-│       └── profile/<type>.profile.json   uv run bro-tables profile <type>
+│       ├── relational_schemas/<type>.json  uv run bro-tables relational-schema <type>
+│       └── ddl/<type>.sql                  uv run bro-tables relational-schema <type>
 ├── testdata/                          real BRO documents, for every component's tests
 │   ├── <type>/*.xml                     picked by hand
-│   └── corpus/                          sampled from BRO's API (uv run bro-tables corpus <type>):
+│   └── corpus/                          sampled from BRO's API:
 │                                        the documents (<type>.tar.zst), the picks, BRO's characteristics
-└── docs/                              PARSERS.md, LOADING.md, reference/ (PDOK GeoPackages)
+└── docs/                              PARSERS.md, reference/ (PDOK GeoPackages)
 ```
 
-Tests fail when a committed schema, layout or DDL differs from what the code
-generates. The code lists and the profile are not checked that way: both come
+Tests fail when a committed object schema, relational schema or DDL differs from what the code
+generates. The code lists are not checked that way: they come
 from BRO's services, which change. The Postgres tests run only when
 `BRO_TABLES_POSTGRES` holds a database URI (`postgresql://bro@localhost:54329/bro`). Downloads (XSDs, SWE records, code
 lists, API responses) are cached in `.cache/` at the repo root.

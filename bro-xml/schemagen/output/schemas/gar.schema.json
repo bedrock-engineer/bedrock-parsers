@@ -17,6 +17,7 @@
     "dsgar": "http://www.broservices.nl/xsd/dsgar/1.0"
   },
   "type": "object",
+  "bro:type": "dsgar:GAR_OType",
   "properties": {
     "broId": {
       "type": "string",
@@ -55,6 +56,7 @@
     "registrationHistory": {
       "description": "De gegevens die de geschiedenis van het object in de registratie ondergrond markeren.",
       "type": "object",
+      "bro:type": "brocom:RegistrationHistoryType",
       "properties": {
         "objectRegistrationTime": {
           "type": "string",
@@ -180,6 +182,7 @@
       "bro:each": "./dsgar:groundwaterMonitoringNet/garcom:GroundwaterMonitoringNet",
       "items": {
         "type": "object",
+        "bro:type": "garcom:GroundwaterMonitoringNetType",
         "properties": {
           "broId": {
             "description": "De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.",
@@ -196,6 +199,7 @@
     },
     "monitoringPoint": {
       "type": "object",
+      "bro:type": "garcom:GroundwaterMonitoringTubeType",
       "properties": {
         "broId": {
           "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond.",
@@ -219,6 +223,7 @@
     },
     "fieldResearch": {
       "type": "object",
+      "bro:type": "garcom:FieldResearchType",
       "properties": {
         "samplingDateTime": {
           "description": "De datum en het tijdstip waarop het veldonderzoek is uitgevoerd en het grondwatermonster is genomen.\n\nDeze datum met het tijdstip is voor gebruikers de belangrijkste datum, omdat dit de datum is waarop meetwaarden betrekking hebben. Ook voor het laboratoriumonderzoek is deze datum belangrijk omdat tussen de bemonsteringsdatum en laboratoriumanalyse slechts een beperkte periode mag liggen. Het tijdstip kan van belang zijn, bijvoorbeeld bij monitoringbuizen die onder invloed staan van eb en vloed of omdat een monitoringbuis soms meer keer per dag bemonsterd wordt.",
@@ -233,6 +238,7 @@
             "object",
             "null"
           ],
+          "bro:type": "brocom:OrganizationType",
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [
@@ -271,6 +277,7 @@
         },
         "samplingDevice": {
           "type": "object",
+          "bro:type": "garcom:SamplingDeviceType",
           "properties": {
             "pumpType": {
               "description": "Het type pomp dat is gebruikt voor het bemonsteren van het grondwater.",
@@ -292,6 +299,7 @@
         },
         "fieldObservation": {
           "type": "object",
+          "bro:type": "garcom:FieldObservationType",
           "properties": {
             "primaryColour": {
               "description": "De primaire kleur van het grondwater.",
@@ -424,6 +432,7 @@
           "bro:each": "./garcom:fieldMeasurement",
           "items": {
             "type": "object",
+            "bro:type": "garcom:FieldMeasurementType",
             "properties": {
               "parameter": {
                 "description": "Het ID van de in het veld gemeten parameter.\n\nIn het veld wordt vaak gemeten: zuurstofgehalte, zuurgraad, temperatuur, troebelheid, elektrisch geleidingsvermogen en waterstofcarbonaatgehalte. Indien de parameter gemeten is in het veld, moet de gemeten waarde opgenomen worden in de basisregistratie ondergrond. Het ID is het identificerend gegeven van de parameter en staat in de referentielijst Parameterlijst. ID's worden beheerd door SIKB en het Informatiehuis Water (IHW). In de basisregistratie ondergrond is het ID, samen met de Aquocode, het CASnummer (indien van toepassing), een omschrijving, de eenheid en de hoedanigheid opgenomen in de Parameterlijst.",
@@ -474,6 +483,7 @@
       "bro:each": "./dsgar:laboratoryAnalysis",
       "items": {
         "type": "object",
+        "bro:type": "garcom:LaboratoryAnalysisType",
         "properties": {
           "responsibleLaboratory": {
             "description": "Het KvK-nummer van de onderneming of de maatschappelijke activiteit van de rechtspersoon die voor de bronhouder geldt als verantwoordelijk voor de uitvoering van het laboratoriumonderzoek, of het equivalent daarvan in een handelsregister van een andere lidstaat van de Europese Unie dan Nederland.\n\nHet gegeven wordt alleen uitgeleverd aan de dataleverancier en de bronhouder.",
@@ -481,6 +491,7 @@
               "object",
               "null"
             ],
+            "bro:type": "brocom:OrganizationType",
             "properties": {
               "chamberOfCommerceNumber": {
                 "type": [
@@ -511,6 +522,7 @@
             "bro:each": "./garcom:analysisProcess",
             "items": {
               "type": "object",
+              "bro:type": "garcom:AnalysisProcessType",
               "properties": {
                 "analysisDate": {
                   "description": "De datum waarop de analyse wordt uitgevoerd.\n\nWanneer de analyse, de bepalingstechniek, zich uitstrekt over meer dagen, wordt de datum vastgelegd waarop de bepalingstechniek is afgerond. Bij historische gegevens kan het voorkomen dat de analysedatum niet bekend is.",
@@ -571,6 +583,7 @@
                   "bro:each": "./garcom:analysis",
                   "items": {
                     "type": "object",
+                    "bro:type": "garcom:AnalysisType",
                     "properties": {
                       "parameter": {
                         "description": "Het ID van de, in het laboratorium bepaalde parameter.\n\nHet ID is het identificerend gegeven van de parameter en staat in de referentielijst Parameterlijst. ID's worden beheerd door SIKB en het Informatiehuis Water (IHW). In de basisregistratie ondergrond is het ID, samen met de Aquocode, het CASnummer (indien van toepassing), een omschrijving, de eenheid en de hoedanigheid opgenomen in de Parameterlijst.",
