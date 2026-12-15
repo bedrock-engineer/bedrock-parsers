@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:gmn:EventName",
+  "name": "GMN_EventName",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmn%3AEventName",
+  "codes": [
+    {
+      "code": "meetpuntBeeindigen",
+      "description": "Het verwijderen van een meetpunt uit het grondwatermonitoringnet waarbij er minimaal één ander meetpunt moet blijven bestaan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "meetpuntToevoegen",
+      "description": "Het toevoegen van een aanvullend meetpunt aan het grondwatermonitoringnet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "monitoringbuisVervangen",
+      "description": "Het vervangen van de verwijzing van een meetpunt, van de ene grondwatermonitoringput (GMW) - monitoringbuis combinatie naar een andere GMW-monitoringbuis combinatie waarbij er altijd één GMW-monitoringbuis combinatie is gekoppeld aan een meetpunt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "registratieBeeindigen",
+      "description": "Het beeindigen van de registratie van een meetnet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "registratieStarten",
+      "description": "Het starten van de registratie van een meetnet.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

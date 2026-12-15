@@ -74,7 +74,7 @@ The rest of `input/bro/<type>.json`, the supplement, holds what BRO publishes be
 
 | Section | What it says |
 |---|---|
-| `records` | The SWE record of each CSV block (`href`, `name`). The XSD types every block as a generic `swe:DataArrayType`, the record files do not carry their record's name, and only the documents link a block to its record (`swe:elementType/@xlink:href`, still pointing at `cptcommon/1.0`, which BRO no longer serves) |
+| `records` | The SWE record of each CSV block (`href`, `name`). The XSD types every block as a generic `swe:DataArrayType` (BRO's extension of it, or SWE's own in a `swe:DataArrayPropertyType`, as in FRD), the record files do not carry their record's name, and only the documents link a block to its record (`swe:elementType/@xlink:href`, still pointing at `cptcommon/1.0`, which BRO no longer serves) |
 | `elements` | The concrete element BRO puts in a slot the XSD leaves open (an abstract head, `xs:any`, an untyped element), such as `gml:TimeInstant` |
 | `decodes` | The `bro:decode` of an untyped leaf |
 | `ids` | Elements whose `gml:id` BRO registers as an identifier, read into an `id` field |
@@ -86,8 +86,9 @@ A field that matches no field, or a section without a `source`, fails the genera
 |---|---|
 | CPT | 2 `records`, `gml:TimeInstant` for the two `phenomenonTime` slots, and the 16 O&M elements the CPT interface description says are not used |
 | BHR-GT | 6 `records` |
-| BHR-G, GMW | none |
+| BHR-G, GMW, GMN, GAR | none |
 | GLD | 4 `elements` (the WaterML metadata, process and time series, and the `swe:Category` qualifier), `gml:TimePeriod`, 3 `decodes` (code) for the untyped `NamedValue` values, and `ids` for the observation, its process and its time series (catalogue §5.3.5.1, §5.3.8.1, §5.3.9.1) |
+| FRD | 3 `records`: the electromagnetic measurement series, and the apparent formation resistance series of both kinds of measurement. None of the 84 FRDs BRO's API serves (IDs up to FRD000000000284, checked 2026-12-15) has an electromagnetic measurement, so that branch is untested |
 
 ## What a CPT becomes
 

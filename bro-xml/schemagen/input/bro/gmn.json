@@ -1,0 +1,5 @@
+{
+  "$comment": "BRO's XSD for GMN and the registration object in it (the element inside dispatchDocument). BRO publishes nothing about GMN beside its XSD that the generator needs.",
+  "xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd",
+  "registrationObject": "GMN_PO"
+}

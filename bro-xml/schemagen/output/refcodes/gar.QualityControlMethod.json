@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:gar:QualityControlMethod",
+  "name": "GAR_Beoordelingsprocedure",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agar%3AQualityControlMethod",
+  "codes": [
+    {
+      "code": "handboekProvinciesRIVMv2017",
+      "description": "Het Handboek Platform Meetnetbeheerders Monitoring Bodem- en Grondwaterkwaliteit Deel 1 - Handboek Monitoring Grondwaterkwaliteit KRW provincies en RIVM, Vastgesteld door Platform Meetnetbeheerders 06/04/2017. --Toelichting-- Bijlage 3, Validatieprotocol versie 0.3 d.d. 23-06-2016 bevat de beoordelingsprocedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend volgens welke procedure de beoordeling is gedaan (IMBRO/A kwaliteitsregime).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oordeelDeskundige",
+      "description": "De beoordeling is gedaan door een expert, niet volgens een expliciet protocol of werkvoorschrift.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "qCProtocolProvinciesEnRIVMv2021",
+      "description": "Protocol voor datakwaliteitscontrole (QC) - Kwaliteitsborging grondwaterkwaliteitsdata provincies & RIVM; versie 2021.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "QCProtocolProvinciesRIVMv2024",
+      "description": "Het kwaliteitscontrole protocol: 'Protocol voor datakwaliteitscontrole (QC) - Kwaliteitsborging grondwaterkwaliteitsdata provincies & RIVM; versie 2024'.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

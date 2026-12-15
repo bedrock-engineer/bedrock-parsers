@@ -1,7 +1,8 @@
 """SWE DataArray: BRO's CSV-in-XML blocks.
 
-The XSD types every block as a generic `swe:DataArrayType` (BHR-GT uses one
-type for all six of its blocks). Only the SWE `DataRecord` BRO publishes next to
+The XSD types every block as a generic `swe:DataArrayType`: BRO's own extension
+of it (BHR-GT uses one type for all six of its blocks), or SWE's own, held in a
+`swe:DataArrayPropertyType` (FRD). Only the SWE `DataRecord` BRO publishes next to
 the XSD says what the columns are, and only the documents link a block to its
 record. So the supplement names the record of each block (`records`), and
 the record's columns become the row schema in `$defs`: each column a property of
@@ -17,6 +18,7 @@ from dataclasses import dataclass
 from lxml import etree
 
 from ..walk import Element
+from .property import unwrap
 
 SWE = "http://www.opengis.net/swe/2.0"
 DATA_ARRAY = f"{{{SWE}}}DataArrayType"
@@ -88,9 +90,18 @@ def row_schema(name: str, columns: list[dict]) -> dict:
 
 
 def rule(element: Element) -> Element:
-    if DATA_ARRAY not in element.type_ancestry or element.type_name == DATA_ARRAY:
-        return element
     record = element.record
+    if record is not None and DATA_ARRAY not in element.type_ancestry:
+        # A property holding SWE's own DataArray: the block is the array inside.
+        arrays = [c for c in element.children if DATA_ARRAY in c.type_ancestry]
+        if len(element.children) == 1 and arrays:
+            element = unwrap(element, arrays[0])
+    if DATA_ARRAY not in element.type_ancestry:
+        return element
+    # SWE's own DataArray without a record is SWE's recursion (a DataRecord field
+    # may hold one), not a block BRO fills.
+    if element.type_name == DATA_ARRAY and record is None:
+        return element
     if record is None:
         raise ValueError(
             f"{element.clark}: a DataArray needs its SWE record in the supplement"

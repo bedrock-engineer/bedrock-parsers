@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:frd:DeterminationProcedure",
+  "name": "FRD_Bepalingsprocedure",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Afrd%3ADeterminationProcedure",
+  "codes": [
+    {
+      "code": "geen",
+      "description": "De meting is niet volgens een bepaalde procedure of praktijkrichtlijn uitgevoerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "manualOpnameZoutwachterOasen",
+      "description": "Het handboek Opname Zoutwachter van Oasen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend volgens welke procedure de meting is gedaan (IMBRO/A kwaliteitsregime).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "werkinstructieWaternet",
+      "description": "De werkinstructie van Waternet.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:gmn:GroundwaterAspect",
+  "name": "GMN_GroundwaterAspect",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmn%3AGroundwaterAspect",
+  "codes": [
+    {
+      "code": "kwaliteit",
+      "description": "De samenstelling van het grondwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kwantiteit",
+      "description": "De stand of hoeveelheid van het grondwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend welk aspect van grondwater is gemonitord.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

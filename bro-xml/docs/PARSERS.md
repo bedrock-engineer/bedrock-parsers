@@ -37,7 +37,7 @@ time. TypeScript generates code; Python interprets, which suits a dynamic langua
 
 ### Paths need no XPath engine
 
-Across all five types the schemas use one path shape: child steps (`./a:b/c:d`),
+Across all six types the schemas use one path shape: child steps (`./a:b/c:d`),
 optionally ending in an attribute (`/@xlink:href`). The only exception is 8
 BHR-GT `|` unions that allow two element names for one value. The reader itself
 uses `.//gml:pos` and `.//gml:Point/@srsName` for locations, and the string value
@@ -123,7 +123,7 @@ This replaces the TS spike's `golden/` as the cross-language check.
 
 ## Next steps
 
-1. Commit the five types (CPT, BHR-GT, BHR-G, GMW, GLD).
+1. Commit the eight types (CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR, FRD).
 2. Commit expected outputs for every testdata document, with a test that the
    Python reader reproduces them.
 3. Restrict paths in the meta-schema to the child-step subset, with a list of

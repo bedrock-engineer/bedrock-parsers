@@ -150,18 +150,18 @@ def _element(
     return element
 
 
-def _group(group: XsdGroup, path: tuple) -> tuple[list[Element], bool]:
-    """A content model's elements, flattened, with occurs that combine the groups' own."""
+def _group(
+    group: XsdGroup, path: tuple, model: XsdGroup | None = None
+) -> tuple[list[Element], bool]:
+    """A content model's elements, flattened. Each element's occurs is its overall
+    occurs in the whole `model`, as xmlschema works it out through every group
+    around it, the model's own included."""
+    model = group if model is None else model
     children: list[Element] = []
     wildcard = False
-    optional = group.model == "choice" and len(group) > 1
     for item in group:
         if isinstance(item, XsdGroup):
-            nested, nested_wildcard = _group(item, path)
-            for child in nested:
-                child.min_occurs *= 0 if optional else item.min_occurs
-                if item.max_occurs is None or item.max_occurs > 1:
-                    child.max_occurs = None
+            nested, nested_wildcard = _group(item, path, model)
             children.extend(nested)
             wildcard = wildcard or nested_wildcard
         elif isinstance(item, XsdAnyElement) and not isinstance(item, XsdElement):
@@ -169,12 +169,12 @@ def _group(group: XsdGroup, path: tuple) -> tuple[list[Element], bool]:
         else:
             children.append(
                 _element(
-                    item, 0 if optional else item.min_occurs, item.max_occurs, path
+                    item,
+                    model.overall_min_occurs(item),
+                    model.overall_max_occurs(item),
+                    path,
                 )
             )
-    if group.max_occurs is None or group.max_occurs > 1:
-        for child in children:
-            child.max_occurs = None
     return children, wildcard
 
 
@@ -194,17 +194,10 @@ def _model(group: XsdGroup) -> str:
 
 
 def _substitutes(head: XsdElement) -> list[XsdElement]:
-    """The concrete elements that may stand in for an abstract head, by name: the XSD
-    gives them no order."""
-    out = []
-    for member in sorted(
-        head.maps.substitution_groups.get(head.name, ()), key=lambda m: m.name
-    ):
-        if member.abstract:
-            out.extend(_substitutes(member))
-        else:
-            out.append(member)
-    return out
+    """The concrete elements that may stand in for an abstract head, through abstract
+    members too, by name: the XSD gives them no order."""
+    unique = {member.name: member for member in head.iter_substitutes()}
+    return [unique[name] for name in sorted(unique)]
 
 
 def _ancestry(xsd_type) -> tuple[str, ...]:

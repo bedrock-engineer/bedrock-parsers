@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:gar:ColourStrength",
+  "name": "GAR_Kleursterkte",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agar%3AColourStrength",
+  "codes": [
+    {
+      "code": "donker",
+      "description": "donker",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "licht",
+      "description": "licht",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "neutraal",
+      "description": "neutraal",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeer donker",
+      "description": "zeer donker",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeer licht",
+      "description": "zeer licht",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

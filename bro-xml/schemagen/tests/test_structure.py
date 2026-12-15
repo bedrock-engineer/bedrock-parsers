@@ -105,6 +105,42 @@ def test_nested_sequences_and_choices_flatten_into_one_object():
     assert properties["d"]["minItems"] == 1
 
 
+def test_the_elements_of_an_optional_content_model_can_be_null():
+    """GML declares every property type's content `<xs:sequence minOccurs="0">`."""
+    schema = object_schema(
+        root(
+            """
+            <xs:element name="survey">
+              <xs:complexType><xs:sequence minOccurs="0">
+                <xs:element name="date" type="xs:date"/>
+                <xs:element name="depth" type="xs:decimal"/>
+              </xs:sequence></xs:complexType>
+            </xs:element>"""
+        ),
+        "Root",
+    )
+
+    survey = schema["properties"]["survey"]["properties"]
+    assert survey["date"]["type"] == ["string", "null"]
+    assert survey["depth"]["type"] == ["number", "null"]
+
+
+def test_a_repeating_group_multiplies_the_occurs_of_its_elements():
+    schema = object_schema(
+        root(
+            """
+            <xs:sequence maxOccurs="3">
+              <xs:element name="remark" type="xs:string" maxOccurs="2"/>
+            </xs:sequence>"""
+        ),
+        "Root",
+    )
+
+    remark = schema["properties"]["remark"]
+    assert remark["minItems"] == 1
+    assert remark["maxItems"] == 6
+
+
 def test_an_extension_has_its_base_type_fields_first():
     schema = object_schema(
         root(

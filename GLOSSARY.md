@@ -7,11 +7,28 @@ canonical schema.
 ## Language
 
 **BRO type**:
-One kind of registration object BRO holds: CPT, BHR-GT, BHR-G, GMW, GLD. The
-`<type>` in every path (`input/bro/cpt.json`, `cpt.schema.json`). Each has its own
-XSD and its own code lists.
+One kind of registration object BRO holds: CPT, BHR-GT, BHR-G, GMW, GMN, GLD,
+GAR, FRD. The `<type>` in every path (`input/bro/cpt.json`, `cpt.schema.json`).
+Each has its own XSD and its own code lists.
 _Avoid_: registration type, dataset type, domain (BRO's refcodes API uses that
 for a code list).
+
+**Groundwater monitoring**:
+The BRO types around a groundwater monitoring well, and how they refer to each
+other. Only GMW (the well) has a physical location; the others are tied to it
+and are located through it. A GMW has tubes, each with one filter, numbered by
+`tubeNumber`; a tube has no BRO id, so every reference to one is the pair (GMW
+`broId`, `tubeNumber`). GLD (levels) and GAR (water composition) refer to the
+filter they were measured in, FRD (formation resistance) to the tube it was
+measured along; all three also refer to one or more GMNs they were done for. A
+GMN (network) records a legal framework, a monitoring purpose and its measuring
+points, each a tube. The GLD XSD allows a GLD with no GMN; BRO's text says one or
+more.
+Source: BRO's story map on groundwater monitoring ("Binnen het
+grondwatermonitoringsdomein … kent alleen de grondwatermonitoringput een
+fysieke locatie."),
+https://storymaps.arcgis.com/stories/4db18f8d6789481793962e0379323447.
+_Avoid_: well for the tube, filter for the tube (they share a key, not a meaning).
 
 **Registration object**:
 One BRO record of one BRO type (a CPT, a BHR-GT, a GMW), identified by its

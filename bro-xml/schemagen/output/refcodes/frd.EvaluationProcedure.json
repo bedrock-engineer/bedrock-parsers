@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:frd:EvaluationProcedure",
+  "name": "FRD_Beoordelingsprocedure",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Afrd%3AEvaluationProcedure",
+  "codes": [
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend volgens welke procedure de beoordeling is gedaan (IMBRO/A kwaliteitsregime).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "oordeelDeskundige",
+      "description": "De beoordeling is gedaan door een expert, niet volgens een expliciet protocol of werkvoorschrift.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "QCProtocolFormatieweerstandonderzoek2021",
+      "description": "QC-protocol Formatieweerstandsonderzoek (2021).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vergelijkVoorgaandeMetingen",
+      "description": "De gegevens zijn vergeleken met reeds eerder opgenomen gegevens.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

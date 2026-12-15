@@ -125,6 +125,10 @@ SWE = f"""<?xml version="1.0" encoding="UTF-8"?>
       <xs:element name="values" type="swe:EncodedValuesPropertyType" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
+  <xs:element name="DataArray" type="swe:DataArrayType"/>
+  <xs:complexType name="DataArrayPropertyType">
+    <xs:sequence><xs:element ref="swe:DataArray"/></xs:sequence>
+  </xs:complexType>
 </xs:schema>
 """
 
