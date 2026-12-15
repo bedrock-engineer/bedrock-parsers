@@ -38,13 +38,13 @@
           "pattern": "^\\d+\\.\\d+$"
         },
         "bro:source": {
-          "description": "Root: the XSD the schema was generated from, its release (its version attribute), and the element in it that holds the BRO entry (registrationObject).",
+          "description": "Root: the XSD the schema was generated from, its release (its version attribute), and the elements in it that can hold the BRO entry (registrationObjects). A parser refuses a document that holds another element.",
           "type": "object",
-          "required": ["xsd", "version", "registrationObject"],
+          "required": ["xsd", "version", "registrationObjects"],
           "properties": {
             "xsd": { "type": "string" },
             "version": { "type": "string" },
-            "registrationObject": { "type": "string" }
+            "registrationObjects": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true }
           },
           "additionalProperties": false
         },
@@ -75,8 +75,8 @@
         "bro:at": { "description": "XPath from the enclosing node to this node.", "type": "string" },
         "bro:each": { "description": "Arrays: XPath selecting each item node.", "type": "string" },
         "bro:decode": {
-          "description": "Leaves: how the node's text becomes a value.",
-          "enum": ["text", "date", "number", "integer", "boolean", "code", "measure", "quantity", "gmlLocation"]
+          "description": "Leaves: how the node becomes a value, from its text or, for elementName, from its name.",
+          "enum": ["text", "date", "number", "integer", "boolean", "code", "measure", "quantity", "gmlLocation", "elementName"]
         },
         "bro:voidReason": {
           "description": "date leaves that are a BRO partial date: the XPath of the voidReason that may stand in for the date.",

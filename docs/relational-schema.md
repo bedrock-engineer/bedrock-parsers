@@ -49,8 +49,8 @@ enough: you also need to know of which log. These are two rows of `layer`, from 
 
 | `object_hash` | `descriptive_borehole_log_index` | `layer_index` | |
 |---|---|---|---|
-| d9d6… | 1 | 3 | Log 1, layer 3 |
-| d9d6… | 2 | 3 | Log 2, layer 3 |
+| d515… | 1 | 3 | Log 1, layer 3 |
+| d515… | 2 | 3 | Log 2, layer 3 |
 
 **A foreign key** points to the parent: the table the object sits in. For `cpt_result` that
 is `cpt`, and for `layer` it is `descriptive_borehole_log`.

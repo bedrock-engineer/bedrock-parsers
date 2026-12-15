@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 from lxml import etree
 
-FORMAT_MAJOR = 1
+FORMAT_MAJOR = 2
 """The major version of the object schema format (`bro:format`) this parser reads."""
 SENTINEL = -999999
 DECIMAL = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
@@ -127,12 +127,12 @@ def namespace_family(uri: str) -> str:
 
 
 class NotTheRegistrationObject(ValueError):
-    """The file holds another element than the schema's `registrationObject`:
+    """The file holds none of the elements in the schema's `registrationObjects`, but
     `BRO_DO` for a BRO entry that was taken out of registration, which holds only
     its BRO-ID and when it was deregistered."""
 
-    def __init__(self, found: str, expected: str):
-        super().__init__(f"The document holds {found}, not {expected}")
+    def __init__(self, found: str, expected: list[str]):
+        super().__init__(f"The document holds {found}, not {' or '.join(expected)}")
         self.found = found
         self.expected = expected
 
@@ -162,9 +162,9 @@ class Parser:
         start = root.xpath("//*[local-name()='dispatchDocument']/*[1]")
         if not start:
             raise ValueError("Root element not found: dispatchDocument")
-        expected = self.schema.get("bro:source", {}).get("registrationObject")
+        expected = self.schema.get("bro:source", {}).get("registrationObjects")
         found = etree.QName(start[0]).localname
-        if expected and found != expected:
+        if expected and found not in expected:
             raise NotTheRegistrationObject(found, expected)
         self.warnings = []
         value, _ = self.object(start[0], self.schema)
@@ -228,6 +228,8 @@ class Parser:
         decode = schema["bro:decode"]
         if decode == "gmlLocation":
             return self.location(node), True
+        if decode == "elementName":
+            return etree.QName(node).localname, True
         raw = self.text(node)
         found = raw is not None
         if decode == "text":

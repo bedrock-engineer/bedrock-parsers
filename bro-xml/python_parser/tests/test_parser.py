@@ -9,7 +9,7 @@ NS = "urn:test"
 GML = "http://www.opengis.net/gml/3.2"
 
 
-def schema(properties: dict, *, version: str = "1.0") -> dict:
+def schema(properties: dict, *, version: str = "2.0") -> dict:
     return {
         "bro:format": version,
         "bro:namespaces": {"t": NS, "gml": GML},
@@ -29,8 +29,8 @@ def document(body: str) -> bytes:
 
 
 def test_a_schema_of_another_major_format_is_refused():
-    with pytest.raises(ValueError, match="format 2.0"):
-        Parser(schema({}, version="2.0"))
+    with pytest.raises(ValueError, match="format 1.0"):
+        Parser(schema({}, version="1.0"))
 
 
 def test_a_schema_without_a_format_is_refused():
@@ -39,17 +39,34 @@ def test_a_schema_without_a_format_is_refused():
 
 
 def test_a_newer_minor_format_is_read():
-    Parser(schema({}, version="1.7"))
+    Parser(schema({}, version="2.7"))
 
 
-def test_a_document_holding_another_element_than_the_registration_object_is_refused():
+def test_a_document_that_holds_no_registration_object_is_refused():
     deregistered = b"""<dispatchDocument xmlns:brocom="urn:brocom">
       <brocom:BRO_DO><brocom:broId>CPT1</brocom:broId></brocom:BRO_DO>
     </dispatchDocument>"""
-    parser = Parser({**schema({}), "bro:source": {"registrationObject": "Root"}})
-    with pytest.raises(NotTheRegistrationObject, match="holds BRO_DO, not Root"):
+    parser = Parser(
+        {**schema({}), "bro:source": {"registrationObjects": ["Root", "Root_DP"]}}
+    )
+    with pytest.raises(
+        NotTheRegistrationObject, match="holds BRO_DO, not Root or Root_DP"
+    ):
         parser.parse(deregistered)
     parser.parse(document(""))
+
+
+@pytest.mark.parametrize("element", ["Root", "Root_DP"])
+def test_the_object_says_which_registration_object_was_read(element):
+    parser = Parser(
+        {
+            **schema({"registrationObject": {"bro:decode": "elementName"}}),
+            "bro:source": {"registrationObjects": ["Root", "Root_DP"]},
+        }
+    )
+    xml = document("").replace(b"t:Root", f"t:{element}".encode())
+
+    assert parser.parse(xml) == {"registrationObject": element, "warnings": []}
 
 
 def test_a_missing_optional_field_is_null():

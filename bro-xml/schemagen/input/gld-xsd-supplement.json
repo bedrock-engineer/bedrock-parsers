@@ -1,7 +1,6 @@
 {
-  "$comment": "BRO's XSD for GLD, the element in it that holds the BRO entry (inside dispatchDocument), and what BRO publishes about GLD beside its XSD, each with where BRO says so. The observation is generated from the XSD through BRO's own O&M, WaterML 2.0, GML, SWE and ISO 19139 profiles.",
+  "$comment": "BRO's XSD for GLD and what BRO publishes about GLD beside its XSD, each with where BRO says so. The observation is generated from the XSD through BRO's own O&M, WaterML 2.0, GML, SWE and ISO 19139 profiles.",
   "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd",
-  "registrationObject": "GLD_O",
   "elements": {
     "source": {
       "description": "BRO's GLD documents: each slot BRO's profiles leave open (an abstract head, xs:any, an untyped element) holds this element (bro-xml/testdata/gld, and GLD000000010000 from BRO's API)."

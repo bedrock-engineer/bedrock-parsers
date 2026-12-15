@@ -15,7 +15,8 @@ This document has two parts:
 Part of the parser's output for `CPT000000179849.xml`:
 
 ```
-CPT_O                                  the object for one CPT
+cpt object                             the object for one CPT
+├── registrationObject: "CPT_O"
 ├── broId: "CPT000000179849"
 ├── deliveredLocation
 │   └── location: {x, y, epsg}
@@ -33,6 +34,8 @@ CPT_O                                  the object for one CPT
     └── …
 ```
 
+- `registrationObject` is the XML element that was read. For a GMW it says whether you have the
+  current data, see [BRO data quirks](bro-data-quirks.md#a-gmw-comes-as-it-is-now-or-as-it-was-first-delivered).
 - `cptResult` always has all 25 columns. The ones the test did not measure are null;
   `parameters` says which it measured. The rows are in the order of the file, which is not
   always the order of penetration.
@@ -98,9 +101,7 @@ becoming a boolean, are in the Python code.
 | `crs-xsd-supplement.json` | The CRSs of a location | Facts from BRO |
 | `bro-keywords.schema.json` | Which `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our choices |
 
-**`<type>-xsd-supplement.json`** starts with the URL of the XSD (`xsd`) and the name of the element that
-holds the BRO entry (`registrationObject`), such as `CPT_O`. The name has to be given because an XSD has
-more than one candidate (`CPT_O` and `CPT_O_DP`). To add a BRO type, add its file.
+**`<type>-xsd-supplement.json`** starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
 
 The rest of the file is the supplement. Each section is one kind of fact, names the fields it is
 about, and gives the `source` that says so:
@@ -121,6 +122,27 @@ of the coordinates in `gml:pos`: easting first in RD (EPSG:28992), latitude firs
 and WGS84 (EPSG:4326). BRO's catalogue lists them in
 [§5.2.8](https://docs.geostandaarden.nl/bro/gmw/#x5-2-8-coordinatenpaar).
 
+### The elements that can hold a BRO entry
+
+An XSD has more than one element that can hold a BRO entry. The generator finds them: they are the
+elements in the XSD's own namespace that stand in for `brocom:RegistrationObject` (its substitution
+group), directly or through another element.
+
+| BRO type | Elements |
+|---|---|
+| CPT | `CPT_O`, `CPT_O_DP` |
+| BHR-GT | `BHR_GT_O`, `BHR_GT_O_DP` |
+| BHR-G | `BHR_G_O`, `BHR_G_O_DP` |
+| GMW | `GMW_PO`, `GMW_PO_DP`, `GMW_PPO`, `GMW_PPO_DP` |
+| GLD | `GLD_O`, `GLD_O_DP` |
+
+The BRO only gives the ones that end in `_DP` to the owner (*bronhouder*) of the entry and the party that
+delivered it. The public API never returns them, so there is no test document with one.
+
+All elements of a type have the same fields, so a type has one object schema. Generating fails when
+their fields differ, or when the XSD has no such element. The schema lists the elements in
+`bro:source.registrationObjects`, and gets a first field `registrationObject` that says which one was read.
+
 ### What gets lost
 
 - Open content (`xs:any`) is read as one text, unless the supplement says which element it holds. In
@@ -130,7 +152,7 @@ and WGS84 (EPSG:4326). BRO's catalogue lists them in
 
 ## How a parser uses a schema
 
-This part is the specification of the `bro:` keywords, format 1.0. The Python parser,
+This part is the specification of the `bro:` keywords, format 2.0. The Python parser,
 `bro-xml/python_parser/src/bro_xml_parser/parser.py`, is the reference. A parser in another
 language is right when it gives the same output for every document in `bro-xml/testdata/`.
 
@@ -157,7 +179,7 @@ as `http://`, and without a final `/<major>` or `/<major>.<minor>`. The declared
 Start at the first child element of the element whose local name is `dispatchDocument`. Read it with
 the root of the schema, which is an object.
 
-When its local name is not `bro:source.registrationObject`, the document holds something else, and
+When its local name is not in `bro:source.registrationObjects`, the document holds something else, and
 the parser fails. For example, BRO answers with `brocom:BRO_DO` (a BRO-ID, `deregistered` and
 `deregistrationTime`) for an entry it took out of registration.
 
@@ -192,8 +214,8 @@ one node, even if every item was skipped.
 
 ### Leaves
 
-A leaf counts as found when its node has text, except a location, which counts as found when its
-node exists.
+A leaf counts as found when its node has text, except a location and an `elementName`, which count as
+found when their node exists.
 
 | `bro:decode` | Value |
 |---|---|
@@ -206,6 +228,7 @@ node exists.
 | `measure` | `{ value, uom }`: a number and the `@uom` attribute. No uom warns and gives `null` |
 | `quantity` | A number in the unit `bro:unit`. A `@uom` other than `bro:unit` warns and gives `null` |
 | `gmlLocation` | `{ x, y, epsg }` (see [Locations](#locations)) |
+| `elementName` | The local name of the node, such as `GMW_PO`. Only `registrationObject` has it, without `bro:at`, so it reads the element where the parser starts |
 
 A leaf whose `bro:at` selects an attribute reads that attribute, such as an `id` field at
 `./@gml:id`.

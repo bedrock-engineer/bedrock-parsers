@@ -35,7 +35,9 @@ and each version of it is an object of its own.
   the download (`dispatchTime`) is in the file, but not in the object. So each download does become a
   row of its own in [`source_file`](../relational-schema.md#the-source-files).
 - **To count BRO entries**, first pick one `object_hash` for each `bro_id`. The newest data is in the
-  one with the latest times in `bro.registration_history`.
+  one with the latest times in `bro.registration_history`. A GMW can also be there twice with the same
+  times: with its current values and with its history. The column `registration_object` in `gmw.gmw`
+  [says which one it is](bro-data-quirks.md#a-gmw-comes-as-it-is-now-or-as-it-was-first-delivered).
 - **A GLD names its monitoring well by BRO-ID**, so it joins on `bro_id`. There is no foreign key,
   because that `bro_id` can occur more than once.
 

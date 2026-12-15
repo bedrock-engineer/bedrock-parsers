@@ -75,6 +75,26 @@ The company that did the CPT (`researchOperator`), the party that delivered it
 97 CPTs. The BRO only gives them to the party that delivered the data and to the owner (*bronhouder*), so
 an empty value does not mean the file is wrong. The owner itself is there, as `deliveryAccountableParty`.
 
+## GMW
+
+### A GMW comes as it is now, or as it was first delivered
+
+A monitoring well changes after it is built: a tube is shortened, or its top is measured again. BRO's API
+can give the same well in two ways, with the same fields but not the same values:
+
+| Request | `registrationObject` | Values |
+|---|---|---|
+| `…/objects/<BRO-ID>` | `GMW_PO` | As they are now. `intermediateEvent` says what happened and when, but `eventData` is empty |
+| `…/objects/<BRO-ID>?fullHistory=ja` | `GMW_PPO` | As first delivered. `eventData` in `intermediateEvent` holds what changed since |
+
+For `GMW000000012500`, the top of the tube (`tubeTopPosition`) is at 23.42 m in the `GMW_PO` and at 23.48 m
+in the `GMW_PPO`, because it was measured again in 2016. So look at `registrationObject` before you use a
+height, and don't mix the two. Both files are in `bro-xml/testdata/gmw/`.
+
+`?fullHistory=nee` also gives the `GMW_PPO`. According to
+[BRO's API specification](https://publiek.broservices.nl/gm/gmw/v1/openapi), it only matters whether the
+parameter is there, not what its value is. So leave it out to get the current values.
+
 ## What the parser solves for you
 
 Some quirks of the XML are gone after parsing, such as `-999999` for "no value", coordinates with the
