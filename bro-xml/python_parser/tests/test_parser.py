@@ -1,9 +1,9 @@
 """The parser against small hand-written object schemas: the format version,
-missing fields, reading an attribute such as `gml:id`, and locations."""
+missing fields, reading an attribute such as `gml:id`, locations, and what it warns about."""
 
 import pytest
 from bro_xml_parser import NotTheRegistrationObject, Parser
-from bro_xml_parser.parser import epsg
+from bro_xml_parser.parser import decode_rows, epsg
 
 NS = "urn:test"
 GML = "http://www.opengis.net/gml/3.2"
@@ -158,4 +158,109 @@ def test_a_location_in_a_crs_bro_does_not_allow_is_null_with_a_warning():
     assert parsed["where"] is None
     assert parsed["warnings"] == [
         'Location CRS "urn:ogc:def:crs:EPSG::32631" is not one BRO allows'
+    ]
+
+
+@pytest.mark.parametrize(
+    "pos, where, warning",
+    [
+        ("155000", None, 'Location "155000" is not two coordinates'),
+        ("here there", None, 'Location "here there" is not two coordinates'),
+        (
+            "155000 463000 7.5",
+            {"x": 155000.0, "y": 463000.0, "epsg": "EPSG:28992"},
+            'Location "155000 463000 7.5" has more than two coordinates, only the first two were read',
+        ),
+    ],
+)
+def test_a_location_without_exactly_two_coordinates_warns(pos, where, warning):
+    parsed = location("urn:ogc:def:crs:EPSG::28992", pos)
+
+    assert parsed == {"where": where, "warnings": [warning]}
+
+
+def test_a_location_without_a_crs_warns():
+    assert location("", "155000 463000") == {
+        "where": None,
+        "warnings": ['Location "155000 463000" has no srsName'],
+    }
+
+
+@pytest.mark.parametrize("decode", ["boolean", "date"])
+def test_a_value_of_another_type_is_null_with_a_warning(decode):
+    parser = Parser(schema({"value": {"bro:at": "./t:value", "bro:decode": decode}}))
+
+    assert parser.parse(document("<t:value>maybe</t:value>")) == {
+        "value": None,
+        "warnings": [f'Failed to parse {decode} value: "maybe"'],
+    }
+    assert parser.parse(document("<t:value/>")) == {"value": None, "warnings": []}
+
+
+def test_an_element_that_is_not_in_the_schema_warns_once():
+    layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    parsed = Parser(schema({"layer": layer})).parse(
+        document(
+            "<t:layer><t:top>2</t:top><t:soil><t:name>clay</t:name><t:color>gray</t:color></t:soil></t:layer>"
+        )
+    )
+
+    assert parsed == {
+        "layer": {"top": "2"},
+        "warnings": ['Elements not read at layer/soil: 1, the first is "claygray"'],
+    }
+
+
+def test_elements_after_the_first_warn_when_the_schema_has_one():
+    parsed = Parser(schema({"name": text("./t:name")})).parse(
+        document("<t:name>a</t:name><t:name>b</t:name><t:name>c</t:name>")
+    )
+
+    assert parsed == {
+        "name": "a",
+        "warnings": ['Elements not read at name: 2, the first is "b"'],
+    }
+
+
+def test_text_beside_the_elements_of_an_object_warns():
+    layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    parsed = Parser(schema({"layer": layer})).parse(
+        document("<t:layer>wet<t:top>2</t:top></t:layer>")
+    )
+
+    assert parsed["warnings"] == ['Text not read at layer: 1, the first is "wet"']
+
+
+def test_an_empty_element_that_is_not_in_the_schema_does_not_warn():
+    assert Parser(schema({})).parse(document("<t:soil/>")) == {"warnings": []}
+
+
+def test_a_second_bro_entry_warns():
+    two = b"<r>%s%s</r>" % (document(""), document("<t:name>b</t:name>"))
+
+    assert Parser(schema({})).parse(two)["warnings"] == [
+        "The document holds 2 BRO entries, only the first was read"
+    ]
+
+
+def test_csv_cells_and_rows_that_cannot_be_read_warn_once_for_each_problem():
+    columns = [
+        {"name": "depth", "type": "number", "nil": ["-999999"]},
+        {"name": "remark", "type": "string", "nil": []},
+    ]
+
+    rows, warnings = decode_rows("1,a;x,b;-999999,;y,c;2;3,d,e;4,f,", columns, ";", ",")
+
+    assert rows == [
+        {"depth": 1.0, "remark": "a"},
+        {"depth": None, "remark": "b"},
+        {"depth": None, "remark": None},
+        {"depth": None, "remark": "c"},
+        {"depth": 3.0, "remark": "d"},
+        {"depth": 4.0, "remark": "f"},
+    ]
+    assert warnings == [
+        'Cells in CSV column "depth" not of type number: 2, the first is "x" in row 2',
+        "CSV rows with fewer than 2 cells, left out: 1, the first is row 5",
+        "CSV rows with more than 2 cells, the rest left out: 1, the first is row 6",
     ]

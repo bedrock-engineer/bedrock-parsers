@@ -220,10 +220,10 @@ found when their node exists.
 | `bro:decode` | Value |
 |---|---|
 | `text` | The text |
-| `date` | The text if it is `YYYY`, `YYYY-MM`, `YYYY-MM-DD` or an `xs:dateTime`, unchanged; else `null`. With `bro:voidReason`, see [Partial dates](#partial-dates) |
+| `date` | The text if it is `YYYY`, `YYYY-MM`, `YYYY-MM-DD` or an `xs:dateTime`, unchanged. Other text warns and gives `null`. With `bro:voidReason`, see [Partial dates](#partial-dates) |
 | `number` | A decimal number (see [Numbers](#numbers)) |
 | `integer` | An integer (see [Numbers](#numbers)) |
-| `boolean` | `true` for `ja`/`true`/`1`, `false` for `nee`/`false`/`0` (upper or lower case), else `null` |
+| `boolean` | `true` for `ja`/`true`/`1`, `false` for `nee`/`false`/`0` (upper or lower case). Other text warns and gives `null` |
 | `code` | `{ code, codeSpace }`: the text and the `@codeSpace` attribute. No codeSpace warns and gives `null` |
 | `measure` | `{ value, uom }`: a number and the `@uom` attribute. No uom warns and gives `null` |
 | `quantity` | A number in the unit `bro:unit`. A `@uom` other than `bro:unit` warns and gives `null` |
@@ -254,8 +254,7 @@ must be a number:
 - `number`: `[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?`, the form of `xs:decimal` and `xs:double`
 - `integer`: `[+-]?\d+`
 
-Text that is not a number warns `Failed to parse float value: "<text>"` (or `integer`) and gives
-`null`. `12abc` is not 12.
+Text that is not a number warns and gives `null`. `12abc` is not 12.
 
 #### Locations
 
@@ -271,8 +270,9 @@ first two numbers, separated by whitespace, of the first `.//gml:pos`. `bro:crs`
 (`pos`): `x` is the easting or longitude, `y` the northing or latitude. So for ETRS89 and WGS84, which
 give latitude first, the two are swapped.
 
-The value is `null` when the CRS or a coordinate is missing. It is also `null`, with a warning, when the
-srsName has another form or names a CRS that `bro:crs` does not list.
+The value is `null`, with a warning, when there is no srsName, when it has another form or names a CRS
+that `bro:crs` does not list, or when there are no two coordinates. A third coordinate is left out, with
+a warning. Without a `gml:pos` the value is `null`.
 
 ### Columns
 
@@ -283,8 +283,7 @@ read from the enclosing node.
   (`record.href`). The array's `items` is the schema of one row (a `$ref` to `$defs`). Each column is one of
   its properties, with the type of its cells (`number`, `integer`, `string` or `boolean`), the texts that
   stand for no value (`bro:nil`) and its unit (`bro:unit`). `columns` lists the names in the order of the
-  CSV. When the document names another record (the text at `record.at`) than `record.name`, warn
-  `CSV block declares record "<declared>", expected "<name>"`.
+  CSV. When the document names another record (the text at `record.at`) than `record.name`, warn.
 - **Text**: the text at `values`. No text gives `[]`.
 - **Separators**: `rowSeparator`, `colSeparator` and `decimalSeparator` read the attribute at `attr`.
   - An attribute that exists but is empty or whitespace means any run of whitespace. BHR-GT declares
@@ -294,11 +293,43 @@ read from the enclosing node.
     separated by `,`.
   - A decimal separator other than `.` is read as `.` in number cells.
 - **Rows**: split the trimmed text into rows, skip the empty ones, and split each row into cells. A row with
-  fewer cells than there are columns is dropped. Each column reads the cell at its position, trimmed.
+  fewer cells than there are columns is left out, with a warning. Cells after the last column are left out too, with a
+  warning if they are not empty. Each column reads the cell at its position, trimmed.
 - **Cells**: a cell is `null` when its text is one of the column's `bro:nil` values or, in a numeric column,
   a number equal to one. Otherwise it is read by its type. A number must match the whole text as in
-  [Numbers](#numbers), but `-999999` has no special meaning here, and text that is not a number gives `null`
-  without a warning.
-- **Count**: when `count` selects a number of rows that differs from the number of decoded rows, warn
-  `CSV block states <n> rows, decoded <m>`.
+  [Numbers](#numbers), but `-999999` has no special meaning here, and other text than its type allows
+  warns and gives `null`. An empty cell is `null` without a warning.
+- **Count**: when `count` selects a number of rows that differs from the number of decoded rows, warn.
 - **Order**: rows stay in the order of the document. Every row has every column of the record.
+
+### Warnings
+
+A parser reads what it can, and says in `warnings` what it could not read. `warnings` is a list of texts next
+to the fields of the object, and is not in the schema. For a document that is valid and that the schema covers,
+it is empty.
+
+| Warning | When |
+|---|---|
+| `Failed to parse <kind> value: "<text>"` | Text that is not a `float`, `integer`, `boolean` or `date` |
+| `Coded value "<text>" has no codeSpace attribute` | A code without its code list |
+| `Measured value "<text>" has no uom attribute` | A number without its unit |
+| `Expected unit "<unit>" but found <found> for value "<text>"` | A number in another unit. `<found>` is the unit in quotes, or `none` |
+| `Location "<pos>" has no srsName` | A point without a CRS |
+| `Location CRS "<srsName>" is not one BRO allows` | A point in another CRS |
+| `Location "<pos>" is not two coordinates` | A point with one coordinate, or with text that is not a number |
+| `Location "<pos>" has more than two coordinates, only the first two were read` | A point with a height, for example |
+| `CSV block declares record "<declared>", expected "<name>"` | A CSV block with other columns |
+| `CSV block states <n> rows, decoded <m>` | Rows are missing, or there are too many |
+| `Cells in CSV column "<name>" not of type <type>: <n>, the first is "<cell>" in row <r>` | Text in a column with numbers, for example |
+| `CSV rows with fewer than <n> cells, left out: <m>, the first is row <r>` | |
+| `CSV rows with more than <n> cells, the rest left out: <m>, the first is row <r>` | |
+| `Elements not read at <path>: <n>, the first is "<text>"` | An element that is not in the schema, or that occurs more often than the schema says |
+| `Text not read at <path>: <n>, the first is "<text>"` | Text next to the elements inside an object |
+| `The document holds <n> BRO entries, only the first was read` | More than one element in `dispatchDocument` |
+
+- **A warning with "the first is" is counted**, so the same problem in thousands of rows gives one warning.
+- **Elements and text that were not read** come last. `<path>` has the local names of the elements, from the
+  element where the parser started. An element in which nothing was read counts once, with all the text inside it.
+  An element without text does not warn.
+- **Attributes that were not read do not warn.** Many of them are only labels, such as `gml:id`.
+- **`<text>` is cut off** after 60 characters in the warnings that are counted.
