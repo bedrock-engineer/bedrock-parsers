@@ -67,16 +67,25 @@ def _(BRO_TYPES, bro_documents):
 
 @app.cell(hide_code=True, expand_output=True)
 def _(bro_documents, document_tree_text):
+    def first_items(value, count=3):
+        """The value with only the first items of each list."""
+        if isinstance(value, dict):
+            return {name: first_items(field, count) for name, field in value.items()}
+        if isinstance(value, list):
+            return [first_items(item, count) for item in value[:count]]
+        return value
+
+    _shown = bro_documents["cpt"][0]
     mo.vstack(
         [
             mo.md(
-                "### Where the parts of a GMW go\n\nLeft: every object and list inside a GMW, and how often it occurs. Right: the table that gets its values."
+                "### Where the parts of a CPT go\n\nLeft: every object and list inside a CPT, and how often it occurs. Right: the table that gets its values."
             ),
-            mo.plain_text(document_tree_text("gmw")),
+            mo.plain_text(document_tree_text("cpt")),
             mo.accordion(
                 {
-                    f"One of them: {bro_documents['gmw'][1]['broId']}": mo.json(
-                        bro_documents["gmw"][1]
+                    f"One of them: {_shown['broId']}, with the first 3 items of each list": mo.json(
+                        first_items(_shown)
                     )
                 }
             ),
@@ -89,21 +98,21 @@ def _():
     mo.md("""
     ## 2. The rules
 
-    The examples are in the GMW above, unless they name another BRO type.
+    The examples are in the CPT above, unless they name another BRO type.
 
     ### Which objects get a table
 
     | how often it occurs | what it becomes | example |
     |:---|:---|:---|
-    | `1..1`: always there | columns in the table it sits in | `materialUsed` → `monitoring_tube` |
-    | `0..1`: can be absent | its own table | `insertedPart` → `inserted_part` |
-    | `0..1`, with one value inside | one column in the table it sits in | `sedimentSump` → `sediment_sump_length` in `monitoring_tube` |
+    | `1..1`: always there | columns in the table it sits in | `trajectory` → two columns in `cpt` |
+    | `0..1`: can be absent | its own table | `additionalInvestigation` → `additional_investigation` |
+    | `0..1`, with one value inside | one column in the table it sits in | `sedimentSump` in GMW → `sediment_sump_length` in `monitoring_tube` |
     | `0..1`, with two values inside | two columns in the table it sits in | `boringOperator` in BHR-GT → two columns in `bhrgt` |
-    | `0..*`, `2..*`, `1..3`: a list of objects | its own table, with one row per item | `geoOhmCable` → `geo_ohm_cable` |
+    | `0..*`, `2..*`, `1..3`: a list of objects | its own table, with one row per item | `dissipationTest` → `dissipation_test` |
     | a list of single values | one list column in the table it sits in | `boringProcedure` in BHR-GT → `boring_procedure VARCHAR[]` in `bhrgt` |
     | the same object in several places | one table, shared by all those places | `soil` in BHR-G → `soil` |
 
-    **The primary key** of a table is `object_hash`, plus the position in every list it sits in. The `bro_id` is an ordinary column, because there can be several versions of one BRO entry. **A foreign key** points to the table it sits in, its parent. The primary key of `electrode` is `object_hash`, `monitoring_tube_index`, `geo_ohm_cable_index`, `electrode_index`.
+    **The primary key** of a table is `object_hash`, plus the position in every list it sits in. The `bro_id` is an ordinary column, because there can be several versions of one BRO entry. **A foreign key** points to the table it sits in, its parent. The primary key of `dis_result`, one measurement of a dissipation test, is `object_hash`, `dissipation_test_index`, `dis_result_index`.
 
     **An object that occurs in several places** has the same name and the same fields in each of them. If it is always there in every place (`1..1`), it stays columns, as usual. Otherwise its table has:
 
@@ -114,23 +123,23 @@ def _():
 
     - The three location objects go to `bro.location`, for every BRO type together. See section 4.
     - `registrationHistory` goes to `bro.registration_history`, also for every BRO type together. See section 5.
-    - `parameters` in CPT is always there, but gets its own table. It only says which of 25 parameters were determined.
-    - Four lists in CPT get no table: `sampledFeature`, `relatedObservation`, `relatedSamplingFeature` and `parameter`. They come from the general standard for observations, and are empty in every test document.
+    - `parameters` is always there, but gets its own table. It only says which of 25 parameters were determined.
+    - Four lists get no table: `sampledFeature`, `relatedObservation`, `relatedSamplingFeature` and `parameter`. They come from the general standard for observations, and are empty in every test document.
 
     ### Names
 
     | | in the document | in the tables |
     |:---|:---|:---|
-    | A table is named after its object or list | `monitoringTube` | `monitoring_tube` |
-    | Is that name taken? Then its parent goes in front | `eventData.survey` | `event_data_survey` |
-    | A column is named after its field | `sedimentSump.sedimentSumpLength` | `sediment_sump_length` |
+    | A table is named after its object or list | `dissipationTest` | `dissipation_test` |
+    | Is that name taken? Then its parent goes in front | `eventData.survey` in GMW | `event_data_survey` |
+    | A column is named after its field | `trajectory.finalDepth` | `final_depth` |
     | Is that name taken? Then its object goes in front | `monitoringPoint.broId` in GLD | `monitoring_point_bro_id` |
     | Can a column point to two parents with the same key? Then the parent goes in front | `soil_index` of a `shellFraction` in BHR-G | `shell_fraction_soil_index` |
     | An optional object with two values always goes in front | `boringOperator.chamberOfCommerceNumber` in BHR-GT | `boring_operator_chamber_of_commerce_number` |
     | A point is named after its object, and keeps its CRS | `deliveredLocation.location` | `delivered_location`, `delivered_location_epsg` |
     | A time is named after its object, as its field is always `timePosition` | `resultTime.timePosition` in GLD | `result_time` |
-    | A date can have a reason why it is missing | `researchReportDate` in CPT | `research_report_date`, `research_report_date_void_reason` |
-    | A code drops its code list if the schema allows only one | `cptMethod` in CPT | `cpt_method` |
+    | A date can have a reason why it is missing | `researchReportDate` | `research_report_date`, `research_report_date_void_reason` |
+    | A code drops its code list if the schema allows only one | `cptMethod` | `cpt_method` |
     | Otherwise it keeps it | `parameter.value` in GLD | `value`, `value_code_space` |
     """)
 
