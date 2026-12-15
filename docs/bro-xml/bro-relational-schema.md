@@ -5,8 +5,8 @@ The tables of the five BRO types follow the general rules in
 BRO: the tables that all types share, how BRO's values become columns, and the exceptions.
 
 The rules run in the notebook `bro-xml/notebooks/bro_struct_to_tables_mo.py`. It shows every
-table and column, loads the test documents into DuckDB, and checks that no value is lost.
-The relational schemas are not written to files yet.
+table and column, loads the test documents into DuckDB, and checks that no value is lost. It does not
+have the table `source_file` yet. The relational schemas are not written to files yet.
 
 ## The tables of a BRO type
 
@@ -25,19 +25,31 @@ cpt.cpt
     └── dis_result                0..*
 ```
 
-Every table has the `bro_id` of its BRO entry as the first column of its key.
+### `object_hash` and `bro_id`
+
+Every table has `object_hash` as the first column of its key. The `bro_id` is only in the main table
+and in the tables that all types share. It is not a key, because the data of a BRO entry can change,
+and each version of it is an object of its own.
+
+- **Downloading an entry again gives the same `object_hash`**, unless its data changed. The time of
+  the download (`dispatchTime`) is in the file, but not in the object. So each download does become a
+  row of its own in [`source_file`](../relational-schema.md#the-source-files).
+- **To count BRO entries**, first pick one `object_hash` for each `bro_id`. The newest data is in the
+  one with the latest times in `bro.registration_history`.
+- **A GLD names its monitoring well by BRO-ID**, so it joins on `bro_id`. There is no foreign key,
+  because that `bro_id` can occur more than once.
 
 ## The tables that all types share
 
 ### `bro.location`
 
 Every BRO type that has a location describes it with nearly the same fields. They go into one
-table with one row per BRO entry, so "what is near this spot?" is one query for all
-types.
+table with one row per object, so "what is near this spot?" is one query for all types.
 
 | Column | What it is |
 |---|---|
-| `bro_id` | The BRO entry. The primary key |
+| `object_hash` | The object. The primary key |
+| `bro_id` | The BRO entry |
 | `bro_type` | `cpt`, `bhrgt`, `bhrg` or `gmw` |
 | `standardized_location` | The point in ETRS89 (EPSG:4258), calculated by the BRO. The same CRS for every entry, so use it for a map |
 | `coordinate_transformation` | How the BRO calculated that point |
@@ -61,12 +73,13 @@ types.
 - **The operators** who measured the position stay in the tables of their own type, because CPT and
   the boreholes describe them differently.
 - **There is no foreign key** from the tables of a type to `bro.location`, because DuckDB does not
-  allow one to another database schema. They join on `bro_id`.
+  allow one to another database schema. They join on `object_hash`.
 
 ### `bro.registration_history`
 
 When an entry was registered, and whether it was corrected or removed since. Every type has this,
-with the same 12 fields, so it is one table with `bro_id` as its key. A GLD does have a row here.
+with the same 12 fields, so it is one table with `object_hash` as its key, and with the `bro_id`. A GLD
+does have a row here.
 
 ## How BRO's values become columns
 

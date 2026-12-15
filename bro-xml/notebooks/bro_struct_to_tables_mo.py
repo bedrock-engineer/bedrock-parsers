@@ -4,6 +4,7 @@
 #     "marimo[sql]>=0.26.1",
 #     "duckdb>=2.0",
 #     "polars[pyarrow]>=1.30",
+#     "rfc8785==0.1.4",
 # ]
 # ///
 
@@ -16,6 +17,7 @@ __generated_with = "0.26.1"
 app = marimo.App(width="full", app_title="BRO STRUCT to tables")
 
 with app.setup:
+    import hashlib
     import json
     import re
     from collections import Counter
@@ -23,6 +25,7 @@ with app.setup:
     import duckdb
     import marimo as mo
     import polars as pl
+    import rfc8785
 
 
 @app.cell(hide_code=True)
@@ -46,7 +49,7 @@ def _(BRO_TYPES, bro_documents):
     mo.vstack(
         [
             mo.md(
-                "## 1. What goes in\n\nThe test documents. The parser turns each BRO-XML file into one nested object, and DuckDB holds it as one `STRUCT`."
+                "## 1. What goes in\n\nThe test documents. The parser turns each BRO-XML file into one nested object, and DuckDB holds it as one `STRUCT`, with its `object_hash`: a hash of the object that says which rows belong to it."
             ),
             pl.DataFrame(
                 [
@@ -100,11 +103,11 @@ def _():
     | a list of single values | one list column in the table it sits in | `boringProcedure` in BHR-GT → `boring_procedure VARCHAR[]` in `bhrgt` |
     | the same object in several places | one table, shared by all those places | `soil` in BHR-G → `soil` |
 
-    **The primary key** of a table is `bro_id`, plus the position in every list it sits in. **A foreign key** points to the table it sits in, its parent. The primary key of `electrode` is `bro_id`, `monitoring_tube_index`, `geo_ohm_cable_index`, `electrode_index`.
+    **The primary key** of a table is `object_hash`, plus the position in every list it sits in. The `bro_id` is an ordinary column, because there can be several versions of one BRO entry. **A foreign key** points to the table it sits in, its parent. The primary key of `electrode` is `object_hash`, `monitoring_tube_index`, `geo_ohm_cable_index`, `electrode_index`.
 
     **An object that occurs in several places** has the same name and the same fields in each of them. If it is always there in every place (`1..1`), it stays columns, as usual. Otherwise its table has:
 
-    - its own number as primary key: `bro_id`, `soil_index`;
+    - its own number as primary key: `object_hash`, `soil_index`;
     - a foreign key for each possible parent: `layer`, `layer_component` and `thin_stratum`. Only the ones that apply are filled in. A soil in a thin stratum also points to the layer around it.
 
     **The exceptions:**
@@ -329,7 +332,7 @@ def _(shown_rows, shown_table):
     mo.vstack(
         [
             mo.md(
-                f"**Where its columns come from.** The table holds `{'`, `'.join(shown_table['paths']) or 'the document itself'}`, and its primary key is `{', '.join(['bro_id', *shown_table['index_columns']])}`."
+                f"**Where its columns come from.** The table holds `{'`, `'.join(shown_table['paths']) or 'the document itself'}`, and its primary key is `{', '.join(['object_hash', *shown_table['index_columns']])}`."
                 + (
                     f" It points to its parent `{'` or `'.join(shown_table['parents'])}`"
                     if shown_table["parents"]
@@ -418,9 +421,9 @@ def _():
     mo.md("""
     ## 4. One location table for all BRO types
 
-    Every BRO type that has a location describes it with nearly the same fields. With one row per BRO entry in one table, "what is near this spot?" is one query for all BRO types.
+    Every BRO type that has a location describes it with nearly the same fields. With one row per object in one table, "what is near this spot?" is one query for all BRO types.
 
-    - `bro_id` is the key. The tables of an entry point to it with their own `bro_id`. DuckDB doesn't allow a foreign key to another schema, so it doesn't check this.
+    - `object_hash` is the key. The tables of a BRO type point to it with their own `object_hash`. DuckDB doesn't allow a foreign key to another schema, so it doesn't check this.
     - `ground_level_position` is the height where the ground starts, on land (`maaiveld`) or under water (`waterbodem`).
     - A GLD has no row. It names its well, so its location is that of the GMW.
     - The operators who measured the position stay in the tables of their BRO type, because CPT and the boreholes describe them differently.
@@ -445,6 +448,7 @@ def _(BRO_TYPES, LOCATION_OBJECTS, bro_schemas, column_parts, snake_case):
     }
     # column: type, what it is
     LOCATION_TABLE = {
+        "object_hash": ("VARCHAR", "The object. The key"),
         "bro_id": ("VARCHAR", "The BRO entry, such as CPT000000099543"),
         "bro_type": ("VARCHAR", "cpt, bhrgt, bhrg or gmw"),
         "standardized_location": (
@@ -581,7 +585,7 @@ def _(
         "ground_level_positioning_method",
     ]
 
-    def create_location_table(table_name):
+    def create_location_table(table_name, key="object_hash"):
         columns = ",\n    ".join(
             f"{column} {column_type}"
             for column, (column_type, _) in LOCATION_TABLE.items()
@@ -591,7 +595,7 @@ def _(
         )
         return f"""CREATE OR REPLACE TABLE {table_name} (
         {columns},
-        PRIMARY KEY (bro_id),
+        PRIMARY KEY ({key}),
         CHECK (bro_type IS NOT NULL),
         CHECK (bro_type = 'gmw' OR (
             {required}
@@ -600,6 +604,7 @@ def _(
 
     def insert_locations(bro_type):
         selected = [
+            "object_hash",
             "registration_object.broId AS bro_id",
             f"'{bro_type}' AS bro_type",
             *(f"{row['sql']} AS {row['column']}" for row in location_columns(bro_type)),
@@ -623,7 +628,7 @@ def _(
     )
     location_value_counts = dict.fromkeys(BRO_TYPES, 0) | dict(
         duckdb.sql(
-            f"SELECT bro_type, {' + '.join(f'count({column})' for column in LOCATION_TABLE if column not in ('bro_id', 'bro_type'))} "
+            f"SELECT bro_type, {' + '.join(f'count({column})' for column in LOCATION_TABLE if column not in ('object_hash', 'bro_id', 'bro_type'))} "
             "FROM bro.location GROUP BY bro_type"
         ).fetchall()
     )
@@ -717,7 +722,8 @@ def _(FULL_SETS, create_location_table, full_sets_dir, location_sql):
     LEFT JOIN {bro_type}_set.delivered_vertical_position AS vertical ON vertical.{main_table}_fk = main.{main_table}_pk"""
 
     assert location_sql  # the schema bro exists
-    duckdb.execute(create_location_table("bro.location_full_sets"))
+    # the GeoPackages hold each entry once, and no objects to make a hash of
+    duckdb.execute(create_location_table("bro.location_full_sets", key="bro_id"))
     for _bro_type, (_file, _main_table) in FULL_SETS.items():
         _full_set_path = (full_sets_dir / f"{_file}.duckdb").as_posix()
         _attach_sql = (
@@ -798,7 +804,7 @@ def _():
     mo.md("""
     ## 5. One registration history for all BRO types
 
-    When was an entry registered, and was it corrected or removed since? Every entry has this, with the same 12 fields in every BRO type. So `bro.registration_history` is one table too, with `bro_id` as its key. A GLD does have a row here.
+    When was an entry registered, and was it corrected or removed since? Every entry has this, with the same 12 fields in every BRO type. So `bro.registration_history` is one table too, with `object_hash` as its key. A GLD does have a row here.
     """)
 
 
@@ -848,7 +854,8 @@ def _(
 
     def create_registration_history():
         columns = [
-            "bro_id VARCHAR PRIMARY KEY",
+            "object_hash VARCHAR PRIMARY KEY",
+            "bro_id VARCHAR",
             "bro_type VARCHAR NOT NULL",
             *(
                 f"{row['column']} {row['type']}{' NOT NULL' if row['required'] else ''}"
@@ -863,6 +870,7 @@ def _(
 
     def insert_registration_history(bro_type):
         selected = [
+            "object_hash",
             "registration_object.broId AS bro_id",
             f"'{bro_type}' AS bro_type",
             *(
@@ -924,8 +932,7 @@ def _(
             {
                 "BRO type": bro_type,
                 "values in the documents": sum(
-                    # broId is a key, so it is not counted in the tables
-                    count_values(bro_schemas[bro_type], document) - 1
+                    count_values(bro_schemas[bro_type], document)
                     for document in bro_documents[bro_type]
                 ),
                 "in its own tables": sum(
@@ -1137,7 +1144,6 @@ def _(
                 column
                 for column in gpkg_tables[table]
                 if not column.endswith(("_pk", "_fk"))
-                and not (column == "bro_id" and not parent_names(table))
             ]
             goes_to = []
             for column in columns:
@@ -1389,6 +1395,7 @@ def _():
 def _():
     VALUE_TYPES = {
         "text": "VARCHAR",
+        "elementName": "VARCHAR",
         "string": "VARCHAR",
         "date": "VARCHAR",  # a date can be partial: "2019"
         "quantity": "DOUBLE",
@@ -1632,13 +1639,7 @@ def _(is_list, occurs, shape_of, value_kind):
                         table["objects_as_columns"].append(inside)
                     collect_fields(field, path, inside, table)
 
-        # broId is the key of every table
-        fields = {
-            name: field
-            for name, field in schema["properties"].items()
-            if name != "broId"
-        }
-        add_table((), {"properties": fields}, None, "1..1", from_list=False)
+        add_table((), schema, None, "1..1", from_list=False)
         return tables
 
     def document_paths(table):
@@ -1762,7 +1763,9 @@ def _(is_list, occurs, shape_of, value_kind):
             for inside, node in table["values"]
         ]
         uses = Counter(name for name, *_ in named_values)
-        uses.update(["bro_id", *table["index_columns"], *table["link_columns"]])
+        uses.update(
+            ["object_hash", "bro_id", *table["index_columns"], *table["link_columns"]]
+        )
         # begin_position says too little next to valid_time_begin_position
         uses.update(
             snake_case(inside[-1])
@@ -1771,8 +1774,10 @@ def _(is_list, occurs, shape_of, value_kind):
         )
         table["named_values"] = []
         for name, rule, inside, node in named_values:
-            if uses[name] > 1:
-                object_name = (table["name"], *table["places"][0]["path"], *inside)[-2]
+            # bro_id is always the ID of the entry itself, so any other one gets its object in front
+            path = (*table["places"][0]["path"], *inside)
+            if uses[name] > 1 and path != ("broId",):
+                object_name = (table["name"], *path)[-2]
                 name, rule = f"{snake_case(object_name)}_{name}", "name in use: prefix"
             table["named_values"].append((name, rule, inside, node))
 
@@ -1833,14 +1838,11 @@ def _(has_fixed_code_space, is_list, value_kind):
         inside_parent = place["path"][len(parent["places"][0]["path"]) :]
         return sql_path(parent["row"], *inside_parent)
 
-    def bro_id_of(table):
-        return "bro_id" if table["rows_sql"] else "registration_object.broId AS bro_id"
-
     def select_place(table, place):
         """The objects at one of the places of a table, with the columns that point to its parents."""
         parent, source = place["parent_table"], source_of(place)
         selected = [
-            bro_id_of(parent),
+            "object_hash",
             *(
                 column if column == key_column else f"{key_column} AS {column}"
                 for column, key_column in place["link"].items()
@@ -1861,7 +1863,7 @@ def _(has_fixed_code_space, is_list, value_kind):
         parent, source = place["parent_table"], source_of(place)
         *parent_indexes, index_column = table["index_columns"]
         selected = [
-            bro_id_of(parent),
+            "object_hash",
             *parent_indexes,
             f"generate_subscripts({source}, 1) AS {index_column}",
             f"unnest({source}) AS {table['name']}",
@@ -1882,7 +1884,7 @@ def _(has_fixed_code_space, is_list, value_kind):
             select_place(table, place) for place in table["places"]
         )
         return f"""SELECT
-        row_number() OVER (PARTITION BY bro_id ORDER BY {order}) AS {table["index_columns"][0]},
+        row_number() OVER (PARTITION BY object_hash ORDER BY {order}) AS {table["index_columns"][0]},
         * EXCLUDE (place_in_list)
     FROM (
         {places}
@@ -1928,7 +1930,7 @@ def _(has_fixed_code_space, is_list, value_kind):
             )
         ]
         selected = [
-            bro_id_of(table),
+            "object_hash",
             *table["index_columns"],
             *table["link_columns"],
             *(
@@ -1948,7 +1950,7 @@ def _(has_fixed_code_space, is_list, value_kind):
         """The CREATE TABLE, with its primary key and a foreign key for each parent."""
 
         def key(columns):
-            return ", ".join(["bro_id", *columns])
+            return ", ".join(["object_hash", *columns])
 
         parts = [
             *(f'"{name}" {column_type}' for name, column_type in types.items()),
@@ -2105,22 +2107,39 @@ def _(
 def _(BRO_TYPES, bro_documents, bro_schemas, duckdb_type, fit_to_struct):
     duckdb.execute("INSTALL spatial; LOAD spatial;")
 
-    # one row per document: <bro_type>_documents(registration_object <bro_type>_struct)
+    def without_empty_fields(value):
+        if isinstance(value, dict):
+            return {
+                name: without_empty_fields(field)
+                for name, field in value.items()
+                if field is not None and field != []
+            }
+        if isinstance(value, list):
+            return [without_empty_fields(item) for item in value]
+        return value
+
+    def object_hash(document):
+        """The key of an object. docs/relational-schema.md says how it is made."""
+        values = {name: field for name, field in document.items() if name != "warnings"}
+        return hashlib.sha256(rfc8785.dumps(without_empty_fields(values))).hexdigest()
+
+    # one row per object: <bro_type>_documents(object_hash, registration_object <bro_type>_struct)
     for _bro_type in BRO_TYPES:
         duckdb.execute(f"DROP TABLE IF EXISTS {_bro_type}_documents")
         duckdb.execute(
             f"CREATE OR REPLACE TYPE {_bro_type}_struct AS {duckdb_type(bro_schemas[_bro_type])}"
         )
         duckdb.execute(
-            f"CREATE TABLE {_bro_type}_documents (registration_object {_bro_type}_struct)"
+            f"CREATE TABLE {_bro_type}_documents (object_hash VARCHAR PRIMARY KEY, registration_object {_bro_type}_struct)"
         )
         for _document in bro_documents[_bro_type]:
             duckdb.execute(
-                f"INSERT INTO {_bro_type}_documents SELECT $document::JSON::{_bro_type}_struct",
+                f"INSERT INTO {_bro_type}_documents SELECT $object_hash, $document::JSON::{_bro_type}_struct",
                 {
+                    "object_hash": object_hash(_document),
                     "document": json.dumps(
                         fit_to_struct(bro_schemas[_bro_type], _document)
-                    )
+                    ),
                 },
             )
     documents_are_stored = True
