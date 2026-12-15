@@ -48,6 +48,13 @@ refcodes API into `bro-xml/schemagen/output/refcodes/`.
 _Avoid_: codelist, domain, enumeration (BRO's lists change between releases;
 the XSD does not enumerate them).
 
+**Waterbodem**:
+The bottom of a body of water. One of BRO's codes for
+`local_vertical_reference_point`; on land the code is `maaiveld`. Both are ground
+level: the height where the ground starts. The code stays Dutch in the tables; in
+English text, write "bottom of the water".
+_Avoid_: bed, surface.
+
 **Layout**:
 The source-native tables of one BRO type, with their columns, keys, relations
 and per-column metadata such as units and code lists. Derived from the object
