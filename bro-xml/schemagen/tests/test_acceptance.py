@@ -1,12 +1,12 @@
-"""Acceptance: each BRO type in input/bro/, against the real XML in bro-xml/testdata/<type>/.
+"""Acceptance: each BRO type with a file in input/, against the real XML in bro-xml/testdata/<type>/.
 
 - every document is valid against the XSD of the release it declares: the one
-  input/bro/<type>.json names, or for a document saved under an older release, that release's;
+  input/<type>-xsd-supplement.json names, or for a document saved under an older release, that release's;
 - parsing a document with the generated object schema leaves no element text unread,
   and no attribute but those in IGNORED_ATTRIBUTES;
 - what the parser produces is valid against the object schema;
 - the object schema is valid JSON Schema 2020-12 with the bro: keywords;
-- bro-xml/schemagen/output/schemas/<type>.schema.json is what the generator writes.
+- bro-xml/schemagen/output/schemas/<type>-object.schema.json is what the generator writes.
 """
 
 from __future__ import annotations
@@ -19,8 +19,8 @@ import pytest
 from bro_xml_parser import Parser
 from bro_xml_parser.parser import namespace_family
 from bro_xml_schemagen.download import load_xsd
-from bro_xml_schemagen.paths import BRO_XML, SCHEMAS
-from bro_xml_schemagen.schemas import generate, meta_validator, types
+from bro_xml_schemagen.paths import BRO_XML, OBJECT_SCHEMA_SUFFIX, SCHEMAS
+from bro_xml_schemagen.schemas import generate, object_schema_validator, types
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import ValidationError
 from lxml import etree
@@ -34,7 +34,7 @@ SWE = "http://www.opengis.net/swe/2.0"
 GCO = "http://www.isotc211.org/2005/gco"
 GMD = "http://www.isotc211.org/2005/gmd"
 
-# Attributes no reader needs, by Clark name, or by (element, attribute) where only
+# Attributes no parser needs, by Clark name, or by (element, attribute) where only
 # one element's is meant.
 IGNORED_ATTRIBUTES = {
     # Document-local labels (BRO_0007). The few BRO stores as identifiers are read
@@ -55,7 +55,7 @@ IGNORED_ATTRIBUTES = {
     (f"{{{GMD}}}CI_RoleCode", "codeList"),
     (f"{{{GMD}}}CI_RoleCode", "codeListValue"),
     # The SWE record a CSV block links to. Documents still link cptcommon/1.0,
-    # which BRO no longer serves; the reader checks the record by its name instead.
+    # which BRO no longer serves; the parser checks the record by its name instead.
     (f"{{{SWE}}}elementType", f"{{{XLINK}}}href"),
 }
 NIL = f"{{{XSI}}}nil"
@@ -195,7 +195,7 @@ def test_parsing_the_document_leaves_no_attribute_unread(name, path, object_sche
 
 
 @pytest.mark.parametrize(("name", "path"), DOCUMENTS, ids=document_id)
-def test_what_the_reader_produces_is_valid_against_the_object_schema(
+def test_what_the_parser_produces_is_valid_against_the_object_schema(
     name, path, object_schemas
 ):
     schema = object_schemas[name]
@@ -214,12 +214,12 @@ def test_what_the_reader_produces_is_valid_against_the_object_schema(
 
 @pytest.mark.parametrize("name", list(types()))
 def test_the_object_schema_is_valid_against_the_bro_keywords(name, object_schemas):
-    meta_validator().validate(object_schemas[name])
+    object_schema_validator().validate(object_schemas[name])
 
 
 def test_the_bro_keywords_reject_a_misspelled_keyword():
     with pytest.raises(ValidationError):
-        meta_validator().validate(
+        object_schema_validator().validate(
             {"type": "object", "properties": {"a": {"bro:dekode": "text"}}}
         )
 
@@ -227,6 +227,6 @@ def test_the_bro_keywords_reject_a_misspelled_keyword():
 @pytest.mark.parametrize("name", list(types()))
 def test_the_committed_object_schema_is_what_the_generator_writes(name, object_schemas):
     committed = json.loads(
-        (SCHEMAS / f"{name}.schema.json").read_text(encoding="utf-8")
+        (SCHEMAS / f"{name}{OBJECT_SCHEMA_SUFFIX}").read_text(encoding="utf-8")
     )
     assert committed == object_schemas[name]

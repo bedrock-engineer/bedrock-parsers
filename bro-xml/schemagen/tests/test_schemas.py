@@ -1,4 +1,4 @@
-"""The check on the registration object each input/bro/<type>.json names."""
+"""The check on the `registrationObject` each input/<type>-xsd-supplement.json names."""
 
 import pytest
 import xmlschema
@@ -26,7 +26,7 @@ def test_an_element_standing_in_for_one_through_another_passes():
 
 
 def test_another_element_is_an_error():
-    with pytest.raises(ValueError, match="dispatchDocument is not a BRO registration"):
+    with pytest.raises(ValueError, match="dispatchDocument does not stand in"):
         check_registration_object(MESSAGES, "dispatchDocument")
 
 

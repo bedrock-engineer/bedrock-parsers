@@ -1,4 +1,4 @@
-"""Write bro-xml/schemagen/output/schemas/<type>.schema.json for the BRO types given, or all of them.
+"""Write bro-xml/schemagen/output/schemas/<type>-object.schema.json for the BRO types given, or all.
 
 uv run python -m bro_xml_schemagen.schemas [cpt ...]
 """

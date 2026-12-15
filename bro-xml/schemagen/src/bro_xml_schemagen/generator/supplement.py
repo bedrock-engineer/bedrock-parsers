@@ -1,9 +1,10 @@
 """The supplement: what BRO publishes beside its XSD, as data
-(`schemagen/input/bro/<type>.json`).
+(`schemagen/input/<type>-xsd-supplement.json`).
 
 Each section holds one kind of fact with the `source` that states it (a
-`description`, and a `url` when there is one), and lists the fields it applies to by their path of output field names from the
-registration object (`conePenetrometerSurvey.conePenetrationTest.phenomenonTime`):
+`description`, and a `url` when there is one), and lists the fields it applies to by
+their path of output field names in the parsed object
+(`conePenetrometerSurvey.conePenetrationTest.phenomenonTime`):
 
 - `records`: the SWE record of each CSV block (a SWE DataArray): `href`, where BRO
   publishes it, and `name`, the name documents give it. The XSD types every block
@@ -18,7 +19,7 @@ registration object (`conePenetrometerSurvey.conePenetrationTest.phenomenonTime`
 - `notUsed`: fields the XSD allows but BRO says the type does not use; they are left
   out.
 
-A field that matches no field, or a section without a source, is an error, so the
+A path that matches no field, or a section without a source, is an error, so the
 supplement cannot silently go stale when BRO issues a new XSD.
 """
 

@@ -1373,7 +1373,7 @@ def _():
     bro_documents = {}
     for _bro_type in BRO_TYPES:
         _schema = read_json(
-            bro_xml_dir / f"schemagen/output/schemas/{_bro_type}.schema.json"
+            bro_xml_dir / f"schemagen/output/schemas/{_bro_type}-object.schema.json"
         )
         bro_schemas[_bro_type] = inline_references(_schema, _schema)
         bro_documents[_bro_type] = [
