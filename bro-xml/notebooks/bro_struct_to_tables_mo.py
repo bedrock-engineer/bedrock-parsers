@@ -30,7 +30,7 @@ def _():
     mo.md("""
     # From BRO-XML to tables
 
-    A BRO-XML file describes one object, such as a CPT, as values nested inside each other. This notebook works out how to turn that into tables, in the same way for every BRO type.
+    A BRO-XML file holds one BRO entry, such as a CPT, as values nested inside each other. This notebook works out how to turn that into tables, in the same way for every BRO type.
 
     **In short**
 
@@ -46,7 +46,7 @@ def _(BRO_TYPES, bro_documents):
     mo.vstack(
         [
             mo.md(
-                "## 1. What goes in\n\nThe test documents. The reader turns each XML file into one nested object, and DuckDB holds it as one `STRUCT`."
+                "## 1. What goes in\n\nThe test documents. The parser turns each BRO-XML file into one nested object, and DuckDB holds it as one `STRUCT`."
             ),
             pl.DataFrame(
                 [
@@ -418,9 +418,9 @@ def _():
     mo.md("""
     ## 4. One location table for all BRO types
 
-    Every BRO type that has a location describes it with nearly the same fields. With one row per object in one table, "what is near this spot?" is one query for all BRO types.
+    Every BRO type that has a location describes it with nearly the same fields. With one row per BRO entry in one table, "what is near this spot?" is one query for all BRO types.
 
-    - `bro_id` is the key. The tables of an object point to it with their own `bro_id`. DuckDB doesn't allow a foreign key to another schema, so it doesn't check this.
+    - `bro_id` is the key. The tables of an entry point to it with their own `bro_id`. DuckDB doesn't allow a foreign key to another schema, so it doesn't check this.
     - `ground_level_position` is the height where the ground starts, on land (`maaiveld`) or under water (`waterbodem`).
     - A GLD has no row. It names its well, so its location is that of the GMW.
     - The operators who measured the position stay in the tables of their BRO type, because CPT and the boreholes describe them differently.
@@ -445,11 +445,11 @@ def _(BRO_TYPES, LOCATION_OBJECTS, bro_schemas, column_parts, snake_case):
     }
     # column: type, what it is
     LOCATION_TABLE = {
-        "bro_id": ("VARCHAR", "The BRO object, such as CPT000000099543"),
+        "bro_id": ("VARCHAR", "The BRO entry, such as CPT000000099543"),
         "bro_type": ("VARCHAR", "cpt, bhrgt, bhrg or gmw"),
         "standardized_location": (
             "GEOMETRY('EPSG:4258')",
-            "The point in ETRS89, calculated by the BRO. The same CRS for every object, so use it for a map",
+            "The point in ETRS89, calculated by the BRO. The same CRS for every entry, so use it for a map",
         ),
         "coordinate_transformation": (
             "VARCHAR",
@@ -662,7 +662,7 @@ def _():
         if not (full_sets_dir / f"{file}.duckdb").exists()
     ]
     _title = mo.md("""
-    ### The same table for every object of six BRO types
+    ### The same table for every entry of six BRO types
 
     Does this also work outside the test documents? Here the table is filled from the full sets that PDOK publishes. They add two BRO types: soil boreholes (`bhrp`) and soil profiles (`sfr`). They leave out the reason why a date is missing.
     """)
@@ -728,20 +728,20 @@ def _(FULL_SETS, create_location_table, full_sets_dir, location_sql):
     full_set_counts = duckdb.sql("""
         SELECT
             bro_type,
-            count(*) AS objects,
+            count(*) AS entries,
             count(*) FILTER (local_vertical_reference_point = 'waterbodem') AS under_water,
             count(*) FILTER (vertical_datum <> 'NAP') AS height_not_in_nap,
             count(*) - count(ground_level_position) AS no_ground_level,
             count(*) FILTER (delivered_location_epsg <> '28992') AS not_delivered_in_rd
         FROM bro.location_full_sets
         GROUP BY bro_type
-        ORDER BY objects DESC
+        ORDER BY entries DESC
     """).pl()
     _total = full_set_counts.select(pl.exclude("bro_type").sum()).row(0, named=True)
     mo.vstack(
         [
             mo.md(
-                f"**It does: all {_total['objects']:,} objects fit.** The exceptions are why the table keeps the delivered CRS, the vertical datum and the reference point: {_total['under_water']:,} objects start under water, {_total['height_not_in_nap']:,} have a height that is not in NAP, and {_total['not_delivered_in_rd']:,} were not delivered in RD."
+                f"**It does: all {_total['entries']:,} entries fit.** The exceptions are why the table keeps the delivered CRS, the vertical datum and the reference point: {_total['under_water']:,} entries start under water, {_total['height_not_in_nap']:,} have a height that is not in NAP, and {_total['not_delivered_in_rd']:,} were not delivered in RD."
             ),
             full_set_counts,
         ]
@@ -752,7 +752,7 @@ def _(FULL_SETS, create_location_table, full_sets_dir, location_sql):
 @app.cell(hide_code=True, expand_output=True)
 def _(bro_tables, full_set_counts, geometry_as_text):
     assert bro_tables and len(full_set_counts)  # the tables below exist
-    nearby_objects = duckdb.sql("""
+    nearby_entries = duckdb.sql("""
         SELECT
             nearby.bro_type,
             nearby.bro_id,
@@ -786,7 +786,7 @@ def _(bro_tables, full_set_counts, geometry_as_text):
             mo.md(
                 "### What it makes easy\n\n**Everything within 500 m of CPT000000099543**, whatever its BRO type:"
             ),
-            mo.ui.table(nearby_objects, selection=None, page_size=10),
+            mo.ui.table(nearby_entries, selection=None, page_size=10),
             mo.md("**The location of a GLD**, through its well:"),
             gld_locations,
         ]
@@ -798,7 +798,7 @@ def _():
     mo.md("""
     ## 5. One registration history for all BRO types
 
-    When was an object registered, and was it corrected or removed since? Every object has this, with the same 12 fields in every BRO type. So `bro.registration_history` is one table too, with `bro_id` as its key. A GLD does have a row here.
+    When was an entry registered, and was it corrected or removed since? Every entry has this, with the same 12 fields in every BRO type. So `bro.registration_history` is one table too, with `bro_id` as its key. A GLD does have a row here.
     """)
 
 
@@ -963,7 +963,7 @@ def _(
                     if (value_check["lost"] == 0).all()
                     else "**Values are lost**, see the last column."
                 )
-                + " Only the `offset` of a GMW is left out on purpose: it is always 0, because a GMW has its height in `groundLevelPosition`. Loading stops if it ever isn't 0."
+                + " Only the `offset` of a GMW is left out on purpose: it is always 0, because a GMW has its height in `groundLevelPosition`. Building the tables stops if it ever isn't 0."
             ),
             value_check,
         ]
@@ -975,7 +975,7 @@ def _():
     mo.md("""
     ### Every column of the BRO's own GeoPackages
 
-    PDOK publishes a GeoPackage with every object of a BRO type, in tables that the BRO designed. Do ours miss anything that those have? Both sides are read here, not typed in: the parent of a GeoPackage table is in its `_fk` columns, and a column is matched on its name and its place in the document. There is no such GeoPackage for GLD.
+    PDOK publishes a GeoPackage with every entry of a BRO type, in tables that the BRO designed. Do ours miss anything that those have? Both sides are read here, not typed in: the parent of a GeoPackage table is in its `_fk` columns, and a column is matched on its name and its place in the document. There is no such GeoPackage for GLD.
     """)
 
 

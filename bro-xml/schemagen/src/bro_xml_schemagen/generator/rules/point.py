@@ -21,7 +21,7 @@ def is_point(element: Element) -> bool:
 
 
 def rule(element: Element) -> Element:
-    # A `gml:Point` itself, not any field shaped like one: a BRO object whose only
+    # A `gml:Point` itself, not any field shaped like one: a nested object whose only
     # field is a location stays an object.
     holds_a_point = (
         len(element.children) == 1

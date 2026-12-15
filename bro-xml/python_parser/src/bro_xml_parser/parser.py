@@ -1,4 +1,4 @@
-"""A BRO XML parser driven only by an object schema (bro-xml/schemagen/output/schemas/<type>.schema.json).
+"""A BRO-XML parser driven only by an object schema (bro-xml/schemagen/output/schemas/<type>-object.schema.json).
 
 It knows nothing about CPT, BHR-GT or any other BRO type: it interprets the JSON
 Schema plus the `bro:` keywords, so everything type-specific is in the schema.
@@ -127,8 +127,8 @@ def namespace_family(uri: str) -> str:
 
 
 class NotTheRegistrationObject(ValueError):
-    """The dispatch document holds another element than the schema's registration
-    object: `BRO_DO` for an object BRO took out of registration, which holds only
+    """The file holds another element than the schema's `registrationObject`:
+    `BRO_DO` for a BRO entry that was taken out of registration, which holds only
     its BRO-ID and when it was deregistered."""
 
     def __init__(self, found: str, expected: str):
@@ -138,7 +138,7 @@ class NotTheRegistrationObject(ValueError):
 
 
 class Parser:
-    """Parses BRO XML documents of one type with that type's object schema."""
+    """Parses the BRO-XML files of one BRO type with that type's object schema."""
 
     def __init__(self, schema: dict):
         version = schema.get("bro:format", "")
@@ -152,7 +152,7 @@ class Parser:
         self.warnings: list[str] = []
 
     def parse(self, xml: bytes) -> dict:
-        """The registration object in one dispatch document, plus `warnings`."""
+        """The BRO entry in one BRO-XML file as an object, plus `warnings`."""
         root = etree.fromstring(xml)
         declared = {namespace_family(uri): uri for uri in root.nsmap.values()}
         self.namespaces = {

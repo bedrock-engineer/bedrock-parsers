@@ -1,7 +1,7 @@
 [project]
 name = "bro-xml-parser"
 version = "0.1.0"
-description = "Lossless parser for BRO XML files"
+description = "Parser for BRO-XML files"
 requires-python = ">=3.12"
 dependencies = ["lxml>=5"]
 

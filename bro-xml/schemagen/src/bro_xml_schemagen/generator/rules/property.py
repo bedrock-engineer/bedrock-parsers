@@ -2,7 +2,7 @@
 (`om:resultTime` holds a `gml:TimeInstant`). The property is read as the object it
 wraps: the role's name, the object's fields, at `./om:resultTime/gml:TimeInstant`.
 
-A property is recognised by GML's association attributes (`xlink:href`,
+A property is recognized by GML's association attributes (`xlink:href`,
 `nilReason`) and a single object inside, so a BRO element that merely holds one
 child keeps its own level. BRO's WaterML profile drops those attributes
 (`wml2:point`, `wml2:metadata`), so an element without attributes of its own whose
