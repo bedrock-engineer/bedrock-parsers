@@ -140,6 +140,7 @@
         "null"
       ],
       "bro:type": "brocom:OrganizationType",
+      "bro:choice": true,
       "properties": {
         "chamberOfCommerceNumber": {
           "type": [
@@ -407,6 +408,7 @@
             "null"
           ],
           "bro:type": "brocom:OrganizationType",
+          "bro:choice": true,
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [
@@ -518,6 +520,7 @@
             "null"
           ],
           "bro:type": "brocom:OrganizationType",
+          "bro:choice": true,
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [
@@ -621,6 +624,7 @@
             "null"
           ],
           "bro:type": "brocom:OrganizationType",
+          "bro:choice": true,
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [
@@ -1507,6 +1511,7 @@
             "null"
           ],
           "bro:type": "brocom:OrganizationType",
+          "bro:choice": true,
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [
@@ -2824,6 +2829,7 @@
             "null"
           ],
           "bro:type": "brocom:OrganizationType",
+          "bro:choice": true,
           "properties": {
             "chamberOfCommerceNumber": {
               "type": [

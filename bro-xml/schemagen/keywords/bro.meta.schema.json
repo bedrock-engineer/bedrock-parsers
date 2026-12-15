@@ -15,6 +15,7 @@
           "bro:namespaces",
           "bro:crs",
           "bro:type",
+          "bro:choice",
           "bro:at",
           "bro:each",
           "bro:decode",
@@ -71,6 +72,10 @@
       "description": "Objects: the XSD type, as prefix:local; absent for an anonymous type. Objects of the same type are the same kind of object wherever they occur (BHR-G's soil in a layer, a layer component and a thin stratum). A reader ignores it.",
       "type": "string",
       "pattern": "^[\\w.-]+:[\\w.-]+$"
+    },
+    "bro:choice": {
+      "description": "Objects: the XSD type's content is a choice, so exactly one of the fields is there (GMW's survey: a CPT or a borehole research). The fields are still each nullable, as any absent field. A reader ignores it.",
+      "const": true
     },
     "bro:at": { "description": "XPath from the enclosing node to this node.", "type": "string" },
     "bro:each": { "description": "Arrays: XPath selecting each item node.", "type": "string" },

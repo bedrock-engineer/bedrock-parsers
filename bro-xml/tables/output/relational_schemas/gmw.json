@@ -1,0 +1,1348 @@
+{
+  "type": "gmw",
+  "postgres_schema": "gmw",
+  "source": {
+    "objectSchema": {
+      "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd",
+      "version": "1.1.4",
+      "registrationObject": "GMW_PPO"
+    }
+  },
+  "tables": [
+    {
+      "name": "groundwater_monitoring_well",
+      "places": [
+        {
+          "at": "",
+          "parent": null,
+          "parent_key": []
+        }
+      ],
+      "key": [
+        "bro_id"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "bro_id",
+          "type": "text",
+          "field": "broId",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "delivery_accountable_party",
+          "type": "text",
+          "field": "deliveryAccountableParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "object_id_accountable_party",
+          "type": "text",
+          "field": "objectIdAccountableParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "delivery_responsible_party",
+          "type": "text",
+          "field": "deliveryResponsibleParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "quality_regime",
+          "type": "text",
+          "field": "qualityRegime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "with_prehistory",
+          "type": "boolean",
+          "field": "withPrehistory",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "delivery_context",
+          "type": "text",
+          "field": "deliveryContext",
+          "description": "De rechtsgrond op basis waarvan, of bij afwezigheid daarvan, de activiteit naar aanleiding waarvan, het betreffende gegeven is aangeleverd aan de basisregistratie ondergrond.\n\nDe wetgever stipuleert dat het gegeven moet zijn vastgelegd om inzicht te geven in de relatie met de taken van een bestuursorgaan. Het gegeven geeft inzicht in de maatschappelijke betekenis van de informatie.",
+          "unit": "",
+          "code_list": "urn:bro:gmw:DeliveryContext",
+          "nullable": false
+        },
+        {
+          "name": "construction_standard",
+          "type": "text",
+          "field": "constructionStandard",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:ConstructionStandard",
+          "nullable": false
+        },
+        {
+          "name": "initial_function",
+          "type": "text",
+          "field": "initialFunction",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:InitialFunction",
+          "nullable": false
+        },
+        {
+          "name": "removed",
+          "type": "boolean",
+          "field": "removed",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "number_of_monitoring_tubes",
+          "type": "integer",
+          "field": "numberOfMonitoringTubes",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "ground_level_stable",
+          "type": "text",
+          "field": "groundLevelStable",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "well_stability",
+          "type": "text",
+          "field": "wellStability",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:WellStability",
+          "nullable": true
+        },
+        {
+          "name": "nitg_code",
+          "type": "text",
+          "field": "nitgCode",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "well_code",
+          "type": "text",
+          "field": "wellCode",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "owner",
+          "type": "text",
+          "field": "owner",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "maintenance_responsible_party",
+          "type": "text",
+          "field": "maintenanceResponsibleParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "well_head_protector",
+          "type": "text",
+          "field": "wellHeadProtector",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:WellHeadProtector",
+          "nullable": false
+        },
+        {
+          "name": "object_registration_time",
+          "type": "text",
+          "field": "registrationHistory.objectRegistrationTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "registration_status",
+          "type": "text",
+          "field": "registrationHistory.registrationStatus",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:RegistrationStatus",
+          "nullable": false
+        },
+        {
+          "name": "latest_addition_time",
+          "type": "text",
+          "field": "registrationHistory.latestAdditionTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "registration_completion_time",
+          "type": "text",
+          "field": "registrationHistory.registrationCompletionTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "corrected",
+          "type": "boolean",
+          "field": "registrationHistory.corrected",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "latest_correction_time",
+          "type": "text",
+          "field": "registrationHistory.latestCorrectionTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "under_review",
+          "type": "boolean",
+          "field": "registrationHistory.underReview",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "under_review_time",
+          "type": "text",
+          "field": "registrationHistory.underReviewTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "deregistered",
+          "type": "boolean",
+          "field": "registrationHistory.deregistered",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "deregistration_time",
+          "type": "text",
+          "field": "registrationHistory.deregistrationTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "reregistered",
+          "type": "boolean",
+          "field": "registrationHistory.reregistered",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "reregistration_time",
+          "type": "text",
+          "field": "registrationHistory.reregistrationTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "well_construction_date",
+          "type": "text",
+          "field": "wellHistory.wellConstructionDate",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "well_construction_date_void_reason",
+          "type": "text",
+          "field": "wellHistory.wellConstructionDate.voidReason",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "well_removal_date",
+          "type": "text",
+          "field": "wellHistory.wellRemovalDate",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "well_removal_date_void_reason",
+          "type": "text",
+          "field": "wellHistory.wellRemovalDate.voidReason",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "is_abroad",
+          "type": "boolean",
+          "field": "isAbroad",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "geometric_data_publicly_available",
+          "type": "boolean",
+          "field": "geometricDataPubliclyAvailable",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": [
+        {
+          "columns": [
+            "well_construction_date",
+            "well_construction_date_void_reason"
+          ],
+          "required": true
+        },
+        {
+          "columns": [
+            "well_removal_date",
+            "well_removal_date_void_reason"
+          ],
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "delivered_location",
+      "places": [
+        {
+          "at": "deliveredLocation",
+          "parent": "groundwater_monitoring_well",
+          "parent_key": [
+            "bro_id"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "location",
+          "type": "point",
+          "field": "location",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "horizontal_positioning_method",
+          "type": "text",
+          "field": "horizontalPositioningMethod",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:HorizontalPositioningMethod",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "delivered_vertical_position",
+      "places": [
+        {
+          "at": "deliveredVerticalPosition",
+          "parent": "groundwater_monitoring_well",
+          "parent_key": [
+            "bro_id"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "local_vertical_reference_point",
+          "type": "text",
+          "field": "localVerticalReferencePoint",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:LocalVerticalReferencePoint",
+          "nullable": false
+        },
+        {
+          "name": "delivered_vertical_position_offset",
+          "type": "float",
+          "field": "offset",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "vertical_datum",
+          "type": "text",
+          "field": "verticalDatum",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:VerticalDatum",
+          "nullable": false
+        },
+        {
+          "name": "ground_level_position",
+          "type": "float",
+          "field": "groundLevelPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "ground_level_positioning_method",
+          "type": "text",
+          "field": "groundLevelPositioningMethod",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:GroundLevelPositioningMethod",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "standardized_location",
+      "places": [
+        {
+          "at": "standardizedLocation",
+          "parent": "groundwater_monitoring_well",
+          "parent_key": [
+            "bro_id"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id"
+      ],
+      "index": null,
+      "description": "De begrenzing van de bodemlocatie of het aangepakt gebied op het aardoppervlak zoals die door de basisregistratie ondergrond is getransformeerd.\n\nHet gegeven staat niet in een brondocument. De gestandaardiseerde locatie wordt door de basisregistratie ondergrond berekend ten behoeve van afnemers.",
+      "columns": [
+        {
+          "name": "location",
+          "type": "point",
+          "field": "location",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "coordinate_transformation",
+          "type": "text",
+          "field": "coordinateTransformation",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:CoordinateTransformation",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "intermediate_event",
+      "places": [
+        {
+          "at": "wellHistory.intermediateEvent",
+          "parent": "groundwater_monitoring_well",
+          "parent_key": [
+            "bro_id"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "intermediate_event_index"
+      ],
+      "index": "intermediate_event_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "event_name",
+          "type": "text",
+          "field": "eventName",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:EventName",
+          "nullable": false
+        },
+        {
+          "name": "event_date",
+          "type": "text",
+          "field": "eventDate",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "event_date_void_reason",
+          "type": "text",
+          "field": "eventDate.voidReason",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": [
+        {
+          "columns": [
+            "event_date",
+            "event_date_void_reason"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "event_data",
+      "places": [
+        {
+          "at": "eventData",
+          "parent": "intermediate_event",
+          "parent_key": [
+            "bro_id",
+            "intermediate_event_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "intermediate_event_index"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [],
+      "one_of": []
+    },
+    {
+      "name": "tube_data",
+      "places": [
+        {
+          "at": "tubeData",
+          "parent": "event_data",
+          "parent_key": [
+            "bro_id",
+            "intermediate_event_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "intermediate_event_index",
+        "tube_data_index"
+      ],
+      "index": "tube_data_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "tube_number",
+          "type": "integer",
+          "field": "tubeNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "tube_top_diameter",
+          "type": "float",
+          "field": "tubeTopDiameter",
+          "description": "",
+          "unit": "mm",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "variable_diameter",
+          "type": "boolean",
+          "field": "variableDiameter",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "tube_status",
+          "type": "text",
+          "field": "tubeStatus",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:TubeStatus",
+          "nullable": true
+        },
+        {
+          "name": "tube_top_position",
+          "type": "float",
+          "field": "tubeTopPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "tube_top_positioning_method",
+          "type": "text",
+          "field": "tubeTopPositioningMethod",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:TubeTopPositioningMethod",
+          "nullable": true
+        },
+        {
+          "name": "tube_part_inserted",
+          "type": "boolean",
+          "field": "tubePartInserted",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "tube_material",
+          "type": "text",
+          "field": "tubeMaterial",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:TubeMaterial",
+          "nullable": true
+        },
+        {
+          "name": "glue",
+          "type": "text",
+          "field": "glue",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:Glue",
+          "nullable": true
+        },
+        {
+          "name": "screen_top_position",
+          "type": "float",
+          "field": "screenTopPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "screen_bottom_position",
+          "type": "float",
+          "field": "screenBottomPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "plain_tube_part_length",
+          "type": "float",
+          "field": "plainTubePartLength",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "inserted_part_length",
+          "type": "float",
+          "field": "insertedPartLength",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "inserted_part_diameter",
+          "type": "float",
+          "field": "insertedPartDiameter",
+          "description": "",
+          "unit": "mm",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "inserted_part_material",
+          "type": "text",
+          "field": "insertedPartMaterial",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:TubeMaterial",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "electrode_data",
+      "places": [
+        {
+          "at": "electrodeData",
+          "parent": "event_data",
+          "parent_key": [
+            "bro_id",
+            "intermediate_event_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "intermediate_event_index",
+        "electrode_data_index"
+      ],
+      "index": "electrode_data_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "tube_number",
+          "type": "integer",
+          "field": "tubeNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "cable_number",
+          "type": "integer",
+          "field": "cableNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "electrode_number",
+          "type": "integer",
+          "field": "electrodeNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "electrode_status",
+          "type": "text",
+          "field": "electrodeStatus",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:ElectrodeStatus",
+          "nullable": true
+        },
+        {
+          "name": "electrode_position",
+          "type": "float",
+          "field": "electrodePosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "well_data",
+      "places": [
+        {
+          "at": "wellData",
+          "parent": "event_data",
+          "parent_key": [
+            "bro_id",
+            "intermediate_event_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "intermediate_event_index"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "owner",
+          "type": "text",
+          "field": "owner",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "maintenance_responsible_party",
+          "type": "text",
+          "field": "maintenanceResponsibleParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "ground_level_position",
+          "type": "float",
+          "field": "groundLevelPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "ground_level_positioning_method",
+          "type": "text",
+          "field": "groundLevelPositioningMethod",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:GroundLevelPositioningMethod",
+          "nullable": true
+        },
+        {
+          "name": "well_head_protector",
+          "type": "text",
+          "field": "wellHeadProtector",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:WellHeadProtector",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "event_data_survey",
+      "places": [
+        {
+          "at": "survey",
+          "parent": "event_data",
+          "parent_key": [
+            "bro_id",
+            "intermediate_event_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "intermediate_event_index",
+        "event_data_survey_index"
+      ],
+      "index": "event_data_survey_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "geotechnical_cpt_survey_data",
+          "type": "text",
+          "field": "geotechnicalCPTSurveyData.broId",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "borehole_research_data",
+          "type": "text",
+          "field": "boreholeResearchData.broId",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": [
+        {
+          "columns": [
+            "geotechnical_cpt_survey_data",
+            "borehole_research_data"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "monitoring_tube",
+      "places": [
+        {
+          "at": "monitoringTube",
+          "parent": "groundwater_monitoring_well",
+          "parent_key": [
+            "bro_id"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "monitoring_tube_index"
+      ],
+      "index": "monitoring_tube_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "tube_number",
+          "type": "integer",
+          "field": "tubeNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "tube_type",
+          "type": "text",
+          "field": "tubeType",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:TubeType",
+          "nullable": false
+        },
+        {
+          "name": "artesian_well_cap_present",
+          "type": "text",
+          "field": "artesianWellCapPresent",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "sediment_sump_present",
+          "type": "text",
+          "field": "sedimentSumpPresent",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "number_of_geo_ohm_cables",
+          "type": "integer",
+          "field": "numberOfGeoOhmCables",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "tube_top_diameter",
+          "type": "float",
+          "field": "tubeTopDiameter",
+          "description": "",
+          "unit": "mm",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "variable_diameter",
+          "type": "text",
+          "field": "variableDiameter",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "tube_status",
+          "type": "text",
+          "field": "tubeStatus",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:TubeStatus",
+          "nullable": false
+        },
+        {
+          "name": "tube_top_position",
+          "type": "float",
+          "field": "tubeTopPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "tube_top_positioning_method",
+          "type": "text",
+          "field": "tubeTopPositioningMethod",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:TubeTopPositioningMethod",
+          "nullable": true
+        },
+        {
+          "name": "tube_part_inserted",
+          "type": "boolean",
+          "field": "tubePartInserted",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "tube_in_use",
+          "type": "text",
+          "field": "tubeInUse",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "tube_packing_material",
+          "type": "text",
+          "field": "materialUsed.tubePackingMaterial",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:TubePackingMaterial",
+          "nullable": false
+        },
+        {
+          "name": "tube_material",
+          "type": "text",
+          "field": "materialUsed.tubeMaterial",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:TubeMaterial",
+          "nullable": false
+        },
+        {
+          "name": "glue",
+          "type": "text",
+          "field": "materialUsed.glue",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:Glue",
+          "nullable": false
+        },
+        {
+          "name": "screen_length",
+          "type": "float",
+          "field": "screen.screenLength",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "screen_protection",
+          "type": "text",
+          "field": "screen.screenProtection",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:ScreenProtection",
+          "nullable": true
+        },
+        {
+          "name": "sock_material",
+          "type": "text",
+          "field": "screen.sockMaterial",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:SockMaterial",
+          "nullable": false
+        },
+        {
+          "name": "screen_top_position",
+          "type": "float",
+          "field": "screen.screenTopPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "screen_bottom_position",
+          "type": "float",
+          "field": "screen.screenBottomPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "plain_tube_part",
+          "type": "float",
+          "field": "plainTubePart.plainTubePartLength",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "sediment_sump",
+          "type": "float",
+          "field": "sedimentSump.sedimentSumpLength",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "inserted_part",
+      "places": [
+        {
+          "at": "insertedPart",
+          "parent": "monitoring_tube",
+          "parent_key": [
+            "bro_id",
+            "monitoring_tube_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "monitoring_tube_index"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "inserted_part_length",
+          "type": "float",
+          "field": "insertedPartLength",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "inserted_part_diameter",
+          "type": "float",
+          "field": "insertedPartDiameter",
+          "description": "",
+          "unit": "mm",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "inserted_part_material",
+          "type": "text",
+          "field": "insertedPartMaterial",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:TubeMaterial",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "geo_ohm_cable",
+      "places": [
+        {
+          "at": "geoOhmCable",
+          "parent": "monitoring_tube",
+          "parent_key": [
+            "bro_id",
+            "monitoring_tube_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "monitoring_tube_index",
+        "geo_ohm_cable_index"
+      ],
+      "index": "geo_ohm_cable_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "cable_number",
+          "type": "integer",
+          "field": "cableNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "cable_in_use",
+          "type": "text",
+          "field": "cableInUse",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "electrode",
+      "places": [
+        {
+          "at": "electrode",
+          "parent": "geo_ohm_cable",
+          "parent_key": [
+            "bro_id",
+            "monitoring_tube_index",
+            "geo_ohm_cable_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "monitoring_tube_index",
+        "geo_ohm_cable_index",
+        "electrode_index"
+      ],
+      "index": "electrode_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "electrode_number",
+          "type": "integer",
+          "field": "electrodeNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "electrode_packing_material",
+          "type": "text",
+          "field": "electrodePackingMaterial",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:ElectrodePackingMaterial",
+          "nullable": false
+        },
+        {
+          "name": "electrode_status",
+          "type": "text",
+          "field": "electrodeStatus",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:ElectrodeStatus",
+          "nullable": false
+        },
+        {
+          "name": "electrode_position",
+          "type": "float",
+          "field": "electrodePosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "survey",
+      "places": [
+        {
+          "at": "survey",
+          "parent": "groundwater_monitoring_well",
+          "parent_key": [
+            "bro_id"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "survey_index"
+      ],
+      "index": "survey_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "borehole_research",
+          "type": "text",
+          "field": "boreholeResearch.broId",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "geotechnical_cpt_survey",
+          "type": "text",
+          "field": "geotechnicalCPTSurvey.broId",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": [
+        {
+          "columns": [
+            "borehole_research",
+            "geotechnical_cpt_survey"
+          ],
+          "required": true
+        }
+      ]
+    }
+  ],
+  "omitted": {}
+}

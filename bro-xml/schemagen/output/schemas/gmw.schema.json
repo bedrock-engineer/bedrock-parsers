@@ -838,6 +838,7 @@
                     "items": {
                       "type": "object",
                       "bro:type": "dsgmw:SurveyType",
+                      "bro:choice": true,
                       "properties": {
                         "geotechnicalCPTSurveyData": {
                           "type": [
@@ -1334,6 +1335,7 @@
       "items": {
         "type": "object",
         "bro:type": "gmwcom:SurveyType",
+        "bro:choice": true,
         "properties": {
           "boreholeResearch": {
             "type": [

@@ -3,12 +3,13 @@ every value lands in exactly one cell, the rows fit their Arrow schema and no
 constraint of the DDL rejects them, and what the relational schema leaves out
 never holds a value."""
 
+import json
 from collections import Counter
 from collections.abc import Iterator
 
 import pytest
 from bro_xml_parser import NotTheRegistrationObject, Parser
-from bro_xml_tables.paths import object_schema
+from bro_xml_tables.paths import BRO_XML, object_schema, types
 from bro_xml_tables.project import arrow, project
 from bro_xml_tables.relational_schema import RelationalSchema, build
 
@@ -142,3 +143,22 @@ def test_the_rows_fit_their_arrow_schema_and_break_no_constraint(corpus):
 def test_no_document_parses_with_warnings(corpus):
     _, _, parsed = corpus
     assert [b for b, d in parsed if d["warnings"]] == []
+
+
+# Every type with choices, against the parser's examples (bro-xml/testdata/<type>/),
+# until it has a corpus: few documents, but the only ones most types have.
+EXAMPLES = sorted((BRO_XML / "testdata").glob("*/*.expected.json"))
+
+
+@pytest.mark.parametrize(
+    "path",
+    [p for p in EXAMPLES if p.parent.name in types()],
+    ids=lambda p: f"{p.parent.name}/{p.name.removesuffix('.expected.json')}",
+)
+def test_every_value_of_an_example_lands_in_exactly_one_cell(path):
+    relational_schema = build(path.parent.name)
+    document = json.loads(path.read_text(encoding="utf-8"))
+    rows = project(relational_schema, document, document["broId"])
+    # raises when a value does not fit its column's type
+    arrow(relational_schema, rows)
+    assert differences(relational_schema, document, rows) == {}

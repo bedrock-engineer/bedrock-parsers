@@ -1,0 +1,9 @@
+{
+  "$comment": "Our choices for the BHRGT tables, which the object schema cannot make. The root table's name, and two operator columns renamed whose names are longer than Postgres allows (63 characters), after BRO's name for the registration object: Geotechnical borehole research (BHR-GT). Overrides and omits wait for a corpus of real documents to justify them.",
+  "postgres_schema": "bhrgt",
+  "root": "borehole_research",
+  "columns": {
+    "deliveredLocation.horizontalPositioningOperator.europeanCompanyRegistrationNumber": "horizontal_positioning_operator_european_company_number",
+    "deliveredVerticalPosition.verticalPositioningOperator.europeanCompanyRegistrationNumber": "vertical_positioning_operator_european_company_number"
+  }
+}

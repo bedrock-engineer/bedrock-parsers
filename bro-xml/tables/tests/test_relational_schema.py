@@ -307,3 +307,39 @@ def test_table_names_that_clash_or_are_reserved_grow_their_path_until_unique():
         "qualifier",
         "qualifier_constraint",
     ]
+
+
+def test_a_choice_holds_one_value_and_one_that_can_be_absent_is_part_of_its_table():
+    def number():
+        return {"type": ["string", "null"], "bro:decode": "text"}
+
+    operator = {
+        "bro:choice": True,
+        "properties": {"chamberOfCommerceNumber": number(), "europeanNumber": number()},
+    }
+    survey = {
+        "bro:choice": True,
+        "properties": {"cpt": number(), "boreholeResearch": number()},
+    }
+    schema = {
+        "properties": {
+            "broId": {"type": "string"},
+            "boringOperator": {**operator, "type": ["object", "null"]},
+            "survey": {"type": "array", "items": survey},
+        }
+    }
+    relational_schema = relational_schema_of("x", schema, {"root": "x"})
+    # an absent operator is both numbers null: no table of its own, and its
+    # columns carry its name
+    root = relational_schema.table("x")
+    assert [c.name for c in root.columns] == [
+        "bro_id",
+        "boring_operator_chamber_of_commerce_number",
+        "boring_operator_european_number",
+    ]
+    assert [(o.columns[0], o.required) for o in root.one_of] == [
+        ("boring_operator_chamber_of_commerce_number", False)
+    ]
+    # each survey is one of the two
+    (one_of,) = relational_schema.table("survey").one_of
+    assert (one_of.columns, one_of.required) == (["cpt", "borehole_research"], True)

@@ -190,6 +190,8 @@ class Emitter:
                 if element.type_name
                 else {}
             ),
+            # The XSD's content is a choice: exactly one field is there.
+            **({"bro:choice": True} if element.choice else {}),
             "properties": properties,
             "required": list(properties),
             "additionalProperties": False,

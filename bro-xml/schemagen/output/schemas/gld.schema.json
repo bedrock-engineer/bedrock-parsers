@@ -297,6 +297,7 @@
               "dateStamp": {
                 "type": "object",
                 "bro:type": "gco:Date_PropertyType",
+                "bro:choice": true,
                 "properties": {
                   "date": {
                     "type": [

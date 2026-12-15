@@ -222,3 +222,28 @@ def test_an_element_that_can_hold_nothing_is_not_a_field():
     )
 
     assert list(schema["properties"]) == ["name"]
+
+
+def test_an_object_whose_content_is_a_choice_says_so():
+    schema = object_schema(
+        root(
+            """
+            <xs:element name="operator">
+              <xs:complexType><xs:choice>
+                <xs:element name="chamberOfCommerceNumber" type="xs:string"/>
+                <xs:element name="europeanNumber" type="xs:string"/>
+              </xs:choice></xs:complexType>
+            </xs:element>
+            <xs:element name="layer" type="t:Layer"/>""",
+            types=LAYER,
+        ),
+        "Root",
+    )
+    fields = schema["properties"]
+    assert fields["operator"]["bro:choice"] is True
+    # each alternative can be absent
+    assert fields["operator"]["properties"]["europeanNumber"]["type"] == [
+        "string",
+        "null",
+    ]
+    assert "bro:choice" not in fields["layer"]

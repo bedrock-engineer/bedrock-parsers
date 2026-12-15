@@ -1,0 +1,887 @@
+{
+  "type": "gld",
+  "postgres_schema": "gld",
+  "source": {
+    "objectSchema": {
+      "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd",
+      "version": "1.0.0",
+      "registrationObject": "GLD_O"
+    }
+  },
+  "tables": [
+    {
+      "name": "groundwater_level_dossier",
+      "places": [
+        {
+          "at": "",
+          "parent": null,
+          "parent_key": []
+        }
+      ],
+      "key": [
+        "bro_id"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "bro_id",
+          "type": "text",
+          "field": "broId",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "delivery_accountable_party",
+          "type": "text",
+          "field": "deliveryAccountableParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "object_id_accountable_party",
+          "type": "text",
+          "field": "objectIdAccountableParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "delivery_responsible_party",
+          "type": "text",
+          "field": "deliveryResponsibleParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "quality_regime",
+          "type": "text",
+          "field": "qualityRegime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "object_registration_time",
+          "type": "text",
+          "field": "registrationHistory.objectRegistrationTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "registration_status",
+          "type": "text",
+          "field": "registrationHistory.registrationStatus",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:RegistrationStatus",
+          "nullable": false
+        },
+        {
+          "name": "latest_addition_time",
+          "type": "text",
+          "field": "registrationHistory.latestAdditionTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "registration_completion_time",
+          "type": "text",
+          "field": "registrationHistory.registrationCompletionTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "corrected",
+          "type": "boolean",
+          "field": "registrationHistory.corrected",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "latest_correction_time",
+          "type": "text",
+          "field": "registrationHistory.latestCorrectionTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "under_review",
+          "type": "boolean",
+          "field": "registrationHistory.underReview",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "under_review_time",
+          "type": "text",
+          "field": "registrationHistory.underReviewTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "deregistered",
+          "type": "boolean",
+          "field": "registrationHistory.deregistered",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "deregistration_time",
+          "type": "text",
+          "field": "registrationHistory.deregistrationTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "reregistered",
+          "type": "boolean",
+          "field": "registrationHistory.reregistered",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "reregistration_time",
+          "type": "text",
+          "field": "registrationHistory.reregistrationTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "research_first_date",
+          "type": "text",
+          "field": "researchFirstDate",
+          "description": "De datum waarop de eerste meting van het grondwaterstandonderzoek is uitgevoerd.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de begindatum van de observatieperiode van de entiteit Observatie behorende bij de observatie met de oudste begindatum.",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "research_last_date",
+          "type": "text",
+          "field": "researchLastDate",
+          "description": "De datum van de recentste meting die beschikbaar is van het grondwaterstandonderzoek.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de einddatum van de observatieperiode van de entiteit Observatie behorende bij de observatie met de meest recente einddatum.",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "monitoring_point_bro_id",
+          "type": "text",
+          "field": "monitoringPoint.broId",
+          "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "tube_number",
+          "type": "integer",
+          "field": "monitoringPoint.tubeNumber",
+          "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "groundwater_monitoring_net",
+      "places": [
+        {
+          "at": "groundwaterMonitoringNet",
+          "parent": "groundwater_level_dossier",
+          "parent_key": [
+            "bro_id"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "groundwater_monitoring_net_index"
+      ],
+      "index": "groundwater_monitoring_net_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "groundwater_monitoring_net_bro_id",
+          "type": "text",
+          "field": "broId",
+          "description": "De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "observation",
+      "places": [
+        {
+          "at": "observation",
+          "parent": "groundwater_level_dossier",
+          "parent_key": [
+            "bro_id"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index"
+      ],
+      "index": "observation_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "field": "id",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "field": "type",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "begin_position",
+          "type": "text",
+          "field": "phenomenonTime.beginPosition",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "end_position",
+          "type": "text",
+          "field": "phenomenonTime.endPosition",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "result_time",
+          "type": "text",
+          "field": "resultTime.timePosition",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "observed_property",
+          "type": "text",
+          "field": "observedProperty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "feature_of_interest",
+          "type": "text",
+          "field": "featureOfInterest",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "result_id",
+          "type": "text",
+          "field": "result.id",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "observation_metadata",
+      "places": [
+        {
+          "at": "metadata",
+          "parent": "observation",
+          "parent_key": [
+            "bro_id",
+            "observation_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "date_stamp_date",
+          "type": "text",
+          "field": "dateStamp.date",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "date_stamp_date_time",
+          "type": "text",
+          "field": "dateStamp.dateTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "field": "status",
+          "description": "Indicates the statues of the observation. E.g. unreleased, verified etc.",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": [
+        {
+          "columns": [
+            "date_stamp_date",
+            "date_stamp_date_time"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "contact",
+      "places": [
+        {
+          "at": "contact",
+          "parent": "observation_metadata",
+          "parent_key": [
+            "bro_id",
+            "observation_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index",
+        "contact_index"
+      ],
+      "index": "contact_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "organisation_name",
+          "type": "text",
+          "field": "organisationName",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "field": "role",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "related_observation",
+      "places": [
+        {
+          "at": "relatedObservation",
+          "parent": "observation",
+          "parent_key": [
+            "bro_id",
+            "observation_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index",
+        "related_observation_index"
+      ],
+      "index": "related_observation_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "role",
+          "type": "text",
+          "field": "role",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "related_observation",
+          "type": "text",
+          "field": "relatedObservation",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "valid_time",
+      "places": [
+        {
+          "at": "validTime",
+          "parent": "observation",
+          "parent_key": [
+            "bro_id",
+            "observation_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "begin_position",
+          "type": "text",
+          "field": "beginPosition",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "end_position",
+          "type": "text",
+          "field": "endPosition",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "procedure",
+      "places": [
+        {
+          "at": "procedure",
+          "parent": "observation",
+          "parent_key": [
+            "bro_id",
+            "observation_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "field": "id",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "process_type",
+          "type": "text",
+          "field": "processType",
+          "description": "A defintion of the type of process used in the observation. This may be a Sensor, ManualMethod, Algorithm or Simulation (including models).",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "process_reference",
+          "type": "text",
+          "field": "processReference",
+          "description": "Reference to an external process definition.",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "parameter",
+      "places": [
+        {
+          "at": "parameter",
+          "parent": "observation_metadata",
+          "parent_key": [
+            "bro_id",
+            "observation_metadata_observation_index"
+          ]
+        },
+        {
+          "at": "parameter",
+          "parent": "procedure",
+          "parent_key": [
+            "bro_id",
+            "procedure_observation_index"
+          ]
+        },
+        {
+          "at": "parameter",
+          "parent": "observation",
+          "parent_key": [
+            "bro_id",
+            "observation_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "parameter_index"
+      ],
+      "index": "parameter_index",
+      "description": "A soft-typed parameter to allow extension through name-value pairs.",
+      "columns": [
+        {
+          "name": "name",
+          "type": "text",
+          "field": "name",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "field": "value",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "value_code_space",
+          "type": "text",
+          "field": "value.codeSpace",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "point",
+      "places": [
+        {
+          "at": "result.point",
+          "parent": "observation",
+          "parent_key": [
+            "bro_id",
+            "observation_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index",
+        "point_index"
+      ],
+      "index": "point_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "time",
+          "type": "text",
+          "field": "time",
+          "description": "The time instant for the data point.",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "value",
+          "type": "float",
+          "field": "value.value",
+          "description": "The value of a measurement timeseries is a measure",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "value_uom",
+          "type": "text",
+          "field": "value.uom",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "point_metadata",
+      "places": [
+        {
+          "at": "metadata",
+          "parent": "point",
+          "parent_key": [
+            "bro_id",
+            "observation_index",
+            "point_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index",
+        "point_index"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "interpolation_type",
+          "type": "text",
+          "field": "interpolationType",
+          "description": "The interpolation type of the time series point. This describes the nature of the value to the time with which it is associated. E.g. average in the preceeding interval. The URL codes are available at http://www.opengis.net/def/waterml/2.0/interpolationType/",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "censored_reason",
+          "type": "text",
+          "field": "censoredReason",
+          "description": "Specifies the reason the value has been censored. e.g. left/right censoring,",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "qualifier",
+      "places": [
+        {
+          "at": "qualifier",
+          "parent": "point_metadata",
+          "parent_key": [
+            "bro_id",
+            "observation_index",
+            "point_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index",
+        "point_index",
+        "qualifier_index"
+      ],
+      "index": "qualifier_index",
+      "description": "A general qualifier for the point to define influencing conditions, or other qualifying information. A broader, more flexible location for qualifiers.",
+      "columns": [
+        {
+          "name": "identifier",
+          "type": "text",
+          "field": "identifier",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "field": "label",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "field": "description",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "quality",
+          "type": "list<text>",
+          "field": "quality",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "code_space",
+          "type": "text",
+          "field": "codeSpace",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "field": "value",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "nil_values",
+      "places": [
+        {
+          "at": "nilValues",
+          "parent": "qualifier",
+          "parent_key": [
+            "bro_id",
+            "observation_index",
+            "point_index",
+            "qualifier_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index",
+        "point_index",
+        "qualifier_index"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "nil_value",
+          "type": "list<text>",
+          "field": "nilValue",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": []
+    },
+    {
+      "name": "qualifier_constraint",
+      "places": [
+        {
+          "at": "constraint",
+          "parent": "qualifier",
+          "parent_key": [
+            "bro_id",
+            "observation_index",
+            "point_index",
+            "qualifier_index"
+          ]
+        }
+      ],
+      "key": [
+        "bro_id",
+        "observation_index",
+        "point_index",
+        "qualifier_index"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "value",
+          "type": "list<text>",
+          "field": "value",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "pattern",
+          "type": "text",
+          "field": "pattern",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": []
+    }
+  ],
+  "omitted": {}
+}

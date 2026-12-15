@@ -1,0 +1,5 @@
+{
+  "$comment": "Our choices for the FRD tables, which the object schema cannot make. Only the root table's name so far, after BRO's name for the registration object: Formation resistance dossier (FRD). Overrides and omits wait for a corpus of real documents to justify them.",
+  "postgres_schema": "frd",
+  "root": "formation_resistance_dossier"
+}

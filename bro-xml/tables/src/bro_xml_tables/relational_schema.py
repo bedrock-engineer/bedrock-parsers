@@ -31,6 +31,10 @@
   times are `text` (so `onbekend` and `2004` keep their meaning), numbers are
   `float` or `integer`, locations are `point`, and a list of values is
   `list<text>` and so on. The types are no database's: `postgres/ddl.py` maps them.
+- A choice (`bro:choice`: GMW's survey is a CPT or a borehole research) holds one
+  value with alternatives: exactly one of its columns is set, or at most one when
+  it can be absent. So a choice that can be absent is part of its table (an
+  operator: a KvK or a European company number), not a table of its own.
 - A field whose schema does not allow null is `not null`, unless it sits in an
   optional object that is part of its table; an absent object with a table of
   its own has no row, so its table needs no exception.
@@ -340,6 +344,8 @@ class Walk:
         self.shared: dict[tuple, Table] = {}
         # (table, its columns, required) of each value with alternatives
         self.alternatives: list[tuple[Table, list[Column], bool]] = []
+        # the columns of a choice's alternatives, by id
+        self.chosen: set[int] = set()
 
     def resolve(self, node: dict) -> dict:
         while "$ref" in node:
@@ -645,14 +651,18 @@ class Walk:
         )
 
     def name_columns(self, table: Table) -> None:
-        """Columns that would share a name, whose name Postgres reserves, or that
-        are a BRO-ID other than the document's own, get the name of their object
-        in front; then the choices rename."""
+        """Columns that would share a name, that are an alternative of a choice
+        part of the table, whose name Postgres reserves, or that are a BRO-ID other
+        than the document's own, get the name of their object in front; then the
+        choices rename."""
         uses = Counter(c.name for c in table.columns)
         renames = self.choices.get("columns", {})
         for column in table.columns:
             path, inside = self.sources[id(column)]
-            if uses[column.name] > 1 and inside is not None:
+            # a choice's alternatives say what they are only with the choice's
+            # name: `analysis_operator_chamber_of_commerce_number`
+            chosen = id(column) in self.chosen
+            if (uses[column.name] > 1 or chosen) and inside is not None:
                 column.name = in_front(snake(inside), column.name)
             # a name Postgres reserves: the object it sits in in front
             # (`delivered_vertical_position_offset`)
@@ -677,17 +687,46 @@ class Walk:
 
     def has_own_table(self, path: str, raw: dict) -> bool:
         """An object that can be absent is a table; one held once is part of its
-        table. The choices turn that round, never to what the rule already says."""
-        optional = nullable(raw)
+        table, and so is a choice that can be absent: it is there when one of its
+        alternatives is. The choices turn that round, never to what the rule
+        already says."""
+        rule = nullable(raw) and not self.resolve(raw).get("bro:choice")
         if path in self.inline:
-            if not optional:
+            if not rule:
                 raise ValueError(f"{self.name}: {path} is part of its table already")
             return False
         if path in self.own_table:
-            if optional:
+            if rule:
                 raise ValueError(f"{self.name}: {path} is a table already")
             return True
-        return optional
+        return rule
+
+    def choose(
+        self, node: dict, path: str, table: Table, start: int, required: bool
+    ) -> None:
+        """A choice (`bro:choice`): the columns its alternatives became, from
+        `start` in `table`, hold one value with alternatives."""
+        if not node.get("bro:choice"):
+            return
+        columns = []
+        for name in node["properties"]:
+            at = f"{path}.{name}".strip(".")
+            if at in self.omit:
+                continue
+            found = [
+                c
+                for c in table.columns[start:]
+                if (source := self.sources[id(c)][0]) == at
+                or source.startswith(f"{at}.")
+            ]
+            if len(found) != 1:
+                raise ValueError(
+                    f"{self.name}: the alternative {at} is {len(found)} columns, not one"
+                )
+            columns += found
+        self.chosen |= {id(c) for c in columns}
+        if len(columns) > 1:
+            self.alternatives.append((table, columns, required))
 
     def table_for(
         self, name: str, raw: dict, path: str, parent: Table, listed: bool
@@ -737,7 +776,9 @@ class Walk:
                     )
             elif kind == "list":
                 if items := self.table_for(name, raw, path, table, True):
+                    start = len(items.columns)
                     self.walk(resolved, path, items)
+                    self.choose(resolved, path, items, start, True)
             elif kind == "values":
                 # one column holding the list: its codes, or its values
                 listed = self.resolve(raw)
@@ -771,9 +812,14 @@ class Walk:
                     path, raw
                 ):
                     if child := self.table_for(name, raw, path, table, False):
+                        start = len(child.columns)
                         self.walk(resolved, path, child)
+                        self.choose(resolved, path, child, start, True)
                 else:
+                    start = len(table.columns)
                     self.walk(resolved, path, table, optional or nullable(raw), name)
+                    required = not optional and not nullable(raw)
+                    self.choose(resolved, path, table, start, required)
             else:
                 self.column(
                     table,
