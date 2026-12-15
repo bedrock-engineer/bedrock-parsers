@@ -1,0 +1,217 @@
+{
+  "registrationObject": "FRD_O",
+  "broId": "FRD000000000028",
+  "deliveryAccountableParty": "05069581",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO",
+  "determinationType": {"code": "geoohmkabelBepaling", "codeSpace": "urn:bro:frd:DeterminationType"},
+  "researchFirstDate": "2025-04-23",
+  "researchLastDate": "2025-04-23",
+  "registrationHistory": {
+    "objectRegistrationTime": "2025-11-07T13:59:55+01:00",
+    "registrationStatus": {"code": "aangevuld", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": "2026-10-29T15:56:30+01:00",
+    "registrationCompletionTime": null,
+    "corrected": false,
+    "latestCorrectionTime": null,
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "groundwaterMonitoringNet": [],
+  "groundwaterMonitoringTube": {"broId": "GMW000000105890", "tubeNumber": 6},
+  "instrumentConfiguration": [],
+  "measurementConfiguration": [
+    {
+      "measurementConfigurationID": "K1EP12",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 24},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 10}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 23},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP11",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 22},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 10}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 21},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP3",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 6},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 14}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 5},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP13",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 26},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 10}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 25},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP9",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 18},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 10}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 17},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP4",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 8},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 14}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 7},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP5",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 10},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 14}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 9},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP1",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 2},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 14}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 1},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 7}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP6",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 12},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 6}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 11},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP7",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 14},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 8}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 13},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP2",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 4},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 14}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 3},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 9}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP8",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 16},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 10}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 15},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    },
+    {
+      "measurementConfigurationID": "K1EP10",
+      "measurementPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 20},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 10}
+      },
+      "currentPair": {
+        "electrode1": {"cableNumber": 1, "electrodeNumber": 19},
+        "electrode2": {"cableNumber": 1, "electrodeNumber": 1}
+      }
+    }
+  ],
+  "relatedElectromagneticMeasurement": [],
+  "relatedGeoElectricMeasurement": [
+    {
+      "measurementDate": "2025-04-23",
+      "measurementOperator": null,
+      "determinationProcedure": {"code": "werkinstructieWaternet", "codeSpace": "urn:bro:frd:DeterminationProcedure"},
+      "evaluationProcedure": {"code": "oordeelDeskundige", "codeSpace": "urn:bro:frd:EvaluationProcedure"},
+      "measure": [
+        {"resistance": 94.0, "relatedMeasurementConfiguration": "K1EP12"},
+        {"resistance": 151.0, "relatedMeasurementConfiguration": "K1EP8"},
+        {"resistance": 37.0, "relatedMeasurementConfiguration": "K1EP3"},
+        {"resistance": 74.0, "relatedMeasurementConfiguration": "K1EP5"},
+        {"resistance": 117.0, "relatedMeasurementConfiguration": "K1EP7"},
+        {"resistance": 120.0, "relatedMeasurementConfiguration": "K1EP10"},
+        {"resistance": 66.0, "relatedMeasurementConfiguration": "K1EP6"},
+        {"resistance": 88.0, "relatedMeasurementConfiguration": "K1EP2"},
+        {"resistance": 80.0, "relatedMeasurementConfiguration": "K1EP1"},
+        {"resistance": 72.0, "relatedMeasurementConfiguration": "K1EP13"},
+        {"resistance": 119.0, "relatedMeasurementConfiguration": "K1EP9"},
+        {"resistance": 128.0, "relatedMeasurementConfiguration": "K1EP11"},
+        {"resistance": 87.0, "relatedMeasurementConfiguration": "K1EP4"}
+      ],
+      "relatedCalculatedApparentFormationResistance": {
+        "calculationOperator": null,
+        "evaluationProcedure": {"code": "oordeelDeskundige", "codeSpace": "urn:bro:frd:EvaluationProcedure"},
+        "apparentFormationResistanceSeries": [
+          {"verticalPosition": -60.77, "apparentFormationResistance": 236.7, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -120.77, "apparentFormationResistance": 379.5, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -180.27, "apparentFormationResistance": 93.7, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -165.77, "apparentFormationResistance": 187.4, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -135.77, "apparentFormationResistance": 295.0, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -90.77, "apparentFormationResistance": 303.8, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -151.77, "apparentFormationResistance": 167.8, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -187.77, "apparentFormationResistance": 223.1, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -190.77, "apparentFormationResistance": 203.0, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -45.77, "apparentFormationResistance": 182.7, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -105.77, "apparentFormationResistance": 299.0, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -75.77, "apparentFormationResistance": 322.2, "qualityControlStatus": "goedgekeurd"},
+          {"verticalPosition": -173.27, "apparentFormationResistance": 220.6, "qualityControlStatus": "goedgekeurd"}
+        ]
+      }
+    }
+  ],
+  "warnings": []
+}

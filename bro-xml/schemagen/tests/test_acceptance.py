@@ -57,6 +57,9 @@ IGNORED_ATTRIBUTES = {
     # The SWE record a CSV block links to. Documents still link cptcommon/1.0,
     # which BRO no longer serves; the parser checks the record by its name instead.
     (f"{{{SWE}}}elementType", f"{{{XLINK}}}href"),
+    # A document-local label on SWE's own DataArray (FRD's blocks), as gml:id
+    # elsewhere (BRO_0001).
+    (f"{{{SWE}}}DataArray", "id"),
 }
 NIL = f"{{{XSI}}}nil"
 

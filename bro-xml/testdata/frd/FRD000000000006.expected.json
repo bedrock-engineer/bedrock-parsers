@@ -1,0 +1,32 @@
+{
+  "registrationObject": "FRD_O",
+  "broId": "FRD000000000006",
+  "deliveryAccountableParty": "05069581",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO",
+  "determinationType": null,
+  "researchFirstDate": null,
+  "researchLastDate": null,
+  "registrationHistory": {
+    "objectRegistrationTime": "2025-11-07T13:53:09+01:00",
+    "registrationStatus": {"code": "geregistreerd", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": null,
+    "registrationCompletionTime": null,
+    "corrected": false,
+    "latestCorrectionTime": null,
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "groundwaterMonitoringNet": [],
+  "groundwaterMonitoringTube": {"broId": "GMW000000064451", "tubeNumber": 5},
+  "instrumentConfiguration": [],
+  "measurementConfiguration": [],
+  "relatedElectromagneticMeasurement": [],
+  "relatedGeoElectricMeasurement": [],
+  "warnings": []
+}

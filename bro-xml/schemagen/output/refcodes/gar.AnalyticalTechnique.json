@@ -1,0 +1,548 @@
+{
+  "uri": "urn:bro:gar:AnalyticalTechnique",
+  "name": "GAR_Waardebepalingstechniek",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agar%3AAnalyticalTechnique",
+  "codes": [
+    {
+      "code": "AA",
+      "description": "Autoanalyser",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AA-FOTM",
+      "description": "Autoanalyser - fotometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AAS",
+      "description": "Atomaire absorptie spectrometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AAS-F",
+      "description": "Atomaire absorptie spectrometrie - flame",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AAS-GF",
+      "description": "Atomaire absorptie spectrometrie - grafietoven",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AAS-HG",
+      "description": "Atomaire absorptie spectrometrie - hydride generatie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AAS-KD",
+      "description": "Atomaire absorptie spectrometrie - koude-damptechniek",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AERO",
+      "description": "Aerometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AES-F",
+      "description": "Atomaire emissie spectrometrie - vlam",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AES-KD",
+      "description": "Atomaire emissie spectrometrie - koude-damptechniek",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AF",
+      "description": "Atomaire fluorescentie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AF-KD",
+      "description": "Atomaire fluorescentie - koude-damptechniek",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "BACT",
+      "description": "Bacteriologie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "CALO",
+      "description": "Calorimetrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "COND",
+      "description": "Conductometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "COUL",
+      "description": "Coulometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "CUVT",
+      "description": "Cuvettentest",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "DA",
+      "description": "Discreetanalyser",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "DA-S",
+      "description": "Discreetanalyser - spectrometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ELCH",
+      "description": "Electrochemie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ELMSR",
+      "description": "Electromagnetische sensor",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "FL",
+      "description": "Fluorescentie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "FOTM",
+      "description": "Fotometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GAMMAS",
+      "description": "Gammaspectrometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC",
+      "description": "Gaschromatografie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-ECD",
+      "description": "Gaschromatografie - electron capture detector",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-ECD/ECD",
+      "description": "Gaschromatografie - electron capture detector / el.capt.det.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-ECD/MS",
+      "description": "Gaschromatografie - electron capture detector / massaspect.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-FID",
+      "description": "Gaschromatografie - flame ionisation detector",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-FID/ECD",
+      "description": "Gaschromatografie - flame ionisation detector / el.capt.det.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-FID/IR",
+      "description": "Gaschromatografie - flame ionisation detector / infrarood",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-FPD",
+      "description": "Gaschromatografie - flame photometric detector",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-HRMS",
+      "description": "Gaschromatografie - hoge resolutie massaspectrometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-LRMS",
+      "description": "Gaschromatografie - lage resolutie massaspectrometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-MS",
+      "description": "Gaschromatografie - massaspectrometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-MS-HS",
+      "description": "Gaschromatografie - massaspectrometrie - headspace",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-MS-LV-PTV",
+      "description": "Gaschromatografie - massaspectrometrie - groot volume - PTV",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-MS-MS",
+      "description": "Gaschromatografie - massaspectrometrie - massaspectrometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-MS-PT",
+      "description": "Gaschromatografie - massaspectrometrie - purge-and-trap",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-MS-PTV",
+      "description": "Gaschromatografie - massaspectrometrie - PTV",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-MS-TD",
+      "description": "Gaschromatografie - massaspectrometrie - thermal desorption",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GC-NPD",
+      "description": "Gaschromatografie - stikstof-fosfor detector",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GENEPSLCFRSE",
+      "description": "Genexpressie - luciferase",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GRAV",
+      "description": "Gravimetrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HPLC",
+      "description": "Hoge druk vloeistofchromatografie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HPLC-APCI-MS",
+      "description": "Hoge druk vloeistofchromatografie - atm.press.chem.ion. - MS",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HPLC-DAD",
+      "description": "Hoge druk vloeistofchromatografie - diode array detector",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HPLC-FL",
+      "description": "Hoge druk vloeistofchromatografie - fluorescentiedetector",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HPLC-MS-ESI",
+      "description": "Hoge druk vloeistofchromatografie - electrospray - massasp.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HPLC-UV",
+      "description": "Hoge druk vloeistofchromatografie - UV-detector",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HPLC-UV-FL",
+      "description": "Hoge druk vloeistofchromatografie - UV- en fluoresc.detector",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "IC",
+      "description": "Ionchromatografie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ICP-AES",
+      "description": "Inductie gekoppeld plasma - atomaire emissie spectrometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ICP-HRMS",
+      "description": "Inductie gekoppeld plasma - hoge resolutie massaspect.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ICP-MS",
+      "description": "Inductie gekoppeld plasma - massaspectrometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "IR",
+      "description": "Infrarooddetectie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "IR-FT",
+      "description": "Infrarood - fourier transmission",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "JODM",
+      "description": "Jodometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "LC-FL",
+      "description": "Vloeistofchromatografie - fluorescentie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "LC-GC-MS",
+      "description": "Vloeistofchromatografie - gaschromatografie - massaspect.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "LC-MS",
+      "description": "Vloeistofchromatografie - massaspectrometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "LC-MS-MS",
+      "description": "Vloeistofchromatografie - massaspectrometrie - massaspect.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "LC-TQMS",
+      "description": "Vloeistofchromatografie - tandem quadrupool massaspect.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "LDO",
+      "description": "Luminescentie opgelost zuurstof sensor",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "LSC",
+      "description": "vloeistofscintillatie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "MEMBF",
+      "description": "Membraanfiltratie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "MICCOUL",
+      "description": "Microcoulometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "MICCOUL-PT",
+      "description": "Microcoulometrie - purge-and-trap",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "MICSCOP",
+      "description": "Microscopie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "MICTTPT",
+      "description": "Microtiter-plaat",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "NDIR",
+      "description": "Niet-dispersieve infrarooddetectie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "NEFLMTE",
+      "description": "Nefelometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ORGNLTSCH",
+      "description": "Organoleptisch",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "POTM",
+      "description": "Potentiometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "POTM_TITM",
+      "description": "Potentiometrische titratie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "qPCR",
+      "description": "Kwantitatieve polymerase-kettingreactie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RADOMT-BWHH",
+      "description": "Radiometrie, boven water - hand-held",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RADOMT-BWHHG",
+      "description": "Radiometrie, boven water - hand-held met gyroscoop",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RADOMT-BWVO",
+      "description": "Radiometrie, boven water - vaste opstelling",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RONTGDF",
+      "description": "Röntgendiffractie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RONTGTM",
+      "description": "Röntgentransmissie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RONTGTM_GRAV",
+      "description": "Röntgentransmissie en gravimetrie (met zeef)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "SEDI",
+      "description": "Sedigraaf",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "STER/POLMIC",
+      "description": "Stereo- en polarisatiemicrosopie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "THERMG",
+      "description": "Thermografie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "THERMM",
+      "description": "Thermometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "TITM",
+      "description": "Titrimetrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "UV/VIS",
+      "description": "Spectrofotometrie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "VISL",
+      "description": "Visueel",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "VOL",
+      "description": "Volumetrie",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

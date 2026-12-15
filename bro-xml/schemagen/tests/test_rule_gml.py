@@ -169,6 +169,31 @@ def test_an_abstract_element_is_each_element_that_may_stand_in_for_it():
     ]
 
 
+def test_the_elements_standing_in_for_an_abstract_member_stand_in_for_its_head():
+    schema = object_schema(
+        gml_root(
+            """
+            <xs:element name="info">
+              <xs:complexType><xs:sequence><xs:element ref="t:AbstractInfo"/></xs:sequence></xs:complexType>
+            </xs:element>""",
+            types="""
+            <xs:complexType name="InfoType">
+              <xs:sequence><xs:element name="text" type="xs:string"/></xs:sequence>
+            </xs:complexType>
+            <xs:element name="AbstractInfo" type="t:InfoType" abstract="true"/>
+            <xs:element name="AbstractNote" type="t:InfoType" abstract="true" substitutionGroup="t:AbstractInfo"/>
+            <xs:element name="Note" type="t:InfoType" substitutionGroup="t:AbstractNote"/>
+            <xs:element name="Memo" type="t:InfoType" substitutionGroup="t:AbstractInfo"/>""",
+        ),
+        "Root",
+        crs=CRS,
+    )
+
+    info = schema["properties"]["info"]["properties"]
+    assert list(info) == ["memo", "note"]
+    assert info["note"]["bro:at"] == "./t:Note"
+
+
 def test_a_reference_or_a_property_of_an_abstract_feature_is_its_link():
     schema = object_schema(
         gml_root(

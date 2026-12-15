@@ -122,6 +122,22 @@ def test_two_data_arrays_of_one_type_hold_the_records_the_supplement_names():
     assert schema["$defs"]["Other"]["required"][0] == "height"
 
 
+def test_a_property_holding_swe_s_own_data_array_is_decoded_as_its_rows():
+    schema = object_schema(
+        swe_root(
+            '<xs:element name="result" type="swe:DataArrayPropertyType"/>',
+        ),
+        "Root",
+        supplement=supplement({"result": RESULT}),
+    )
+
+    result = schema["properties"]["result"]
+    assert result["items"] == {"$ref": "#/$defs/TestResultRecord"}
+    assert result["bro:decoder"]["record"]["at"] == (
+        "./t:result/swe:DataArray/swe:elementType/@name"
+    )
+
+
 def test_a_data_array_without_a_record_is_an_error():
     with pytest.raises(ValueError, match="DataArray needs its SWE record"):
         object_schema(

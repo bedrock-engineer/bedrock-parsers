@@ -36,12 +36,12 @@ the parser reads it into tables directly, without an object schema.
 
 ## What works today
 
-Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW and GLD:
+Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 
 | Step | Status |
 |---|---|
 | 1. Generate the object schema | Works |
-| 2. Generate the relational schema | The rules work in a notebook. No files yet |
+| 2. Generate the relational schema | The rules work in a notebook, but not for GMN, GAR and FRD yet. No files yet |
 | 3. Parse | Works, in Python |
 | 4. Build tables | Only in the notebook, which puts them in DuckDB |
 

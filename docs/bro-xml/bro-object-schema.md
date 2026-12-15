@@ -134,7 +134,10 @@ group), directly or through another element.
 | BHR-GT | `BHR_GT_O`, `BHR_GT_O_DP` |
 | BHR-G | `BHR_G_O`, `BHR_G_O_DP` |
 | GMW | `GMW_PO`, `GMW_PO_DP`, `GMW_PPO`, `GMW_PPO_DP` |
+| GMN | `GMN_PO`, `GMN_PO_DP`, `GMN_PPO`, `GMN_PPO_DP` |
 | GLD | `GLD_O`, `GLD_O_DP` |
+| GAR | `GAR_O`, `GAR_O_DP` |
+| FRD | `FRD_O`, `FRD_O_DP` |
 
 The BRO only gives the ones that end in `_DP` to the owner (*bronhouder*) of the entry and the party that
 delivered it. The public API never returns them, so there is no test document with one.
@@ -149,6 +152,11 @@ their fields differ, or when the XSD has no such element. The schema lists the e
   CPT this is only the case in two places that are always empty.
 - Of `om:procedure`, only the link (`xlink:href`) is read, not any content inside it. In CPT this
   never occurs.
+
+### What is not tested
+
+An FRD can hold an electromagnetic measurement, but none of the 84 FRDs in BRO's API had one on
+December 15, 2026. So no test document covers that part of the schema.
 
 ## How a parser uses a schema
 

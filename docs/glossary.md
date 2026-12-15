@@ -31,9 +31,23 @@ _Dutch_: registratieobject (in a text that isn't about the BRO: BRO-registratieo
 _Avoid_: BRO object, registration object, record (that is a SWE record), document
 
 **BRO type**:
-A kind of BRO entry: CPT, BHR-GT, BHR-G, GMW or GLD. Each has its own XSD.
+A kind of BRO entry: CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR or FRD. Each has its own XSD.
 _Dutch_: type registratieobject
 _Avoid_: BRO object type, domain
+
+**Groundwater monitoring**:
+The five BRO types around a groundwater monitoring well. Only the well has a location of its own, so
+the others are located through it
+([BRO's explanation](https://storymaps.arcgis.com/stories/4db18f8d6789481793962e0379323447)).
+
+- **GMW**: the well. It has one or more tubes, each with one filter.
+- **GMN**: a network of measuring points, each of them a tube, with the purpose of the monitoring.
+- **GLD**: groundwater levels, measured in a filter.
+- **GAR**: the composition of the groundwater, measured in a filter.
+- **FRD**: the formation resistance, measured along a tube.
+
+A tube has no BRO-ID. The others refer to it with the BRO-ID of the well and the `tubeNumber`.
+_Avoid_: well for the tube, filter for the tube
 
 **Code list**:
 A named list of the refcodes BRO allows for a value, such as `urn:bro:cpt:QualityClass`.

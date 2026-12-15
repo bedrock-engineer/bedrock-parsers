@@ -1,0 +1,210 @@
+{
+  "registrationObject": "GAR_O",
+  "broId": "GAR000000001000",
+  "deliveryAccountableParty": "30277172",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO/A",
+  "registrationHistory": {
+    "objectRegistrationTime": "2022-11-25T12:21:20+01:00",
+    "registrationStatus": {"code": "voltooid", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": null,
+    "registrationCompletionTime": "2022-11-25T12:21:20+01:00",
+    "corrected": false,
+    "latestCorrectionTime": null,
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "qualityControlMethod": {"code": "qCProtocolProvinciesEnRIVMv2021", "codeSpace": "urn:bro:gar:QualityControlMethod"},
+  "groundwaterMonitoringNet": [],
+  "monitoringPoint": {"broId": "GMW000000025985", "tubeNumber": 1},
+  "fieldResearch": {
+    "samplingDateTime": "2003-01-01T11:00:00+01:00",
+    "samplingOperator": null,
+    "samplingStandard": {"code": "onbekend", "codeSpace": "urn:bro:gar:SamplingStandard"},
+    "samplingDevice": {
+      "pumpType": {"code": "onbekend", "codeSpace": "urn:bro:gar:PumpType"}
+    },
+    "fieldObservation": {"primaryColour": null, "secondaryColour": null, "colourStrength": null, "abnormalityInCooling": "onbekend", "abnormalityInDevice": "onbekend", "pollutedByEngine": "onbekend", "filterAerated": "onbekend", "groundWaterLevelDroppedTooMuch": "onbekend", "abnormalFilter": "onbekend", "sampleAerated": "onbekend", "hoseReused": "onbekend", "temperatureDifficultToMeasure": "onbekend"},
+    "fieldMeasurement": [
+      {
+        "parameter": 1522,
+        "fieldMeasurementValue": {"value": 10.9, "uom": "Cel"},
+        "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+      }
+    ]
+  },
+  "laboratoryAnalysis": [
+    {
+      "responsibleLaboratory": null,
+      "analysisProcess": [
+        {
+          "analysisDate": "2003-01-01",
+          "analyticalTechnique": {"code": "AAS", "codeSpace": "urn:bro:gar:AnalyticalTechnique"},
+          "valuationMethod": {"code": "CIW", "codeSpace": "urn:bro:gar:ValuationMethod"},
+          "analysis": [
+            {
+              "parameter": 879,
+              "analysisMeasurementValue": {"value": 5.0, "uom": "ug/l"},
+              "limitSymbol": {"code": "LT", "codeSpace": "urn:bro:gar:LimitSymbol"},
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 3548,
+              "analysisMeasurementValue": {"value": 13.9, "uom": "mS/m"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 1398,
+              "analysisMeasurementValue": {"value": 4.42, "uom": "1"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 284,
+              "analysisMeasurementValue": {"value": 4980.94, "uom": "ug/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 310,
+              "analysisMeasurementValue": {"value": 0.1, "uom": "ug/l"},
+              "limitSymbol": {"code": "LT", "codeSpace": "urn:bro:gar:LimitSymbol"},
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 447,
+              "analysisMeasurementValue": {"value": 3.12, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 441,
+              "analysisMeasurementValue": {"value": 0.25, "uom": "ug/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "onbeslist", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 289,
+              "analysisMeasurementValue": {"value": 0.17, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 1693,
+              "analysisMeasurementValue": {"value": 13.29, "uom": "ug/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 1508,
+              "analysisMeasurementValue": {"value": 26.15, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 4188,
+              "analysisMeasurementValue": {"value": 0.0019, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 1116,
+              "analysisMeasurementValue": {"value": 0.41, "uom": "ug/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 1701,
+              "analysisMeasurementValue": {"value": 7.5, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 508,
+              "analysisMeasurementValue": {"value": 13.26, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 1267,
+              "analysisMeasurementValue": {"value": 0.1, "uom": "ug/l"},
+              "limitSymbol": {"code": "LT", "codeSpace": "urn:bro:gar:LimitSymbol"},
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 971,
+              "analysisMeasurementValue": {"value": 0.31, "uom": "ug/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 1262,
+              "analysisMeasurementValue": {"value": 5.47, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 1128,
+              "analysisMeasurementValue": {"value": 67.96, "uom": "ug/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "onbeslist", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 1125,
+              "analysisMeasurementValue": {"value": 1.2, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 920,
+              "analysisMeasurementValue": {"value": 0.83, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 374,
+              "analysisMeasurementValue": {"value": 0.14, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            },
+            {
+              "parameter": 1270,
+              "analysisMeasurementValue": {"value": 2.92, "uom": "mg/l"},
+              "limitSymbol": null,
+              "reportingLimit": null,
+              "qualityControlStatus": {"code": "goedgekeurd", "codeSpace": "urn:bro:gar:QualityControlStatus"}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

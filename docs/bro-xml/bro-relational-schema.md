@@ -1,6 +1,6 @@
 # BRO relational schema
 
-The tables of the five BRO types follow the general rules in
+The tables of CPT, BHR-GT, BHR-G, GMW and GLD follow the general rules in
 [Relational schema](../relational-schema.md). This document covers what is special about
 BRO: the tables that all types share, how BRO's values become columns, and the exceptions.
 

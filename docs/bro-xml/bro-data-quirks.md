@@ -95,6 +95,8 @@ height, and don't mix the two. Both files are in `bro-xml/testdata/gmw/`.
 [BRO's API specification](https://publiek.broservices.nl/gm/gmw/v1/openapi), it only matters whether the
 parameter is there, not what its value is. So leave it out to get the current values.
 
+A GMN comes in the same two ways, as `GMN_PO` and `GMN_PPO`.
+
 ## What the parser solves for you
 
 Some quirks of the XML are gone after parsing, such as `-999999` for "no value", coordinates with the

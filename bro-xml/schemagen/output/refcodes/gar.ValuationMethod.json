@@ -1,0 +1,2840 @@
+{
+  "uri": "urn:bro:gar:ValuationMethod",
+  "name": "GAR_Waardebepalingsprocedure",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agar%3AValuationMethod",
+  "codes": [
+    {
+      "code": "AQUOKIT",
+      "description": "Met Aquo-kit berekend oordeel of toetsresultaat",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AUTOMATISCH",
+      "description": "Niet genormaliseerde automatische waardebepaling",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "BLAUWAP:2012",
+      "description": "Blauwalgenprotocol 2012",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "CIW",
+      "description": "Bepaling klasse (1-5) volgens CIW-methodiek",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "D1485.96",
+      "description": "DIN EN 1485:1996-11",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "D38405-26.89",
+      "description": "DIN 38405-26:1989-04",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "D38405-27.92",
+      "description": "DIN 38405-27:1992-07",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "D38406-29.99",
+      "description": "DIN 38406-29:1999-05",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "D38407-30.07",
+      "description": "DIN 38407-30:2007-12",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "D38407-42.11",
+      "description": "DIN 38407-42:2011-03",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "D38409-23.10",
+      "description": "DIN 38409-23:2010-12",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "D4030-2.08",
+      "description": "DIN 4030-2:2008-06",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "D51577-1.82",
+      "description": "DIN 51577-1:1982-11",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "DESK",
+      "description": "Bepaling klasse door deskundige",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "EBEO",
+      "description": "Bepaling waarde / EBEO-klasse (1-5) volgens EBEO-systematiek",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "EPA8270CD",
+      "description": "US EPA Method 8270D/8270C",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GWPROTEU.13",
+      "description": "Oordeel deskundige o.b.v. protocol toetsen grondw. 2013 EU",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "GWPROTNL.13",
+      "description": "Oordeel deskundige o.b.v. protocol toetsen grondw. 2013 NL",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HH-W10B:2010",
+      "description": "HH-10B Analyse van zoöplankton voor Ebeo",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HH-W11A:2010",
+      "description": "HH-11A Inventarisatie van vegetatie",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HH-W12B:2010",
+      "description": "HH-12B Analyse van macrofauna",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HH-W13A:2010",
+      "description": "HH-13A Bestandsopname van vis voor de KRW",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HH-W7B:2010",
+      "description": "HH-7B Analyse van fytoplankton in oppervlaktewater",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HH-W8B:2010",
+      "description": "HH-8B Analyse van sieralgen in opp.w. met een omkeermicrosc.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HH-W8C:2010",
+      "description": "HH-8C Analyse van sieralgen in opp.w. met staande microsc.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "HH-W9B:2010",
+      "description": "HH-9B Analyse van kiezelwieren in oppervlaktewater",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10048.91",
+      "description": "ISO 10048:1991 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10260.92",
+      "description": "ISO 10260:1992 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10301.97",
+      "description": "NEN-EN-ISO 10301:1997 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10304-1.09",
+      "description": "NEN-EN-ISO 10304-1:2009 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10304-1.95",
+      "description": "NEN-EN-ISO 10304-1:1995 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10304-2.96",
+      "description": "NEN-EN-ISO 10304-2:1996 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10304-3.97",
+      "description": "NEN-EN-ISO 10304-3:1997 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10304-4.99",
+      "description": "NEN-EN-ISO 10304-4:1999 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10359-1.92",
+      "description": "ISO 10359-1:1992 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10359-2.94",
+      "description": "ISO 10359-2:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10382.03",
+      "description": "NEN-ISO 10382:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10523.08",
+      "description": "NEN-ISO 10523:2008 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10523.12",
+      "description": "NEN-EN-ISO 10523:2012 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10523.94",
+      "description": "ISO 10523:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10530.92",
+      "description": "ISO 10530:1992 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10566.94",
+      "description": "ISO 10566:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10695.00",
+      "description": "NEN-EN-ISO 10695:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I10704.12",
+      "description": "NEN-ISO 10704:2012 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11083.06",
+      "description": "NEN-ISO 11083:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11083.94",
+      "description": "ISO 11083:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11369.97",
+      "description": "NEN-EN-ISO 11369:1997 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11423-1.97",
+      "description": "ISO 11423-1:1997 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11423-2.97",
+      "description": "ISO 11423-2:1997 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11731-2.08",
+      "description": "NEN-EN-ISO 11731-2:2008 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11731.98",
+      "description": "ISO 11731:1998 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11732.05",
+      "description": "NEN-EN-ISO 11732:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11885.07",
+      "description": "ISO 11885:2007 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11885.98",
+      "description": "NEN-EN-ISO 11885:1998 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11905-1.98",
+      "description": "NEN-EN-ISO 11905-1:1998 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11923.97",
+      "description": "ISO 11923:1997 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I11969.97",
+      "description": "NEN-EN-ISO 11969:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I12010.14",
+      "description": "NEN-EN-ISO 12010:2014 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I12020.00",
+      "description": "NEN-EN-ISO 12020:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I12846.12",
+      "description": "NEN-EN-ISO 12846:2012 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I13358.97",
+      "description": "ISO 13358:1997 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I13395.97",
+      "description": "NEN-EN-ISO 13395:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I14402.99",
+      "description": "NEN-EN-ISO 14402:1999 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I14403.02",
+      "description": "NEN-EN-ISO 14403:2002 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I14403-2.09",
+      "description": "NEN-EN-ISO 14403-2:2009 Ontw. en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I14403-2.12",
+      "description": "NEN-EN-ISO 14403-2:2012 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I14911.99",
+      "description": "NEN-EN-ISO 14911:1999 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15061.01",
+      "description": "NEN-EN-ISO 15061:2001 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15089.00",
+      "description": "ISO 15089:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15586.03",
+      "description": "NEN-EN-ISO 15586:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15587-1.02",
+      "description": "NEN-EN-ISO 15587-1:2002 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15587-2.02",
+      "description": "NEN-EN-ISO 15587-2:2002 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15680.03",
+      "description": "NEN-EN-ISO 15680:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15681-1.05",
+      "description": "NEN-EN-ISO 15681-1:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15681-2.05",
+      "description": "NEN-EN-ISO 15681-2:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15682.01",
+      "description": "NEN-EN-ISO 15682:2001 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15705.03",
+      "description": "NEN-ISO 15705:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15913.03",
+      "description": "NEN-EN-ISO 15913:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I15923-1.13",
+      "description": "NEN-ISO 15923-1:2013 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I16264.02",
+      "description": "ISO 16264:2002 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I16264.04",
+      "description": "NEN-EN-ISO 16264:2004 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I16588.03",
+      "description": "NEN-EN-ISO 16588:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I16590.00",
+      "description": "ISO 16590:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I17294-1.06",
+      "description": "NEN-EN-ISO 17294-1:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I17294-2.04",
+      "description": "NEN-EN-ISO 17294-2:2004 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I17294-2.16",
+      "description": "NEN-EN-ISO 17294-2:2016 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I17353.05",
+      "description": "NEN-EN-ISO 17353:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I17380.06",
+      "description": "NEN-ISO 17380:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I17495.03",
+      "description": "NEN-EN-ISO 17495:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I17852.06",
+      "description": "ISO 17852:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I17852.08",
+      "description": "NEN-EN-ISO 17852:2008 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I17858.07",
+      "description": "ISO 17858:2007 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I17993.04",
+      "description": "NEN-EN-ISO 17993:2004 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I18073.04",
+      "description": "NEN-ISO 18073:2004 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I18412.06",
+      "description": "NEN-EN-ISO 18412:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I18856.05",
+      "description": "NEN-EN-ISO 18856:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I18857-1.06",
+      "description": "NEN-EN-ISO 18857-1:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I20179.05",
+      "description": "NEN-ISO 20179:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I22032.06",
+      "description": "ISO 22032:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I22155.05",
+      "description": "NEN-ISO 22155:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I22478.06",
+      "description": "NEN-EN-ISO 22478:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I22743.06",
+      "description": "NEN-ISO 22743:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I23631.06",
+      "description": "NEN-EN-ISO 23631:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I23913.06",
+      "description": "NEN-ISO 23913:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I25101.09",
+      "description": "ISO 25101:2009 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5663.93",
+      "description": "NEN-ISO 5663:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5664.04",
+      "description": "NEN-ISO 5664:2004 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5666.99",
+      "description": "ISO 5666:1999 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5667-11.09",
+      "description": "ISO 5667-11:2009 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5667-11.93",
+      "description": "ISO 5667-11:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5667-1.94",
+      "description": "NEN-ISO 5667-1:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5667-2.93",
+      "description": "NEN-ISO 5667-2:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5667-3.12",
+      "description": "NEN-EN-ISO 5667-3:2012 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5813.93",
+      "description": "NEN-ISO 5813:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5814.93",
+      "description": "NEN-ISO 5814:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5815-1.03",
+      "description": "ISO 5815-1:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5815-2.03",
+      "description": "ISO 5815-2:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I5961.95",
+      "description": "NEN-EN-ISO 5961:1995 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6058.84",
+      "description": "ISO 6058:1984 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6059.05",
+      "description": "NEN-ISO 6059:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6060.89",
+      "description": "ISO 6060:1989 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6332.04",
+      "description": "NEN-ISO 6332:2004 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6333.88",
+      "description": "NEN-ISO 6333:1988 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6340.93",
+      "description": "NEN-ISO 6340:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6439.90",
+      "description": "ISO 6439:1990 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6468.97",
+      "description": "NEN-EN-ISO 6468:1997 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6595.93",
+      "description": "NEN-EN-ISO 6595:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6703-1.84",
+      "description": "ISO 6703-1:1984 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6703-2.84",
+      "description": "ISO 6703-2:1984 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6703-3.84",
+      "description": "ISO 6703-3:1984 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6777.93",
+      "description": "NEN-ISO 6777:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6778.84",
+      "description": "ISO 6778:1984 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I6878.04",
+      "description": "NEN-EN-ISO 6878:2004 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7027.00",
+      "description": "NEN-EN-ISO 7027:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7027.16",
+      "description": "NEN-EN-ISO 7027-1:2016 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7027.94",
+      "description": "NEN-ISO 7027:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7150-1.02",
+      "description": "NEN-ISO 7150-1:2002 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7393-1.00",
+      "description": "NEN-EN-ISO 7393-1:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7393-2.00",
+      "description": "NEN-EN-ISO 7393-2:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7393-3.00",
+      "description": "NEN-EN-ISO 7393-3:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7875-1.96",
+      "description": "ISO 7875-1:1996 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7875-2.84",
+      "description": "ISO 7875-2:1984 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7887.12",
+      "description": "NEN-EN-ISO 7887:2012 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7887.94",
+      "description": "NEN-EN-ISO 7887:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7888.94",
+      "description": "NEN-ISO 7888:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7890-3.99",
+      "description": "NEN-ISO 7890-3:1999 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7899-1.98",
+      "description": "NEN-EN-ISO 7899-1:1998 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7980.00",
+      "description": "NEN-EN-ISO 7980:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7981-1.05",
+      "description": "NEN-ISO 7981-1:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I7981-2.05",
+      "description": "NEN-ISO 7981-2:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I8165-1.92",
+      "description": "ISO 8165-1:1992 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I8165-2.99",
+      "description": "ISO 8165-2:1999 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I8245.99",
+      "description": "ISO 8245:1999 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I8288.86",
+      "description": "ISO 8288:1986 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I8467.95",
+      "description": "NEN-EN-ISO 8467:1995 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9174.98",
+      "description": "ISO 9174:1998 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9297.89",
+      "description": "ISO 9297:1989 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9308-3.99",
+      "description": "NEN-EN-ISO 9308-3:1999 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9377-1.00",
+      "description": "NEN-EN-ISO 9377-1:2000 Ontw. en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9377-2.00",
+      "description": "NEN-EN-ISO 9377-2:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9377-4.99",
+      "description": "NEN-EN-ISO 9377-4:1999 Ontw. en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9390.90",
+      "description": "ISO 9390:1990 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9562.04",
+      "description": "NEN-EN-ISO 9562:2004 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9697.92",
+      "description": "ISO 9697:1992 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9698.89",
+      "description": "ISO 9698:1989 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9963-1.94",
+      "description": "ISO 9963-1:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9963-1.96",
+      "description": "NEN-EN-ISO 9963-1:1996 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9963-2.94",
+      "description": "ISO 9963-2:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9963-2.96",
+      "description": "NEN-EN-ISO 9963-2:1996 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9964-1.93",
+      "description": "ISO 9964-1:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9964-2.93",
+      "description": "ISO 9964-2:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9964-3.93",
+      "description": "ISO 9964-3:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "I9965.93",
+      "description": "ISO 9965:1993 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "iWSR",
+      "description": "Bepaling waarde / waterindex (0-100) volgens iWSR-methodiek",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "KNMI5WIND.01",
+      "description": "KNMI Handboek Waarnemingen, Hoofdstuk 5. Wind, maart 2001",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "KRW",
+      "description": "Bepaling afgeleide waarde volgens KRW-methodiek",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "LEIDDPS:2012",
+      "description": "Leidraad voor passive sampling 2012",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "MODEL",
+      "description": "Waarde is bepaald/berekend volgens model",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N12260.03",
+      "description": "NEN-EN 12260:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N12338.98",
+      "description": "NEN-EN 12338:1998 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N1233.97",
+      "description": "NEN-EN 1233:1997 en,nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N12673.99",
+      "description": "NEN-EN 12673:1999 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N12880.01",
+      "description": "NEN-EN 12880:2001 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N12918.99",
+      "description": "NEN-EN 12918:1999 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N13506.01",
+      "description": "NEN-EN 13506:2001 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N13577.07",
+      "description": "NEN-EN 13577:2007 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N14207.03",
+      "description": "NEN-EN 14207:2003 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N14486.05",
+      "description": "NEN-EN 14486:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N1483.07",
+      "description": "NEN-EN 1483:2007 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N1484.97",
+      "description": "NEN-EN 1484:1997 en,nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N15216.07",
+      "description": "NEN-EN 15216:2007 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N1622.06",
+      "description": "NEN-EN 1622:2006 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N1899-1.98",
+      "description": "NEN-EN 1899-1:1998 en,nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N1899-2.98",
+      "description": "NEN-EN 1899-2:1998 en,nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N3106.86",
+      "description": "NEN 3106:1986 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5622.06",
+      "description": "NEN 5622: 2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5623.02",
+      "description": "NEN 5623:2002 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5627.06",
+      "description": "NEN 5627: 2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5694+C1.11",
+      "description": "NEN 5694:2007+C1:2011 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5707+C1.06",
+      "description": "NEN 5707:2003+C1:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5731.94",
+      "description": "NEN 5731:1994 2e Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5734.95",
+      "description": "NEN 5734:1995 2e Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5734.99",
+      "description": "NEN 5734:1999",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5735.94",
+      "description": "NEN 5735:1994 2e Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5742.00",
+      "description": "NEN 5742:2000 Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5742.91",
+      "description": "NEN 5742:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5747.90",
+      "description": "NEN 5747:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5748.90",
+      "description": "NEN 5748:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5750.89",
+      "description": "NEN 5750:1989 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5751.89",
+      "description": "NEN 5751:1989 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5753.06",
+      "description": "NEN 5753:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5754.05",
+      "description": "NEN 5754:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5757.91",
+      "description": "NEN 5757:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5758.90",
+      "description": "NEN 5758:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5759.90",
+      "description": "NEN 5759:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5761.90",
+      "description": "NEN 5761:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5762.91",
+      "description": "NEN 5762:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5763.91",
+      "description": "NEN 5763:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5764.89",
+      "description": "NEN 5764:1989 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5765.91",
+      "description": "NEN 5765:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5767.91",
+      "description": "NEN 5767:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5769.91",
+      "description": "NEN 5769:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5777.94",
+      "description": "NEN 5777:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5779.94",
+      "description": "NEN 5779:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N5897.14",
+      "description": "NEN 5897:2014 Ontw. Nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6265.07",
+      "description": "NEN 6265:2007 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6274.95",
+      "description": "NEN 6274:1995 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6401.91",
+      "description": "NEN 6401:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6402.10",
+      "description": "NEN 6402:2010 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6402.91",
+      "description": "NEN 6402:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6403.98",
+      "description": "NEN 6403:1998 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6407.97",
+      "description": "NEN 6407:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6408.99",
+      "description": "NEN 6408:1999 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6411.06",
+      "description": "NEN 6411:2006 Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6411.81",
+      "description": "NEN 6411:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6412.79",
+      "description": "NEN 6412:1979 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6414.07",
+      "description": "NEN 6414:2007 Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6414.08",
+      "description": "NEN 6414:2008 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6414.88",
+      "description": "NEN 6414:1988 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6415.82",
+      "description": "NEN 6415:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6420.86",
+      "description": "NEN 6420:1986 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6421.06",
+      "description": "NEN 6421:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6424.88",
+      "description": "NEN 6424:1988 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6426.95",
+      "description": "NEN 6426:1995 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6427.99",
+      "description": "NEN 6427:1999 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6429.94",
+      "description": "NEN 6429:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6430.94",
+      "description": "NEN 6430:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6432.93",
+      "description": "NEN 6432:1993 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6433.93",
+      "description": "NEN 6433:1993 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6434.93",
+      "description": "NEN 6434:1993 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6435.97",
+      "description": "NEN 6435:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6436.97",
+      "description": "NEN 6436:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6437.82",
+      "description": "NEN 6437:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6441.79",
+      "description": "NEN 6441:1979 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6442.79",
+      "description": "NEN 6442:1979 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6443.77",
+      "description": "NEN 6443:1977 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6444.77",
+      "description": "NEN 6444:1977 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6445.97",
+      "description": "NEN 6445:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6448.81",
+      "description": "NEN 6448:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6449.81",
+      "description": "NEN 6449:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6451.80",
+      "description": "NEN 6451:1980 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6452.80",
+      "description": "NEN 6452:1980 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6453.80",
+      "description": "NEN 6453:1980 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6454.94",
+      "description": "NEN 6454:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6455.81",
+      "description": "NEN 6455:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6456.81",
+      "description": "NEN 6456:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6457.94",
+      "description": "NEN 6457:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6458.83",
+      "description": "NEN 6458:1983 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6460.81",
+      "description": "NEN 6460:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6461.81",
+      "description": "NEN 6443:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6462.82",
+      "description": "NEN 6462:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6463.97",
+      "description": "NEN 6463:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6465.92",
+      "description": "NEN 6465:1992 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6467.82",
+      "description": "NEN 6467:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6468.94",
+      "description": "NEN 6468:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6470.97",
+      "description": "NEN 6470:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6471.81",
+      "description": "NEN 6471:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6472.83",
+      "description": "NEN 6472:1983 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6476.81",
+      "description": "NEN 6476:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6480.82",
+      "description": "NEN 6480:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6481.83",
+      "description": "NEN 6481:1983 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6482.82",
+      "description": "NEN 6482:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6483.82",
+      "description": "NEN 6483:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6484.06",
+      "description": "NEN 6484:2006 Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6484.07",
+      "description": "NEN 6484:2007 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6484.82",
+      "description": "NEN 6484:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6485.83",
+      "description": "NEN 6485:1983 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6486.84",
+      "description": "NEN 6486:1984 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6487.97",
+      "description": "NEN 6487:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6490.82",
+      "description": "NEN 6490:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6493.87",
+      "description": "NEN 6493:1987 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6494.84",
+      "description": "NEN 6494:1984 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6495.84",
+      "description": "NEN 6495:1984 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6499.05",
+      "description": "NEN 6499:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6499.10",
+      "description": "NEN 6499:2010 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6520.06",
+      "description": "NEN 6520:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6521.91",
+      "description": "NEN 6521:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6523.90",
+      "description": "NEN 6523:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6524.84",
+      "description": "NEN 6524:1984 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6526.06",
+      "description": "NEN 6526:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6527.00",
+      "description": "NEN 6527:2000 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6530.86",
+      "description": "NEN 6530:1986 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6531.86",
+      "description": "NEN 6531:1986 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6532.86",
+      "description": "NEN 6532:1986 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6533.90",
+      "description": "NEN 6533:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6535.86",
+      "description": "NEN 6535:1986 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6536.90",
+      "description": "NEN 6536:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6539.91",
+      "description": "NEN 6539:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6541.91",
+      "description": "NEN 6541:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6542.96",
+      "description": "NEN 6542:1996 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6544.90",
+      "description": "NEN 6544:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6545.85",
+      "description": "NEN 6545:1985 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6547.86",
+      "description": "NEN 6547:1986 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6548.88",
+      "description": "NEN 6548:1988 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6549.88",
+      "description": "NEN 6549:1988 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6563.82",
+      "description": "NEN 6563:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6567.85",
+      "description": "NEN 6567:1985 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6576.85",
+      "description": "NEN 6576:1985 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6577.85",
+      "description": "NEN 6577:1985 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6578.85",
+      "description": "NEN 6578:1985 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6579.85",
+      "description": "NEN 6579:1985 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6580.85",
+      "description": "NEN 6580:1985 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6581.85",
+      "description": "NEN 6581:1985 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6582.85",
+      "description": "NEN 6582:1985 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6587.90",
+      "description": "NEN 6587:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6589.05",
+      "description": "NEN 6589:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6591.90",
+      "description": "NEN 6591:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6594.93",
+      "description": "NEN 6594:1993 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6604.07",
+      "description": "NEN 6604:2007 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6606.07",
+      "description": "NEN 6606:2007 Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6606.09",
+      "description": "NEN 6606:2009 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6606.92",
+      "description": "NEN 6606:1992 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6608.96",
+      "description": "NEN 6608:1996 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6609.97",
+      "description": "NEN 6609:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6611.97",
+      "description": "NEN 6611:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6612.97",
+      "description": "NEN 6612:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6619.92",
+      "description": "NEN 6619:1992 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6620.86",
+      "description": "NEN 6620:1986 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6621.88",
+      "description": "NEN 6621:1988 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6623.05",
+      "description": "NEN 6623:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6633.06",
+      "description": "NEN 6633:2006/A1:2007 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6633.98",
+      "description": "NEN 6633:1998 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6634.91",
+      "description": "NEN 6634:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6641.83",
+      "description": "NEN 6641:1983 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6642.92",
+      "description": "NEN 6642:1992 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6643.03",
+      "description": "NEN 6643:2003 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6644.83",
+      "description": "NEN 6644:1983 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6645.05",
+      "description": "NEN 6645:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6646.06",
+      "description": "NEN 6646:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6646.15",
+      "description": "NEN 6646:2015 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6646+C1.15",
+      "description": "NEN 6646+C1:2015 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6651.92",
+      "description": "NEN 6651:1992 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6652.92",
+      "description": "NEN 6652:1992 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6653.92",
+      "description": "NEN 6653:1992 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6654.92",
+      "description": "NEN 6654:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6655.92",
+      "description": "NEN 6655:1992 Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6655.97",
+      "description": "NEN 6655:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6662.85",
+      "description": "NEN 6662:1985 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6663.87",
+      "description": "NEN 6663:1987 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6669.81",
+      "description": "NEN 6669:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6670.03",
+      "description": "NEN 6670:2003 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6671.13",
+      "description": "NEN 6671:2013 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6671.94",
+      "description": "NEN 6671:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6672.94",
+      "description": "NEN 6672:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6674.81",
+      "description": "NEN 6674:1981 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6675.89",
+      "description": "NEN 6675:1989 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6676.94",
+      "description": "NEN 6676:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6953.05",
+      "description": "NEN 6953:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6953.17",
+      "description": "NEN 6953:2017 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6961.05",
+      "description": "NEN 6961:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6961.13",
+      "description": "NEN 6961:2013 Ontw. Nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6963.05",
+      "description": "NEN 6963:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6964.05",
+      "description": "NEN 6964:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6964+C1.06",
+      "description": "NEN 6964:2005+C1:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6965.05",
+      "description": "NEN 6965:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6965+C1.06",
+      "description": "NEN 6965:2005+C1:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6966.05",
+      "description": "NEN 6966:2005 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6966+C1.06",
+      "description": "NEN 6966:2005+C1:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6970.08",
+      "description": "NEN 6970:2008 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6975.08",
+      "description": "NEN 6975:2008 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6978.08",
+      "description": "NEN 6978:2008 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N6980+C1.10",
+      "description": "NEN 6980:2008+C1:2010 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N7341.95",
+      "description": "NEN 7341:1995 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N7343.95",
+      "description": "NEN 7343:1995 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N7345.95",
+      "description": "NEN 7345:1995 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N7349.95",
+      "description": "NEN 7349:1995 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N872.05",
+      "description": "NEN-EN 872:2005 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "N903.94",
+      "description": "NEN-EN 903:1994 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "Notove",
+      "description": "Bepaling toetsoordeel (+ of -) met/volgens Notove-methodiek",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OVAM2IB1",
+      "description": "OVAM afvalstoffencompendium 2/I/B.1",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OVAM2IC2.3",
+      "description": "OVAM afvalstoffencompendium 2/I/C.2.3",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OVAM2IIA3",
+      "description": "OVAM afvalstoffencompendium 2/II/A.3",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OVAM2IIA6",
+      "description": "OVAM afvalstoffencompendium 2/II/A.6",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OVAM3B",
+      "description": "OVAM afvalstoffencompendium 3/B",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OVAM3I",
+      "description": "OVAM afvalstoffencompendium 3/I",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OVAM3N",
+      "description": "OVAM afvalstoffencompendium 3/N",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "OVAM3R1",
+      "description": "OVAM afvalstoffencompendium 3/R1",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3210-1.16",
+      "description": "prestatieblad 3210-1, 23-06-2016 (droge stof)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3210-2.16",
+      "description": "prestatieblad 3210-2, 23-06-2016 (organische stof)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3210-3.16",
+      "description": "prestatieblad 3210-3, 23-06-2016 (korrelgroottefractie)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3210-4.16",
+      "description": "prestatieblad 3210-4, 23-06-2016 (metalen)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3210-5.16",
+      "description": "prestatieblad 3210-5, 23-06-2016 (PAK)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3210-6.16",
+      "description": "prestatieblad 3210-6, 23-06-2016 (minerale olie)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3210-7.16",
+      "description": "prestatieblad 3210-7, 23-06-2016 (PCB)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3220-1.16",
+      "description": "prestatieblad 3220-1, 23-06-2016 (OCB)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3220-2.16",
+      "description": "prestatieblad 3220-2, 23-06-2016 (OCB overig)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3250-1.16",
+      "description": "prestatieblad 3250-1, 23-06-2016 (metalen)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P3260-1.11",
+      "description": "prestatieblad 3260-1, 10-2-2011 (pentachloorfenol)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P5637.06",
+      "description": "NPR 5637:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P5638.06",
+      "description": "NPR 5638:2006 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6266.14",
+      "description": "NPR 6266:2014 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6266.91",
+      "description": "NPR 6266:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6400.88",
+      "description": "NPR 6400:1988 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6416.95",
+      "description": "NPR 6416:1995 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6417.97",
+      "description": "NPR 6417:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6425.95",
+      "description": "NPR 6425:1995 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6537.88",
+      "description": "NPR 6537:1988 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6538.90",
+      "description": "NPR 6538:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6546.88",
+      "description": "NPR 6546:1988 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6600.93",
+      "description": "NPR 6600:1993 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "P6616.82",
+      "description": "NPR 6616:1982 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "PZMJK-A",
+      "description": "Protocol Zwemmersjeuk 2011 - A diagnose aandoening",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "PZMJK-C",
+      "description": "Protocol Zwemmersjeuk 2011 - C slakken met Trichobilharzia",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "PZMJK-D",
+      "description": "Protocol Zwemmersjeuk 2011 - D DNA Trichobilharzia in water",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWS-RMI.10",
+      "description": "RWS Standaard voor inwinning hydrol. en meteo. gegevens 2010",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A1.002",
+      "description": "RWS Analysevoorschrift-A1.002",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A1.019",
+      "description": "RWS Analysevoorschrift-A1.019",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A1.032",
+      "description": "RWS Analysevoorschrift-A1.032",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A1.033",
+      "description": "RWS Analysevoorschrift-A1.033",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A1.035",
+      "description": "RWS Analysevoorschrift-A1.035",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A1.040",
+      "description": "RWS Analysevoorschrift-A1.040",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A1.072",
+      "description": "RWS Analysevoorschrift-A1.072",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A1.085",
+      "description": "RWS Analysevoorschrift-A1.085",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A1.086",
+      "description": "RWS Analysevoorschrift-A1.086",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A3.010",
+      "description": "RWS Analysevoorschrift-A3.010",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A4.411",
+      "description": "RWS Analysevoorschrift-A4.411",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A5.380",
+      "description": "RWS Analysevoorschrift-A5.380",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A5.390",
+      "description": "RWS Analysevoorschrift-A5.390",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A5.393",
+      "description": "RWS Analysevoorschrift-A5.393",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A5.398",
+      "description": "RWS Analysevoorschrift-A5.398",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-A5.427",
+      "description": "RWS Analysevoorschrift-A5.427",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-W006",
+      "description": "RWSV 913.00.W006",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-W007",
+      "description": "RWSV 913.00.W007",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-W008",
+      "description": "RWSV 913.00.W008",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-W009",
+      "description": "RWSV 913.00.W009",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RWSV-W012",
+      "description": "RWSV 913.00.W012",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "T11370.00",
+      "description": "ISO/TS 11370:2000 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "T11905-2.97",
+      "description": "ISO/TR 11905-2:1997 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "T8200.02",
+      "description": "NTA 8200:2002 en",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "T8204.03",
+      "description": "NTA 8204:2003 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "Towabo",
+      "description": "Bepaling waterbodemklasse volgens Towabo-methodiek",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V2946.89",
+      "description": "NVN 2946:1989 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V5694.96",
+      "description": "NVN 5694:1996 nl (vervallen)",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V5718.94",
+      "description": "NVN 5718:1994 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V5730.91",
+      "description": "NVN 5730:1991 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V5732.99",
+      "description": "NVN 5732:1999 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V5770.93",
+      "description": "NVN 5770:1993 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V6404.00",
+      "description": "NVN 6404:2000 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V6409.97",
+      "description": "NVN 6409:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V6419.06",
+      "description": "NVN 6419:2006 Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V6590.90",
+      "description": "NVN 6590:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V6592.90",
+      "description": "NVN 6592:1990 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V6678.97",
+      "description": "NVN 6678:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V6982.06",
+      "description": "NVN 6982:2006 Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V6983.06",
+      "description": "NVN 6983:2006 Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V6984.06",
+      "description": "NVN 6984:2006 Ontw. nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V7321.97",
+      "description": "NVN 7321:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V7322.97",
+      "description": "NVN 7322:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V7324.97",
+      "description": "NVN 7324:1997 nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "V7350.95",
+      "description": "NVN 7350:1995 Ontw. Nl",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "VOORLOPIG",
+      "description": "Voorlopige bepaling klasse door deskundige",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ZINTUIGLIJK",
+      "description": "Niet genormaliseerde zintuiglijke waardebepaling",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

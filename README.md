@@ -4,7 +4,7 @@ Reads ground investigation files into objects and tables.
 
 | Format | Status |
 |---|---|
-| BRO-XML | CPT, BHR-GT, BHR-G, GMW and GLD files into objects, with Python. Tables are being worked on |
+| BRO-XML | CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD files into objects, with Python. Tables are being worked on |
 | AGS | Planned |
 | GEF | Planned |
 
