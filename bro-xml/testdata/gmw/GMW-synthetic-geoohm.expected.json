@@ -1,0 +1,113 @@
+{
+  "broId": "GMW999999999999",
+  "deliveryAccountableParty": "12345678",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO",
+  "withPrehistory": false,
+  "deliveryContext": {"code": "publiekeTaak", "codeSpace": "urn:bro:gmw:DeliveryContext"},
+  "constructionStandard": {"code": "NEN5766", "codeSpace": "urn:bro:gmw:ConstructionStandard"},
+  "initialFunction": {"code": "kwaliteit", "codeSpace": "urn:bro:gmw:InitialFunction"},
+  "removed": false,
+  "numberOfMonitoringTubes": 1,
+  "groundLevelStable": "ja",
+  "wellStability": null,
+  "nitgCode": null,
+  "wellCode": "SYN-GEOOHM-01",
+  "owner": "12345678",
+  "maintenanceResponsibleParty": null,
+  "wellHeadProtector": {"code": "koker", "codeSpace": "urn:bro:gmw:WellHeadProtector"},
+  "deliveredLocation": {
+    "location": {"x": 100000.0, "y": 400000.0, "epsg": "EPSG:28992"},
+    "horizontalPositioningMethod": {"code": "RTKGPS0tot2cm", "codeSpace": "urn:bro:gmw:HorizontalPositioningMethod"}
+  },
+  "deliveredVerticalPosition": {
+    "localVerticalReferencePoint": {"code": "NAP", "codeSpace": "urn:bro:gmw:LocalVerticalReferencePoint"},
+    "offset": 0.0,
+    "verticalDatum": {"code": "NAP", "codeSpace": "urn:bro:gmw:VerticalDatum"},
+    "groundLevelPosition": 1.5,
+    "groundLevelPositioningMethod": {"code": "RTKGPS0tot4cm", "codeSpace": "urn:bro:gmw:GroundLevelPositioningMethod"}
+  },
+  "standardizedLocation": {
+    "location": {"x": 4.5, "y": 51.9, "epsg": "EPSG:4258"},
+    "coordinateTransformation": {"code": "RDNAPTRANS2018", "codeSpace": "urn:bro:CoordinateTransformation"}
+  },
+  "registrationHistory": {
+    "objectRegistrationTime": "2022-01-01T12:00:00+01:00",
+    "registrationStatus": {"code": "voltooid", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": null,
+    "registrationCompletionTime": null,
+    "corrected": false,
+    "latestCorrectionTime": null,
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "wellHistory": {
+    "wellConstructionDate": "2021-12-15",
+    "wellRemovalDate": null,
+    "intermediateEvent": []
+  },
+  "monitoringTube": [
+    {
+      "tubeNumber": 1,
+      "tubeType": {"code": "standaardbuis", "codeSpace": "urn:bro:gmw:TubeType"},
+      "artesianWellCapPresent": "nee",
+      "sedimentSumpPresent": "nee",
+      "numberOfGeoOhmCables": 1,
+      "tubeTopDiameter": 63.0,
+      "variableDiameter": "nee",
+      "tubeStatus": {"code": "gebruiksklaar", "codeSpace": "urn:bro:gmw:TubeStatus"},
+      "tubeTopPosition": 1.48,
+      "tubeTopPositioningMethod": {"code": "waterpassing0tot2cm", "codeSpace": "urn:bro:gmw:TubeTopPositioningMethod"},
+      "tubePartInserted": true,
+      "tubeInUse": "ja",
+      "materialUsed": {
+        "tubePackingMaterial": {"code": "filtergrind", "codeSpace": "urn:bro:gmw:TubePackingMaterial"},
+        "tubeMaterial": {"code": "pvc", "codeSpace": "urn:bro:gmw:TubeMaterial"},
+        "glue": {"code": "geen", "codeSpace": "urn:bro:gmw:Glue"}
+      },
+      "screen": {
+        "screenLength": 2.0,
+        "screenProtection": null,
+        "sockMaterial": {"code": "geen", "codeSpace": "urn:bro:gmw:SockMaterial"},
+        "screenTopPosition": -8.0,
+        "screenBottomPosition": -10.0
+      },
+      "plainTubePart": {"plainTubePartLength": 9.48},
+      "sedimentSump": null,
+      "insertedPart": {
+        "insertedPartLength": 1.2,
+        "insertedPartDiameter": 32.0,
+        "insertedPartMaterial": {"code": "rvs", "codeSpace": "urn:bro:gmw:TubeMaterial"}
+      },
+      "geoOhmCable": [
+        {
+          "cableNumber": 1,
+          "cableInUse": "ja",
+          "electrode": [
+            {
+              "electrodeNumber": 1,
+              "electrodePackingMaterial": {"code": "filtergrind", "codeSpace": "urn:bro:gmw:ElectrodePackingMaterial"},
+              "electrodeStatus": {"code": "gebruiksklaar", "codeSpace": "urn:bro:gmw:ElectrodeStatus"},
+              "electrodePosition": -9.0
+            },
+            {
+              "electrodeNumber": 2,
+              "electrodePackingMaterial": {"code": "filtergrind", "codeSpace": "urn:bro:gmw:ElectrodePackingMaterial"},
+              "electrodeStatus": {"code": "gebruiksklaar", "codeSpace": "urn:bro:gmw:ElectrodeStatus"},
+              "electrodePosition": -9.5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "isAbroad": null,
+  "geometricDataPubliclyAvailable": null,
+  "survey": [],
+  "warnings": []
+}

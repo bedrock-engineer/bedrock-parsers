@@ -59,7 +59,9 @@ bro-xml/
 │       └── refcodes/<domain>.json     BRO's code lists, in the version of each schema's release
 ├── python_parser/src/bro_xml_parser/
 │   └── parser.py                      parses a document using only its object schema
-└── testdata/<type>/*.xml              real BRO documents
+└── testdata/<type>/
+    ├── <document>.xml                 real BRO documents
+    └── <document>.expected.json       what the parser makes of it (`just expected`)
 ```
 
 ## Hand-written input
@@ -125,6 +127,7 @@ The schema follows the XSD, except where the supplement says otherwise:
 - `tests/test_schemas.py`: the registration object check.
 - `tests/test_supplement.py`, `test_emit.py`: the same, for each section of the supplement and for what emit adds (the format version, the XSD documentation, the name collisions).
 - `bro-xml/python_parser/tests/test_parser.py`: the parser against small hand-written schemas (the format version, missing fields, attributes).
+- `bro-xml/python_parser/tests/test_expected.py`: the parser reproduces the `.expected.json` next to each document, line for line. `just expected` rewrites those files. They record what the parser does, right or wrong, so read the diff before committing it.
 - `tests/test_acceptance.py`, for each type in `input/bro/` and each document in `bro-xml/testdata/<type>/`:
   - the document is valid against the XSD of the release it declares. BRO's API serves every registration in the current release, but files saved earlier keep theirs: `bhrg/BHR000000398575.xml` is BHR-G 3.1, which orders `NITGCode` differently from 3.2. The parser reads both, since it finds elements by name.
   - parsing it leaves no element text unread, and no attribute but the few the test lists with a reason (`gml:id` labels, `xlink:type`, `xsi:nil`, the SWE record link);

@@ -17,6 +17,10 @@ format: format-python
 schemas *types:
     uv run python -m bro_xml_schemagen.schemas {{types}}
 
+# Rewrite the expected output next to each document in bro-xml/testdata
+expected *types:
+    uv run python bro-xml/python_parser/tests/test_expected.py {{types}}
+
 # Fetch the code lists the object schemas name into bro-xml/schemagen/output/refcodes
 refcodes:
     uv run python -m bro_xml_schemagen.refcodes

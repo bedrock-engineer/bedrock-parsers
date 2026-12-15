@@ -1,0 +1,120 @@
+{
+  "broId": "GMW000000040000",
+  "deliveryAccountableParty": "27364178",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO/A",
+  "withPrehistory": true,
+  "deliveryContext": {"code": "archiefoverdracht", "codeSpace": "urn:bro:gmw:DeliveryContext"},
+  "constructionStandard": {"code": "onbekend", "codeSpace": "urn:bro:gmw:ConstructionStandard"},
+  "initialFunction": {"code": "stand", "codeSpace": "urn:bro:gmw:InitialFunction"},
+  "removed": false,
+  "numberOfMonitoringTubes": 2,
+  "groundLevelStable": "ja",
+  "wellStability": null,
+  "nitgCode": "B45C0095",
+  "wellCode": "GMW45C000095",
+  "owner": "27364178",
+  "maintenanceResponsibleParty": null,
+  "wellHeadProtector": {"code": "onbekend", "codeSpace": "urn:bro:gmw:WellHeadProtector"},
+  "deliveredLocation": {
+    "location": {"x": 148517.0, "y": 409352.0, "epsg": "EPSG:28992"},
+    "horizontalPositioningMethod": {"code": "onbekend", "codeSpace": "urn:bro:gmw:HorizontalPositioningMethod"}
+  },
+  "deliveredVerticalPosition": {
+    "localVerticalReferencePoint": {"code": "NAP", "codeSpace": "urn:bro:gmw:LocalVerticalReferencePoint"},
+    "offset": 0.0,
+    "verticalDatum": {"code": "NAP", "codeSpace": "urn:bro:gmw:VerticalDatum"},
+    "groundLevelPosition": 3.6,
+    "groundLevelPositioningMethod": {"code": "onbekend", "codeSpace": "urn:bro:gmw:GroundLevelPositioningMethod"}
+  },
+  "standardizedLocation": {
+    "location": {"x": 5.2934788, "y": 51.67293339, "epsg": "EPSG:4258"},
+    "coordinateTransformation": {"code": "RDNAPTRANS2008", "codeSpace": "urn:bro:CoordinateTransformation"}
+  },
+  "registrationHistory": {
+    "objectRegistrationTime": "2020-11-23T16:03:45+01:00",
+    "registrationStatus": {"code": "geregistreerd", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": null,
+    "registrationCompletionTime": null,
+    "corrected": false,
+    "latestCorrectionTime": null,
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "wellHistory": {
+    "wellConstructionDate": "1957",
+    "wellRemovalDate": null,
+    "intermediateEvent": []
+  },
+  "monitoringTube": [
+    {
+      "tubeNumber": 1,
+      "tubeType": {"code": "standaardbuis", "codeSpace": "urn:bro:gmw:TubeType"},
+      "artesianWellCapPresent": "onbekend",
+      "sedimentSumpPresent": "onbekend",
+      "numberOfGeoOhmCables": 0,
+      "tubeTopDiameter": null,
+      "variableDiameter": "onbekend",
+      "tubeStatus": {"code": "onbekend", "codeSpace": "urn:bro:gmw:TubeStatus"},
+      "tubeTopPosition": 3.6,
+      "tubeTopPositioningMethod": {"code": "onbekend", "codeSpace": "urn:bro:gmw:TubeTopPositioningMethod"},
+      "tubePartInserted": false,
+      "tubeInUse": "onbekend",
+      "materialUsed": {
+        "tubePackingMaterial": {"code": "onbekend", "codeSpace": "urn:bro:gmw:TubePackingMaterial"},
+        "tubeMaterial": {"code": "onbekend", "codeSpace": "urn:bro:gmw:TubeMaterial"},
+        "glue": {"code": "onbekend", "codeSpace": "urn:bro:gmw:Glue"}
+      },
+      "screen": {
+        "screenLength": 1.0,
+        "screenProtection": null,
+        "sockMaterial": {"code": "onbekend", "codeSpace": "urn:bro:gmw:SockMaterial"},
+        "screenTopPosition": -2.48,
+        "screenBottomPosition": -3.48
+      },
+      "plainTubePart": {"plainTubePartLength": 6.08},
+      "sedimentSump": null,
+      "insertedPart": null,
+      "geoOhmCable": []
+    },
+    {
+      "tubeNumber": 2,
+      "tubeType": {"code": "standaardbuis", "codeSpace": "urn:bro:gmw:TubeType"},
+      "artesianWellCapPresent": "onbekend",
+      "sedimentSumpPresent": "onbekend",
+      "numberOfGeoOhmCables": 0,
+      "tubeTopDiameter": null,
+      "variableDiameter": "onbekend",
+      "tubeStatus": {"code": "onbekend", "codeSpace": "urn:bro:gmw:TubeStatus"},
+      "tubeTopPosition": 3.8,
+      "tubeTopPositioningMethod": {"code": "onbekend", "codeSpace": "urn:bro:gmw:TubeTopPositioningMethod"},
+      "tubePartInserted": false,
+      "tubeInUse": "onbekend",
+      "materialUsed": {
+        "tubePackingMaterial": {"code": "onbekend", "codeSpace": "urn:bro:gmw:TubePackingMaterial"},
+        "tubeMaterial": {"code": "onbekend", "codeSpace": "urn:bro:gmw:TubeMaterial"},
+        "glue": {"code": "onbekend", "codeSpace": "urn:bro:gmw:Glue"}
+      },
+      "screen": {
+        "screenLength": 10.0,
+        "screenProtection": null,
+        "sockMaterial": {"code": "onbekend", "codeSpace": "urn:bro:gmw:SockMaterial"},
+        "screenTopPosition": -2.4,
+        "screenBottomPosition": -12.4
+      },
+      "plainTubePart": {"plainTubePartLength": 6.2},
+      "sedimentSump": null,
+      "insertedPart": null,
+      "geoOhmCable": []
+    }
+  ],
+  "isAbroad": null,
+  "geometricDataPubliclyAvailable": null,
+  "survey": [],
+  "warnings": []
+}

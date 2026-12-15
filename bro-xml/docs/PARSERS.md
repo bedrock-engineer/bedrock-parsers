@@ -37,7 +37,7 @@ time. TypeScript generates code; Python interprets, which suits a dynamic langua
 
 ### Paths need no XPath engine
 
-Across all six types the schemas use one path shape: child steps (`./a:b/c:d`),
+Across all five types the schemas use one path shape: child steps (`./a:b/c:d`),
 optionally ending in an attribute (`/@xlink:href`). The only exception is 8
 BHR-GT `|` unions that allow two element names for one value. The reader itself
 uses `.//gml:pos` and `.//gml:Point/@srsName` for locations, and the string value
@@ -123,14 +123,11 @@ This replaces the TS spike's `golden/` as the cross-language check.
 
 ## Next steps
 
-1. Commit the eight types (CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR, FRD).
-2. Commit expected outputs for every testdata document, with a test that the
-   Python reader reproduces them.
-3. Restrict paths in the meta-schema to the child-step subset, with a list of
+1. Restrict paths in the meta-schema to the child-step subset, with a list of
    alternatives in place of `|`. This changes the format, so it belongs before
    1.0 is published.
-4. Decide the keyword prefix (`bro:` or `bedrock-engineer:`). The spike's
+2. Decide the keyword prefix (`bro:` or `bedrock-engineer:`). The spike's
    working tree has already switched.
-5. Update the TS codegen to format 1.0 and run it against the expected outputs.
-6. The Python models generator.
-7. Rust and Julia once there's a consumer.
+3. Update the TS codegen to format 1.0 and run it against the expected outputs.
+4. The Python models generator.
+5. Rust and Julia once there's a consumer.
