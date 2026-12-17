@@ -9,6 +9,7 @@ from collections.abc import Iterator
 
 import pytest
 from bro_xml_parser import NotTheRegistrationObject, Parser
+from bro_xml_tables.object_hash import object_hash
 from bro_xml_tables.paths import BRO_XML, object_schema, types
 from bro_xml_tables.project import arrow, project
 from bro_xml_tables.relational_schema import RelationalSchema, build
@@ -106,9 +107,8 @@ def test_every_value_the_reader_produces_lands_in_exactly_one_cell(corpus):
     _, relational_schema, parsed, _ = corpus
     failures = {}
     for bro_id, document in parsed:
-        if diff := differences(
-            relational_schema, document, project(relational_schema, document, bro_id)
-        ):
+        rows = project(relational_schema, document, object_hash(document))
+        if diff := differences(relational_schema, document, rows):
             failures[bro_id] = diff
     assert failures == {}
 
@@ -128,7 +128,7 @@ def test_the_rows_fit_their_arrow_schema_and_break_no_constraint(corpus):
     _, relational_schema, parsed, _ = corpus
     broken = set()
     for bro_id, document in parsed:
-        rows = project(relational_schema, document, bro_id)
+        rows = project(relational_schema, document, object_hash(document))
         # raises when a value does not fit its column's type
         arrow(relational_schema, rows)
         for table in relational_schema.tables:
@@ -161,7 +161,7 @@ EXAMPLES = sorted((BRO_XML / "testdata").glob("*/*.expected.json"))
 def test_every_value_of_an_example_lands_in_exactly_one_cell(path):
     relational_schema = build(path.parent.name)
     document = json.loads(path.read_text(encoding="utf-8"))
-    rows = project(relational_schema, document, document["broId"])
+    rows = project(relational_schema, document, object_hash(document))
     # raises when a value does not fit its column's type
     arrow(relational_schema, rows)
     assert differences(relational_schema, document, rows) == {}

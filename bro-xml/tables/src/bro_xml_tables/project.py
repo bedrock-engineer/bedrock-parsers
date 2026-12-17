@@ -15,7 +15,7 @@ from collections.abc import Iterator
 
 import pyarrow as pa
 
-from .relational_schema import Column, RelationalSchema, Table
+from .relational_schema import OBJECT_HASH, Column, RelationalSchema, Table
 
 ARROW = {
     "text": pa.string(),
@@ -94,13 +94,15 @@ def value(instance: dict, column: Column):
 
 
 def project(
-    relational_schema: RelationalSchema, parsed: dict, bro_id: str
+    relational_schema: RelationalSchema, parsed: dict, object_hash: str
 ) -> dict[str, list[dict]]:
-    """The rows of every table for one parsed document."""
+    """The rows of every table for one parsed object, whose hash is `object_hash`."""
     order = document_order(parsed)
     rows: dict[str, list[dict]] = {}
     found: dict[str, list[dict]] = {}  # per table: the object of each row
-    keys: dict[str, dict[int, tuple]] = {}  # per table: object id → key after bro_id
+    keys: dict[
+        str, dict[int, tuple]
+    ] = {}  # per table: object id → key after object_hash
     for table in relational_schema.tables:
         objects = []  # (object, its place, the object of the row it lies in)
         for place in table.places:
@@ -125,7 +127,10 @@ def project(
             else:
                 key = above
             keys[table.name][id(instance)] = key
-            row = {"bro_id": bro_id, **dict(zip(table.key[1:], key, strict=True))}
+            row = {
+                OBJECT_HASH: object_hash,
+                **dict(zip(table.key[1:], key, strict=True)),
+            }
             for name in table.parent_columns:
                 row[name] = None
             if table.shared:
@@ -138,14 +143,12 @@ def project(
 
 
 def arrow_schema(relational_schema: RelationalSchema, table: Table) -> pa.Schema:
-    fields = [pa.field("bro_id", pa.string(), nullable=False)]
+    fields = [pa.field(OBJECT_HASH, pa.string(), nullable=False)]
     fields += [pa.field(name, pa.int32(), nullable=False) for name in table.key[1:]]
     # a shared table's row points to one of its parents
     fields += [pa.field(name, pa.int32()) for name in table.parent_columns]
     fields += [
-        pa.field(c.name, arrow_type(c), nullable=c.nullable)
-        for c in table.columns
-        if c.name != "bro_id"
+        pa.field(c.name, arrow_type(c), nullable=c.nullable) for c in table.columns
     ]
     return pa.schema(fields)
 

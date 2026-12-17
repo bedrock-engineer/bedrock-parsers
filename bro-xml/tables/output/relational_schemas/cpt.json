@@ -22,7 +22,7 @@
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",
@@ -624,12 +624,12 @@
           "at": "additionalInvestigation",
           "parent": "geotechnical_cpt_survey",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",
@@ -697,12 +697,12 @@
           "at": "removedLayer",
           "parent": "additional_investigation",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "removed_layer_index"
       ],
       "index": "removed_layer_index",
@@ -754,12 +754,12 @@
           "at": "conePenetrometerSurvey.conePenetrometer.zeroLoadMeasurement",
           "parent": "geotechnical_cpt_survey",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",
@@ -936,12 +936,12 @@
           "at": "conePenetrometerSurvey.conePenetrationTest.cptResult",
           "parent": "geotechnical_cpt_survey",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "cone_penetration_test_result_index"
       ],
       "index": "cone_penetration_test_result_index",
@@ -1182,12 +1182,12 @@
           "at": "conePenetrometerSurvey.dissipationTest",
           "parent": "geotechnical_cpt_survey",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "dissipation_test_index"
       ],
       "index": "dissipation_test_index",
@@ -1230,13 +1230,13 @@
           "at": "disResult",
           "parent": "dissipation_test",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "dissipation_test_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "dissipation_test_index",
         "dissipation_test_result_index"
       ],
@@ -1298,12 +1298,12 @@
           "at": "conePenetrometerSurvey.parameters",
           "parent": "geotechnical_cpt_survey",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",

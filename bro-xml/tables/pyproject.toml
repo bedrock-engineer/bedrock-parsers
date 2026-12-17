@@ -8,6 +8,7 @@ dependencies = [
     "bro-xml-parser",
     "lxml>=5",
     "pyarrow>=21",
+    "rfc8785>=0.1.4",
     "zstandard>=0.25",
 ]
 

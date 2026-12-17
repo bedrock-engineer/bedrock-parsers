@@ -1,19 +1,20 @@
-"""Load BRO XML documents into Postgres, through Arrow and ADBC.
+"""Load BRO-XML files into Postgres, through Arrow and ADBC.
 
     bro-tables load <type> <postgres URI> <file or directory>…
 
-Per batch of documents, in one transaction:
+Per batch of files, in one transaction:
 
-1. each document is hashed; one whose SHA-256 is already in `document` is skipped;
-2. the others replace what was loaded for their BRO-ID (deleting the `document`
-   row cascades to every table read from it) and are stored in `document`,
-   compressed;
-3. a deregistered object (`BRO_DO`) stays a `document` row without data;
-4. the rest is parsed, projected and appended to each table with binary COPY.
+1. each file is hashed; one whose hash is already in `source_file` is skipped;
+2. the others are parsed and stored in `source_file`, with the hash of their object
+   and the parser's warnings. A file the parser refuses is stored without an
+   object: a BRO entry taken out of registration (`BRO_DO`) holds no data;
+3. each object whose hash is not in the tables yet is projected and appended to
+   each table with binary COPY. Files with the same data give the same object, so
+   it is read once. Another version of a BRO entry is another object, beside it.
 
 The schema is created on first use. When the relational schema differs from the one the
 tables were built with, the tables are dropped, created anew and refilled from the
-documents already stored: no document needs to be fetched again.
+files already stored: no file needs to be fetched again.
 """
 
 from __future__ import annotations
@@ -26,17 +27,22 @@ from pathlib import Path
 
 import adbc_driver_postgresql.dbapi as adbc
 import pyarrow as pa
-import zstandard
 from bro_xml_parser import NotTheRegistrationObject, Parser
-from lxml import etree
 
+from ..object_hash import object_hash
 from ..paths import object_schema
 from ..project import arrow, project
-from ..relational_schema import RelationalSchema, build
-from .ddl import document_ddl, drop_tables_ddl, relational_schema_hash, tables_ddl
+from ..relational_schema import OBJECT_HASH, RelationalSchema, build
+from .ddl import (
+    SOURCE_FILE,
+    drop_tables_ddl,
+    relational_schema_hash,
+    schema_ddl,
+    source_file_ddl,
+    tables_ddl,
+)
 
 BATCH = 200
-BROCOM = "http://www.broservices.nl/xsd/brocommon/3.0"
 
 
 @dataclass
@@ -66,7 +72,7 @@ def execute(connection, sql: str) -> None:
 def prepare(connection, relational_schema: RelationalSchema, parser: Parser) -> None:
     """Create the schema, or rebuild its tables when the relational schema changed."""
     postgres_schema = relational_schema.postgres_schema
-    execute(connection, document_ddl(postgres_schema))
+    execute(connection, source_file_ddl() + schema_ddl(postgres_schema))
     with connection.cursor() as cursor:
         cursor.execute(f"select sha256 from {postgres_schema}.relational_schema")
         current = cursor.fetchone()
@@ -75,7 +81,7 @@ def prepare(connection, relational_schema: RelationalSchema, parser: Parser) -> 
     with connection.cursor() as cursor:
         cursor.execute(
             "select table_name from information_schema.tables where table_schema = $1 "
-            "and table_type = 'BASE TABLE' and table_name not in ('document', 'relational_schema')",
+            "and table_type = 'BASE TABLE' and table_name <> 'relational_schema'",
             parameters=(postgres_schema,),
         )
         existing = [row[0] for row in cursor.fetchall()]
@@ -89,21 +95,30 @@ def prepare(connection, relational_schema: RelationalSchema, parser: Parser) -> 
 
 
 def rebuild(connection, relational_schema: RelationalSchema, parser: Parser) -> None:
-    """Refill the tables from the documents stored in `document`."""
-    postgres_schema = relational_schema.postgres_schema
-    decompressor = zstandard.ZstdDecompressor()
+    """Refill the tables from the files of this type stored in `source_file`."""
     with connection.cursor() as cursor:
         cursor.execute(
-            f"select bro_id, xml from {postgres_schema}.document where not deregistered"
+            f"select content from {SOURCE_FILE} where type = $1 and object_hash is not null",
+            parameters=(relational_schema.type,),
         )
         stored = cursor.fetchall()
-    rows: dict[str, list[dict]] = {}
-    for bro_id, xml in stored:
-        for name, table_rows in project(
-            relational_schema, parser.parse(decompressor.decompress(xml)).object, bro_id
-        ).items():
-            rows.setdefault(name, []).extend(table_rows)
+    objects = {}
+    for (content,) in stored:
+        parsed = parser.parse(content).object
+        objects.setdefault(object_hash(parsed), parsed)
+    rows = projected(relational_schema, objects)
     append(connection, relational_schema, arrow(relational_schema, rows))
+
+
+def projected(
+    relational_schema: RelationalSchema, objects: dict[str, dict]
+) -> dict[str, list[dict]]:
+    """The rows of every table for objects by their hash."""
+    rows: dict[str, list[dict]] = {}
+    for hash_, parsed in objects.items():
+        for table, table_rows in project(relational_schema, parsed, hash_).items():
+            rows.setdefault(table, []).extend(table_rows)
+    return rows
 
 
 def append(
@@ -124,15 +139,6 @@ def append(
     return counts
 
 
-def deregistration(xml: bytes) -> tuple[str, str | None]:
-    """The BRO-ID and deregistration time of a `BRO_DO` document."""
-    root = etree.fromstring(xml)
-    names = {"b": BROCOM}
-    bro_id = root.xpath("string(//b:BRO_DO/b:broId)", namespaces=names)
-    time = root.xpath("string(//b:BRO_DO/b:deregistrationTime)", namespaces=names)
-    return bro_id, time or None
-
-
 def load(
     name: str,
     uri: str,
@@ -142,87 +148,74 @@ def load(
     relational_schema = build(name)
     parser = Parser(object_schema(name))
     report = Report()
-    compressor = zstandard.ZstdCompressor(level=9)
-    postgres_schema = relational_schema.postgres_schema
+    root = f"{relational_schema.postgres_schema}.{relational_schema.tables[0].name}"
     with adbc.connect(uri) as connection:
         prepare(connection, relational_schema, parser)
         connection.commit()
         pending: list[tuple[str, bytes]] = []
 
         def flush() -> None:
-            documents: list[dict] = []
-            rows: dict[str, list[dict]] = {}
             with connection.cursor() as cursor:
-                cursor.execute(f"select bro_id, sha256 from {postgres_schema}.document")
-                known = dict(cursor.fetchall())
-            for source, xml in pending:
-                sha256 = hashlib.sha256(xml).hexdigest()
-                root = etree.fromstring(xml)
-                namespace = etree.QName(
-                    root.xpath("//*[local-name()='dispatchDocument']/*[1]")[0]
-                ).namespace
-                try:
-                    parsed = parser.parse(xml).object
-                    bro_id, deregistered, when, element = (
-                        parsed["broId"],
-                        False,
-                        None,
-                        parsed["registrationObject"],
-                    )
-                except NotTheRegistrationObject as error:
-                    if error.found != "BRO_DO":
-                        report.failed.append(f"{source}: {error}")
-                        continue
-                    (bro_id, when), deregistered, element = (
-                        deregistration(xml),
-                        True,
-                        "BRO_DO",
-                    )
-                except Exception as error:  # noqa: BLE001 - reported per document
-                    report.failed.append(f"{source}: {error}")
-                    continue
-                if known.get(bro_id) == sha256:
+                cursor.execute(
+                    f"select file_hash from {SOURCE_FILE} where file_hash = any($1)",
+                    parameters=(
+                        [hashlib.sha256(xml).hexdigest() for _, xml in pending],
+                    ),
+                )
+                stored = {row[0] for row in cursor.fetchall()}
+            source_files: list[dict] = []
+            objects: dict[str, dict] = {}
+            for file_name, xml in pending:
+                file_hash = hashlib.sha256(xml).hexdigest()
+                if file_hash in stored:
                     report.unchanged += 1
                     continue
-                known[bro_id] = sha256
-                documents.append(
+                stored.add(file_hash)
+                hash_, warnings = None, []
+                try:
+                    parsed = parser.parse(xml)
+                    hash_, warnings = object_hash(parsed.object), parsed.warnings
+                    objects.setdefault(hash_, parsed.object)
+                    report.loaded += 1
+                except NotTheRegistrationObject as error:
+                    if error.found == "BRO_DO":
+                        report.deregistered += 1
+                    else:
+                        report.failed.append(f"{file_name}: {error}")
+                except Exception as error:  # noqa: BLE001 - reported per file
+                    report.failed.append(f"{file_name}: {error}")
+                source_files.append(
                     {
-                        "bro_id": bro_id,
-                        "registration_object": element,
-                        "deregistered": deregistered,
-                        "deregistration_time": when,
-                        "namespace": namespace or "",
-                        "xml": compressor.compress(xml),
-                        "sha256": sha256,
-                        "size": len(xml),
-                        "source": source,
+                        "file_hash": file_hash,
+                        "type": relational_schema.type,
+                        OBJECT_HASH: hash_,
+                        "file_name": Path(file_name).name,
+                        "content": xml,
+                        "warnings": warnings,
                     }
                 )
-                if deregistered:
-                    report.deregistered += 1
-                    continue
-                report.loaded += 1
-                for table, table_rows in project(
-                    relational_schema, parsed, bro_id
-                ).items():
-                    rows.setdefault(table, []).extend(table_rows)
-            if documents:
-                ids = pa.array([d["bro_id"] for d in documents])
+            if objects:
                 with connection.cursor() as cursor:
                     cursor.execute(
-                        f"delete from {postgres_schema}.document where bro_id = any($1)",
-                        parameters=(ids.to_pylist(),),
+                        f"select {OBJECT_HASH} from {root} where {OBJECT_HASH} = any($1)",
+                        parameters=(list(objects),),
                     )
+                    for (known,) in cursor.fetchall():
+                        objects.pop(known)
+            if source_files:
+                with connection.cursor() as cursor:
+                    schema, table = SOURCE_FILE.split(".")
                     cursor.adbc_ingest(
-                        "document",
-                        pa.Table.from_pylist(documents, schema=DOCUMENT),
+                        table,
+                        pa.Table.from_pylist(source_files, schema=SOURCE_FILE_ARROW),
                         mode="append",
-                        db_schema_name=postgres_schema,
+                        db_schema_name=schema,
                     )
-                for table, count in append(
-                    connection, relational_schema, arrow(relational_schema, rows)
-                ).items():
-                    report.rows[table] = report.rows.get(table, 0) + count
+            rows = projected(relational_schema, objects)
+            for table, count in append(
+                connection, relational_schema, arrow(relational_schema, rows)
+            ).items():
+                report.rows[table] = report.rows.get(table, 0) + count
             connection.commit()
             pending.clear()
 
@@ -234,17 +227,14 @@ def load(
     return report
 
 
-DOCUMENT = pa.schema(
+SOURCE_FILE_ARROW = pa.schema(
     [
-        pa.field("bro_id", pa.string(), nullable=False),
-        pa.field("registration_object", pa.string(), nullable=False),
-        pa.field("deregistered", pa.bool_(), nullable=False),
-        pa.field("deregistration_time", pa.string()),
-        pa.field("namespace", pa.string(), nullable=False),
-        pa.field("xml", pa.binary(), nullable=False),
-        pa.field("sha256", pa.string(), nullable=False),
-        pa.field("size", pa.int32(), nullable=False),
-        pa.field("source", pa.string()),
+        pa.field("file_hash", pa.string(), nullable=False),
+        pa.field("type", pa.string(), nullable=False),
+        pa.field(OBJECT_HASH, pa.string()),
+        pa.field("file_name", pa.string(), nullable=False),
+        pa.field("content", pa.binary(), nullable=False),
+        pa.field("warnings", pa.list_(pa.string()), nullable=False),
     ]
 )
 

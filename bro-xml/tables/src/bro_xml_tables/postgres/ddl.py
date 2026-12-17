@@ -1,15 +1,14 @@
 """Postgres/PostGIS DDL for a relational schema.
 
-Each BRO type gets its own Postgres schema (`cpt`), holding:
+`public.source_file` keeps every loaded file itself, for every type: the tables are
+read from it, so they can always be rebuilt from it. That is how a new relational
+schema is migrated (see `load.py`). Each BRO type gets its own Postgres schema
+(`cpt`), holding:
 
-- `document`: every loaded document as delivered, zstd-compressed, with its SHA-256,
-  the XSD namespace it declares and where it came from. A deregistered object is a
-  document without data. The other tables are derived from it, so they can always
-  be rebuilt from it: that is how a new relational schema is migrated (see `load.py`).
-- `relational_schema`: which relational schema the derived tables follow.
-- one table per table of the relational schema, keyed by `bro_id` and its indexes,
-  referring to its parent and, at the top, to `document`, all `on delete cascade`,
-  so deleting a document removes everything read from it.
+- `relational_schema`: which relational schema its tables follow.
+- one table per table of the relational schema, keyed by `object_hash` and its
+  indexes, referring to its parent `on delete cascade`. The main table has no
+  foreign key to `source_file`: files with the same data have the same object.
 """
 
 from __future__ import annotations
@@ -17,7 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 
-from ..relational_schema import Column, RelationalSchema, Table
+from ..relational_schema import OBJECT_HASH, Column, RelationalSchema, Table
 
 
 def sql_text(value: str) -> str:
@@ -52,54 +51,57 @@ def relational_schema_hash(relational_schema: RelationalSchema) -> str:
     ).hexdigest()
 
 
-def key_columns(table: Table, root: Table) -> list[str]:
+def key_columns(table: Table) -> list[str]:
     """The columns a table has before its own: its key and, for a shared table,
     the columns that point to its parents, which may be null."""
-    columns = []
-    if table is not root:
-        columns.append("bro_id text not null")
+    columns = [f"{OBJECT_HASH} text not null"]
     columns += [f"{name} integer not null" for name in table.key[1:]]
     columns += [f"{name} integer" for name in table.parent_columns]
     return columns
 
 
-def document_ddl(postgres_schema: str) -> str:
-    return f"""create schema if not exists {postgres_schema};
+SOURCE_FILE = "public.source_file"
 
-create table if not exists {postgres_schema}.document (
-  bro_id text primary key,
-  registration_object text not null,
-  deregistered boolean not null,
-  deregistration_time text,
-  namespace text not null,
-  xml bytea not null,
-  sha256 text not null,
-  size integer not null,
-  source text,
+
+def source_file_ddl() -> str:
+    return f"""create table if not exists {SOURCE_FILE} (
+  file_hash text primary key,
+  type text not null,
+  object_hash text,
+  file_name text not null,
+  content bytea not null,
+  warnings text[] not null,
   loaded_at timestamptz not null default now()
 );
-comment on table {postgres_schema}.document is 'Every loaded document as delivered. The other tables are read from it and can be rebuilt from it.';
-comment on column {postgres_schema}.document.registration_object is 'The element the document holds: the registration object, or BRO_DO for an object BRO took out of registration, which holds no data.';
-comment on column {postgres_schema}.document.namespace is 'The namespace of the registration object, which names the XSD release it follows.';
-comment on column {postgres_schema}.document.xml is 'The document as delivered, compressed with zstd.';
-comment on column {postgres_schema}.document.sha256 is 'SHA-256 of the uncompressed document; a reload skips a document whose hash is unchanged.';
+create index if not exists source_file_type on {SOURCE_FILE} (type);
+create index if not exists source_file_object_hash on {SOURCE_FILE} (object_hash);
+comment on table {SOURCE_FILE} is 'Every loaded file itself, for every type, also the ones the parser refused. The tables are read from it and can be rebuilt from it. Leave it out to share the tables without the files.';
+comment on column {SOURCE_FILE}.file_hash is 'SHA-256 of the file; loading a file whose hash is here already does nothing.';
+comment on column {SOURCE_FILE}.type is 'The type the file was loaded as, such as cpt: the Postgres schema of its tables.';
+comment on column {SOURCE_FILE}.object_hash is 'The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO).';
+comment on column {SOURCE_FILE}.content is 'The file itself, byte for byte.';
+comment on column {SOURCE_FILE}.warnings is 'What the parser could not read in the file.';
+"""
+
+
+def schema_ddl(postgres_schema: str) -> str:
+    return f"""create schema if not exists {postgres_schema};
 
 create table if not exists {postgres_schema}.relational_schema (
   sha256 text not null,
   object_schema text not null,
   created_at timestamptz not null default now()
 );
-comment on table {postgres_schema}.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from document.';
+comment on table {postgres_schema}.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
 """
 
 
 def tables_ddl(relational_schema: RelationalSchema) -> str:
     postgres_schema = relational_schema.postgres_schema
-    root = relational_schema.tables[0]
     statements = []
     for table in relational_schema.tables:
         name = f"{postgres_schema}.{table.name}"
-        lines = key_columns(table, root) + [column_sql(c) for c in table.columns]
+        lines = key_columns(table) + [column_sql(c) for c in table.columns]
         lines.append(f"primary key ({', '.join(table.key)})")
         for place in table.places:
             if place.parent is None:
@@ -120,10 +122,6 @@ def tables_ddl(relational_schema: RelationalSchema) -> str:
                 f"({table.place_condition(place)})::int" for place in table.places
             )
             lines.append(f"check ({lies_in} = 1)")
-        if table is root:
-            lines.append(
-                f"foreign key (bro_id) references {postgres_schema}.document (bro_id) on delete cascade"
-            )
         body = ",\n  ".join(lines)
         statements.append(f"create table {name} (\n  {body}\n);")
         if table.description:
@@ -165,7 +163,9 @@ def ddl(relational_schema: RelationalSchema) -> str:
     )
     return (
         header
-        + document_ddl(relational_schema.postgres_schema)
+        + source_file_ddl()
+        + "\n"
+        + schema_ddl(relational_schema.postgres_schema)
         + "\n"
         + tables_ddl(relational_schema)
     )

@@ -22,7 +22,7 @@
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",
@@ -235,19 +235,19 @@
           "at": "groundwaterMonitoringNet",
           "parent": "groundwater_level_dossier",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "groundwater_monitoring_net_index"
       ],
       "index": "groundwater_monitoring_net_index",
       "description": "",
       "columns": [
         {
-          "name": "groundwater_monitoring_net_bro_id",
+          "name": "bro_id",
           "type": "text",
           "field": "broId",
           "description": "De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.",
@@ -265,12 +265,12 @@
           "at": "observation",
           "parent": "groundwater_level_dossier",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index"
       ],
       "index": "observation_index",
@@ -358,13 +358,13 @@
           "at": "metadata",
           "parent": "observation",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index"
       ],
       "index": null,
@@ -415,13 +415,13 @@
           "at": "contact",
           "parent": "observation_metadata",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index",
         "contact_index"
       ],
@@ -456,13 +456,13 @@
           "at": "relatedObservation",
           "parent": "observation",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index",
         "related_observation_index"
       ],
@@ -497,13 +497,13 @@
           "at": "validTime",
           "parent": "observation",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index"
       ],
       "index": null,
@@ -537,13 +537,13 @@
           "at": "procedure",
           "parent": "observation",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index"
       ],
       "index": null,
@@ -586,7 +586,7 @@
           "at": "parameter",
           "parent": "observation_metadata",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_metadata_observation_index"
           ]
         },
@@ -594,7 +594,7 @@
           "at": "parameter",
           "parent": "procedure",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "procedure_observation_index"
           ]
         },
@@ -602,13 +602,13 @@
           "at": "parameter",
           "parent": "observation",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "parameter_index"
       ],
       "index": "parameter_index",
@@ -651,13 +651,13 @@
           "at": "result.point",
           "parent": "observation",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index",
         "point_index"
       ],
@@ -701,14 +701,14 @@
           "at": "metadata",
           "parent": "point",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index",
             "point_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index",
         "point_index"
       ],
@@ -743,14 +743,14 @@
           "at": "qualifier",
           "parent": "point_metadata",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index",
             "point_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index",
         "point_index",
         "qualifier_index"
@@ -822,7 +822,7 @@
           "at": "nilValues",
           "parent": "qualifier",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index",
             "point_index",
             "qualifier_index"
@@ -830,7 +830,7 @@
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index",
         "point_index",
         "qualifier_index"
@@ -857,7 +857,7 @@
           "at": "constraint",
           "parent": "qualifier",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "observation_index",
             "point_index",
             "qualifier_index"
@@ -865,7 +865,7 @@
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "observation_index",
         "point_index",
         "qualifier_index"

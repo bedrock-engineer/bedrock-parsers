@@ -24,7 +24,7 @@
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",
@@ -387,12 +387,12 @@
           "at": "deliveredLocation",
           "parent": "groundwater_monitoring_well",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",
@@ -425,12 +425,12 @@
           "at": "deliveredVerticalPosition",
           "parent": "groundwater_monitoring_well",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",
@@ -490,12 +490,12 @@
           "at": "standardizedLocation",
           "parent": "groundwater_monitoring_well",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "De begrenzing van de bodemlocatie of het aangepakt gebied op het aardoppervlak zoals die door de basisregistratie ondergrond is getransformeerd.\n\nHet gegeven staat niet in een brondocument. De gestandaardiseerde locatie wordt door de basisregistratie ondergrond berekend ten behoeve van afnemers.",
@@ -528,12 +528,12 @@
           "at": "wellHistory.intermediateEvent",
           "parent": "groundwater_monitoring_well",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "intermediate_event_index"
       ],
       "index": "intermediate_event_index",
@@ -584,13 +584,13 @@
           "at": "eventData",
           "parent": "intermediate_event",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "intermediate_event_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "intermediate_event_index"
       ],
       "index": null,
@@ -605,13 +605,13 @@
           "at": "tubeData",
           "parent": "event_data",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "intermediate_event_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "intermediate_event_index",
         "tube_data_index"
       ],
@@ -763,13 +763,13 @@
           "at": "electrodeData",
           "parent": "event_data",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "intermediate_event_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "intermediate_event_index",
         "electrode_data_index"
       ],
@@ -831,13 +831,13 @@
           "at": "wellData",
           "parent": "event_data",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "intermediate_event_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "intermediate_event_index"
       ],
       "index": null,
@@ -898,13 +898,13 @@
           "at": "survey",
           "parent": "event_data",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "intermediate_event_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "intermediate_event_index",
         "event_data_survey_index"
       ],
@@ -947,12 +947,12 @@
           "at": "monitoringTube",
           "parent": "groundwater_monitoring_well",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "monitoring_tube_index"
       ],
       "index": "monitoring_tube_index",
@@ -1166,13 +1166,13 @@
           "at": "insertedPart",
           "parent": "monitoring_tube",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "monitoring_tube_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "monitoring_tube_index"
       ],
       "index": null,
@@ -1215,13 +1215,13 @@
           "at": "geoOhmCable",
           "parent": "monitoring_tube",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "monitoring_tube_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "monitoring_tube_index",
         "geo_ohm_cable_index"
       ],
@@ -1256,14 +1256,14 @@
           "at": "electrode",
           "parent": "geo_ohm_cable",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "monitoring_tube_index",
             "geo_ohm_cable_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "monitoring_tube_index",
         "geo_ohm_cable_index",
         "electrode_index"
@@ -1317,12 +1317,12 @@
           "at": "survey",
           "parent": "groundwater_monitoring_well",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "survey_index"
       ],
       "index": "survey_index",

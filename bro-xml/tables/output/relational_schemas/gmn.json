@@ -24,7 +24,7 @@
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",
@@ -288,12 +288,12 @@
           "at": "monitoringNetHistory.intermediateEvent",
           "parent": "groundwater_monitoring_net",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "intermediate_event_index"
       ],
       "index": "intermediate_event_index",
@@ -353,12 +353,12 @@
           "at": "measuringPoint",
           "parent": "groundwater_monitoring_net",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "measuring_point_index"
       ],
       "index": "measuring_point_index",
@@ -434,13 +434,13 @@
           "at": "monitoringTube",
           "parent": "measuring_point",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "measuring_point_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "measuring_point_index",
         "monitoring_tube_index"
       ],
@@ -448,7 +448,7 @@
       "description": "",
       "columns": [
         {
-          "name": "monitoring_tube_bro_id",
+          "name": "bro_id",
           "type": "text",
           "field": "broId",
           "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond.",

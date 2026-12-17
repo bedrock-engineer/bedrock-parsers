@@ -10,11 +10,13 @@
   that value: a column named after the object.
 - A list of values (BHR-GT's `boringProcedure`: codes) is one array column, in
   document order; a code list the schema fixes leaves only the codes.
-- A row is keyed by the document's `bro_id` and its position in each list it lies
-  in, counting from 1 within its parent's row: an electrode is (bro_id,
-  monitoring_tube_index, geo_ohm_cable_index, electrode_index). A table of an
-  object held once per row of its parent has its parent's key. The key of the
-  parent is the start of the key, and the foreign key.
+- A row is keyed by the `object_hash` of the object it comes from
+  (`object_hash.py`) and its position in each list it lies in, counting from 1
+  within its parent's row: an electrode is (object_hash, monitoring_tube_index,
+  geo_ohm_cable_index, electrode_index). A table of an object held once per row of
+  its parent has its parent's key. The key of the parent is the start of the key,
+  and the foreign key. A BRO-ID is an ordinary column: it can be missing, and the
+  versions of a BRO entry share it.
 - An object that occurs in several places with the same name and XSD type
   (`bro:type`), and is a table in at least one of them, is one table for all of
   them (BHR-G's `soil`, in a layer, a layer component and a thin stratum). It is
@@ -56,6 +58,8 @@ from dataclasses import asdict, dataclass, field
 
 from .paths import CHOICES, object_schema
 
+OBJECT_HASH = "object_hash"
+"""The first column of every key."""
 LEAF_DEFS = {"Coded", "Location", "VoidReason", "Measure"}
 TYPES = {
     "text": "text",
@@ -118,8 +122,8 @@ class Table:
     name: str
     places: list[Place]
     key: list[str]
-    """`bro_id`, then the index of each list the table lies in, outermost first: a
-    row of an electrode is (bro_id, monitoring_tube_index, geo_ohm_cable_index,
+    """`object_hash`, then the index of each list the table lies in, outermost first:
+    a row of an electrode is (object_hash, monitoring_tube_index, geo_ohm_cable_index,
     electrode_index). A table of an object held once per row of its parent has
     its parent's key."""
     index: str | None = None
@@ -539,7 +543,7 @@ class Walk:
             placements = self.placements[id(table)]
             parents = [parent for _, parent in placements]
             if parents == [None]:
-                table.key = ["bro_id"]
+                table.key = [OBJECT_HASH]
                 table.places = [Place(at="")]
                 continue
             if len(placements) == 1:
@@ -549,7 +553,7 @@ class Walk:
                 table.places = [Place(at, parent.name, list(parent.key))]
                 continue
             table.index = f"{table.name}_index"
-            table.key = ["bro_id", table.index]
+            table.key = [OBJECT_HASH, table.index]
             keys = [tuple(parent.key) for parent in parents]
             table.places = []
             for at, parent in placements:
@@ -558,9 +562,7 @@ class Walk:
                     last = f"{parent.name}_{last}"
                 table.places.append(Place(at, parent.name, [*outer, last]))
         for table in self.tables:
-            values = {
-                c.name for c in table.columns if self.sources[id(c)][0] != "broId"
-            }
+            values = {c.name for c in table.columns}
             if clash := values & set(table.key + table.parent_columns):
                 raise ValueError(
                     f"{self.name}: {table.name}.{min(clash)} is both a key "
@@ -669,10 +671,6 @@ class Walk:
             # (`delivered_vertical_position_offset`)
             owner = inside or self.base[id(table)].rsplit(".", 1)[-1]
             if column.name in RESERVED and owner:
-                column.name = in_front(snake(owner), column.name)
-            # `bro_id` is the document's, in every key: another object's BRO-ID
-            # gets that object in front (GMN's `monitoring_tube_bro_id`)
-            if column.name == "bro_id" and path != "broId" and owner:
                 column.name = in_front(snake(owner), column.name)
             column.name = renames.get(path, column.name)
             check_name(column.name, f"{self.name}: {table.name}")

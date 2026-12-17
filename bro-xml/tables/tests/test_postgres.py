@@ -11,7 +11,9 @@ from pathlib import Path
 import adbc_driver_postgresql.dbapi as adbc
 import pytest
 from bro_xml_parser import NotTheRegistrationObject, Parser
+from bro_xml_tables.object_hash import object_hash
 from bro_xml_tables.paths import object_schema
+from bro_xml_tables.postgres.ddl import SOURCE_FILE
 from bro_xml_tables.postgres.load import files, load
 from bro_xml_tables.project import project
 from bro_xml_tables.relational_schema import build
@@ -34,6 +36,7 @@ def loaded(corpus_type, documents):
         cursor.execute(
             f"drop schema if exists {relational_schema.postgres_schema} cascade"
         )
+        cursor.execute(f"drop table if exists {SOURCE_FILE}")
         connection.commit()
     with tempfile.TemporaryDirectory() as directory:
         for bro_id, xml in documents(name):
@@ -51,13 +54,16 @@ def test_every_document_loads(loaded, documents):
 def test_the_database_holds_every_value_the_projection_made(loaded, documents):
     name, relational_schema, _, _ = loaded
     parser = Parser(object_schema(name))
-    expected = {}
-    for bro_id, xml in documents(name):
+    objects = {}
+    for _, xml in documents(name):
         try:
             parsed = parser.parse(xml).object
         except NotTheRegistrationObject:
             continue
-        rows = project(relational_schema, parsed, bro_id)
+        objects.setdefault(object_hash(parsed), parsed)
+    expected = {}
+    for hash_, parsed in objects.items():
+        rows = project(relational_schema, parsed, hash_)
         for table in relational_schema.tables:
             for row in rows[table.name]:
                 for column in table.columns:
@@ -88,6 +94,23 @@ def test_loading_the_same_documents_again_changes_nothing(loaded, documents):
     name, _, _, directory = loaded
     report = load(name, URI, files([directory]))
     assert (report.loaded, report.unchanged) == (0, len(documents(name)))
+
+
+def test_a_file_with_the_same_object_as_another_is_stored_but_read_once(loaded):
+    name, _, _, directory = loaded
+    first = min(Path(directory).glob("*.xml"))
+    # another file: its line breaks are not in the object
+    copy = Path(directory) / "copy" / first.name
+    copy.parent.mkdir()
+    copy.write_bytes(first.read_bytes() + b"\n")
+    report = load(name, URI, files([copy]))
+    assert report.loaded == 1
+    assert sum(report.rows.values()) == 0
+    (count,) = query(
+        f"select count(distinct object_hash) from {SOURCE_FILE} "
+        f"where file_name = '{first.name}'"
+    )[0]
+    assert count == 1
 
 
 def test_a_new_relational_schema_rebuilds_the_tables_from_the_stored_documents(loaded):

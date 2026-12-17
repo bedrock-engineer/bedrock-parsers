@@ -22,7 +22,7 @@
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",
@@ -387,19 +387,19 @@
           "at": "groundwaterMonitoringNet",
           "parent": "groundwater_analysis_report",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "groundwater_monitoring_net_index"
       ],
       "index": "groundwater_monitoring_net_index",
       "description": "",
       "columns": [
         {
-          "name": "groundwater_monitoring_net_bro_id",
+          "name": "bro_id",
           "type": "text",
           "field": "broId",
           "description": "De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.",
@@ -417,12 +417,12 @@
           "at": "fieldResearch.fieldMeasurement",
           "parent": "groundwater_analysis_report",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "field_measurement_index"
       ],
       "index": "field_measurement_index",
@@ -474,12 +474,12 @@
           "at": "laboratoryAnalysis",
           "parent": "groundwater_analysis_report",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "laboratory_analysis_index"
       ],
       "index": "laboratory_analysis_index",
@@ -521,13 +521,13 @@
           "at": "analysisProcess",
           "parent": "laboratory_analysis",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "laboratory_analysis_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "laboratory_analysis_index",
         "analysis_process_index"
       ],
@@ -588,14 +588,14 @@
           "at": "analysis",
           "parent": "analysis_process",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "laboratory_analysis_index",
             "analysis_process_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "laboratory_analysis_index",
         "analysis_process_index",
         "analysis_index"

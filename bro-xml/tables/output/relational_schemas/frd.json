@@ -22,7 +22,7 @@
         }
       ],
       "key": [
-        "bro_id"
+        "object_hash"
       ],
       "index": null,
       "description": "",
@@ -244,19 +244,19 @@
           "at": "groundwaterMonitoringNet",
           "parent": "formation_resistance_dossier",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "groundwater_monitoring_net_index"
       ],
       "index": "groundwater_monitoring_net_index",
       "description": "",
       "columns": [
         {
-          "name": "groundwater_monitoring_net_bro_id",
+          "name": "bro_id",
           "type": "text",
           "field": "broId",
           "description": "De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.",
@@ -274,12 +274,12 @@
           "at": "instrumentConfiguration",
           "parent": "formation_resistance_dossier",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "instrument_configuration_index"
       ],
       "index": "instrument_configuration_index",
@@ -367,12 +367,12 @@
           "at": "measurementConfiguration",
           "parent": "formation_resistance_dossier",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "measurement_configuration_index"
       ],
       "index": "measurement_configuration_index",
@@ -433,13 +433,13 @@
           "at": "currentPair",
           "parent": "measurement_configuration",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "measurement_configuration_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "measurement_configuration_index"
       ],
       "index": null,
@@ -491,12 +491,12 @@
           "at": "relatedElectromagneticMeasurement",
           "parent": "formation_resistance_dossier",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "related_electromagnetic_measurement_index"
       ],
       "index": "related_electromagnetic_measurement_index",
@@ -574,13 +574,13 @@
           "at": "measurementSeries",
           "parent": "related_electromagnetic_measurement",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "related_electromagnetic_measurement_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "related_electromagnetic_measurement_index",
         "measurement_series_index"
       ],
@@ -624,12 +624,12 @@
           "at": "relatedGeoElectricMeasurement",
           "parent": "formation_resistance_dossier",
           "parent_key": [
-            "bro_id"
+            "object_hash"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "related_geo_electric_measurement_index"
       ],
       "index": "related_geo_electric_measurement_index",
@@ -698,7 +698,7 @@
           "at": "relatedCalculatedApparentFormationResistance",
           "parent": "related_electromagnetic_measurement",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "related_electromagnetic_measurement_index"
           ]
         },
@@ -706,13 +706,13 @@
           "at": "relatedCalculatedApparentFormationResistance",
           "parent": "related_geo_electric_measurement",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "related_geo_electric_measurement_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "related_calculated_apparent_formation_resistance_index"
       ],
       "index": "related_calculated_apparent_formation_resistance_index",
@@ -763,13 +763,13 @@
           "at": "apparentFormationResistanceSeries",
           "parent": "related_calculated_apparent_formation_resistance",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "related_calculated_apparent_formation_resistance_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "related_calculated_apparent_formation_resistance_index",
         "apparent_formation_resistance_series_index"
       ],
@@ -813,13 +813,13 @@
           "at": "measure",
           "parent": "related_geo_electric_measurement",
           "parent_key": [
-            "bro_id",
+            "object_hash",
             "related_geo_electric_measurement_index"
           ]
         }
       ],
       "key": [
-        "bro_id",
+        "object_hash",
         "related_geo_electric_measurement_index",
         "measure_index"
       ],

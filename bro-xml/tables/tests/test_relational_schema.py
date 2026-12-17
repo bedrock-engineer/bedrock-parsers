@@ -104,9 +104,9 @@ def test_an_inlined_optional_object_gives_nullable_columns_named_after_it_on_a_c
     }
 
 
-def test_a_bro_id_of_another_object_gets_that_object_in_front():
-    # GMN's measuring points list monitoring tubes, each a well's BRO-ID; `bro_id`
-    # is the network's, in every key
+def test_a_bro_id_is_an_ordinary_column_and_the_key_is_the_object_hash():
+    # GMN's measuring points list monitoring tubes, each a well's BRO-ID: a column
+    # named after its field, like the network's own
     tube = {
         "properties": {"broId": {"type": "string"}, "tubeNumber": {"type": "integer"}}
     }
@@ -119,9 +119,9 @@ def test_a_bro_id_of_another_object_gets_that_object_in_front():
     relational_schema = relational_schema_of("x", schema, {"root": "x"})
     assert [c.name for c in relational_schema.table("x").columns] == ["bro_id"]
     monitoring_tube = relational_schema.table("monitoring_tube")
-    assert monitoring_tube.key == ["bro_id", "monitoring_tube_index"]
+    assert monitoring_tube.key == ["object_hash", "monitoring_tube_index"]
     assert [(c.name, c.field) for c in monitoring_tube.columns] == [
-        ("monitoring_tube_bro_id", "broId"),
+        ("bro_id", "broId"),
         ("tube_number", "tubeNumber"),
     ]
 
@@ -133,22 +133,22 @@ def test_a_choice_that_says_what_the_rule_says_already_is_refused():
 
 def test_a_row_is_keyed_by_its_position_in_each_list_it_lies_in():
     relational_schema = build("cpt")
-    assert relational_schema.table("geotechnical_cpt_survey").key == ["bro_id"]
+    assert relational_schema.table("geotechnical_cpt_survey").key == ["object_hash"]
     # held once per survey: the survey's key
-    assert relational_schema.table("zero_load_measurement").key == ["bro_id"]
+    assert relational_schema.table("zero_load_measurement").key == ["object_hash"]
     assert relational_schema.table("dissipation_test").key == [
-        "bro_id",
+        "object_hash",
         "dissipation_test_index",
     ]
     result = relational_schema.table("dissipation_test_result")
     assert result.key == [
-        "bro_id",
+        "object_hash",
         "dissipation_test_index",
         "dissipation_test_result_index",
     ]
     # the parent's key is the start of the key, and the foreign key
     (place,) = result.places
-    assert place.parent_key == ["bro_id", "dissipation_test_index"]
+    assert place.parent_key == ["object_hash", "dissipation_test_index"]
 
 
 def test_rows_are_numbered_in_document_order_within_their_parent():
@@ -241,7 +241,7 @@ def test_the_same_object_in_several_places_is_one_table_pointing_to_one_of_them(
     assert relational_schema.table("component").columns == []
     # it points to a layer by the layer's key, to a component by the component's,
     # which starts with the layer's
-    assert soil.key == ["bro_id", "soil_index"]
+    assert soil.key == ["object_hash", "soil_index"]
     assert soil.parent_columns == ["layer_index", "component_index"]
     parsed = {
         "broId": "X1",

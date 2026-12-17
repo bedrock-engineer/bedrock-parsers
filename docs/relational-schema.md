@@ -81,9 +81,11 @@ parser improves, every file can be parsed again.
 | Column | What it is |
 |---|---|
 | `file_hash` | The SHA-256 hash of the file. The primary key |
+| `type` | The type the file was loaded as, such as `cpt` |
 | `object_hash` | The object the parser made from the file. Empty when it could not make one |
 | `file_name` | The name of the file |
 | `content` | The file itself, byte for byte (`BLOB`) |
+| `warnings` | What the parser could not read in the file. Parsing the file again replaces them |
 
 - **To find the file of a row**, join on `object_hash`. That can give several files, because files with
   the same data have the same one. So there is no foreign key.
