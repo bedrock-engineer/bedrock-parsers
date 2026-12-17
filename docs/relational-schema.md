@@ -59,8 +59,7 @@ is `cpt`, and for `layer` it is `descriptive_borehole_log`.
 
 To make the `object_hash` of an object:
 
-1. Leave out the parser's `warnings`, and every field that is `null` or an empty list, at every
-   level.
+1. Leave out every field that is `null` or an empty list, at every level.
 2. Write the rest as JSON according to [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785). That
    standard fixes the order of the fields and how numbers are written, so every programming language
    gives the same text.

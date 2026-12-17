@@ -321,9 +321,9 @@ read from the enclosing node.
 
 ### Warnings
 
-A parser reads what it can, and says in `warnings` what it could not read. `warnings` is a list of texts next
-to the fields of the object, and is not in the schema. For a document that is valid and that the schema covers,
-it is empty.
+A parser reads what it can, and says in `warnings` what it could not read. A parser returns the warnings
+beside the object, not in it: they are a list of texts about the file, and the object is exactly what the
+schema describes. For a document that is valid and that the schema covers, the list is empty.
 
 | Warning | When |
 |---|---|

@@ -27,6 +27,5 @@
   "instrumentConfiguration": [],
   "measurementConfiguration": [],
   "relatedElectromagneticMeasurement": [],
-  "relatedGeoElectricMeasurement": [],
-  "warnings": []
+  "relatedGeoElectricMeasurement": []
 }

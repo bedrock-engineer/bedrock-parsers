@@ -45,7 +45,7 @@ def leaves(node, path: str = "") -> Iterator[str]:
 
 
 def produced(parsed: dict) -> Counter:
-    return Counter(leaves({k: v for k, v in parsed.items() if k != "warnings"}))
+    return Counter(leaves(parsed))
 
 
 def stored(relational_schema: RelationalSchema, rows: dict[str, list[dict]]) -> Counter:
@@ -90,17 +90,20 @@ def differences(
 def corpus(corpus_type, documents):
     name = corpus_type
     parser = Parser(object_schema(name))
-    parsed = []
+    parsed, warnings = [], {}
     for bro_id, xml in documents(name):
         try:
-            parsed.append((bro_id, parser.parse(xml)))
+            result = parser.parse(xml)
         except NotTheRegistrationObject as error:
             assert error.found == "BRO_DO"
-    return name, build(name), parsed
+            continue
+        parsed.append((bro_id, result.object))
+        warnings[bro_id] = result.warnings
+    return name, build(name), parsed, warnings
 
 
 def test_every_value_the_reader_produces_lands_in_exactly_one_cell(corpus):
-    _, relational_schema, parsed = corpus
+    _, relational_schema, parsed, _ = corpus
     failures = {}
     for bro_id, document in parsed:
         if diff := differences(
@@ -111,7 +114,7 @@ def test_every_value_the_reader_produces_lands_in_exactly_one_cell(corpus):
 
 
 def test_what_the_relational_schema_leaves_out_holds_nothing(corpus):
-    _, relational_schema, parsed = corpus
+    _, relational_schema, parsed, _ = corpus
     held = {
         path
         for _, document in parsed
@@ -122,7 +125,7 @@ def test_what_the_relational_schema_leaves_out_holds_nothing(corpus):
 
 
 def test_the_rows_fit_their_arrow_schema_and_break_no_constraint(corpus):
-    _, relational_schema, parsed = corpus
+    _, relational_schema, parsed, _ = corpus
     broken = set()
     for bro_id, document in parsed:
         rows = project(relational_schema, document, bro_id)
@@ -141,8 +144,8 @@ def test_the_rows_fit_their_arrow_schema_and_break_no_constraint(corpus):
 
 
 def test_no_document_parses_with_warnings(corpus):
-    _, _, parsed = corpus
-    assert [b for b, d in parsed if d["warnings"]] == []
+    _, _, _, warnings = corpus
+    assert [b for b, w in warnings.items() if w] == []
 
 
 # Every type with choices, against the parser's examples (bro-xml/testdata/<type>/),

@@ -7,6 +7,7 @@ Schema plus the `bro:` keywords, so everything type-specific is in the schema.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -162,6 +163,16 @@ class NotTheRegistrationObject(ValueError):
         self.expected = expected
 
 
+@dataclass
+class Parsed:
+    """What a parser returns for one BRO-XML file: the object, which the object schema
+    describes, and beside it the warnings: what in the file could not be read, or is
+    not in the schema."""
+
+    object: dict
+    warnings: list[str]
+
+
 class Parser:
     """Parses the BRO-XML files of one BRO type with that type's object schema."""
 
@@ -183,9 +194,8 @@ class Parser:
         self.read: set = set()
         self.reached: set = set()
 
-    def parse(self, xml: bytes) -> dict:
-        """The BRO entry in one BRO-XML file as an object, plus `warnings`: what in the
-        file could not be read, or is not in the schema."""
+    def parse(self, xml: bytes) -> Parsed:
+        """The BRO entry in one BRO-XML file as an object, with the warnings."""
         root = etree.fromstring(xml)
         declared = {namespace_family(uri): uri for uri in root.nsmap.values()}
         self.namespaces = {
@@ -209,7 +219,7 @@ class Parser:
                 0,
                 f"The document holds {len(start)} BRO entries, only the first was read",
             )
-        return {**value, "warnings": warnings}
+        return Parsed(value, warnings)
 
     # Warnings
 

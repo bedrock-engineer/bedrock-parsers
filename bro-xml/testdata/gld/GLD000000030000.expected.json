@@ -23,6 +23,5 @@
   "researchLastDate": null,
   "groundwaterMonitoringNet": [],
   "monitoringPoint": {"broId": "GMW000000063611", "tubeNumber": 2},
-  "observation": [],
-  "warnings": []
+  "observation": []
 }

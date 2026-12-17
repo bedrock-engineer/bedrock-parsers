@@ -202,8 +202,9 @@ def test_what_the_parser_produces_is_valid_against_the_object_schema(
     name, path, object_schemas
 ):
     schema = object_schemas[name]
-    produced = Parser(schema).parse(path.read_bytes())
-    assert produced.pop("warnings") == []
+    parsed = Parser(schema).parse(path.read_bytes())
+    assert parsed.warnings == []
+    produced = parsed.object
     formats = FormatChecker()
     formats.checks("bro-date")(lambda value: True)
     errors = [

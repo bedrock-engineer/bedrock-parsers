@@ -54,7 +54,7 @@ def test_the_database_holds_every_value_the_projection_made(loaded, documents):
     expected = {}
     for bro_id, xml in documents(name):
         try:
-            parsed = parser.parse(xml)
+            parsed = parser.parse(xml).object
         except NotTheRegistrationObject:
             continue
         rows = project(relational_schema, parsed, bro_id)

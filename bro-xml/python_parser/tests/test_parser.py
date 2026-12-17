@@ -2,7 +2,7 @@
 missing fields, reading an attribute such as `gml:id`, locations, and what it warns about."""
 
 import pytest
-from bro_xml_parser import NotTheRegistrationObject, Parser
+from bro_xml_parser import NotTheRegistrationObject, Parsed, Parser
 from bro_xml_parser.parser import decode_rows, epsg
 
 NS = "urn:test"
@@ -66,20 +66,20 @@ def test_the_object_says_which_registration_object_was_read(element):
     )
     xml = document("").replace(b"t:Root", f"t:{element}".encode())
 
-    assert parser.parse(xml) == {"registrationObject": element, "warnings": []}
+    assert parser.parse(xml) == Parsed({"registrationObject": element}, [])
 
 
 def test_a_missing_optional_field_is_null():
     parsed = Parser(schema({"name": text("./t:name")})).parse(document(""))
 
-    assert parsed == {"name": None, "warnings": []}
+    assert parsed == Parsed({"name": None}, [])
 
 
 def test_a_missing_object_is_null():
     layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
     parsed = Parser(schema({"layer": layer})).parse(document(""))
 
-    assert parsed["layer"] is None
+    assert parsed.object["layer"] is None
 
 
 def test_a_nil_object_is_null_like_a_missing_one():
@@ -87,14 +87,14 @@ def test_a_nil_object_is_null_like_a_missing_one():
     nil = '<t:layer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"/>'
     parsed = Parser(schema({"layer": layer})).parse(document(nil))
 
-    assert parsed["layer"] is None
+    assert parsed.object["layer"] is None
 
 
 def test_an_object_has_every_key_even_when_its_fields_are_missing():
     layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
     parsed = Parser(schema({"layer": layer})).parse(document("<t:layer/>"))
 
-    assert parsed["layer"] == {"top": None}
+    assert parsed.object["layer"] == {"top": None}
 
 
 def test_an_id_is_read_from_the_gml_id_attribute():
@@ -106,7 +106,7 @@ def test_an_id_is_read_from_the_gml_id_attribute():
         document('<t:layer gml:id="obs_1"><t:top>2</t:top></t:layer>')
     )
 
-    assert parsed["layer"] == {"id": "obs_1", "top": "2"}
+    assert parsed.object["layer"] == {"id": "obs_1", "top": "2"}
 
 
 CRS = {
@@ -115,7 +115,7 @@ CRS = {
 }
 
 
-def location(srs_name: str, pos: str) -> dict:
+def location(srs_name: str, pos: str) -> Parsed:
     parser = Parser(
         {
             **schema({"where": {"bro:at": "./t:where", "bro:decode": "gmlLocation"}}),
@@ -148,15 +148,15 @@ def test_a_location_has_x_east_whatever_its_crs_axis_order():
     rd = location("urn:ogc:def:crs:EPSG::28992", "155000 463000")
     etrs89 = location("http://www.opengis.net/def/crs/EPSG/0/4258", "52.15 5.38")
 
-    assert rd["where"] == {"x": 155000.0, "y": 463000.0, "epsg": "EPSG:28992"}
-    assert etrs89["where"] == {"x": 5.38, "y": 52.15, "epsg": "EPSG:4258"}
+    assert rd.object["where"] == {"x": 155000.0, "y": 463000.0, "epsg": "EPSG:28992"}
+    assert etrs89.object["where"] == {"x": 5.38, "y": 52.15, "epsg": "EPSG:4258"}
 
 
 def test_a_location_in_a_crs_bro_does_not_allow_is_null_with_a_warning():
     parsed = location("urn:ogc:def:crs:EPSG::32631", "500000 5800000")
 
-    assert parsed["where"] is None
-    assert parsed["warnings"] == [
+    assert parsed.object["where"] is None
+    assert parsed.warnings == [
         'Location in a CRS that BRO does not allow: "urn:ogc:def:crs:EPSG::32631" at where'
     ]
 
@@ -180,25 +180,23 @@ def test_a_location_in_a_crs_bro_does_not_allow_is_null_with_a_warning():
 def test_a_location_without_exactly_two_coordinates_warns(pos, where, warning):
     parsed = location("urn:ogc:def:crs:EPSG::28992", pos)
 
-    assert parsed == {"where": where, "warnings": [warning]}
+    assert parsed == Parsed({"where": where}, [warning])
 
 
 def test_a_location_without_a_crs_warns():
-    assert location("", "155000 463000") == {
-        "where": None,
-        "warnings": ['Location without a srsName: "155000 463000" at where'],
-    }
+    assert location("", "155000 463000") == Parsed(
+        {"where": None}, ['Location without a srsName: "155000 463000" at where']
+    )
 
 
 @pytest.mark.parametrize("decode", ["boolean", "date"])
 def test_a_value_of_another_type_is_null_with_a_warning(decode):
     parser = Parser(schema({"value": {"bro:at": "./t:value", "bro:decode": decode}}))
 
-    assert parser.parse(document("<t:value>maybe</t:value>")) == {
-        "value": None,
-        "warnings": [f'Failed to parse {decode} value: "maybe" at value'],
-    }
-    assert parser.parse(document("<t:value/>")) == {"value": None, "warnings": []}
+    assert parser.parse(document("<t:value>maybe</t:value>")) == Parsed(
+        {"value": None}, [f'Failed to parse {decode} value: "maybe" at value']
+    )
+    assert parser.parse(document("<t:value/>")) == Parsed({"value": None}, [])
 
 
 def test_an_element_that_is_not_in_the_schema_warns_once():
@@ -209,10 +207,9 @@ def test_an_element_that_is_not_in_the_schema_warns_once():
         )
     )
 
-    assert parsed == {
-        "layer": {"top": "2"},
-        "warnings": ['Element not read: "claygray" at layer/soil'],
-    }
+    assert parsed == Parsed(
+        {"layer": {"top": "2"}}, ['Element not read: "claygray" at layer/soil']
+    )
 
 
 def test_elements_after_the_first_warn_when_the_schema_has_one():
@@ -220,10 +217,9 @@ def test_elements_after_the_first_warn_when_the_schema_has_one():
         document("<t:name>a</t:name><t:name>b</t:name><t:name>c</t:name>")
     )
 
-    assert parsed == {
-        "name": "a",
-        "warnings": ['Element not read: 2 times, the first is "b" at name[2]'],
-    }
+    assert parsed == Parsed(
+        {"name": "a"}, ['Element not read: 2 times, the first is "b" at name[2]']
+    )
 
 
 def test_text_beside_the_elements_of_an_object_warns():
@@ -232,17 +228,17 @@ def test_text_beside_the_elements_of_an_object_warns():
         document("<t:layer>wet<t:top>2</t:top></t:layer>")
     )
 
-    assert parsed["warnings"] == ['Text not read: "wet" at layer']
+    assert parsed.warnings == ['Text not read: "wet" at layer']
 
 
 def test_an_empty_element_that_is_not_in_the_schema_does_not_warn():
-    assert Parser(schema({})).parse(document("<t:soil/>")) == {"warnings": []}
+    assert Parser(schema({})).parse(document("<t:soil/>")) == Parsed({}, [])
 
 
 def test_a_second_bro_entry_warns():
     two = b"<r>%s%s</r>" % (document(""), document("<t:name>b</t:name>"))
 
-    assert Parser(schema({})).parse(two)["warnings"] == [
+    assert Parser(schema({})).parse(two).warnings == [
         "The document holds 2 BRO entries, only the first was read"
     ]
 
@@ -290,7 +286,7 @@ LAYERS = {
 
 
 def layers(body: str) -> list[str]:
-    return Parser(schema({"layers": LAYERS})).parse(document(body))["warnings"]
+    return Parser(schema({"layers": LAYERS})).parse(document(body)).warnings
 
 
 def test_a_warning_has_the_path_with_the_number_of_each_repeated_element():
@@ -344,7 +340,7 @@ def test_a_warning_about_a_csv_block_says_which_block():
         )
     )
 
-    assert parsed["warnings"] == [
+    assert parsed.warnings == [
         'CSV block with another record than "Result": "Other" at test[2]/result/values',
         'Cell in CSV column "depth" not of type number: "x" in row 2 at test[2]/result/values',
         'CSV block with another number of rows: 2 instead of "3" at test[2]/result/values',

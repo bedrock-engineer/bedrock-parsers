@@ -100,7 +100,7 @@ def rebuild(connection, relational_schema: RelationalSchema, parser: Parser) -> 
     rows: dict[str, list[dict]] = {}
     for bro_id, xml in stored:
         for name, table_rows in project(
-            relational_schema, parser.parse(decompressor.decompress(xml)), bro_id
+            relational_schema, parser.parse(decompressor.decompress(xml)).object, bro_id
         ).items():
             rows.setdefault(name, []).extend(table_rows)
     append(connection, relational_schema, arrow(relational_schema, rows))
@@ -162,8 +162,7 @@ def load(
                     root.xpath("//*[local-name()='dispatchDocument']/*[1]")[0]
                 ).namespace
                 try:
-                    parsed = parser.parse(xml)
-                    parsed.pop("warnings")
+                    parsed = parser.parse(xml).object
                     bro_id, deregistered, when, element = (
                         parsed["broId"],
                         False,
