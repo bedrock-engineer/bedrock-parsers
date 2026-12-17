@@ -1,4 +1,4 @@
-"""Names from GML and XLink that the rules recognise."""
+"""Names from GML and XLink that the rules recognize."""
 
 from __future__ import annotations
 

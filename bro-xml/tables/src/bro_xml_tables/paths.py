@@ -14,7 +14,9 @@ DDL = TABLES / "output" / "ddl"
 
 
 def object_schema(name: str) -> dict:
-    return json.loads((SCHEMAS / f"{name}.schema.json").read_text(encoding="utf-8"))
+    return json.loads(
+        (SCHEMAS / f"{name}-object.schema.json").read_text(encoding="utf-8")
+    )
 
 
 def types() -> list[str]:

@@ -1,8 +1,8 @@
 """BRO XSD → object schema: JSON Schema 2020-12 with `bro:` keywords.
 
 - `generator`: the XSD → object schema itself, with no files or network.
-- `schemas`: each BRO type in `schemagen/input/` through the generator into
-  `schemagen/output/schemas/`.
+- `schemas`: each BRO type with a file in `schemagen/input/` through the generator
+  into `schemagen/output/schemas/`.
 - `refcodes`: the code lists those schemas name, into `schemagen/output/refcodes/`.
 """
 

@@ -60,6 +60,7 @@ LEAF_DEFS = {"Coded", "Location", "VoidReason", "Measure"}
 TYPES = {
     "text": "text",
     "code": "text",
+    "elementName": "text",
     "date": "text",
     "boolean": "boolean",
     "quantity": "float",

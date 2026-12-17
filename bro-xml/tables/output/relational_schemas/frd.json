@@ -5,7 +5,10 @@
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd",
       "version": "1.0.0",
-      "registrationObject": "FRD_O"
+      "registrationObjects": [
+        "FRD_O",
+        "FRD_O_DP"
+      ]
     }
   },
   "tables": [
@@ -24,6 +27,15 @@
       "index": null,
       "description": "",
       "columns": [
+        {
+          "name": "registration_object",
+          "type": "text",
+          "field": "registrationObject",
+          "description": "The name of the element in the BRO-XML file that held the BRO entry.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
         {
           "name": "bro_id",
           "type": "text",

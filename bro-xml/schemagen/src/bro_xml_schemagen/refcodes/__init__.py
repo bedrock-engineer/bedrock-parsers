@@ -10,7 +10,7 @@ with `:` as `.` (`cpt.QualityClass`).
 
 A code list of a BRO type comes in versions; the one taken is the newest at or
 below the release the type's schema was generated from (`bro:source.version`), so
-the code lists follow the schemas. As in the TS spike's `refcodes.ts`.
+the code lists follow the schemas.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import json
 import urllib.parse
 
 from ..download import fetch
-from ..paths import REFCODES, SCHEMAS
+from ..paths import OBJECT_SCHEMA_SUFFIX, REFCODES, SCHEMAS
 from ..paths import REFCODES_CACHE as CACHE
 
 API = "https://publiek.broservices.nl/bro/refcodes/v1"
@@ -61,8 +61,8 @@ def referenced() -> dict[str, tuple[int, int] | None]:
     """Every code list the schemas name, with the release of the schema of its
     type; a shared code list (`urn:bro:CoordinateTransformation`) has none."""
     result: dict[str, tuple[int, int] | None] = {}
-    for path in sorted(SCHEMAS.glob("*.schema.json")):
-        name = path.name.removesuffix(".schema.json")
+    for path in sorted(SCHEMAS.glob(f"*{OBJECT_SCHEMA_SUFFIX}")):
+        name = path.name.removesuffix(OBJECT_SCHEMA_SUFFIX)
         schema = json.loads(path.read_text(encoding="utf-8"))
         for uri in domains(schema):
             own = uri.split(":")[2] == name if uri.count(":") >= 3 else False

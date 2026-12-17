@@ -4,6 +4,7 @@
 #     "marimo[sql]>=0.26.1",
 #     "duckdb>=2.0",
 #     "polars[pyarrow]>=1.30",
+#     "rfc8785==0.1.4",
 # ]
 # ///
 
@@ -16,6 +17,7 @@ __generated_with = "0.26.1"
 app = marimo.App(width="full", app_title="BRO STRUCT to tables")
 
 with app.setup:
+    import hashlib
     import json
     import re
     from collections import Counter
@@ -23,6 +25,7 @@ with app.setup:
     import duckdb
     import marimo as mo
     import polars as pl
+    import rfc8785
 
 
 @app.cell(hide_code=True)
@@ -30,14 +33,14 @@ def _():
     mo.md("""
     # From BRO-XML to tables
 
-    A BRO-XML file describes one object, such as a CPT, as values nested inside each other. This notebook works out how to turn that into tables, in the same way for every BRO type.
+    A BRO-XML file holds one BRO entry, such as a CPT, as values nested inside each other. This notebook works out how to turn that into tables, in the same way for every BRO type.
 
     **In short**
 
     - The JSON schema of a BRO type decides its tables, not the data. Every CPT gives the same tables.
     - What is always there becomes columns. Lists of objects, and most objects that can be absent, get their own table.
     - What every BRO type shares goes into one table for all of them: `bro.location` and `bro.registration_history`.
-    - Every value in the test documents ends up in a table.
+    - Every value in the test documents ends up in a table, except the `offset` of a GMW, which is always 0.
     """)
 
 
@@ -46,7 +49,7 @@ def _(BRO_TYPES, bro_documents):
     mo.vstack(
         [
             mo.md(
-                "## 1. What goes in\n\nThe test documents. The reader turns each XML file into one nested object, and DuckDB holds it as one `STRUCT`."
+                "## 1. What goes in\n\nThe test documents. The parser turns each BRO-XML file into one nested object, and DuckDB holds it as one `STRUCT`, with its `object_hash`: a hash of the object that says which rows belong to it."
             ),
             pl.DataFrame(
                 [
@@ -64,16 +67,25 @@ def _(BRO_TYPES, bro_documents):
 
 @app.cell(hide_code=True, expand_output=True)
 def _(bro_documents, document_tree_text):
+    def first_items(value, count=3):
+        """The value with only the first items of each list."""
+        if isinstance(value, dict):
+            return {name: first_items(field, count) for name, field in value.items()}
+        if isinstance(value, list):
+            return [first_items(item, count) for item in value[:count]]
+        return value
+
+    _shown = bro_documents["cpt"][0]
     mo.vstack(
         [
             mo.md(
-                "### Where the parts of a GMW go\n\nLeft: every object and list inside a GMW, and how often it occurs. Right: the table that gets its values."
+                "### Where the parts of a CPT go\n\nLeft: every object and list inside a CPT, and how often it occurs. Right: the table that gets its values."
             ),
-            mo.plain_text(document_tree_text("gmw")),
+            mo.plain_text(document_tree_text("cpt")),
             mo.accordion(
                 {
-                    f"One of them: {bro_documents['gmw'][1]['broId']}": mo.json(
-                        bro_documents["gmw"][1]
+                    f"One of them: {_shown['broId']}, with the first 3 items of each list": mo.json(
+                        first_items(_shown)
                     )
                 }
             ),
@@ -86,48 +98,48 @@ def _():
     mo.md("""
     ## 2. The rules
 
-    The examples are in the GMW above, unless they name another BRO type.
+    The examples are in the CPT above, unless they name another BRO type.
 
     ### Which objects get a table
 
     | how often it occurs | what it becomes | example |
     |:---|:---|:---|
-    | `1..1`: always there | columns in the table it sits in | `materialUsed` → `monitoring_tube` |
-    | `0..1`: can be absent | its own table | `insertedPart` → `inserted_part` |
-    | `0..1`, with one value inside | one column in the table it sits in | `sedimentSump` → `sediment_sump_length` in `monitoring_tube` |
+    | `1..1`: always there | columns in the table it sits in | `trajectory` → two columns in `cpt` |
+    | `0..1`: can be absent | its own table | `additionalInvestigation` → `additional_investigation` |
+    | `0..1`, with one value inside | one column in the table it sits in | `sedimentSump` in GMW → `sediment_sump_length` in `monitoring_tube` |
     | `0..1`, with two values inside | two columns in the table it sits in | `boringOperator` in BHR-GT → two columns in `bhrgt` |
-    | `0..*`, `2..*`, `1..3`: a list of objects | its own table, with one row per item | `geoOhmCable` → `geo_ohm_cable` |
+    | `0..*`, `2..*`, `1..3`: a list of objects | its own table, with one row per item | `dissipationTest` → `dissipation_test` |
     | a list of single values | one list column in the table it sits in | `boringProcedure` in BHR-GT → `boring_procedure VARCHAR[]` in `bhrgt` |
     | the same object in several places | one table, shared by all those places | `soil` in BHR-G → `soil` |
 
-    **The primary key** of a table is `bro_id`, plus the position in every list it sits in. **A foreign key** points to the table it sits in, its parent. The primary key of `electrode` is `bro_id`, `monitoring_tube_index`, `geo_ohm_cable_index`, `electrode_index`.
+    **The primary key** of a table is `object_hash`, plus the position in every list it sits in. The `bro_id` is an ordinary column, because there can be several versions of one BRO entry. **A foreign key** points to the table it sits in, its parent. The primary key of `dis_result`, one measurement of a dissipation test, is `object_hash`, `dissipation_test_index`, `dis_result_index`.
 
     **An object that occurs in several places** has the same name and the same fields in each of them. If it is always there in every place (`1..1`), it stays columns, as usual. Otherwise its table has:
 
-    - its own number as primary key: `bro_id`, `soil_index`;
+    - its own number as primary key: `object_hash`, `soil_index`;
     - a foreign key for each possible parent: `layer`, `layer_component` and `thin_stratum`. Only the ones that apply are filled in. A soil in a thin stratum also points to the layer around it.
 
     **The exceptions:**
 
     - The three location objects go to `bro.location`, for every BRO type together. See section 4.
     - `registrationHistory` goes to `bro.registration_history`, also for every BRO type together. See section 5.
-    - `parameters` in CPT is always there, but gets its own table. It only says which of 25 parameters were determined.
-    - Four lists in CPT get no table: `sampledFeature`, `relatedObservation`, `relatedSamplingFeature` and `parameter`. They come from the general standard for observations, and are empty in every test document.
+    - `parameters` is always there, but gets its own table. It only says which of 25 parameters were determined.
+    - Four lists get no table: `sampledFeature`, `relatedObservation`, `relatedSamplingFeature` and `parameter`. They come from the general standard for observations, and are empty in every test document.
 
     ### Names
 
     | | in the document | in the tables |
     |:---|:---|:---|
-    | A table is named after its object or list | `monitoringTube` | `monitoring_tube` |
-    | Is that name taken? Then its parent goes in front | `eventData.survey` | `event_data_survey` |
-    | A column is named after its field | `sedimentSump.sedimentSumpLength` | `sediment_sump_length` |
+    | A table is named after its object or list | `dissipationTest` | `dissipation_test` |
+    | Is that name taken? Then its parent goes in front | `eventData.survey` in GMW | `event_data_survey` |
+    | A column is named after its field | `trajectory.finalDepth` | `final_depth` |
     | Is that name taken? Then its object goes in front | `monitoringPoint.broId` in GLD | `monitoring_point_bro_id` |
     | Can a column point to two parents with the same key? Then the parent goes in front | `soil_index` of a `shellFraction` in BHR-G | `shell_fraction_soil_index` |
     | An optional object with two values always goes in front | `boringOperator.chamberOfCommerceNumber` in BHR-GT | `boring_operator_chamber_of_commerce_number` |
     | A point is named after its object, and keeps its CRS | `deliveredLocation.location` | `delivered_location`, `delivered_location_epsg` |
     | A time is named after its object, as its field is always `timePosition` | `resultTime.timePosition` in GLD | `result_time` |
-    | A date can have a reason why it is missing | `researchReportDate` in CPT | `research_report_date`, `research_report_date_void_reason` |
-    | A code drops its code list if the schema allows only one | `cptMethod` in CPT | `cpt_method` |
+    | A date can have a reason why it is missing | `researchReportDate` | `research_report_date`, `research_report_date_void_reason` |
+    | A code drops its code list if the schema allows only one | `cptMethod` | `cpt_method` |
     | Otherwise it keeps it | `parameter.value` in GLD | `value`, `value_code_space` |
     """)
 
@@ -329,7 +341,7 @@ def _(shown_rows, shown_table):
     mo.vstack(
         [
             mo.md(
-                f"**Where its columns come from.** The table holds `{'`, `'.join(shown_table['paths']) or 'the document itself'}`, and its primary key is `{', '.join(['bro_id', *shown_table['index_columns']])}`."
+                f"**Where its columns come from.** The table holds `{'`, `'.join(shown_table['paths']) or 'the document itself'}`, and its primary key is `{', '.join(['object_hash', *shown_table['index_columns']])}`."
                 + (
                     f" It points to its parent `{'` or `'.join(shown_table['parents'])}`"
                     if shown_table["parents"]
@@ -420,7 +432,7 @@ def _():
 
     Every BRO type that has a location describes it with nearly the same fields. With one row per object in one table, "what is near this spot?" is one query for all BRO types.
 
-    - `bro_id` is the key. The tables of an object point to it with their own `bro_id`. DuckDB doesn't allow a foreign key to another schema, so it doesn't check this.
+    - `object_hash` is the key. The tables of a BRO type point to it with their own `object_hash`. DuckDB doesn't allow a foreign key to another schema, so it doesn't check this.
     - `ground_level_position` is the height where the ground starts, on land (`maaiveld`) or under water (`waterbodem`).
     - A GLD has no row. It names its well, so its location is that of the GMW.
     - The operators who measured the position stay in the tables of their BRO type, because CPT and the boreholes describe them differently.
@@ -430,14 +442,7 @@ def _():
 
 
 @app.cell(hide_code=True)
-def _(
-    BRO_TYPES,
-    LOCATION_OBJECTS,
-    bro_schemas,
-    column_parts,
-    is_in_shared_table,
-    snake_case,
-):
+def _(BRO_TYPES, LOCATION_OBJECTS, bro_schemas, column_parts, snake_case):
     TYPES_WITH_LOCATION = [
         bro_type
         for bro_type in BRO_TYPES
@@ -452,11 +457,12 @@ def _(
     }
     # column: type, what it is
     LOCATION_TABLE = {
-        "bro_id": ("VARCHAR", "The BRO object, such as CPT000000099543"),
+        "object_hash": ("VARCHAR", "The object. The key"),
+        "bro_id": ("VARCHAR", "The BRO entry, such as CPT000000099543"),
         "bro_type": ("VARCHAR", "cpt, bhrgt, bhrg or gmw"),
         "standardized_location": (
             "GEOMETRY('EPSG:4258')",
-            "The point in ETRS89, calculated by the BRO. The same CRS for every object, so use it for a map",
+            "The point in ETRS89, calculated by the BRO. The same CRS for every entry, so use it for a map",
         ),
         "coordinate_transformation": (
             "VARCHAR",
@@ -503,7 +509,10 @@ def _(
         for object_name in LOCATION_OBJECTS:
             fields = bro_schemas[bro_type]["properties"][object_name]["properties"]
             for field_name, field in fields.items():
-                if not is_in_shared_table((object_name, field_name), field, fields):
+                if field_name.endswith("Operator"):
+                    continue
+                # a GMW has both, and its offset is always 0
+                if field_name == "offset" and "groundLevelPosition" in fields:
                     continue
                 for column, sql in column_parts(
                     snake_case(object_name if field_name == "location" else field_name),
@@ -511,6 +520,9 @@ def _(
                     f"registration_object.{object_name}.{field_name}",
                     object_name,
                 ):
+                    if field_name == "groundLevelPosition":
+                        offset = f"registration_object.{object_name}.offset"
+                        sql = f"CASE WHEN {offset} <> 0 THEN error('a GMW with an offset') ELSE {sql} END"
                     columns.append(
                         {
                             "from": f"{object_name}.{field_name}",
@@ -582,7 +594,7 @@ def _(
         "ground_level_positioning_method",
     ]
 
-    def create_location_table(table_name):
+    def create_location_table(table_name, key="object_hash"):
         columns = ",\n    ".join(
             f"{column} {column_type}"
             for column, (column_type, _) in LOCATION_TABLE.items()
@@ -592,7 +604,7 @@ def _(
         )
         return f"""CREATE OR REPLACE TABLE {table_name} (
         {columns},
-        PRIMARY KEY (bro_id),
+        PRIMARY KEY ({key}),
         CHECK (bro_type IS NOT NULL),
         CHECK (bro_type = 'gmw' OR (
             {required}
@@ -601,6 +613,7 @@ def _(
 
     def insert_locations(bro_type):
         selected = [
+            "object_hash",
             "registration_object.broId AS bro_id",
             f"'{bro_type}' AS bro_type",
             *(f"{row['sql']} AS {row['column']}" for row in location_columns(bro_type)),
@@ -624,7 +637,7 @@ def _(
     )
     location_value_counts = dict.fromkeys(BRO_TYPES, 0) | dict(
         duckdb.sql(
-            f"SELECT bro_type, {' + '.join(f'count({column})' for column in LOCATION_TABLE if column not in ('bro_id', 'bro_type'))} "
+            f"SELECT bro_type, {' + '.join(f'count({column})' for column in LOCATION_TABLE if column not in ('object_hash', 'bro_id', 'bro_type'))} "
             "FROM bro.location GROUP BY bro_type"
         ).fetchall()
     )
@@ -663,7 +676,7 @@ def _():
         if not (full_sets_dir / f"{file}.duckdb").exists()
     ]
     _title = mo.md("""
-    ### The same table for every object of six BRO types
+    ### The same table for every entry of six BRO types
 
     Does this also work outside the test documents? Here the table is filled from the full sets that PDOK publishes. They add two BRO types: soil boreholes (`bhrp`) and soil profiles (`sfr`). They leave out the reason why a date is missing.
     """)
@@ -687,7 +700,7 @@ def _(FULL_SETS, create_location_table, full_sets_dir, location_sql):
     def insert_full_set(bro_type, main_table):
         if bro_type == "gmw":
             own_columns = [
-                "vertical.ground_level_position",
+                "CASE WHEN vertical.\"offset\" <> 0 THEN error('a GMW with an offset') ELSE vertical.ground_level_position END AS ground_level_position",
                 "vertical.ground_level_positioning_method",
             ]
         else:
@@ -718,7 +731,8 @@ def _(FULL_SETS, create_location_table, full_sets_dir, location_sql):
     LEFT JOIN {bro_type}_set.delivered_vertical_position AS vertical ON vertical.{main_table}_fk = main.{main_table}_pk"""
 
     assert location_sql  # the schema bro exists
-    duckdb.execute(create_location_table("bro.location_full_sets"))
+    # the GeoPackages hold each entry once, and no objects to make a hash of
+    duckdb.execute(create_location_table("bro.location_full_sets", key="bro_id"))
     for _bro_type, (_file, _main_table) in FULL_SETS.items():
         _full_set_path = (full_sets_dir / f"{_file}.duckdb").as_posix()
         _attach_sql = (
@@ -729,20 +743,20 @@ def _(FULL_SETS, create_location_table, full_sets_dir, location_sql):
     full_set_counts = duckdb.sql("""
         SELECT
             bro_type,
-            count(*) AS objects,
+            count(*) AS entries,
             count(*) FILTER (local_vertical_reference_point = 'waterbodem') AS under_water,
             count(*) FILTER (vertical_datum <> 'NAP') AS height_not_in_nap,
             count(*) - count(ground_level_position) AS no_ground_level,
             count(*) FILTER (delivered_location_epsg <> '28992') AS not_delivered_in_rd
         FROM bro.location_full_sets
         GROUP BY bro_type
-        ORDER BY objects DESC
+        ORDER BY entries DESC
     """).pl()
     _total = full_set_counts.select(pl.exclude("bro_type").sum()).row(0, named=True)
     mo.vstack(
         [
             mo.md(
-                f"**It does: all {_total['objects']:,} objects fit.** The exceptions are why the table keeps the delivered CRS, the vertical datum and the reference point: {_total['under_water']:,} objects start under water, {_total['height_not_in_nap']:,} have a height that is not in NAP, and {_total['not_delivered_in_rd']:,} were not delivered in RD."
+                f"**It does: all {_total['entries']:,} entries fit.** The exceptions are why the table keeps the delivered CRS, the vertical datum and the reference point: {_total['under_water']:,} entries start under water, {_total['height_not_in_nap']:,} have a height that is not in NAP, and {_total['not_delivered_in_rd']:,} were not delivered in RD."
             ),
             full_set_counts,
         ]
@@ -753,7 +767,7 @@ def _(FULL_SETS, create_location_table, full_sets_dir, location_sql):
 @app.cell(hide_code=True, expand_output=True)
 def _(bro_tables, full_set_counts, geometry_as_text):
     assert bro_tables and len(full_set_counts)  # the tables below exist
-    nearby_objects = duckdb.sql("""
+    nearby_entries = duckdb.sql("""
         SELECT
             nearby.bro_type,
             nearby.bro_id,
@@ -787,7 +801,7 @@ def _(bro_tables, full_set_counts, geometry_as_text):
             mo.md(
                 "### What it makes easy\n\n**Everything within 500 m of CPT000000099543**, whatever its BRO type:"
             ),
-            mo.ui.table(nearby_objects, selection=None, page_size=10),
+            mo.ui.table(nearby_entries, selection=None, page_size=10),
             mo.md("**The location of a GLD**, through its well:"),
             gld_locations,
         ]
@@ -799,7 +813,7 @@ def _():
     mo.md("""
     ## 5. One registration history for all BRO types
 
-    When was an object registered, and was it corrected or removed since? Every object has this, with the same 12 fields in every BRO type. So `bro.registration_history` is one table too, with `bro_id` as its key. A GLD does have a row here.
+    When was an entry registered, and was it corrected or removed since? Every entry has this, with the same 12 fields in every BRO type. So `bro.registration_history` is one table too, with `object_hash` as its key. A GLD does have a row here.
     """)
 
 
@@ -849,7 +863,8 @@ def _(
 
     def create_registration_history():
         columns = [
-            "bro_id VARCHAR PRIMARY KEY",
+            "object_hash VARCHAR PRIMARY KEY",
+            "bro_id VARCHAR",
             "bro_type VARCHAR NOT NULL",
             *(
                 f"{row['column']} {row['type']}{' NOT NULL' if row['required'] else ''}"
@@ -864,6 +879,7 @@ def _(
 
     def insert_registration_history(bro_type):
         selected = [
+            "object_hash",
             "registration_object.broId AS bro_id",
             f"'{bro_type}' AS bro_type",
             *(
@@ -925,8 +941,7 @@ def _(
             {
                 "BRO type": bro_type,
                 "values in the documents": sum(
-                    # broId is a key, so it is not counted in the tables
-                    count_values(bro_schemas[bro_type], document) - 1
+                    count_values(bro_schemas[bro_type], document)
                     for document in bro_documents[bro_type]
                 ),
                 "in its own tables": sum(
@@ -936,6 +951,11 @@ def _(
                 "in bro.registration_history": registration_history_value_counts[
                     bro_type
                 ],
+                "offset left out": sum(
+                    "groundLevelPosition"
+                    in (document.get("deliveredVerticalPosition") or {})
+                    for document in bro_documents[bro_type]
+                ),
             }
             for bro_type in BRO_TYPES
         ]
@@ -946,6 +966,7 @@ def _(
                 "in its own tables",
                 "in bro.location",
                 "in bro.registration_history",
+                "offset left out",
             )
         ).alias("lost")
     )
@@ -958,6 +979,7 @@ def _(
                     if (value_check["lost"] == 0).all()
                     else "**Values are lost**, see the last column."
                 )
+                + " Only the `offset` of a GMW is left out on purpose: it is always 0, because a GMW has its height in `groundLevelPosition`. Building the tables stops if it ever isn't 0."
             ),
             value_check,
         ]
@@ -969,7 +991,7 @@ def _():
     mo.md("""
     ### Every column of the BRO's own GeoPackages
 
-    PDOK publishes a GeoPackage with every object of a BRO type, in tables that the BRO designed. Do ours miss anything that those have? Both sides are read here, not typed in: the parent of a GeoPackage table is in its `_fk` columns, and a column is matched on its name and its place in the document. There is no such GeoPackage for GLD.
+    PDOK publishes a GeoPackage with every entry of a BRO type, in tables that the BRO designed. Do ours miss anything that those have? Both sides are read here, not typed in: the parent of a GeoPackage table is in its `_fk` columns, and a column is matched on its name and its place in the document. There is no such GeoPackage for GLD.
     """)
 
 
@@ -1131,7 +1153,6 @@ def _(
                 column
                 for column in gpkg_tables[table]
                 if not column.endswith(("_pk", "_fk"))
-                and not (column == "bro_id" and not parent_names(table))
             ]
             goes_to = []
             for column in columns:
@@ -1253,10 +1274,13 @@ def _(
     mo.vstack(
         [
             mo.md(
-                "**Every column of the GeoPackages that the XML has is in our tables.**"
-                if not any(
-                    compared["left_out"] for compared in gpkg_comparisons.values()
-                )
+                "**Only one column of the GeoPackages is not in our tables, although the XML has it:** the `offset` of a GMW, which is always 0."
+                if [
+                    (bro_type, column)
+                    for bro_type, compared in gpkg_comparisons.items()
+                    for column in compared["left_out"]
+                ]
+                == [("gmw", "delivered_vertical_position.offset")]
                 else "**Our tables miss columns that the XML has**, see `left out by us`."
             ),
             mo.ui.table(
@@ -1334,9 +1358,6 @@ def _():
         "gld": "Groundwater level measurements in a GMW",
         "bhrgt": "Geotechnical borehole",
         "bhrg": "Geological borehole",
-        "gmn": "Groundwater monitoring network",
-        "gar": "Groundwater composition measured in a GMW",
-        "frd": "Formation resistance measured along a GMW",
     }
     bro_xml_dir = mo.notebook_dir().parent
 
@@ -1367,7 +1388,7 @@ def _():
     bro_documents = {}
     for _bro_type in BRO_TYPES:
         _schema = read_json(
-            bro_xml_dir / f"schemagen/output/schemas/{_bro_type}.schema.json"
+            bro_xml_dir / f"schemagen/output/schemas/{_bro_type}-object.schema.json"
         )
         bro_schemas[_bro_type] = inline_references(_schema, _schema)
         bro_documents[_bro_type] = [
@@ -1383,6 +1404,7 @@ def _():
 def _():
     VALUE_TYPES = {
         "text": "VARCHAR",
+        "elementName": "VARCHAR",
         "string": "VARCHAR",
         "date": "VARCHAR",  # a date can be partial: "2019"
         "quantity": "DOUBLE",
@@ -1523,7 +1545,7 @@ def _(is_list, occurs, shape_of, value_kind):
         "deliveredVerticalPosition",
     ]
 
-    def is_in_shared_table(path, schema_node, siblings):
+    def is_in_shared_table(path, schema_node):
         """Whether a table in the schema bro holds this field, or everything inside this object."""
         if path[0] == "registrationHistory":
             return True
@@ -1531,12 +1553,9 @@ def _(is_list, occurs, shape_of, value_kind):
             return False
         if len(path) == 1:
             return all(
-                is_in_shared_table((*path, name), field, schema_node["properties"])
+                is_in_shared_table((*path, name), field)
                 for name, field in schema_node["properties"].items()
             )
-        # the offset is the ground level, unless the object has that too (GMW)
-        if path[1] == "offset" and "groundLevelPosition" in siblings:
-            return False
         return not path[1].endswith("Operator")
 
     def snake_case(name):
@@ -1544,18 +1563,9 @@ def _(is_list, occurs, shape_of, value_kind):
             r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", name
         ).lower()
 
-    def own_fields(path, object_node):
-        """The fields of an object that no table in the schema bro holds."""
-        fields = object_node["properties"]
-        return [
-            field
-            for name, field in fields.items()
-            if not is_in_shared_table((*path, name), field, fields)
-        ]
-
     def becomes_table(path, object_node):
-        fields = own_fields(path, object_node)
-        if ".".join(path) in ALWAYS_PRESENT_TABLE_PATHS:
+        fields = object_node["properties"].values()
+        if path in ALWAYS_PRESENT_TABLE_PATHS:
             return True
         if occurs(object_node) != "0..1" or len(fields) == 1:
             return False
@@ -1572,12 +1582,12 @@ def _(is_list, occurs, shape_of, value_kind):
                 contents = field["items"] if is_list(field) else field
                 if (
                     value_kind(contents)
-                    or is_in_shared_table(path, field, object_node["properties"])
+                    or is_in_shared_table(path, field)
                     or ".".join(path) in LISTS_WITHOUT_TABLE
                 ):
                     continue
                 gets_table.setdefault((name, shape_of(contents)), []).append(
-                    is_list(field) or becomes_table(path, field)
+                    is_list(field) or becomes_table(".".join(path), field)
                 )
                 visit(contents, path)
 
@@ -1615,7 +1625,7 @@ def _(is_list, occurs, shape_of, value_kind):
             for name, field in object_node["properties"].items():
                 path = (*object_path, name)
                 inside = (*path_in_table, name)
-                if is_in_shared_table(path, field, object_node["properties"]):
+                if is_in_shared_table(path, field):
                     continue
                 if is_list(field):
                     if ".".join(path) in LISTS_WITHOUT_TABLE:
@@ -1628,20 +1638,17 @@ def _(is_list, occurs, shape_of, value_kind):
                         )
                 elif value_kind(field):
                     table["values"].append((inside, field))
-                elif becomes_table(path, field) or (name, shape_of(field)) in repeated:
+                elif (
+                    becomes_table(".".join(path), field)
+                    or (name, shape_of(field)) in repeated
+                ):
                     add_table(path, field, table, occurs(field), from_list=False)
                 else:
-                    if occurs(field) == "0..1" and len(own_fields(path, field)) > 1:
+                    if occurs(field) == "0..1" and len(field["properties"]) > 1:
                         table["objects_as_columns"].append(inside)
                     collect_fields(field, path, inside, table)
 
-        # broId is the key of every table
-        fields = {
-            name: field
-            for name, field in schema["properties"].items()
-            if name != "broId"
-        }
-        add_table((), {"properties": fields}, None, "1..1", from_list=False)
+        add_table((), schema, None, "1..1", from_list=False)
         return tables
 
     def document_paths(table):
@@ -1765,7 +1772,9 @@ def _(is_list, occurs, shape_of, value_kind):
             for inside, node in table["values"]
         ]
         uses = Counter(name for name, *_ in named_values)
-        uses.update(["bro_id", *table["index_columns"], *table["link_columns"]])
+        uses.update(
+            ["object_hash", "bro_id", *table["index_columns"], *table["link_columns"]]
+        )
         # begin_position says too little next to valid_time_begin_position
         uses.update(
             snake_case(inside[-1])
@@ -1774,8 +1783,10 @@ def _(is_list, occurs, shape_of, value_kind):
         )
         table["named_values"] = []
         for name, rule, inside, node in named_values:
-            if uses[name] > 1:
-                object_name = (table["name"], *table["places"][0]["path"], *inside)[-2]
+            # bro_id is always the ID of the entry itself, so any other one gets its object in front
+            path = (*table["places"][0]["path"], *inside)
+            if uses[name] > 1 and path != ("broId",):
+                object_name = (table["name"], *path)[-2]
                 name, rule = f"{snake_case(object_name)}_{name}", "name in use: prefix"
             table["named_values"].append((name, rule, inside, node))
 
@@ -1789,13 +1800,7 @@ def _(is_list, occurs, shape_of, value_kind):
             table["paths"] = document_paths(table)
         return tables
 
-    return (
-        LISTS_WITHOUT_TABLE,
-        LOCATION_OBJECTS,
-        is_in_shared_table,
-        plan_tables,
-        snake_case,
-    )
+    return LISTS_WITHOUT_TABLE, LOCATION_OBJECTS, plan_tables, snake_case
 
 
 @app.cell(hide_code=True)
@@ -1842,14 +1847,11 @@ def _(has_fixed_code_space, is_list, value_kind):
         inside_parent = place["path"][len(parent["places"][0]["path"]) :]
         return sql_path(parent["row"], *inside_parent)
 
-    def bro_id_of(table):
-        return "bro_id" if table["rows_sql"] else "registration_object.broId AS bro_id"
-
     def select_place(table, place):
         """The objects at one of the places of a table, with the columns that point to its parents."""
         parent, source = place["parent_table"], source_of(place)
         selected = [
-            bro_id_of(parent),
+            "object_hash",
             *(
                 column if column == key_column else f"{key_column} AS {column}"
                 for column, key_column in place["link"].items()
@@ -1870,7 +1872,7 @@ def _(has_fixed_code_space, is_list, value_kind):
         parent, source = place["parent_table"], source_of(place)
         *parent_indexes, index_column = table["index_columns"]
         selected = [
-            bro_id_of(parent),
+            "object_hash",
             *parent_indexes,
             f"generate_subscripts({source}, 1) AS {index_column}",
             f"unnest({source}) AS {table['name']}",
@@ -1891,7 +1893,7 @@ def _(has_fixed_code_space, is_list, value_kind):
             select_place(table, place) for place in table["places"]
         )
         return f"""SELECT
-        row_number() OVER (PARTITION BY bro_id ORDER BY {order}) AS {table["index_columns"][0]},
+        row_number() OVER (PARTITION BY object_hash ORDER BY {order}) AS {table["index_columns"][0]},
         * EXCLUDE (place_in_list)
     FROM (
         {places}
@@ -1937,7 +1939,7 @@ def _(has_fixed_code_space, is_list, value_kind):
             )
         ]
         selected = [
-            bro_id_of(table),
+            "object_hash",
             *table["index_columns"],
             *table["link_columns"],
             *(
@@ -1957,7 +1959,7 @@ def _(has_fixed_code_space, is_list, value_kind):
         """The CREATE TABLE, with its primary key and a foreign key for each parent."""
 
         def key(columns):
-            return ", ".join(["bro_id", *columns])
+            return ", ".join(["object_hash", *columns])
 
         parts = [
             *(f'"{name}" {column_type}' for name, column_type in types.items()),
@@ -2114,22 +2116,39 @@ def _(
 def _(BRO_TYPES, bro_documents, bro_schemas, duckdb_type, fit_to_struct):
     duckdb.execute("INSTALL spatial; LOAD spatial;")
 
-    # one row per document: <bro_type>_documents(registration_object <bro_type>_struct)
+    def without_empty_fields(value):
+        if isinstance(value, dict):
+            return {
+                name: without_empty_fields(field)
+                for name, field in value.items()
+                if field is not None and field != []
+            }
+        if isinstance(value, list):
+            return [without_empty_fields(item) for item in value]
+        return value
+
+    def object_hash(document):
+        """The key of an object. docs/relational-schema.md says how it is made."""
+        values = {name: field for name, field in document.items() if name != "warnings"}
+        return hashlib.sha256(rfc8785.dumps(without_empty_fields(values))).hexdigest()
+
+    # one row per object: <bro_type>_documents(object_hash, registration_object <bro_type>_struct)
     for _bro_type in BRO_TYPES:
         duckdb.execute(f"DROP TABLE IF EXISTS {_bro_type}_documents")
         duckdb.execute(
             f"CREATE OR REPLACE TYPE {_bro_type}_struct AS {duckdb_type(bro_schemas[_bro_type])}"
         )
         duckdb.execute(
-            f"CREATE TABLE {_bro_type}_documents (registration_object {_bro_type}_struct)"
+            f"CREATE TABLE {_bro_type}_documents (object_hash VARCHAR PRIMARY KEY, registration_object {_bro_type}_struct)"
         )
         for _document in bro_documents[_bro_type]:
             duckdb.execute(
-                f"INSERT INTO {_bro_type}_documents SELECT $document::JSON::{_bro_type}_struct",
+                f"INSERT INTO {_bro_type}_documents SELECT $object_hash, $document::JSON::{_bro_type}_struct",
                 {
+                    "object_hash": object_hash(_document),
                     "document": json.dumps(
                         fit_to_struct(bro_schemas[_bro_type], _document)
-                    )
+                    ),
                 },
             )
     documents_are_stored = True

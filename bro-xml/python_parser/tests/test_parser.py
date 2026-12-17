@@ -1,15 +1,15 @@
 """The parser against small hand-written object schemas: the format version,
-missing fields, reading an attribute such as `gml:id`, and locations."""
+missing fields, reading an attribute such as `gml:id`, locations, and what it warns about."""
 
 import pytest
 from bro_xml_parser import NotTheRegistrationObject, Parser
-from bro_xml_parser.parser import epsg
+from bro_xml_parser.parser import decode_rows, epsg
 
 NS = "urn:test"
 GML = "http://www.opengis.net/gml/3.2"
 
 
-def schema(properties: dict, *, version: str = "1.0") -> dict:
+def schema(properties: dict, *, version: str = "2.0") -> dict:
     return {
         "bro:format": version,
         "bro:namespaces": {"t": NS, "gml": GML},
@@ -29,8 +29,8 @@ def document(body: str) -> bytes:
 
 
 def test_a_schema_of_another_major_format_is_refused():
-    with pytest.raises(ValueError, match="format 2.0"):
-        Parser(schema({}, version="2.0"))
+    with pytest.raises(ValueError, match="format 1.0"):
+        Parser(schema({}, version="1.0"))
 
 
 def test_a_schema_without_a_format_is_refused():
@@ -39,17 +39,34 @@ def test_a_schema_without_a_format_is_refused():
 
 
 def test_a_newer_minor_format_is_read():
-    Parser(schema({}, version="1.7"))
+    Parser(schema({}, version="2.7"))
 
 
-def test_a_document_holding_another_element_than_the_registration_object_is_refused():
+def test_a_document_that_holds_no_registration_object_is_refused():
     deregistered = b"""<dispatchDocument xmlns:brocom="urn:brocom">
       <brocom:BRO_DO><brocom:broId>CPT1</brocom:broId></brocom:BRO_DO>
     </dispatchDocument>"""
-    parser = Parser({**schema({}), "bro:source": {"registrationObject": "Root"}})
-    with pytest.raises(NotTheRegistrationObject, match="holds BRO_DO, not Root"):
+    parser = Parser(
+        {**schema({}), "bro:source": {"registrationObjects": ["Root", "Root_DP"]}}
+    )
+    with pytest.raises(
+        NotTheRegistrationObject, match="holds BRO_DO, not Root or Root_DP"
+    ):
         parser.parse(deregistered)
     parser.parse(document(""))
+
+
+@pytest.mark.parametrize("element", ["Root", "Root_DP"])
+def test_the_object_says_which_registration_object_was_read(element):
+    parser = Parser(
+        {
+            **schema({"registrationObject": {"bro:decode": "elementName"}}),
+            "bro:source": {"registrationObjects": ["Root", "Root_DP"]},
+        }
+    )
+    xml = document("").replace(b"t:Root", f"t:{element}".encode())
+
+    assert parser.parse(xml) == {"registrationObject": element, "warnings": []}
 
 
 def test_a_missing_optional_field_is_null():
@@ -140,5 +157,201 @@ def test_a_location_in_a_crs_bro_does_not_allow_is_null_with_a_warning():
 
     assert parsed["where"] is None
     assert parsed["warnings"] == [
-        'Location CRS "urn:ogc:def:crs:EPSG::32631" is not one BRO allows'
+        'Location in a CRS that BRO does not allow: "urn:ogc:def:crs:EPSG::32631" at where'
+    ]
+
+
+@pytest.mark.parametrize(
+    "pos, where, warning",
+    [
+        ("155000", None, 'Location that is not two coordinates: "155000" at where'),
+        (
+            "here there",
+            None,
+            'Location that is not two coordinates: "here there" at where',
+        ),
+        (
+            "155000 463000 7.5",
+            {"x": 155000.0, "y": 463000.0, "epsg": "EPSG:28992"},
+            'Location of which only the first two coordinates were read: "155000 463000 7.5" at where',
+        ),
+    ],
+)
+def test_a_location_without_exactly_two_coordinates_warns(pos, where, warning):
+    parsed = location("urn:ogc:def:crs:EPSG::28992", pos)
+
+    assert parsed == {"where": where, "warnings": [warning]}
+
+
+def test_a_location_without_a_crs_warns():
+    assert location("", "155000 463000") == {
+        "where": None,
+        "warnings": ['Location without a srsName: "155000 463000" at where'],
+    }
+
+
+@pytest.mark.parametrize("decode", ["boolean", "date"])
+def test_a_value_of_another_type_is_null_with_a_warning(decode):
+    parser = Parser(schema({"value": {"bro:at": "./t:value", "bro:decode": decode}}))
+
+    assert parser.parse(document("<t:value>maybe</t:value>")) == {
+        "value": None,
+        "warnings": [f'Failed to parse {decode} value: "maybe" at value'],
+    }
+    assert parser.parse(document("<t:value/>")) == {"value": None, "warnings": []}
+
+
+def test_an_element_that_is_not_in_the_schema_warns_once():
+    layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    parsed = Parser(schema({"layer": layer})).parse(
+        document(
+            "<t:layer><t:top>2</t:top><t:soil><t:name>clay</t:name><t:color>gray</t:color></t:soil></t:layer>"
+        )
+    )
+
+    assert parsed == {
+        "layer": {"top": "2"},
+        "warnings": ['Element not read: "claygray" at layer/soil'],
+    }
+
+
+def test_elements_after_the_first_warn_when_the_schema_has_one():
+    parsed = Parser(schema({"name": text("./t:name")})).parse(
+        document("<t:name>a</t:name><t:name>b</t:name><t:name>c</t:name>")
+    )
+
+    assert parsed == {
+        "name": "a",
+        "warnings": ['Element not read: 2 times, the first is "b" at name[2]'],
+    }
+
+
+def test_text_beside_the_elements_of_an_object_warns():
+    layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    parsed = Parser(schema({"layer": layer})).parse(
+        document("<t:layer>wet<t:top>2</t:top></t:layer>")
+    )
+
+    assert parsed["warnings"] == ['Text not read: "wet" at layer']
+
+
+def test_an_empty_element_that_is_not_in_the_schema_does_not_warn():
+    assert Parser(schema({})).parse(document("<t:soil/>")) == {"warnings": []}
+
+
+def test_a_second_bro_entry_warns():
+    two = b"<r>%s%s</r>" % (document(""), document("<t:name>b</t:name>"))
+
+    assert Parser(schema({})).parse(two)["warnings"] == [
+        "The document holds 2 BRO entries, only the first was read"
+    ]
+
+
+def test_each_csv_cell_and_row_that_cannot_be_read_is_a_problem():
+    columns = [
+        {"name": "depth", "type": "number", "nil": ["-999999"]},
+        {"name": "remark", "type": "string", "nil": []},
+    ]
+
+    rows, problems = decode_rows("1,a;x,b;-999999,;y,c;2;3,d,e;4,f,", columns, ";", ",")
+
+    assert rows == [
+        {"depth": 1.0, "remark": "a"},
+        {"depth": None, "remark": "b"},
+        {"depth": None, "remark": None},
+        {"depth": None, "remark": "c"},
+        {"depth": 3.0, "remark": "d"},
+        {"depth": 4.0, "remark": "f"},
+    ]
+    number, short, long = (
+        'Cell in CSV column "depth" not of type number',
+        "CSV row with fewer than 2 cells, left out",
+        "CSV row with more than 2 cells, the rest left out",
+    )
+    assert problems == [
+        (number, '"x" in row 2'),
+        (number, '"y" in row 4'),
+        (short, "row 5"),
+        (long, "row 6"),
+    ]
+
+
+LAYERS = {
+    "type": "array",
+    "bro:each": "./t:layer",
+    "items": {
+        "properties": {
+            "top": {"bro:at": "./t:top", "bro:decode": "date"},
+            "color": {"bro:at": "./t:color", "bro:decode": "code"},
+            "rooted": {"bro:at": "./@rooted", "bro:decode": "boolean"},
+        }
+    },
+}
+
+
+def layers(body: str) -> list[str]:
+    return Parser(schema({"layers": LAYERS})).parse(document(body))["warnings"]
+
+
+def test_a_warning_has_the_path_with_the_number_of_each_repeated_element():
+    assert layers(
+        "<t:layer><t:top>2019</t:top></t:layer><t:layer><t:top>late</t:top></t:layer>"
+    ) == ['Failed to parse date value: "late" at layer[2]/top']
+
+
+def test_a_warning_about_an_attribute_has_the_attribute_in_its_path():
+    assert layers('<t:layer rooted="maybe"/>') == [
+        'Failed to parse boolean value: "maybe" at layer/@rooted'
+    ]
+
+
+def test_the_same_problem_in_many_elements_warns_once_with_the_first_place():
+    assert layers(
+        "<t:layer/><t:layer><t:color>red</t:color><t:top>late</t:top></t:layer>"
+        "<t:layer><t:color>gray</t:color></t:layer>"
+    ) == [
+        'Failed to parse date value: "late" at layer[2]/top',
+        'Code without a codeSpace attribute: 2 times, the first is "red" at layer[2]/color',
+    ]
+
+
+def test_text_directly_in_the_bro_entry_has_the_name_of_its_element_as_path():
+    assert layers("loose") == ['Text not read: "loose" at Root']
+
+
+def test_a_warning_about_a_csv_block_says_which_block():
+    result = {
+        "bro:decoder": {
+            "name": "columns",
+            "record": {"at": "./t:record", "name": "Result"},
+            "columns": ["depth"],
+            "values": "./t:result/t:values",
+            "count": "./t:count",
+            "rowSeparator": {"default": ";"},
+        },
+        "items": {"properties": {"depth": {"type": ["number", "null"]}}},
+    }
+    tests = {
+        "type": "array",
+        "bro:each": "./t:test",
+        "items": {"properties": {"result": result}},
+    }
+    parsed = Parser(schema({"tests": tests})).parse(
+        document(
+            "<t:test><t:result><t:values>1;2</t:values></t:result></t:test>"
+            "<t:test><t:record>Other</t:record><t:count>3</t:count>"
+            "<t:result><t:values>1;x</t:values></t:result></t:test>"
+        )
+    )
+
+    assert parsed["warnings"] == [
+        'CSV block with another record than "Result": "Other" at test[2]/result/values',
+        'Cell in CSV column "depth" not of type number: "x" in row 2 at test[2]/result/values',
+        'CSV block with another number of rows: 2 instead of "3" at test[2]/result/values',
+    ]
+
+
+def test_a_long_text_is_cut_off_and_put_on_one_line():
+    assert layers(f"<t:layer><t:top>very\n   late{'!' * 60}</t:top></t:layer>") == [
+        f'Failed to parse date value: "very late{"!" * 51}…" at layer/top'
     ]

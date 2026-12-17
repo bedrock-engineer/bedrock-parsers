@@ -22,9 +22,8 @@ def expected_path(document: Path) -> Path:
 
 
 def parsed_as_json(document: Path) -> str:
-    schema = (
-        BRO_XML / "schemagen/output/schemas" / f"{document.parent.name}.schema.json"
-    )
+    bro_type = document.parent.name
+    schema = BRO_XML / "schemagen/output/schemas" / f"{bro_type}-object.schema.json"
     parser = Parser(json.loads(schema.read_text(encoding="utf-8")))
     return to_json(parser.parse(document.read_bytes())) + "\n"
 

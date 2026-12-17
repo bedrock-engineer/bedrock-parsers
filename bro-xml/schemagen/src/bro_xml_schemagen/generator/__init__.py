@@ -21,10 +21,10 @@ from .walk import Element, walk
 
 __all__ = ["FORMAT", "Record", "Supplement", "object_schema"]
 
-FORMAT = "1.0"
+FORMAT = "2.0"
 """The version of the object schema format (`bro:format`), not of BRO's schema. A
-reader implements one major version and refuses another; a new minor only adds
-what a reader may ignore."""
+parser implements one major version and refuses another; a new minor only adds
+what a parser may ignore."""
 
 IGNORED_NAMESPACES = {
     "http://www.w3.org/2001/XMLSchema",

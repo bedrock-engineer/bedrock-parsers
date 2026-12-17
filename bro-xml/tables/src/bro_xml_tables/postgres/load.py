@@ -141,7 +141,6 @@ def load(
 ) -> Report:
     relational_schema = build(name)
     parser = Parser(object_schema(name))
-    expected = object_schema(name)["bro:source"]["registrationObject"]
     report = Report()
     compressor = zstandard.ZstdCompressor(level=9)
     postgres_schema = relational_schema.postgres_schema
@@ -169,7 +168,7 @@ def load(
                         parsed["broId"],
                         False,
                         None,
-                        expected,
+                        parsed["registrationObject"],
                     )
                 except NotTheRegistrationObject as error:
                     if error.found != "BRO_DO":
