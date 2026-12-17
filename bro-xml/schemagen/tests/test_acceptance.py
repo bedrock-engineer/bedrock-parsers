@@ -1,7 +1,7 @@
 """Acceptance: each BRO type with a file in input/, against the real XML in bro-xml/testdata/<type>/.
 
 - every document is valid against the XSD of the release it declares: the one
-  input/<type>-xsd-supplement.json names, or for a document saved under an older release, that release's;
+  input/<type>-source.json names, or for a document saved under an older release, that release's;
 - parsing a document with the generated object schema leaves no element text unread,
   and no attribute but those in IGNORED_ATTRIBUTES;
 - what the parser produces is valid against the object schema;

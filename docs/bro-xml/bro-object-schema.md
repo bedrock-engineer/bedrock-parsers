@@ -58,9 +58,10 @@ The generator is in `bro-xml/schemagen/`:
 ```
 bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
-│   ├── bro-keywords.schema.json
-│   ├── crs-xsd-supplement.json
-│   └── cpt-xsd-supplement.json         and one for each other BRO type
+│   ├── crs.json
+│   └── cpt-source.json                 and one for each other BRO type
+├── keywords/
+│   └── bro.meta.schema.json            the bro: keywords, see "The meta-schema"
 ├── src/bro_xml_schemagen/
 │   ├── generator/                      from XSD to object schema: walk, supplement and emit
 │   │   └── rules/                      one module per rule, such as yes_no.py
@@ -77,9 +78,9 @@ The XSDs are downloaded once, into `.cache/bro-xsd/` at the root of the repo. Th
 works in these steps:
 
 ```
-cpt-xsd-supplement.json ──► XSD ──► walk ──► rules ──► emit ──► cpt-object.schema.json
-          │                                    ▲
-          └── supplement ──────────────────────┘
+cpt-source.json ──► XSD ──► walk ──► rules ──► emit ──► cpt-object.schema.json
+       │                                ▲
+       └── supplement ──────────────────┘
 ```
 
 - **walk** turns the XSD into a tree of elements. It knows XSD, but not BRO or GML.
@@ -87,7 +88,7 @@ cpt-xsd-supplement.json ──► XSD ──► walk ──► rules ──► e
   example, a `gml:Point` becomes `{x, y, epsg}`, and `ja`/`nee` becomes a boolean.
 - **supplement** adds what BRO publishes outside the XSD.
 - **emit** writes the tree as JSON Schema with `bro:` keywords. Descriptions come from the XSD, in
-  Dutch. The result is checked against `bro-keywords.schema.json`, which rejects an
+  Dutch. The result is checked against the meta-schema `bro.meta.schema.json`, which rejects an
   unknown `bro:` keyword.
 
 ### The input
@@ -97,11 +98,10 @@ becoming a boolean, are in the Python code.
 
 | File | What it holds | Whose |
 |---|---|---|
-| `<type>-xsd-supplement.json`, such as `cpt-xsd-supplement.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
-| `crs-xsd-supplement.json` | The CRSs of a location | Facts from BRO |
-| `bro-keywords.schema.json` | Which `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our choices |
+| `<type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
+| `crs.json` | The CRSs of a location | Facts from BRO |
 
-**`<type>-xsd-supplement.json`** starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
+**`<type>-source.json`** is where the generator starts for a BRO type. It starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
 
 The rest of the file is the supplement. Each section is one kind of fact, names the fields it is
 about, and gives the `source` that says so:
@@ -117,10 +117,18 @@ about, and gives the `source` that says so:
 Generating fails when a section has no `source`, or names a field that does not exist. So a
 supplement that no longer fits a new XSD is noticed.
 
-**`crs-xsd-supplement.json`** lists the three CRSs that a BRO location can have, with the order
+**`crs.json`** lists the three CRSs that a BRO location can have, with the order
 of the coordinates in `gml:pos`: easting first in RD (EPSG:28992), latitude first in ETRS89 (EPSG:4258)
 and WGS84 (EPSG:4326). BRO's catalogue lists them in
 [§5.2.8](https://docs.geostandaarden.nl/bro/gmw/#x5-2-8-coordinatenpaar).
+
+### The meta-schema
+
+`bro-xml/schemagen/keywords/bro.meta.schema.json` is the format of the object schemas: JSON Schema
+2020-12 plus every `bro:` keyword, with what each may hold. It is not input to the generator: the
+generator writes this format, and a parser reads it. It is JSON Schema rather than Python, so JSON
+Schema tools and parsers in other languages can use it. Every generated schema is checked against
+it, and an unknown `bro:` keyword is an error.
 
 ### The elements that can hold a BRO entry
 

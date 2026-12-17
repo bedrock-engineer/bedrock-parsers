@@ -1,5 +1,5 @@
 """The supplement: what BRO publishes beside its XSD, as data
-(`schemagen/input/<type>-xsd-supplement.json`).
+(the rest of `schemagen/input/<type>-source.json`).
 
 Each section holds one kind of fact with the `source` that states it (a
 `description`, and a `url` when there is one), and lists the fields it applies to by
