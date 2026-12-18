@@ -4,7 +4,12 @@ committed relational schema and DDL of each type against what the generator writ
 import json
 
 import pytest
-from bro_xml_tables.paths import CHOICES, DDL, RELATIONAL_SCHEMAS
+from bro_xml_tables.paths import (
+    CHOICES,
+    DDL,
+    RELATIONAL_SCHEMA_SCHEMA,
+    RELATIONAL_SCHEMAS,
+)
 from bro_xml_tables.postgres.ddl import ddl
 from bro_xml_tables.project import ewkb_point, project
 from bro_xml_tables.relational_schema import (
@@ -13,6 +18,7 @@ from bro_xml_tables.relational_schema import (
     relational_schema_of,
     snake,
 )
+from jsonschema import Draft202012Validator
 
 TYPES = sorted(p.stem for p in CHOICES.glob("*.json"))
 
@@ -45,6 +51,20 @@ def test_the_committed_relational_schema_and_ddl_are_what_the_generator_writes(n
     )
     assert committed == json.loads(json.dumps(relational_schema.to_json()))
     assert (DDL / f"{name}.sql").read_text(encoding="utf-8") == ddl(relational_schema)
+
+
+@pytest.mark.parametrize("name", TYPES)
+def test_the_committed_relational_schema_is_valid_against_its_schema(name):
+    schema = json.loads(RELATIONAL_SCHEMA_SCHEMA.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    committed = json.loads(
+        (RELATIONAL_SCHEMAS / f"{name}.json").read_text(encoding="utf-8")
+    )
+    errors = [
+        f"{e.json_path}: {e.message}"
+        for e in Draft202012Validator(schema).iter_errors(committed)
+    ]
+    assert not errors, "\n".join(errors)
 
 
 def test_an_object_held_once_is_part_of_its_table_and_one_that_can_be_absent_a_table():
