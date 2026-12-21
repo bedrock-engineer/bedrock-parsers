@@ -13,13 +13,15 @@ lint: lint-python
 # Format everything
 format: format-python
 
-# Regenerate bro-xml/schemagen/output/object-schemas from BRO's XSDs and schemagen/input
+# Regenerate bro-xml/schemagen/output/object-schemas from BRO's XSDs and schemagen/input, and copy them to the parsers
 schemas *types:
     uv run python -m bro_xml_schemagen.object_schemas {{types}}
+    uv run python -m bro_xml_schemagen.copy_to_parsers
 
-# Regenerate bro-xml/schemagen/output/relational-schemas from the object schemas and the table decisions
+# Regenerate bro-xml/schemagen/output/relational-schemas from the object schemas and the table decisions, and copy them to the parsers
 relational-schemas *types:
     uv run python -m bro_xml_schemagen.relational_schemas {{types}}
+    uv run python -m bro_xml_schemagen.copy_to_parsers
 
 # Regenerate the Postgres DDL in bro-xml/databases/output/postgres from the relational schemas
 ddl *types:

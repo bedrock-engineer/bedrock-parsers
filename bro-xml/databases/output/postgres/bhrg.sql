@@ -18,7 +18,11 @@ COMMENT ON COLUMN public.source_file.type IS 'The type the file was loaded as, s
 
 COMMENT ON COLUMN public.source_file.object_hash IS 'The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO).';
 
+COMMENT ON COLUMN public.source_file.file_name IS 'The name of the file, without its folder.';
+
 COMMENT ON COLUMN public.source_file.content IS 'The file itself, byte for byte.';
+
+COMMENT ON COLUMN public.source_file.loaded_at IS 'When the row was added to the database. The database fills it in.';
 
 CREATE INDEX IF NOT EXISTS source_file_object_hash ON public.source_file (object_hash);
 
@@ -2979,4 +2983,4 @@ Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra in
 
 COMMENT ON COLUMN bhrg.volumetric_mass_density_solids_material_irregularity.material_irregularity IS '[urn:bro:bhrg:MaterialIrregularity]';
 
-INSERT INTO bhrg.relational_schema (type, sha256, object_schema) VALUES ('bhrg', '7556e29f484f6631adbe9fe7f13d93377f6f9179efbc2ba609f06cfa53470fd2', '{"version": "3.2.0", "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd"}');
+INSERT INTO bhrg.relational_schema (type, sha256, object_schema) VALUES ('bhrg', '843b7864d1c2a5f3e6857aa5c993b500ac0617883d6fea9f5d28db3384bd5b89', '{"version": "3.2.0", "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd"}');

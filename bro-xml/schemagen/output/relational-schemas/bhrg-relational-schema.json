@@ -1761,6 +1761,5 @@
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "volumetric_mass_density_solids_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     }
-  ],
-  "omitted": []
+  ]
 }

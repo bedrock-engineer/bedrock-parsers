@@ -10,11 +10,11 @@ it anew from the files stored in `source_file`.
 from __future__ import annotations
 
 import adbc_driver_postgresql.dbapi as adbc
-import pyarrow as pa
+import bro_xml_parser
+from bro_xml_parser import arrow_tables
 from bro_xml_schemagen.relational_schemas.model import OBJECT_HASH, RelationalSchema
 
 from .. import load as loading
-from ..arrow import arrow
 from ..tables import relational_schema_hash
 from .ddl import (
     SOURCE_FILE,
@@ -23,23 +23,6 @@ from .ddl import (
     bookkeeping,
     dropped,
     tables,
-)
-
-SOURCE_FILE_ARROW = pa.schema(
-    [
-        pa.field("file_hash", pa.string(), nullable=False),
-        pa.field("type", pa.string(), nullable=False),
-        pa.field(OBJECT_HASH, pa.string()),
-        pa.field("file_name", pa.string(), nullable=False),
-        pa.field("content", pa.binary(), nullable=False),
-    ]
-)
-SOURCE_FILE_WARNING_ARROW = pa.schema(
-    [
-        pa.field("file_hash", pa.string(), nullable=False),
-        pa.field("warning_index", pa.int32(), nullable=False),
-        pa.field("warning", pa.string(), nullable=False),
-    ]
 )
 
 
@@ -102,19 +85,19 @@ class Postgres:
 
     def write(self, files, warnings, rows) -> None:
         relational_schema = self.relational_schema
+        source_files = arrow_tables(
+            bro_xml_parser.relational_schema("source-file"),
+            {"source_file": files, "source_file_warning": warnings},
+        )
         with self.connection.cursor() as cursor:
-            for table, data, schema in (
-                (SOURCE_FILE_TABLE, files, SOURCE_FILE_ARROW),
-                (SOURCE_FILE_WARNING_TABLE, warnings, SOURCE_FILE_WARNING_ARROW),
-            ):
-                if data:
+            for table in (SOURCE_FILE_TABLE, SOURCE_FILE_WARNING_TABLE):
+                data = source_files[table.name]
+                if data.num_rows:
                     cursor.adbc_ingest(
-                        table.name,
-                        pa.Table.from_pylist(data, schema=schema),
-                        mode="append",
-                        db_schema_name=table.schema,
+                        table.name, data, mode="append", db_schema_name=table.schema
                     )
-            for name, data in arrow(relational_schema, rows).items():
+            type_tables = arrow_tables(relational_schema.to_json(), rows)
+            for name, data in type_tables.items():
                 if data.num_rows:
                     cursor.adbc_ingest(
                         name,

@@ -58,6 +58,8 @@ reads it into tables directly, without an object schema.
    schema, exactly?
 1. [Relational schema](relational-schema.md): how do objects become tables, for every format?
 1. [BRO relational schema](bro-xml/bro-relational-schema.md): which tables do BRO's objects become?
+1. [Arrow tables and databases](bro-xml/arrow-and-databases.md): how do you get the tables of BRO-XML files, as
+   dataframes or in a database?
 1. [BRO data quirks](bro-xml/bro-data-quirks.md): what is odd about BRO's API and data?
 
 ## What works today
@@ -69,8 +71,8 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 | Object schemas | Work |
 | Relational schemas | Work, in schemagen: `bro-xml/schemagen/output/relational-schemas/` |
 | Parse | Works, in Python |
-| Build tables | Rows in Python and loaded into Postgres, both in `bro-xml/databases` (`bro_xml_databases.rows.project`). Both read the relational schema files. The notebook puts them in DuckDB |
-| Codegen | The Postgres DDL, in `bro-xml/databases/output/postgres/`. Nothing else yet |
+| Build tables | In Python: `bro_xml_parser.to_arrow` gives Arrow tables, which any dataframe library reads, and `bro-xml/databases` loads them into Postgres, SQLite or a GeoPackage. See [Arrow tables and databases](bro-xml/arrow-and-databases.md) |
+| Codegen | The Postgres and SQLite DDL, in `bro-xml/databases/output/`. Nothing else yet |
 
 The notebook is `bro-xml/notebooks/bro_struct_to_tables_mo.py`. It shows every table and column, loads the
 test documents into DuckDB, and checks that no value is lost.

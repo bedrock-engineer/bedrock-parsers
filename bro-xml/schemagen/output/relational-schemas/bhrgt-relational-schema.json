@@ -1640,6 +1640,5 @@
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "saturated_permeability_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     }
-  ],
-  "omitted": []
+  ]
 }

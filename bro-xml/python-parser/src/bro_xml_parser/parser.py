@@ -142,7 +142,11 @@ def steps(node, start, *, positions: bool) -> str:
     return "/".join(reversed(names)) or etree.QName(start).localname
 
 
-class NotTheRegistrationObject(ValueError):
+class UnreadableFile(ValueError):
+    """The file is not a BRO-XML file with a BRO entry of the BRO type that the parser reads."""
+
+
+class NotTheRegistrationObject(UnreadableFile):
     """The file holds none of the elements in the schema's `bro:registrationObjects`, but
     `BRO_DO` for a BRO entry that was taken out of registration, which holds only
     its BRO-ID and when it was deregistered."""
@@ -186,7 +190,10 @@ class Parser:
 
     def parse(self, xml: bytes) -> Parsed:
         """The BRO entry in one BRO-XML file as an object, with the warnings."""
-        root = etree.fromstring(xml)
+        try:
+            root = etree.fromstring(xml)
+        except etree.XMLSyntaxError as error:
+            raise UnreadableFile(f"The file is not XML: {error}") from error
         declared = {namespace_family(uri): uri for uri in root.nsmap.values()}
         self.namespaces = {
             prefix: declared.get(namespace_family(uri), uri)
@@ -194,7 +201,7 @@ class Parser:
         }
         start = root.xpath("//*[local-name()='dispatchDocument']/*")
         if not start:
-            raise ValueError("Root element not found: dispatchDocument")
+            raise UnreadableFile("Root element not found: dispatchDocument")
         expected = self.schema.get("bro:registrationObjects")
         found = etree.QName(start[0]).localname
         if expected and found not in expected:

@@ -208,6 +208,5 @@
         {"columns": ["object_hash", "related_geo_electric_measurement_index"], "references": {"table": "related_geo_electric_measurement", "columns": ["object_hash", "related_geo_electric_measurement_index"]}}
       ]
     }
-  ],
-  "omitted": []
+  ]
 }

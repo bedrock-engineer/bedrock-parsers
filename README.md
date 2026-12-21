@@ -4,7 +4,7 @@ Reads ground investigation files into objects and related tables.
 
 | Format | Status |
 |---|---|
-| BRO-XML | Files into objects and tables, with Python, and the tables into Postgres |
+| BRO-XML | Files into objects and tables, with Python: Arrow tables for any dataframe library, and loaded into Postgres, SQLite or a GeoPackage |
 | AGS | Planned |
 | GEF | Planned |
 
@@ -19,9 +19,9 @@ lists the recipes:
 |---|---|
 | `just test` | Runs every test |
 | `just lint`, `just format` | Checks or fixes the code style |
-| `just schemas [types]` | Generates the object schemas of every BRO type, or only of some: `just schemas cpt` |
-| `just relational-schemas [types]` | Generates the relational schemas from the object schemas and the table decisions |
-| `just ddl [types]` | Generates the Postgres DDL from the relational schemas |
+| `just schemas [types]` | Generates the object schemas of every BRO type, or only of some: `just schemas cpt`, and copies them into the parser |
+| `just relational-schemas [types]` | Generates the relational schemas from the object schemas and the table decisions, and copies them into the parser |
+| `just ddl [types]` | Generates the Postgres and SQLite DDL from the relational schemas |
 | `just refcodes` | Downloads the code lists that the object schemas name, from BRO's refcodes API |
 | `just expected [types]` | Rewrites the expected output of every test document. It records what the parser does, right or wrong, so read the diff before you commit it |
 

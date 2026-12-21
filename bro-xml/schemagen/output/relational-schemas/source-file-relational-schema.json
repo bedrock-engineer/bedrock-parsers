@@ -1,0 +1,31 @@
+{
+  "name": "source-file",
+  "tables": [
+    {
+      "name": "source_file",
+      "description": "Every loaded file itself, for every type, also the ones the parser refused. The tables are read from it and can be rebuilt from it. Leave it out to share the tables without the files.",
+      "columns": [
+        {"name": "file_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64, "description": "SHA-256 of the file; loading a file whose hash is here already does nothing."},
+        {"name": "type", "type": "string", "nullable": false, "description": "The type the file was loaded as, such as cpt."},
+        {"name": "object_hash", "type": "string", "minLength": 64, "maxLength": 64, "description": "The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO)."},
+        {"name": "file_name", "type": "string", "nullable": false, "description": "The name of the file, without its folder."},
+        {"name": "content", "type": "binary", "nullable": false, "description": "The file itself, byte for byte."},
+        {"name": "loaded_at", "type": "timestamp[us, tz=UTC]", "nullable": false, "default": "current_timestamp", "description": "When the row was added to the database. The database fills it in."}
+      ],
+      "primaryKey": ["file_hash"]
+    },
+    {
+      "name": "source_file_warning",
+      "description": "What the parser could not read in a file, in the order it found it.",
+      "columns": [
+        {"name": "file_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "warning_index", "type": "int32", "nullable": false},
+        {"name": "warning", "type": "string", "nullable": false}
+      ],
+      "primaryKey": ["file_hash", "warning_index"],
+      "foreignKeys": [
+        {"columns": ["file_hash"], "references": {"table": "source_file", "columns": ["file_hash"]}}
+      ]
+    }
+  ]
+}

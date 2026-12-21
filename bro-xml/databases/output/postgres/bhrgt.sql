@@ -18,7 +18,11 @@ COMMENT ON COLUMN public.source_file.type IS 'The type the file was loaded as, s
 
 COMMENT ON COLUMN public.source_file.object_hash IS 'The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO).';
 
+COMMENT ON COLUMN public.source_file.file_name IS 'The name of the file, without its folder.';
+
 COMMENT ON COLUMN public.source_file.content IS 'The file itself, byte for byte.';
+
+COMMENT ON COLUMN public.source_file.loaded_at IS 'When the row was added to the database. The database fills it in.';
 
 CREATE INDEX IF NOT EXISTS source_file_object_hash ON public.source_file (object_hash);
 
@@ -2396,4 +2400,4 @@ COMMENT ON COLUMN bhrgt.saturated_permeability_at_specific_load.saturated_permea
 
 Het gemiddelde van minimaal 4 metingen wordt vastgelegd. Het symbool voor de verzadigde waterdoorlatendheid is k. Vanwege de grote variatie in het bereik van de verzadigde waterdoorlatendheid, wordt de waarde in machten van tien vastgelegd.';
 
-INSERT INTO bhrgt.relational_schema (type, sha256, object_schema) VALUES ('bhrgt', '15de8276ecca3d0b7c076464ae09e1b7e74eb559ee96b47403b76a01fe0d8fb4', '{"version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');
+INSERT INTO bhrgt.relational_schema (type, sha256, object_schema) VALUES ('bhrgt', '70bde7d55440b2e338864b45b137d1a8cd6a28babc203f2d7d9eb3f05e42561d', '{"version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');

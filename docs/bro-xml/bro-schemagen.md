@@ -8,7 +8,8 @@ bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
 │   ├── crs.json
 │   ├── cpt-source.json                 and one for each other BRO type
-│   ├── cpt-table-decisions.json          our decisions for the tables, see relational-schema.md
+│   ├── cpt-table-decisions.json        our decisions for the tables, see relational-schema.md
+│   ├── source-file-relational-schema.json  the tables of the files themselves, written by hand
 │   └── keywords/                       the meta-schemas, see bro-keywords.md
 │       ├── bedrock-xml.meta.schema.json   the bedrock: keywords for XML in general
 │       ├── bedrock-gml.meta.schema.json   the bedrock: keywords for GML and SWE Common
@@ -19,12 +20,13 @@ bro-xml/schemagen/
 │   │   └── rules/                      one module per rule, such as yes_no.py
 │   ├── object_schemas/                 runs the generator for each BRO type
 │   ├── relational_schemas/             from object schema to relational schema
+│   ├── copy_to_parsers.py              copies the output into each parser
 │   └── refcodes/                       downloads the code lists
 ├── output/                             generated, so don't edit it
 │   ├── object-schemas/
 │   │   └── cpt-object.schema.json      and one for each other BRO type
 │   ├── relational-schemas/
-│   │   └── cpt-relational-schema.json  and one for each type with table decisions
+│   │   └── cpt-relational-schema.json  and one for each type, and source-file
 │   └── refcodes/                       one file per code list
 └── tests/
 ```
@@ -60,6 +62,8 @@ becoming a boolean, are in the Python code.
 | `<type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
 | `keywords/*.meta.schema.json` | The format of an object schema: which `bedrock:` and `bro:` keywords exist, and what each may hold. See [the meta-schema](bro-keywords.md#the-meta-schema) | Ours |
 | `crs.json` | The CRSs of a location, and the one of every standardized location | Facts from BRO |
+| `<type>-table-decisions.json` | Where we step in when the rules make the tables. See [Relational schema](../relational-schema.md) | Ours |
+| `source-file-relational-schema.json` | The tables of the files themselves, `source_file` and `source_file_warning`, which no object schema makes | Ours |
 
 **`<type>-source.json`** is where the generator starts for a BRO type. It starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
 

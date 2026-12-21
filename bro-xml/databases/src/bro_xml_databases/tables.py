@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 
+import bro_xml_parser
 from bro_xml_schemagen.relational_schemas import model
 from bro_xml_schemagen.relational_schemas.model import OBJECT_HASH, RelationalSchema
 from sqlalchemy import (
@@ -47,8 +48,13 @@ TYPES: dict[str, TypeEngine] = {
     "bool": Boolean(),
     "float64": Double(),
     "int32": Integer(),
+    "binary": LargeBinary(),
+    "timestamp[us, tz=UTC]": DateTime(timezone=True),
 }
 """The SQL type of each Arrow type of the relational schema."""
+
+DEFAULTS = {"current_timestamp": func.now()}
+"""The SQL of each default that a relational schema can give a column."""
 
 NAMING = {"ix": "ix_%(table_name)s_%(column_0_N_name)s"}
 """Names for the indexes: a database shortens a name that is too long for it."""
@@ -89,9 +95,20 @@ def metadata(
 ) -> MetaData:
     """The tables of `relational_schema`, in the database schema `schema` if any."""
     meta = MetaData(schema=schema, naming_convention=NAMING)
+    add_tables(meta, relational_schema)
+    return meta
+
+
+def add_tables(meta: MetaData, relational_schema: RelationalSchema) -> None:
     for table in relational_schema.tables:
         columns = [
-            Column(c.name, sql_type(c), nullable=c.nullable, comment=comment(c))
+            Column(
+                c.name,
+                sql_type(c),
+                nullable=c.nullable,
+                server_default=DEFAULTS[c.default] if c.default else None,
+                comment=comment(c),
+            )
             for c in table.columns
         ]
         sql = Table(
@@ -127,7 +144,6 @@ def metadata(
                 for set_, unset in map(table.pointers, table.foreign_keys)
             )
             sql.append_constraint(CheckConstraint(points_to == 1))
-    return meta
 
 
 def _key(meta: MetaData, name: str) -> str:
@@ -135,34 +151,14 @@ def _key(meta: MetaData, name: str) -> str:
 
 
 def source_file_tables(meta: MetaData) -> tuple[Table, Table]:
-    """`source_file` and `source_file_warning`, for every type."""
-    sha256 = fixed_text(64)
-    source_file = Table(
-        "source_file",
-        meta,
-        Column("file_hash", sha256, primary_key=True, comment="SHA-256 of the file; loading a file whose hash is here already does nothing."),
-        Column("type", Text, nullable=False, comment="The type the file was loaded as, such as cpt."),
-        Column(OBJECT_HASH, sha256, comment="The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO)."),
-        Column("file_name", Text, nullable=False),
-        Column("content", LargeBinary, nullable=False, comment="The file itself, byte for byte."),
-        Column("loaded_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
-        Index("source_file_type", "type"),
-        Index("source_file_object_hash", OBJECT_HASH),
-        comment="Every loaded file itself, for every type, also the ones the parser refused. The tables are read from it and can be rebuilt from it. Leave it out to share the tables without the files.",
-    )  # fmt: skip
-    warning = Table(
-        "source_file_warning",
-        meta,
-        Column("file_hash", sha256, nullable=False),
-        Column("warning_index", Integer, nullable=False),
-        Column("warning", Text, nullable=False),
-        PrimaryKeyConstraint("file_hash", "warning_index"),
-        ForeignKeyConstraint(
-            ["file_hash"], [source_file.c.file_hash], ondelete="CASCADE"
-        ),
-        comment="What the parser could not read in a file, in the order it found it.",
-    )
-    return source_file, warning
+    """`source_file` and `source_file_warning`, for every type: the relational schema
+    `source-file`, with an index on what a loader looks a file up by."""
+    files = RelationalSchema.from_json(bro_xml_parser.relational_schema("source-file"))
+    add_tables(meta, files)
+    source_file = meta.tables[_key(meta, "source_file")]
+    Index("source_file_type", source_file.c.type)
+    Index("source_file_object_hash", source_file.c[OBJECT_HASH])
+    return source_file, meta.tables[_key(meta, "source_file_warning")]
 
 
 def relational_schema_table(meta: MetaData) -> Table:

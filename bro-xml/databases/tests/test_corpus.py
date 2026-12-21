@@ -8,10 +8,14 @@ from collections import Counter
 from collections.abc import Iterator
 
 import pytest
-from bro_xml_databases.arrow import arrow
-from bro_xml_databases.paths import object_schema
-from bro_xml_databases.rows import project
-from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
+from bro_xml_parser import (
+    NotTheRegistrationObject,
+    Parser,
+    arrow_tables,
+    object_hash,
+    object_schema,
+    project,
+)
 from bro_xml_schemagen.paths import BRO_XML
 from bro_xml_schemagen.relational_schemas import read, types
 from bro_xml_schemagen.relational_schemas.model import RelationalSchema
@@ -105,7 +109,7 @@ def test_every_value_the_parser_produces_lands_in_exactly_one_cell(corpus):
     _, relational_schema, parsed, _ = corpus
     failures = {}
     for bro_id, document in parsed:
-        rows = project(relational_schema, document, object_hash(document))
+        rows = project(relational_schema.to_json(), document, object_hash(document))
         if diff := differences(relational_schema, document, rows):
             failures[bro_id] = diff
     assert failures == {}
@@ -126,9 +130,9 @@ def test_the_rows_fit_their_arrow_schema_and_break_no_constraint(corpus):
     _, relational_schema, parsed, _ = corpus
     broken = set()
     for bro_id, document in parsed:
-        rows = project(relational_schema, document, object_hash(document))
+        rows = project(relational_schema.to_json(), document, object_hash(document))
         # raises when a value does not fit its column's type
-        arrow(relational_schema, rows)
+        arrow_tables(relational_schema.to_json(), rows)
         for table in relational_schema.tables:
             for row in rows[table.name]:
                 for column in table.columns:
@@ -159,7 +163,7 @@ EXAMPLES = sorted((BRO_XML / "testdata").glob("*/*.expected.json"))
 def test_every_value_of_an_example_lands_in_exactly_one_cell(path):
     relational_schema = read(path.parent.name)
     document = json.loads(path.read_text(encoding="utf-8"))
-    rows = project(relational_schema, document, object_hash(document))
+    rows = project(relational_schema.to_json(), document, object_hash(document))
     # raises when a value does not fit its column's type
-    arrow(relational_schema, rows)
+    arrow_tables(relational_schema.to_json(), rows)
     assert differences(relational_schema, document, rows) == {}

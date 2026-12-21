@@ -18,7 +18,11 @@ COMMENT ON COLUMN public.source_file.type IS 'The type the file was loaded as, s
 
 COMMENT ON COLUMN public.source_file.object_hash IS 'The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO).';
 
+COMMENT ON COLUMN public.source_file.file_name IS 'The name of the file, without its folder.';
+
 COMMENT ON COLUMN public.source_file.content IS 'The file itself, byte for byte.';
+
+COMMENT ON COLUMN public.source_file.loaded_at IS 'When the row was added to the database. The database fills it in.';
 
 CREATE INDEX IF NOT EXISTS source_file_object_hash ON public.source_file (object_hash);
 
@@ -178,4 +182,4 @@ COMMENT ON COLUMN gmn.monitoring_tube.end_date IS 'De datum waarop de monitoring
 
 Wanneer het grondwatermonitoringnet wordt beëindigd, blijft de einddatum buisverwijzing afwezig van alle, nog aan actieve meetpunten gekoppelde, monitoringbuizen. Wanneer het meetpunt voor de beëindiging van het meetnet wordt beëindigd, blijft de einddatum buisverwijzing afwezig van de, aan het meetpunt gekoppelde monitoringbuis. Wanneer de verwijzing naar de monitoringbuis (en put) van een actief meetpunt tussentijds wijzigt, wordt de einddatum van de buisverwijzing van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis monitoringbuisVervangen.';
 
-INSERT INTO gmn.relational_schema (type, sha256, object_schema) VALUES ('gmn', '1e058a08254202a8c85a66247d51206e37f25c8455373c285c29f48bd56c01a8', '{"version": "1.0.3", "xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd"}');
+INSERT INTO gmn.relational_schema (type, sha256, object_schema) VALUES ('gmn', 'b34e9ff2dbe1c90f8c588b1cc63306b2a7ec1e664a9036a6aedb78068974914f', '{"version": "1.0.3", "xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd"}');

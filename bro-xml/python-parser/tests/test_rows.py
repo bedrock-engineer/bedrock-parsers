@@ -1,7 +1,7 @@
 """What the rows of a parsed object look like, on small cases of the rules in
 bro-xml/schemagen/tests/test_relational_schema.py."""
 
-from bro_xml_databases.rows import project
+from bro_xml_parser import project
 from bro_xml_schemagen.relational_schemas import read
 from bro_xml_schemagen.relational_schemas.generator import relational_schema_of
 
@@ -18,7 +18,7 @@ def test_a_field_with_a_dot_in_its_name_is_read_from_its_field():
     schema = {"properties": {"broId": {"type": "string"}, "sieve": fractions}}
     relational_schema = relational_schema_of("x", schema, {"root": "x"})
     parsed = {"broId": "X1", "sieve": [{"fraction0to0.2um": 1.5}]}
-    (row,) = project(relational_schema, parsed, "X1")["sieve"]
+    (row,) = project(relational_schema.to_json(), parsed, "X1")["sieve"]
     assert row["fraction0to0_2um"] == 1.5
 
 
@@ -33,7 +33,7 @@ def test_a_location_is_its_x_y_and_epsg():
         {"root": "x"},
     )
     parsed = {"location": {"x": 4.9, "y": 52.4, "epsg": "EPSG:4258"}}
-    (row,) = project(relational_schema, parsed, "X1")["x"]
+    (row,) = project(relational_schema.to_json(), parsed, "X1")["x"]
     # each keeps the CRS its document gives
     assert (row["location_x"], row["location_y"], row["location_epsg"]) == (
         4.9,
@@ -56,7 +56,7 @@ def test_rows_are_numbered_in_document_order_within_their_parent():
             ]
         },
     }
-    rows = project(relational_schema, parsed, "CPT1")
+    rows = project(relational_schema.to_json(), parsed, "CPT1")
     assert [
         (r["dissipation_test_index"], r["penetration_length"])
         for r in rows["dissipation_test"]
@@ -86,7 +86,7 @@ def test_a_list_of_values_is_a_row_per_value_in_document_order():
         ],
         "note": ["first", "second"],
     }
-    rows = project(relational_schema, parsed, "X1")
+    rows = project(relational_schema.to_json(), parsed, "X1")
     assert [(r["method_index"], r["method"]) for r in rows["method"]] == [
         (1, "b"),
         (2, "a"),
@@ -117,7 +117,7 @@ def test_a_shared_table_numbers_its_rows_in_the_document_and_points_to_one_paren
             {"component": [{"soil": {"name": "peat"}}]},
         ],
     }
-    rows = project(relational_schema, parsed, "X1")["soil"]
+    rows = project(relational_schema.to_json(), parsed, "X1")["soil"]
     assert [
         (r["soil_index"], r["name"], r["layer_index"], r["component_index"])
         for r in rows

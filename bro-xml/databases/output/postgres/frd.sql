@@ -18,7 +18,11 @@ COMMENT ON COLUMN public.source_file.type IS 'The type the file was loaded as, s
 
 COMMENT ON COLUMN public.source_file.object_hash IS 'The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO).';
 
+COMMENT ON COLUMN public.source_file.file_name IS 'The name of the file, without its folder.';
+
 COMMENT ON COLUMN public.source_file.content IS 'The file itself, byte for byte.';
+
+COMMENT ON COLUMN public.source_file.loaded_at IS 'When the row was added to the database. The database fills it in.';
 
 CREATE INDEX IF NOT EXISTS source_file_object_hash ON public.source_file (object_hash);
 
@@ -287,4 +291,4 @@ COMMENT ON TABLE frd.measure IS 'De meetwaarde is de gemeten weerstand over een 
 
 COMMENT ON COLUMN frd.measure.resistance IS '[Ohm] De weerstand is de gemeten weerstand over een meetpaar.';
 
-INSERT INTO frd.relational_schema (type, sha256, object_schema) VALUES ('frd', 'adb3ba2ff1dfb1e5780530060e5e5507a4b81e524d110c09186277d30d36404d', '{"version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd"}');
+INSERT INTO frd.relational_schema (type, sha256, object_schema) VALUES ('frd', 'd88f66ca36a19e8d768b5e4fefe00606db7d4985c16a6aa78a6d31720a3609ae', '{"version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd"}');

@@ -28,12 +28,15 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
-from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
+from bro_xml_parser import (
+    NotTheRegistrationObject,
+    Parser,
+    object_hash,
+    object_schema,
+    project,
+)
 from bro_xml_schemagen.relational_schemas import read
 from bro_xml_schemagen.relational_schemas.model import OBJECT_HASH, RelationalSchema
-
-from .paths import object_schema
-from .rows import project
 
 BATCH = 200
 
@@ -87,8 +90,9 @@ def projected(
 ) -> dict[str, list[dict]]:
     """The rows of every table for objects by their hash."""
     rows: dict[str, list[dict]] = {t.name: [] for t in relational_schema.tables}
+    as_json = relational_schema.to_json()
     for hash_, parsed in objects.items():
-        for table, table_rows in project(relational_schema, parsed, hash_).items():
+        for table, table_rows in project(as_json, parsed, hash_).items():
             rows[table].extend(table_rows)
     return rows
 

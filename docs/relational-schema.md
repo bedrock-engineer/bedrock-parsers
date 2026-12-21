@@ -168,7 +168,8 @@ same `object_hash`.
 
 The database also keeps every file itself, in one table for all formats and types: `source_file`.
 Values the parser could not read are still in there, and so are the files it refuses. And when the
-parser improves, every file can be parsed again.
+parser improves, every file can be parsed again. Its relational schema is written by hand, in
+`bro-xml/schemagen/input/source-file-relational-schema.json`.
 
 | Column | What it is |
 |---|---|
@@ -177,7 +178,10 @@ parser improves, every file can be parsed again.
 | `object_hash` | The object the parser made from the file. Empty when it could not make one |
 | `file_name` | The name of the file |
 | `content` | The file itself, byte for byte (`BLOB`) |
-| `warnings` | What the parser could not read in the file. Parsing the file again replaces them |
+| `loaded_at` | When the row was added. The database fills it in |
+
+What the parser could not read in a file is in `source_file_warning`: a row per warning, with
+`file_hash` and `warning_index`, in the order the parser found them.
 
 - **To find the file of a row**, join on `object_hash`. That can give several files, because files with
   the same data have the same one. So there is no foreign key.

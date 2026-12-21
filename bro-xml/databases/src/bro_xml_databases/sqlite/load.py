@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from bro_xml_parser import object_schema
 from bro_xml_schemagen.relational_schemas.model import OBJECT_HASH, RelationalSchema
 from sqlalchemy import (
     Column,
@@ -23,7 +24,6 @@ from sqlalchemy import (
 )
 
 from .. import load as loading
-from ..paths import object_schema
 from ..tables import metadata, relational_schema_hash, relational_schema_row
 from . import geopackage
 from .ddl import bookkeeping

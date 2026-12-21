@@ -18,7 +18,11 @@ COMMENT ON COLUMN public.source_file.type IS 'The type the file was loaded as, s
 
 COMMENT ON COLUMN public.source_file.object_hash IS 'The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO).';
 
+COMMENT ON COLUMN public.source_file.file_name IS 'The name of the file, without its folder.';
+
 COMMENT ON COLUMN public.source_file.content IS 'The file itself, byte for byte.';
+
+COMMENT ON COLUMN public.source_file.loaded_at IS 'When the row was added to the database. The database fills it in.';
 
 CREATE INDEX IF NOT EXISTS source_file_object_hash ON public.source_file (object_hash);
 
@@ -369,4 +373,4 @@ CREATE TABLE gmw.survey (
 	CHECK (CASE WHEN (borehole_research IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (geotechnical_cpt_survey IS NOT NULL) THEN 1 ELSE 0 END = 1)
 );
 
-INSERT INTO gmw.relational_schema (type, sha256, object_schema) VALUES ('gmw', 'e89fccacc30a42faa45d27cee4917839f1ff5ae13124c6a061c327636e85e81b', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');
+INSERT INTO gmw.relational_schema (type, sha256, object_schema) VALUES ('gmw', '93b55c2558f25fb07d94f6f6807934c0ba39c1d20f68faa03e674406dc837e3b', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');

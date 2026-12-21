@@ -19,8 +19,8 @@ import pytest
 from bro_xml_parser import Parser
 from bro_xml_parser.parser import namespace_family
 from bro_xml_schemagen.download import load_xsd
-from bro_xml_schemagen.paths import BRO_XML, OBJECT_SCHEMA_SUFFIX, SCHEMAS
 from bro_xml_schemagen.object_schemas import generate, object_schema_validator, types
+from bro_xml_schemagen.paths import BRO_XML, OBJECT_SCHEMA_SUFFIX, SCHEMAS
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import ValidationError
 from lxml import etree

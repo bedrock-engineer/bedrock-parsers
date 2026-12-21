@@ -11,6 +11,7 @@ dev = [
     "bro-xml-schemagen",
     "bro-xml-parser",
     "bro-xml-databases",
+    "duckdb>=1.4",
     "jsonschema>=4.25",
     "pytest>=9",
     "ruff>=0.14",

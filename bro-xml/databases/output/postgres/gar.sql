@@ -18,7 +18,11 @@ COMMENT ON COLUMN public.source_file.type IS 'The type the file was loaded as, s
 
 COMMENT ON COLUMN public.source_file.object_hash IS 'The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO).';
 
+COMMENT ON COLUMN public.source_file.file_name IS 'The name of the file, without its folder.';
+
 COMMENT ON COLUMN public.source_file.content IS 'The file itself, byte for byte.';
+
+COMMENT ON COLUMN public.source_file.loaded_at IS 'When the row was added to the database. The database fills it in.';
 
 CREATE INDEX IF NOT EXISTS source_file_object_hash ON public.source_file (object_hash);
 
@@ -245,4 +249,4 @@ COMMENT ON COLUMN gar.analysis.quality_control_status IS '[urn:bro:gar:QualityCo
 
 Bij gegevens met het IMBRO/A kwaliteitsregime kan het voorkomen dat de beoordelingsprocedure onbekend is of dat het niet mogelijk is de volledige procedure uit te voeren omdat daarvoor gegevens ontbreken.';
 
-INSERT INTO gar.relational_schema (type, sha256, object_schema) VALUES ('gar', 'bab8fe8f9ffe22db7c19925164759f9dd20797643fe60adf96a7ca01ab385244', '{"version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd"}');
+INSERT INTO gar.relational_schema (type, sha256, object_schema) VALUES ('gar', 'dde06c900f359bcab5b9f213390c67ce3398dbca3d5305098c6db0cc8a3e82b2', '{"version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd"}');

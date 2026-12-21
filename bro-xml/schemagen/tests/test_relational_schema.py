@@ -1,26 +1,28 @@
 """The rules that turn an object schema into tables, on small cases, and the
 committed relational schema of each type against what the generator writes. What
-the rows look like is in bro-xml/databases/tests/test_rows.py."""
+the rows look like is in bro-xml/python-parser/tests/test_rows.py."""
 
 import json
 
 import pytest
 from bro_xml_schemagen.paths import (
+    INPUT,
     RELATIONAL_SCHEMA_SCHEMA,
     RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
 )
-from bro_xml_schemagen.relational_schemas import read, types
+from bro_xml_schemagen.relational_schemas import SOURCE_FILE, names, read, types
 from bro_xml_schemagen.relational_schemas.generator import (
     build,
     check_name,
     relational_schema_of,
     snake,
 )
-from bro_xml_schemagen.relational_schemas.model import to_text
+from bro_xml_schemagen.relational_schemas.model import RelationalSchema, to_text
 from jsonschema import Draft202012Validator
 
 TYPES = types()
+NAMES = names()
 
 
 def committed(name: str) -> dict:
@@ -76,7 +78,14 @@ def test_the_committed_relational_schema_is_what_the_generator_writes(name):
     assert read(name) == build(name)
 
 
-@pytest.mark.parametrize("name", TYPES)
+def test_the_relational_schema_of_the_files_is_the_one_written_by_hand():
+    written = INPUT / f"{SOURCE_FILE}{RELATIONAL_SCHEMA_SUFFIX}"
+    assert read(SOURCE_FILE) == RelationalSchema.from_json(
+        json.loads(written.read_text(encoding="utf-8"))
+    )
+
+
+@pytest.mark.parametrize("name", NAMES)
 def test_the_committed_relational_schema_is_valid_against_its_schema(name):
     schema = json.loads(RELATIONAL_SCHEMA_SCHEMA.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
@@ -125,7 +134,6 @@ def test_the_file_leaves_out_what_is_empty_and_has_a_line_per_column():
         to_text(relational_schema.to_json())
         == """{
   "name": "x",
-  "source": {},
   "tables": [
     {
       "name": "x",

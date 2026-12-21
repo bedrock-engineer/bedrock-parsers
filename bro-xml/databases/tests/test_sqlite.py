@@ -7,11 +7,15 @@ from pathlib import Path
 
 import pytest
 from bro_xml_databases.load import files
-from bro_xml_databases.paths import object_schema
-from bro_xml_databases.rows import project
 from bro_xml_databases.sqlite import geopackage
 from bro_xml_databases.sqlite.load import load
-from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
+from bro_xml_parser import (
+    NotTheRegistrationObject,
+    Parser,
+    object_hash,
+    object_schema,
+    project,
+)
 from bro_xml_schemagen.relational_schemas import read
 
 
@@ -49,7 +53,7 @@ def test_the_file_holds_every_value_the_projection_made(loaded, documents):
         objects.setdefault(object_hash(parsed), parsed)
     expected = {}
     for hash_, parsed in objects.items():
-        rows = project(relational_schema, parsed, hash_)
+        rows = project(relational_schema.to_json(), parsed, hash_)
         for table in relational_schema.tables:
             for row in rows[table.name]:
                 for column in table.columns:

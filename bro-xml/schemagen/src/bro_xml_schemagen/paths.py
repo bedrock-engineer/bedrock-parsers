@@ -29,6 +29,9 @@ RELATIONAL_SCHEMA_SUFFIX = "-relational-schema.json"
 """`cpt-relational-schema.json`: one file per BRO type with decisions, in `RELATIONAL_SCHEMAS`."""
 REFCODES = OUTPUT / "refcodes"
 
+PARSER_SCHEMAS = [BRO_XML / "python-parser" / "src" / "bro_xml_parser" / "schemas"]
+"""Where each parser has its copy of the output, without the code lists."""
+
 CACHE = BRO_XML.parent / ".cache"
 XSD_CACHE = CACHE / "bro-xsd"
 REFCODES_CACHE = CACHE / "bro-refcodes"

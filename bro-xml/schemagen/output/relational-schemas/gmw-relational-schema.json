@@ -277,6 +277,5 @@
         {"columns": ["borehole_research", "geotechnical_cpt_survey"], "nullable": false}
       ]
     }
-  ],
-  "omitted": []
+  ]
 }
