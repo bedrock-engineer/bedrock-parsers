@@ -146,7 +146,7 @@ def test_no_document_parses_with_warnings(corpus):
     assert [b for b, w in warnings.items() if w] == []
 
 
-# Every type with choices, against the parser's examples (bro-xml/testdata/<type>/),
+# Every type with decisions, against the parser's examples (bro-xml/testdata/<type>/),
 # until it has a corpus: few documents, but the only ones most types have.
 EXAMPLES = sorted((BRO_XML / "testdata").glob("*/*.expected.json"))
 

@@ -8,7 +8,7 @@ bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
 │   ├── crs.json
 │   ├── cpt-source.json                 and one for each other BRO type
-│   ├── cpt-table-choices.json          our choices for the tables, see relational-schema.md
+│   ├── cpt-table-decisions.json          our decisions for the tables, see relational-schema.md
 │   └── keywords/                       the meta-schemas, see bro-keywords.md
 │       ├── bedrock-xml.meta.schema.json   the bedrock: keywords for XML in general
 │       ├── bedrock-gml.meta.schema.json   the bedrock: keywords for GML and SWE Common
@@ -24,7 +24,7 @@ bro-xml/schemagen/
 │   ├── object-schemas/
 │   │   └── cpt-object.schema.json      and one for each other BRO type
 │   ├── relational-schemas/
-│   │   └── cpt-relational-schema.json  and one for each type with table choices
+│   │   └── cpt-relational-schema.json  and one for each type with table decisions
 │   └── refcodes/                       one file per code list
 └── tests/
 ```

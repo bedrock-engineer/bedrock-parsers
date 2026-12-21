@@ -4,7 +4,7 @@
   CSV block.
 - An object held once (1..1) is part of the table it sits in: its fields are
   columns there. An object that can be absent (0..1) is a table of its own, so an
-  absent object is told apart from one whose fields are all empty. The choices
+  absent object is told apart from one whose fields are all empty. The decisions
   can turn either way round, with the reason.
 - An object that only wraps one value (GML's `phenomenonTime/timePosition`) is
   that value: a column named after the object.
@@ -23,7 +23,7 @@
   (`bedrock:type`), and is a table in at least one of them, is one table for all of
   them (BHR-G's `soil`, in a layer, a layer component and a thin stratum). It is
   numbered in the document (`soil_index`), and each row points to the one row it
-  lies in by that row's key, the other pointers null. The choices can keep such
+  lies in by that row's key, the other pointers null. The decisions can keep such
   an object apart (`separate`).
 - A table is named after its object, a column after its field, in snake_case,
   with any other character an underscore (BHR-G's `fraction0to0.2um` is
@@ -51,11 +51,11 @@
   its own has no row, so its table needs no exception.
   The schema's description and unit become the column's comment.
 
-The choices (`schemagen/input/<type>-table-choices.json`) are ours, what the schema cannot
+The decisions (`schemagen/input/<type>-table-decisions.json`) are ours, what the schema cannot
 decide: the root table, objects that are part of their table (`inline`) or a
 table of their own (`table`) against the rule, objects kept apart (`separate`),
 tables and columns to rename, and fields to leave out with the reason.
-A path in the choices names a field by the names of the fields from the object down,
+A path in the decisions names a field by the names of the fields from the object down,
 joined by `/` (`conePenetrometerSurvey/trajectory/finalDepth`). Not by `.`, which an
 XML name can hold (`fraction0to0.2um`) and `/` cannot.
 """
@@ -66,7 +66,7 @@ import json
 import re
 from collections import Counter
 
-from ..paths import INPUT, OBJECT_SCHEMA_SUFFIX, SCHEMAS, TABLE_CHOICES_SUFFIX
+from ..paths import INPUT, OBJECT_SCHEMA_SUFFIX, SCHEMAS, TABLE_DECISIONS_SUFFIX
 from .model import (
     OBJECT_HASH,
     Choice,
@@ -121,29 +121,29 @@ def check_name(name: str, where: str) -> None:
     if not NAME.fullmatch(name):
         raise ValueError(
             f"{where}: {name} is not a name every database takes; rename it in "
-            "the choices (lower case letters, digits and _, starting with a letter)"
+            "the decisions (lower case letters, digits and _, starting with a letter)"
         )
     if name in RESERVED:
         raise ValueError(
-            f"{where}: {name} is reserved in a database; rename it in the choices"
+            f"{where}: {name} is reserved in a database; rename it in the decisions"
         )
     if len(name) > MAX_NAME:
         raise ValueError(
-            f"{where}: {name} is longer than {MAX_NAME} characters, the most every database takes; rename it in the choices"
+            f"{where}: {name} is longer than {MAX_NAME} characters, the most every database takes; rename it in the decisions"
         )
 
 
 class Walk:
     """The object schema walked into tables."""
 
-    def __init__(self, name: str, schema: dict, choices: dict):
+    def __init__(self, name: str, schema: dict, decisions: dict):
         self.name = name
         self.defs = schema.get("$defs", {})
-        self.choices = choices
-        self.omit: dict[str, str] = choices.get("omit", {})
-        self.inline: dict[str, str] = choices.get("inline", {})
-        self.own_table: dict[str, str] = choices.get("table", {})
-        self.separate: dict[str, str] = choices.get("separate", {})
+        self.decisions = decisions
+        self.omit: dict[str, str] = decisions.get("omit", {})
+        self.inline: dict[str, str] = decisions.get("inline", {})
+        self.own_table: dict[str, str] = decisions.get("table", {})
+        self.separate: dict[str, str] = decisions.get("separate", {})
         self.tables: list[Table] = []
         self.omitted: dict[str, str] = {}
         # per column: the path of its field, and the object it sits in within
@@ -300,12 +300,12 @@ class Walk:
                 f"{self.name}: {path} occurs in several places, one of them in "
                 f"{self.base[id(parent)] or 'the root'}, which has one row per "
                 "document and no index to point to; keep it apart with "
-                "`separate` in the choices"
+                "`separate` in the decisions"
             )
         if any(p is parent for _, p in self.placements[id(table)]):
             raise ValueError(
                 f"{self.name}: {path} occurs twice in one table; keep it apart "
-                "with `separate` in the choices"
+                "with `separate` in the decisions"
             )
         at = path.removeprefix(self.base[id(parent)]).strip("/")
         self.placements[id(table)].append((at, parent))
@@ -313,13 +313,13 @@ class Walk:
     def name_tables(self) -> None:
         """Each table is named after its object. Names that clash, or that a database
         reserves, get one more part of their path in front, again until none do:
-        GMW's `survey` and `event_data_survey`. The choices name a table outright."""
-        renames = self.choices.get("tables", {})
+        GMW's `survey` and `event_data_survey`. The decisions name a table outright."""
+        renames = self.decisions.get("tables", {})
         fixed = {}
         for table in self.tables:
             path = self.base[id(table)]
             if not path:
-                fixed[id(table)] = self.choices["root"]
+                fixed[id(table)] = self.decisions["root"]
             elif path in renames:
                 fixed[id(table)] = renames[path]
         parts = {
@@ -346,7 +346,7 @@ class Walk:
         repeated = [n for n, count in Counter(names.values()).items() if count > 1]
         if repeated:
             raise ValueError(
-                f"{self.name}: two tables named {repeated[0]}; rename one in the choices"
+                f"{self.name}: two tables named {repeated[0]}; rename one in the decisions"
             )
 
     def key_tables(self) -> None:
@@ -385,7 +385,7 @@ class Walk:
             if clash := values & set(table.primary_key + table.parent_columns):
                 raise ValueError(
                     f"{self.name}: {table.name}.{min(clash)} is both a key "
-                    "and a value; rename the value in the choices"
+                    "and a value; rename the value in the decisions"
                 )
         for table in self.tables:
             table.columns = key_columns(table) + table.columns
@@ -482,9 +482,9 @@ class Walk:
         """Columns that would share a name, that are an alternative of a choice
         part of the table, whose name a database reserves, or that are a BRO-ID other
         than the document's own, get the name of their object in front; then the
-        choices rename."""
+        decisions rename."""
         uses = Counter(c.name for c in table.columns)
-        renames = self.choices.get("columns", {})
+        renames = self.decisions.get("columns", {})
         for column in table.columns:
             path, inside = self.sources[id(column)]
             # a choice's alternatives say what they are only with the choice's
@@ -506,13 +506,13 @@ class Walk:
         ]
         if repeated:
             raise ValueError(
-                f"{self.name}: two columns {table.name}.{repeated[0]}; rename one in the choices"
+                f"{self.name}: two columns {table.name}.{repeated[0]}; rename one in the decisions"
             )
 
     def has_own_table(self, path: str, raw: dict) -> bool:
         """An object that can be absent is a table; one held once is part of its
         table, and so is a choice that can be absent: it is there when one of its
-        alternatives is. The choices turn that round, never to what the rule
+        alternatives is. The decisions turn that round, never to what the rule
         already says."""
         rule = nullable(raw) and not self.resolve(raw).get("bedrock:choice")
         if path in self.inline:
@@ -673,7 +673,7 @@ class Walk:
         if repeated := [n for n, count in names.items() if count > 1]:
             raise ValueError(
                 f"{self.name}: {table.name}.{repeated[0]} is both a column and a "
-                "point, or two of them; rename one in the choices"
+                "point, or two of them; rename one in the decisions"
             )
 
 
@@ -719,9 +719,9 @@ def nullable(raw: dict) -> bool:
     return any(nullable(alternative) for alternative in raw.get("anyOf", []))
 
 
-def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSchema:
-    """The relational schema of a BRO type from its object schema and our choices."""
-    walk = Walk(name, schema, choices)
+def relational_schema_of(name: str, schema: dict, decisions: dict) -> RelationalSchema:
+    """The relational schema of a BRO type from its object schema and our decisions."""
+    walk = Walk(name, schema, decisions)
     root = walk.table("", False, None, schema.get("description", ""))
     walk.walk(schema, "", root)
     walk.name_tables()
@@ -737,15 +737,15 @@ def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSc
     stale |= {
         p
         for p in [
-            *choices.get("tables", {}),
-            *choices.get("columns", {}),
+            *decisions.get("tables", {}),
+            *decisions.get("columns", {}),
         ]
         if p not in known
     }
     stale |= {p for p in [*walk.inline, *walk.own_table] if p not in walk.objects}
     stale |= {p for p in walk.separate if p not in walk.separable}
     if stale:
-        raise ValueError(f"{name}: a choice matches no field: {sorted(stale)}")
+        raise ValueError(f"{name}: a decision matches no field: {sorted(stale)}")
     return RelationalSchema(
         name=name,
         source=schema.get("bedrock:source", {}),
@@ -775,11 +775,11 @@ def parents_first(walk: Walk) -> list[Table]:
 
 
 def build(name: str) -> RelationalSchema:
-    """The relational schema of a BRO type, from its object schema and choices."""
-    choices = json.loads(
-        (INPUT / f"{name}{TABLE_CHOICES_SUFFIX}").read_text(encoding="utf-8")
+    """The relational schema of a BRO type, from its object schema and decisions."""
+    decisions = json.loads(
+        (INPUT / f"{name}{TABLE_DECISIONS_SUFFIX}").read_text(encoding="utf-8")
     )
     schema = json.loads(
         (SCHEMAS / f"{name}{OBJECT_SCHEMA_SUFFIX}").read_text(encoding="utf-8")
     )
-    return relational_schema_of(name, schema, choices)
+    return relational_schema_of(name, schema, decisions)

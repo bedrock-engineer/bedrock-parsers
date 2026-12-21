@@ -17,7 +17,7 @@ format: format-python
 schemas *types:
     uv run python -m bro_xml_schemagen.object_schemas {{types}}
 
-# Regenerate bro-xml/schemagen/output/relational-schemas from the object schemas and the table choices
+# Regenerate bro-xml/schemagen/output/relational-schemas from the object schemas and the table decisions
 relational-schemas *types:
     uv run python -m bro_xml_schemagen.relational_schemas {{types}}
 

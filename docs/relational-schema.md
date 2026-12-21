@@ -118,7 +118,7 @@ This does not occur in a CPT. In a BHR-G, `soil` can sit in a `layer`, a `layer_
 
 Names are in snake_case, and every other character becomes `_`: BHR-G's `fraction0to0.2um`
 is `fraction0to0_2um`. A name is at most 63 characters, the least of the common databases
-(Postgres). A longer name is renamed in the choices.
+(Postgres). A longer name is renamed in the decisions.
 
 A name is never a word that Postgres, DuckDB, MySQL, SQL Server or Oracle reserve, so every database
 takes it without quotes. SQLite takes all of them. The lists are in `bro-xml/schemagen/src/bro_xml_schemagen/relational_schemas/reserved.py`.

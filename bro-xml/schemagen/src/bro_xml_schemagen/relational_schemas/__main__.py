@@ -1,5 +1,5 @@
 """Write bro-xml/schemagen/output/relational-schemas/<type>-relational-schema.json for the
-BRO types given, or every type with table choices.
+BRO types given, or every type with table decisions.
 
 uv run python -m bro_xml_schemagen.relational_schemas [cpt ...]
 """

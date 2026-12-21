@@ -168,7 +168,7 @@ def test_an_object_held_once_is_part_of_its_table_and_one_that_can_be_absent_a_t
     survey = relational_schema.table("geotechnical_cpt_survey")
     final_depth = next(c for c in survey.columns if c.name == "final_depth")
     assert final_depth.object_path == "/conePenetrometerSurvey/trajectory/finalDepth"
-    # parameters is held once too, but the choices make it a table.
+    # parameters is held once too, but the decisions make it a table.
     assert "parameters" in names
 
 
@@ -188,7 +188,7 @@ def test_a_field_the_schema_requires_and_does_not_let_be_nil_is_not_null():
     assert (columns["predrilled_depth"], columns["final_depth"]) == (True, False)
 
 
-def small_relational_schema(choices: dict) -> list:
+def small_relational_schema(decisions: dict) -> list:
     """A registration object holding two optional objects, `a` and `b`, which both
     have a required `location`."""
     point = {"type": "object", "bedrock:decode": "gmlLocation"}
@@ -197,7 +197,7 @@ def small_relational_schema(choices: dict) -> list:
         "properties": {"location": point, "note": {"type": "string"}},
     }
     schema = {"properties": {"broId": {"type": "string"}, "a": optional, "b": optional}}
-    return relational_schema_of("x", schema, {"root": "x", **choices}).tables
+    return relational_schema_of("x", schema, {"root": "x", **decisions}).tables
 
 
 def test_an_inlined_optional_object_gives_nullable_columns_named_after_it_on_a_clash():
@@ -300,7 +300,7 @@ def test_a_list_of_values_is_a_table_with_a_row_per_value():
     ]
 
 
-def layers(choices: dict | None = None, types=("t:Soil", "t:Soil")):
+def layers(decisions: dict | None = None, types=("t:Soil", "t:Soil")):
     """Layers, each with a soil that can be absent and components that always have
     one: the same object (XSD type), with the same fields, in two places."""
     fields = {"name": {"type": "string"}, "colour": {"type": "string"}}
@@ -324,7 +324,7 @@ def layers(choices: dict | None = None, types=("t:Soil", "t:Soil")):
             },
         }
     }
-    return relational_schema_of("x", schema, {"root": "x", **(choices or {})})
+    return relational_schema_of("x", schema, {"root": "x", **(decisions or {})})
 
 
 def parents(table) -> list[str]:
