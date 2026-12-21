@@ -7,8 +7,8 @@ from what BRO publishes outside it. It is in `bro-xml/schemagen/`:
 bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
 │   ├── cpt-source.json                 and one for each other BRO type
-│   ├── cpt-table-choices.json          and one for each other BRO type that needs choices
-│   ├── bro-table-choices.json          for the tables that all BRO types share
+│   ├── cpt-table-decisions.json        and one for each other BRO type that needs decisions
+│   ├── bro-table-decisions.json        for the tables that all BRO types share
 │   ├── source-file-relational-schema.json   the table of the files themselves, by hand
 │   ├── crs.json
 │   └── keywords/                       the meta-schemas
@@ -67,11 +67,11 @@ becoming a boolean, are in the Python code.
 | File | What it holds | Whose |
 |---|---|---|
 | `<bro type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
-| `<bro type>-table-choices.json` | Our choices for the tables of a BRO type, see [Relational schema](../relational-schema.md) | Our choices |
-| `bro-table-choices.json` | Which objects go into the tables that all BRO types share, see [BRO relational schema](bro-relational-schema.md#the-tables-that-all-bro-types-share) | Our choices |
-| `source-file-relational-schema.json` | The table [`source_file`](../relational-schema.md#the-source-files) | Our choices |
+| `<bro type>-table-decisions.json` | Our decisions for the tables of a BRO type, see [Relational schema](../relational-schema.md) | Our decisions |
+| `bro-table-decisions.json` | Which objects go into the tables that all BRO types share, see [BRO relational schema](bro-relational-schema.md#the-tables-that-all-bro-types-share) | Our decisions |
+| `source-file-relational-schema.json` | The table [`source_file`](../relational-schema.md#the-source-files) | Our decisions |
 | `crs.json` | The CRSs of a location | Facts from BRO |
-| `keywords/*.meta.schema.json` | Which `bedrock:` and `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our choices |
+| `keywords/*.meta.schema.json` | Which `bedrock:` and `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our decisions |
 
 **`<bro type>-source.json`** starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
 

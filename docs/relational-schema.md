@@ -11,6 +11,9 @@ tables, such as AGS, brings its own tables and keys, so these rules don't apply 
 The relational schema is not made for one database. A location is plain numbers and text, and names fit every
 database. The only thing that not every database has is a column with a list, such as `text[]` in Postgres.
 
+The rules hold for every BRO type. Where they give no good answer for one, we decide, for example on another name for a
+table. Those decisions, most with the reason, are in `bro-xml/schemagen/input/`, such as `cpt-table-decisions.json`.
+
 The examples are from BRO's CPTs. Not every rule occurs in a CPT, so some examples name
 another BRO type. What is special about BRO is in
 [BRO relational schema](bro-xml/bro-relational-schema.md).
@@ -121,7 +124,7 @@ thin stratum. A soil in a thin stratum also points to the layer around it.
 
 Names are in snake_case, and every other character becomes `_`: BHR-G's `fraction0to0.2um`
 is `fraction0to0_2um`. A name is at most 63 characters, the least of the common databases
-(Postgres). A longer name is renamed in the choices.
+(Postgres). A longer name gets another one in the decisions.
 
 The main table has the name of the BRO type, such as `cpt`. Every other table has the BRO type in front, such as
 `cpt_dissipation_test`, because BRO types can have an object with the same name: BHR-G and BHR-GT both have a `layer`.

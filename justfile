@@ -21,7 +21,7 @@ object-schemas *types:
     uv run python -m bro_xml_schemagen.object_schemas {{types}}
     uv run python -m bro_xml_schemagen.copy_to_parsers
 
-# Regenerate the relational schemas and the SQL from the object schemas and the table choices
+# Regenerate the relational schemas and the SQL from the object schemas and the table decisions
 relational-schemas *types:
     uv run python -m bro_xml_schemagen.relational_schemas {{types}}
     uv run python -m bro_xml_schemagen.sql {{types}}

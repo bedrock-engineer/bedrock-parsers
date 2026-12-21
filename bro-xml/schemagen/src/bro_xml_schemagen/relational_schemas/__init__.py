@@ -1,6 +1,6 @@
 """The relational schema of each BRO type: the tables its object schema becomes
-(`generator.py`), with our choices if there is a
-`schemagen/input/<type>-table-choices.json`, written to
+(`generator.py`), with our decisions if there is a
+`schemagen/input/<bro type>-table-decisions.json`, written to
 `schemagen/output/relational-schemas/`. The relational schema of `source_file`, which all
 types share, is written by hand in `schemagen/input/`. A loader reads the written file with `read`,
 and never needs the generator."""

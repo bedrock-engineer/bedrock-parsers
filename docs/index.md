@@ -32,7 +32,7 @@ schemagen.
 - **Parse** reads a file into an object.
 - **Build tables** makes related tables from one or more objects.
 
-**Codegen** (planned) makes code from a schema, such as types. It is a choice per language: the Python parser has no generated code, and reads the
+**Codegen** (planned) makes code from a schema, such as types. It is a decision per language: the Python parser has no generated code, and reads the
 object schema while it runs.
 
 **Documented rules** are what a schema can't say. They are written by hand, once per language.

@@ -41,9 +41,9 @@ and each version of it is an object of its own.
 Both have one row per object, with its `object_hash` as the key, its `bro_id` and its `bro_type`, such as `cpt`. The
 main table of a BRO type points to them with a foreign key, so an object always has a row there.
 
-We only chose which objects go into them. The columns follow from the object schemas, by the same rules as every other
-table. A column can be empty unless every BRO type requires it. The choices are in
-`bro-xml/schemagen/input/bro-table-choices.json`.
+We only decided which objects go into them. The columns follow from the object schemas, by the same rules as every other
+table. A column can be empty unless every BRO type requires it. The decisions are in
+`bro-xml/schemagen/input/bro-table-decisions.json`.
 
 ### `bro_location`
 

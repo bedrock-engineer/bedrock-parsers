@@ -2,7 +2,7 @@
 
 They have fields of objects that most BRO types have at the top, such as
 `deliveredLocation`. Which objects, and which fields get another name, is in
-`schemagen/input/bro-table-choices.json`. The rest follows from the object schemas: the rules of
+`schemagen/input/bro-table-decisions.json`. The rest follows from the object schemas: the rules of
 `generator.py` turn those objects of each BRO type into a table, and the columns of the
 BRO types together are the shared table. A column is not nullable when no BRO type lets
 it be. The shared table has no descriptions, as each XSD describes its own BRO type.
@@ -14,7 +14,7 @@ import json
 from dataclasses import replace
 from functools import cache
 
-from ..paths import INPUT, OBJECT_SCHEMA_SUFFIX, SCHEMAS, TABLE_CHOICES_SUFFIX
+from ..paths import INPUT, OBJECT_SCHEMA_SUFFIX, SCHEMAS, TABLE_DECISIONS_SUFFIX
 from .generator import Shared, nullable, relational_schema_of
 from .model import Choice, Column, RelationalSchema, Table
 
@@ -36,15 +36,15 @@ def object_schema(bro_type: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def choices(name: str) -> dict:
-    """Our choices for the tables of a BRO type, or for the shared ones (`bro`)."""
-    path = INPUT / f"{name}{TABLE_CHOICES_SUFFIX}"
+def decisions(name: str) -> dict:
+    """Our decisions for the tables of a BRO type, or for the shared ones (`bro`)."""
+    path = INPUT / f"{name}{TABLE_DECISIONS_SUFFIX}"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def shared_choices() -> dict[str, dict]:
-    """Our choices for each shared table, by its name."""
-    return {k: v for k, v in choices(BRO).items() if not k.startswith("$")}
+def shared_decisions() -> dict[str, dict]:
+    """Our decisions for each shared table, by its name."""
+    return {k: v for k, v in decisions(BRO).items() if not k.startswith("$")}
 
 
 def has(schema: dict, path: str) -> bool:
@@ -60,13 +60,13 @@ def kept(bro_type: str) -> dict[str, str]:
     """The fields that stay in the main table of a BRO type, with the reason."""
     every = {
         path: reason
-        for choice in shared_choices().values()
-        for path, reason in choice.get("keep", {}).items()
+        for decision in shared_decisions().values()
+        for path, reason in decision.get("keep", {}).items()
     }
-    own = choices(bro_type).get("keep", {})
+    own = decisions(bro_type).get("keep", {})
     schema = object_schema(bro_type)
     if stale := [path for path in own if not has(schema, path)]:
-        raise ValueError(f"{bro_type}: a choice matches no field: {stale}")
+        raise ValueError(f"{bro_type}: a decision matches no field: {stale}")
     return {p: reason for p, reason in (every | own).items() if has(schema, p)}
 
 
@@ -75,9 +75,9 @@ def tables_of(bro_type: str) -> dict[str, Table]:
     """The shared tables as this BRO type alone would have them."""
     schema, keep = object_schema(bro_type), kept(bro_type)
     tables = {}
-    for name, choice in shared_choices().items():
+    for name, decision in shared_decisions().items():
         fields = schema["properties"]
-        objects = [o for o in choice["objects"] if o in fields]
+        objects = [o for o in decision["objects"] if o in fields]
         if not objects:
             continue
         part = {
@@ -92,7 +92,7 @@ def tables_of(bro_type: str) -> dict[str, Table]:
                 "inline": {o: "one table" for o in objects if nullable(fields[o])},
                 "columns": {
                     p: column
-                    for p, column in choice.get("columns", {}).items()
+                    for p, column in decision.get("columns", {}).items()
                     if has(part, p) and p not in keep
                 },
             },
@@ -105,7 +105,7 @@ def shared_tables() -> dict[str, Table]:
     """The shared tables, for all BRO types together."""
     return {
         name: together([t[name] for t in map(tables_of, types()) if name in t])
-        for name in shared_choices()
+        for name in shared_decisions()
     }
 
 
@@ -185,14 +185,14 @@ def shared_with(bro_type: str) -> Shared:
             columns.append(column)
         tables.append(replace(shared_tables()[name], columns=columns))
     objects = {
-        o for name in tables_of(bro_type) for o in shared_choices()[name]["objects"]
+        o for name in tables_of(bro_type) for o in shared_decisions()[name]["objects"]
     }
     return Shared(objects, set(kept(bro_type)), tables)
 
 
 def build(bro_type: str) -> RelationalSchema:
-    """The relational schema of a BRO type, from the object schemas and our choices."""
-    own = {k: v for k, v in choices(bro_type).items() if k != "keep"}
+    """The relational schema of a BRO type, from the object schemas and our decisions."""
+    own = {k: v for k, v in decisions(bro_type).items() if k != "keep"}
     return relational_schema_of(
         bro_type, object_schema(bro_type), own, shared_with(bro_type)
     )

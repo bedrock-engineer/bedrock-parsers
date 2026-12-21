@@ -1,4 +1,4 @@
-"""The object schema of each BRO type with a `schemagen/input/<type>-source.json`:
+"""The object schema of each BRO type with a `schemagen/input/<bro type>-source.json`:
 the XSD it names, downloaded once into a cache, through the generator with what BRO
 publishes beside it (the rest of that file, and `crs.json` next to it),
 checked against the meta-schema and written to `schemagen/output/object-schemas/`."""
@@ -31,7 +31,7 @@ REGISTRATION_OBJECT = "registrationObject"
 
 
 def types() -> dict[str, dict]:
-    """Each BRO type: its `schemagen/input/<type>-source.json`, by name."""
+    """Each BRO type: its `schemagen/input/<bro type>-source.json`, by name."""
     return {
         path.name.removesuffix(SOURCE_SUFFIX): json.loads(
             path.read_text(encoding="utf-8")
