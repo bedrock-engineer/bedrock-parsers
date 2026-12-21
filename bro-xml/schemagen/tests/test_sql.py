@@ -5,8 +5,7 @@ import re
 import pytest
 from bro_xml_schemagen.copy_to_parsers import copied, files
 from bro_xml_schemagen.paths import PARSER_SCHEMAS, SQL
-from bro_xml_schemagen.relational_schemas import names
-from bro_xml_schemagen.sql import generate
+from bro_xml_schemagen.sql import generate, names
 
 GENERATED = {path: text for name in names() for path, text in generate(name).items()}
 

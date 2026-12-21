@@ -17,10 +17,15 @@ from bro_xml_schemagen.relational_schemas.generator import (
     snake,
 )
 from bro_xml_schemagen.relational_schemas.model import Column, Table, to_text
-from bro_xml_schemagen.relational_schemas.shared_tables import build, together
+from bro_xml_schemagen.relational_schemas.shared_tables import (
+    build,
+    schema_of_shared_tables,
+    together,
+)
 from jsonschema import Draft202012Validator
 
 NAMES = names()
+SHARED = schema_of_shared_tables().to_json()["tables"]
 
 
 def committed(name: str) -> dict:
@@ -117,13 +122,13 @@ def test_every_key_names_columns_and_tables_that_are_there(name):
 
 
 def test_no_two_relational_schemas_have_a_table_with_the_same_name():
-    shared = {table["name"] for table in committed("bro")["tables"]}
+    shared = {table["name"] for table in SHARED}
     tables = [table["name"] for name in NAMES for table in committed(name)["tables"]]
     own = [table for table in tables if table not in shared]
     assert len(own) == len(set(own))
 
 
-@pytest.mark.parametrize("name", sorted(set(NAMES) - {"bro", "source-file"}))
+@pytest.mark.parametrize("name", sorted(set(NAMES) - {"source-file"}))
 def test_a_shared_table_is_the_same_in_every_bro_type(name):
     def same(table: dict) -> dict:
         """Without what each BRO type has of its own."""
@@ -134,7 +139,7 @@ def test_a_shared_table_is_the_same_in_every_bro_type(name):
         ]
         return {**table, "columns": columns}
 
-    shared = {t["name"]: same(t) for t in committed("bro")["tables"]}
+    shared = {t["name"]: same(t) for t in SHARED}
     tables = {t["name"]: t for t in committed(name)["tables"]}
     # the main table points to each of them, so that every object has a row there
     pointed_to = [k["references"]["table"] for k in tables[name]["foreignKeys"]]

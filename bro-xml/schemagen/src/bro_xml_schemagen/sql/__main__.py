@@ -6,8 +6,7 @@ uv run python -m bro_xml_schemagen.sql [cpt ...]
 
 import sys
 
-from ..relational_schemas import names
-from . import write
+from . import names, write
 
 for name in sys.argv[1:] or names():
     print(write(name))

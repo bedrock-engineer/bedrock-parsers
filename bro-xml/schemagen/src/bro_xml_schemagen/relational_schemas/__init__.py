@@ -15,7 +15,7 @@ from ..paths import (
     RELATIONAL_SCHEMAS,
 )
 from .model import RelationalSchema, to_text
-from .shared_tables import BRO, build, schema_of_shared_tables, types
+from .shared_tables import build, types
 
 
 def handwritten() -> list[str]:
@@ -28,13 +28,11 @@ def handwritten() -> list[str]:
 
 def names() -> list[str]:
     """Every relational schema."""
-    return [*handwritten(), BRO, *types()]
+    return [*handwritten(), *types()]
 
 
 def generate(name: str) -> RelationalSchema:
     """The relational schema of a BRO type from its object schema, or a handwritten one."""
-    if name == BRO:
-        return schema_of_shared_tables()
     if name in handwritten():
         path = INPUT / f"{name}{RELATIONAL_SCHEMA_SUFFIX}"
         return RelationalSchema.from_json(json.loads(path.read_text(encoding="utf-8")))

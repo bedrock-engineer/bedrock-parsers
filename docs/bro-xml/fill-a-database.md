@@ -9,7 +9,8 @@ package does that.
 - `sql("cpt")` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
   The tables go into the default database schema.
 - `sql("cpt", points="duckdb-spatial")` and `sql("cpt", points="postgis")` give the same, but then `bro_location` also
-  has its locations as points. They need DuckDB's spatial extension, or PostGIS.
+  has its locations as points. They need DuckDB's spatial extension, or PostGIS. A GMN, GLD, GAR or FRD has no
+  `bro_location`, so there `points` changes nothing.
 
 The examples below load CPTs and BHR-GTs. Loading the same file again adds nothing.
 

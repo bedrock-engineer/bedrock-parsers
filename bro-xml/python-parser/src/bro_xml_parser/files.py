@@ -10,8 +10,8 @@ from typing import Literal, get_args
 SCHEMAS = Path(__file__).parent / "schemas"
 SOURCE_FILE = "source-file"
 """The relational schema of the table `source_file`."""
-SHARED = "bro"
-"""The relational schema of the other tables that all BRO types share."""
+LOCATION = "bro_location"
+"""The table with the locations, which not every BRO type has."""
 
 Points = Literal["duckdb-spatial", "postgis"]
 POINTS = get_args(Points)
@@ -32,9 +32,9 @@ def object_schema(bro_type: str) -> dict:
 
 
 def relational_schema(name: str) -> dict:
-    """The tables of a BRO type, such as `cpt`. Or those that all BRO types share:
-    `source-file` and `bro`."""
-    if name not in (SOURCE_FILE, SHARED):
+    """The tables of a BRO type, such as `cpt`. Or `source-file`, for the table of the
+    files themselves."""
+    if name != SOURCE_FILE:
         check(name)
     return read_json("relational-schemas", f"{name}-relational-schema.json")
 
@@ -44,13 +44,15 @@ def sql(bro_type: str, points: Points | None = None) -> str:
     or Postgres. It leaves tables that are already there as they are.
 
     With `points`, the table `bro_location` also has its locations as points, which
-    needs DuckDB's spatial extension or PostGIS."""
-    check(bro_type)
+    needs DuckDB's spatial extension or PostGIS. A BRO type without that table, such as
+    `gld`, gives the same SQL with and without `points`."""
+    tables = {table["name"] for table in relational_schema(bro_type)["tables"]}
     if points not in (None, *POINTS):
         raise ValueError(f"No points for {points}, only for {', '.join(POINTS)}")
+    location = [f"location/{points or 'plain'}"] if LOCATION in tables else []
     return "\n".join(
         (SCHEMAS / "sql" / f"{name}.sql").read_text(encoding="utf-8")
-        for name in (SOURCE_FILE, SHARED, f"location/{points or 'plain'}", bro_type)
+        for name in (SOURCE_FILE, "bro", *location, bro_type)
     )
 
 

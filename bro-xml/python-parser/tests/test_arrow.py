@@ -1,5 +1,7 @@
 """What `to_arrow` and the schemas in the package give, for files and for bytes."""
 
+import re
+
 import pytest
 from bro_xml_parser import relational_schema, sql, to_arrow, types
 
@@ -51,6 +53,15 @@ def test_a_file_that_can_not_be_read_is_only_a_source_file(content, reason):
     (warning,) = row["warnings"]
     assert reason in warning
     assert all(table.num_rows == 0 for table in tables.values())
+
+
+@pytest.mark.parametrize("points", [None, "duckdb-spatial", "postgis"])
+@pytest.mark.parametrize("bro_type", types())
+def test_the_sql_creates_the_tables_that_to_arrow_gives_and_no_other(bro_type, points):
+    created = re.findall(
+        r"^create table if not exists (\w+)", sql(bro_type, points), re.MULTILINE
+    )
+    assert created == list(to_arrow(bro_type, []))
 
 
 def test_the_database_fills_in_when_a_file_was_loaded():

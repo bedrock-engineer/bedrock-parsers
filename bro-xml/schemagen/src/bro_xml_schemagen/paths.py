@@ -27,10 +27,10 @@ OBJECT_SCHEMA_SUFFIX = "-object.schema.json"
 RELATIONAL_SCHEMAS = OUTPUT / "relational-schemas"
 RELATIONAL_SCHEMA_SUFFIX = "-relational-schema.json"
 """`cpt-relational-schema.json`: one file per BRO type, in `RELATIONAL_SCHEMAS`.
-`bro` has the tables that all BRO types share. `source-file` is written by hand, in `INPUT`."""
+`source-file` is written by hand, in `INPUT`."""
 SQL = OUTPUT / "sql"
-"""The SQL that creates the tables: `cpt.sql`, and `location/` for `bro_location`, which
-differs per database."""
+"""The SQL that creates the tables: `cpt.sql`, `bro.sql` for `bro_registration_history`,
+and `location/` for `bro_location`, which differs per database."""
 REFCODES = OUTPUT / "refcodes"
 
 PARSER_SCHEMAS = [BRO_XML / "python-parser" / "src" / "bro_xml_parser" / "schemas"]

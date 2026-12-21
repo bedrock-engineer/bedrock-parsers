@@ -19,7 +19,7 @@ from .generator import Shared, nullable, relational_schema_of
 from .model import Choice, Column, RelationalSchema, Table
 
 BRO = "bro"
-"""The relational schema of the shared tables."""
+"""The name of our decisions for the shared tables, and of their SQL."""
 BRO_TYPE = Column("bro_type", "string", nullable=False)
 
 
@@ -160,7 +160,8 @@ def together(tables: list[Table]) -> Table:
 
 
 def schema_of_shared_tables() -> RelationalSchema:
-    """The relational schema of the shared tables, of no BRO type in particular."""
+    """The shared tables of no BRO type in particular, for the SQL. It is not written: the
+    relational schema of each BRO type has them, with its own object paths."""
     return RelationalSchema(BRO, list(shared_tables().values()))
 
 

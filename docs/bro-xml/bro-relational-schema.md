@@ -45,6 +45,9 @@ We only decided which objects go into them. The columns follow from the object s
 table. A column can be empty unless every BRO type requires it. The decisions are in
 `bro-xml/schemagen/input/bro-table-decisions.json`.
 
+The relational schema of each BRO type has these tables too, with the same columns. It says where that BRO type has each
+value, and which code lists it uses. So one relational schema is all you need to fill every table of a BRO type.
+
 ### `bro_location`
 
 Every BRO type that has a location describes it with nearly the same fields, in `standardizedLocation`,
