@@ -17,7 +17,7 @@ def documented(text: str) -> str:
 def test_the_root_names_the_format_version():
     schema = object_schema(root('<xs:element name="name" type="xs:string"/>'), "Root")
 
-    assert schema["bro:format"] == FORMAT
+    assert schema["bedrock:format"] == FORMAT
 
 
 def test_a_bro_definition_is_the_description_and_its_explanation_a_second_paragraph():

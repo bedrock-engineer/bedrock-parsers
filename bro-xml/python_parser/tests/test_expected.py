@@ -1,5 +1,6 @@
-"""The parser's output for each document in bro-xml/testdata/<type>/, against the
-`<document>.expected.json` committed next to it.
+"""The parser's output for each document in bro-xml/testdata/<type>/, against what is
+committed next to it: the object in `<document>.expected.json`, and the warnings in
+`<document>.expected-warnings.json`, which is only there when there are any.
 
 Run as a script, it writes those files: `just expected [cpt ...]`. They record what
 the parser does, right or wrong, so read the diff before committing it.
@@ -21,11 +22,18 @@ def expected_path(document: Path) -> Path:
     return document.with_suffix(".expected.json")
 
 
-def parsed_as_json(document: Path) -> str:
+def expected_warnings_path(document: Path) -> Path:
+    return document.with_suffix(".expected-warnings.json")
+
+
+def parsed_as_json(document: Path) -> tuple[str, str | None]:
+    """The object as JSON, and the warnings as JSON, or None when there are none."""
     bro_type = document.parent.name
     schema = BRO_XML / "schemagen/output/schemas" / f"{bro_type}-object.schema.json"
     parser = Parser(json.loads(schema.read_text(encoding="utf-8")))
-    return to_json(parser.parse(document.read_bytes())) + "\n"
+    parsed = parser.parse(document.read_bytes())
+    warnings = to_json(parsed.warnings) + "\n" if parsed.warnings else None
+    return to_json(parsed.object) + "\n", warnings
 
 
 def to_json(value, indent: str = "") -> str:
@@ -45,8 +53,13 @@ def to_json(value, indent: str = "") -> str:
 
 @pytest.mark.parametrize("document", DOCUMENTS, ids=lambda d: d.name)
 def test_the_parser_reproduces_the_expected_output(document):
+    produced_object, produced_warnings = parsed_as_json(document)
+    warnings = expected_warnings_path(document)
+    assert produced_warnings == (
+        warnings.read_text(encoding="utf-8") if warnings.exists() else None
+    )
     expected = expected_path(document).read_text(encoding="utf-8").splitlines()
-    produced = parsed_as_json(document).splitlines()
+    produced = produced_object.splitlines()
     # Only the first differences: pytest's own diff of a 13 MB document takes minutes.
     differences = [
         f"line {number}: expected {old}, got {new}"
@@ -59,12 +72,21 @@ def test_the_parser_reproduces_the_expected_output(document):
 def test_every_expected_output_has_its_document():
     expected = set((BRO_XML / "testdata").glob("*/*.expected.json"))
     assert expected == {expected_path(d) for d in DOCUMENTS}
+    warnings = set((BRO_XML / "testdata").glob("*/*.expected-warnings.json"))
+    assert warnings <= {expected_warnings_path(d) for d in DOCUMENTS}
 
 
 if __name__ == "__main__":
     types = sys.argv[1:]
     for document in DOCUMENTS:
         if not types or document.parent.name in types:
+            produced_object, produced_warnings = parsed_as_json(document)
             path = expected_path(document)
-            path.write_text(parsed_as_json(document), encoding="utf-8", newline="\n")
+            path.write_text(produced_object, encoding="utf-8", newline="\n")
             print(path.relative_to(BRO_XML))
+            warnings = expected_warnings_path(document)
+            if produced_warnings:
+                warnings.write_text(produced_warnings, encoding="utf-8", newline="\n")
+                print(warnings.relative_to(BRO_XML))
+            else:
+                warnings.unlink(missing_ok=True)

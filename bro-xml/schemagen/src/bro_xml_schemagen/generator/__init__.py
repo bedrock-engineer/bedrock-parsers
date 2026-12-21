@@ -1,4 +1,4 @@
-"""The generator: BRO XSD → object schema, JSON Schema 2020-12 with `bro:` keywords.
+"""The generator: BRO XSD → object schema, JSON Schema 2020-12 with `bedrock:` and `bro:` keywords.
 It reads no files and opens no connections: what BRO publishes beside the XSD
 comes in as arguments.
 
@@ -22,7 +22,7 @@ from .walk import Element, walk
 __all__ = ["FORMAT", "Record", "Supplement", "object_schema"]
 
 FORMAT = "2.0"
-"""The version of the object schema format (`bro:format`), not of BRO's schema. A
+"""The version of the object schema format (`bedrock:format`), not of BRO's schema. A
 parser implements one major version and refuses another; a new minor only adds
 what a parser may ignore."""
 
@@ -74,9 +74,9 @@ def object_schema(
     return {
         "$schema": document.pop("$schema"),
         "title": root,
-        "bro:format": FORMAT,
-        "bro:namespaces": namespaces,
-        **({"bro:crs": crs} if location is not None else {}),
+        "bedrock:format": FORMAT,
+        "bedrock:namespaces": namespaces,
+        **({"bedrock:crs": crs} if location is not None else {}),
         **document,
     }
 

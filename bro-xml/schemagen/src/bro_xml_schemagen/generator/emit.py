@@ -1,4 +1,4 @@
-"""Emit: an element tree, after the idiom rules, → JSON Schema 2020-12 with `bro:` keywords."""
+"""Emit: an element tree, after the idiom rules, → JSON Schema 2020-12 with `bedrock:` and `bro:` keywords."""
 
 from __future__ import annotations
 
@@ -183,6 +183,15 @@ class Emitter:
             properties[key] = self.node(child)
         return {
             "type": ["object", "null"] if null else "object",
+            # The XSD type: objects in different places with the same type are
+            # the same kind of object (BHR-G's soil in a layer and a thin stratum).
+            **(
+                {"bedrock:type": self.qualify(element.type_name)}
+                if element.type_name
+                else {}
+            ),
+            # The XSD's content is a choice: exactly one field is there.
+            **({"bedrock:choice": True} if element.choice else {}),
             "properties": properties,
             "required": list(properties),
             "additionalProperties": False,
@@ -204,7 +213,7 @@ class Emitter:
             return {
                 "type": "array",
                 "items": {"$ref": f"#/$defs/{element.decoder['record']['name']}"},
-                "bro:decoder": self.qualify(element.decoder),
+                "bedrock:decoder": self.qualify(element.decoder),
             }
         if element.repeats:
             item = (
@@ -214,7 +223,7 @@ class Emitter:
             )
             return {
                 "type": "array",
-                "bro:each": self.step(element),
+                "bedrock:each": self.step(element),
                 "items": item,
                 **counted(element),
             }
@@ -222,7 +231,7 @@ class Emitter:
             return self.leaf(element, at=self.step(element), null=nullable(element))
         return {
             **self.object(element, null=nullable(element)),
-            "bro:at": self.step(element),
+            "bedrock:at": self.step(element),
         }
 
     @staticmethod
@@ -246,23 +255,23 @@ class Emitter:
             }
         else:
             value = dict(LEAF_VALUES[decode])
-            if "bro:domain" in keywords:
+            if "bedrock:domain" in keywords:
                 # The code list the XSD fixes: the codeSpace every value carries.
                 value["properties"] = {
-                    "codeSpace": {"const": keywords.pop("bro:domain")}
+                    "codeSpace": {"const": keywords.pop("bedrock:domain")}
                 }
             value = or_null(value, null)
         if at is not None:
-            value["bro:at"] = at
-        value["bro:decode"] = decode
+            value["bedrock:at"] = at
+        value["bedrock:decode"] = decode
         return {**value, **keywords}
 
     def with_id(self, schema: dict) -> dict:
         """The object schema with an `id` field first, read from its `gml:id`."""
         id_field = {
             "type": ["string", "null"],
-            "bro:at": self.qualify(GML_ID),
-            "bro:decode": "text",
+            "bedrock:at": self.qualify(GML_ID),
+            "bedrock:decode": "text",
         }
         return {
             **schema,

@@ -1,0 +1,860 @@
+{
+  "type": "frd",
+  "object_hash_type": "char(64)",
+  "index_type": "integer",
+  "source": {
+    "objectSchema": {
+      "xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd",
+      "version": "1.0.0"
+    }
+  },
+  "tables": [
+    {
+      "name": "formation_resistance_dossier",
+      "places": [
+        {
+          "at": "",
+          "parent": null,
+          "parent_key": []
+        }
+      ],
+      "key": [
+        "object_hash"
+      ],
+      "index": null,
+      "description": "",
+      "columns": [
+        {
+          "name": "registration_object",
+          "type": "text",
+          "field": "registrationObject",
+          "description": "The name of the element in the BRO-XML file that held the BRO entry.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "bro_id",
+          "type": "text",
+          "field": "broId",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "delivery_accountable_party",
+          "type": "text",
+          "field": "deliveryAccountableParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "object_id_accountable_party",
+          "type": "text",
+          "field": "objectIdAccountableParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "delivery_responsible_party",
+          "type": "text",
+          "field": "deliveryResponsibleParty",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "quality_regime",
+          "type": "text",
+          "field": "qualityRegime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "determination_type",
+          "type": "text",
+          "field": "determinationType",
+          "description": "Het soort bepaling dat is uitgevoerd.",
+          "unit": "",
+          "code_list": "urn:bro:frd:DeterminationType",
+          "nullable": true
+        },
+        {
+          "name": "research_first_date",
+          "type": "text",
+          "field": "researchFirstDate",
+          "description": "De datum waarop de eerste meting van het formatieweerstandonderzoek is uitgevoerd.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de oudste datum meting van de entiteit Elektromagnetische meting of Geo-ohmkabel meting",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "research_last_date",
+          "type": "text",
+          "field": "researchLastDate",
+          "description": "De datum van de recentste meting die beschikbaar is van het formatieweerstandonderzoek.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid uit recentste datum meting van de entiteit Elektromagnetische meting of Geo-ohmkabel meting",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "object_registration_time",
+          "type": "text",
+          "field": "registrationHistory/objectRegistrationTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "registration_status",
+          "type": "text",
+          "field": "registrationHistory/registrationStatus",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:RegistrationStatus",
+          "nullable": false
+        },
+        {
+          "name": "latest_addition_time",
+          "type": "text",
+          "field": "registrationHistory/latestAdditionTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "registration_completion_time",
+          "type": "text",
+          "field": "registrationHistory/registrationCompletionTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "corrected",
+          "type": "boolean",
+          "field": "registrationHistory/corrected",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "latest_correction_time",
+          "type": "text",
+          "field": "registrationHistory/latestCorrectionTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "under_review",
+          "type": "boolean",
+          "field": "registrationHistory/underReview",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "under_review_time",
+          "type": "text",
+          "field": "registrationHistory/underReviewTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "deregistered",
+          "type": "boolean",
+          "field": "registrationHistory/deregistered",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "deregistration_time",
+          "type": "text",
+          "field": "registrationHistory/deregistrationTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "reregistered",
+          "type": "boolean",
+          "field": "registrationHistory/reregistered",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "reregistration_time",
+          "type": "text",
+          "field": "registrationHistory/reregistrationTime",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "groundwater_monitoring_tube_bro_id",
+          "type": "text",
+          "field": "groundwaterMonitoringTube/broId",
+          "description": "De identificatie van de grondwatermonitoringbuis in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "tube_number",
+          "type": "integer",
+          "field": "groundwaterMonitoringTube/tubeNumber",
+          "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "groundwater_monitoring_net",
+      "places": [
+        {
+          "at": "groundwaterMonitoringNet",
+          "parent": "formation_resistance_dossier",
+          "parent_key": [
+            "object_hash"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "groundwater_monitoring_net_index"
+      ],
+      "index": "groundwater_monitoring_net_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "bro_id",
+          "type": "text",
+          "field": "broId",
+          "description": "De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "instrument_configuration",
+      "places": [
+        {
+          "at": "instrumentConfiguration",
+          "parent": "formation_resistance_dossier",
+          "parent_key": [
+            "object_hash"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "instrument_configuration_index"
+      ],
+      "index": "instrument_configuration_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "instrument_configuration_id",
+          "type": "text",
+          "field": "instrumentConfigurationID",
+          "description": "Het door de bronhouder aangeleverde identificerend gegeven van de instrumentconfiguratie",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "relative_position_transmitter_coil",
+          "type": "float",
+          "field": "relativePositionTransmitterCoil",
+          "description": "Afstand tussen de bovenkant van het instrument en de zendspoel.",
+          "unit": "cm",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "relative_position_primary_receiver_coil",
+          "type": "float",
+          "field": "relativePositionPrimaryReceiverCoil",
+          "description": "Afstand tussen bovenkant van het instrument en de eerste elektromagnetische spoel.",
+          "unit": "cm",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "secondary_receiver_coil_available",
+          "type": "text",
+          "field": "secondaryReceiverCoilAvailable",
+          "description": "Indicatie voor de aanwezigheid van een secundaire ontvangstspoel.\n\nHet instrument kan twee ontvangstspoelen bevatten. Bij aanwezigheid van een secundaire ontvangstspoel is dit de Short Normal.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "relative_position_secondary_receiver_coil",
+          "type": "float",
+          "field": "relativePositionSecondaryReceiverCoil",
+          "description": "Afstand tussen bovenkant van de instrument en de secundaire elektromagnetische ontvangstspoel.\n\nHet meetinstrument kan twee ontvangstspoelen bevatten. Bij aanwezigheid van een tweede spoel is dit de Short Normal.",
+          "unit": "cm",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "coil_frequency_known",
+          "type": "text",
+          "field": "coilFrequencyKnown",
+          "description": "Indicatie of spoelfrequentie bekend is.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "coil_frequency",
+          "type": "float",
+          "field": "coilFrequency",
+          "description": "De frequentie van een elektrisch of magnetisch veld geeft aan hoe vaak het veld per seconde van richting en sterkte wisselt.",
+          "unit": "kHz",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "instrument_length",
+          "type": "float",
+          "field": "instrumentLength",
+          "description": "De totale lengte van het instrument.",
+          "unit": "cm",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "measurement_configuration",
+      "places": [
+        {
+          "at": "measurementConfiguration",
+          "parent": "formation_resistance_dossier",
+          "parent_key": [
+            "object_hash"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "measurement_configuration_index"
+      ],
+      "index": "measurement_configuration_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "measurement_configuration_id",
+          "type": "text",
+          "field": "measurementConfigurationID",
+          "description": "Het door de bronhouder aangeleverde identificerend gegeven van de meetconfiguratie",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "electrode1_cable_number",
+          "type": "integer",
+          "field": "measurementPair/electrode1/cableNumber",
+          "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "electrode1_electrode_number",
+          "type": "integer",
+          "field": "measurementPair/electrode1/electrodeNumber",
+          "description": "Het identificerende nummer van de elektrode van een geo-ohmkabel in de grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "electrode2_cable_number",
+          "type": "integer",
+          "field": "measurementPair/electrode2/cableNumber",
+          "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "electrode2_electrode_number",
+          "type": "integer",
+          "field": "measurementPair/electrode2/electrodeNumber",
+          "description": "Het identificerende nummer van de elektrode van een geo-ohmkabel in de grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "current_pair",
+      "places": [
+        {
+          "at": "currentPair",
+          "parent": "measurement_configuration",
+          "parent_key": [
+            "object_hash",
+            "measurement_configuration_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "measurement_configuration_index"
+      ],
+      "index": null,
+      "description": "De samenstelling van het paar stroomelektrodes.",
+      "columns": [
+        {
+          "name": "electrode1_cable_number",
+          "type": "integer",
+          "field": "electrode1/cableNumber",
+          "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "electrode1_electrode_number",
+          "type": "integer",
+          "field": "electrode1/electrodeNumber",
+          "description": "Het identificerende nummer van de elektrode van een geo-ohmkabel in de grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "electrode2_cable_number",
+          "type": "integer",
+          "field": "electrode2/cableNumber",
+          "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "electrode2_electrode_number",
+          "type": "integer",
+          "field": "electrode2/electrodeNumber",
+          "description": "Het identificerende nummer van de elektrode van een geo-ohmkabel in de grondwatermonitoringput in de basisregistratie ondergrond.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "related_electromagnetic_measurement",
+      "places": [
+        {
+          "at": "relatedElectromagneticMeasurement",
+          "parent": "formation_resistance_dossier",
+          "parent_key": [
+            "object_hash"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "related_electromagnetic_measurement_index"
+      ],
+      "index": "related_electromagnetic_measurement_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "measurement_date",
+          "type": "text",
+          "field": "measurementDate",
+          "description": "De datum waarop de meting is uitgevoerd.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "measurement_operator_chamber_of_commerce_number",
+          "type": "text",
+          "field": "measurementOperator/chamberOfCommerceNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "measurement_operator_european_company_registration_number",
+          "type": "text",
+          "field": "measurementOperator/europeanCompanyRegistrationNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "determination_procedure",
+          "type": "text",
+          "field": "determinationProcedure",
+          "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.",
+          "unit": "",
+          "code_list": "urn:bro:frd:DeterminationProcedure",
+          "nullable": false
+        },
+        {
+          "name": "evaluation_procedure",
+          "type": "text",
+          "field": "evaluationProcedure",
+          "description": "Het protocol of werkvoorschrift dat is toegepast bij de beoordeling van de kwaliteit van de meting.",
+          "unit": "",
+          "code_list": "urn:bro:frd:EvaluationProcedure",
+          "nullable": true
+        },
+        {
+          "name": "related_instrument_configuration",
+          "type": "text",
+          "field": "relatedInstrumentConfiguration",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": [
+        {
+          "columns": [
+            "measurement_operator_chamber_of_commerce_number",
+            "measurement_operator_european_company_registration_number"
+          ],
+          "required": false
+        }
+      ],
+      "points": []
+    },
+    {
+      "name": "measurement_series",
+      "places": [
+        {
+          "at": "measurementSeries",
+          "parent": "related_electromagnetic_measurement",
+          "parent_key": [
+            "object_hash",
+            "related_electromagnetic_measurement_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "related_electromagnetic_measurement_index",
+        "measurement_series_index"
+      ],
+      "index": "measurement_series_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "vertical_position",
+          "type": "float",
+          "field": "verticalPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "primary_value",
+          "type": "float",
+          "field": "primaryValue",
+          "description": "",
+          "unit": "mS/m",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "secondary_value",
+          "type": "float",
+          "field": "secondaryValue",
+          "description": "",
+          "unit": "mS/m",
+          "code_list": "",
+          "nullable": true
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "related_geo_electric_measurement",
+      "places": [
+        {
+          "at": "relatedGeoElectricMeasurement",
+          "parent": "formation_resistance_dossier",
+          "parent_key": [
+            "object_hash"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "related_geo_electric_measurement_index"
+      ],
+      "index": "related_geo_electric_measurement_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "measurement_date",
+          "type": "text",
+          "field": "measurementDate",
+          "description": "De datum waarop de meting is uitgevoerd.\n\nDeze datum is voor gebruikers de belangrijkste datum, omdat dit de datum is waarop meetwaarden betrekking hebben.",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "measurement_operator_chamber_of_commerce_number",
+          "type": "text",
+          "field": "measurementOperator/chamberOfCommerceNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "measurement_operator_european_company_registration_number",
+          "type": "text",
+          "field": "measurementOperator/europeanCompanyRegistrationNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "determination_procedure",
+          "type": "text",
+          "field": "determinationProcedure",
+          "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.",
+          "unit": "",
+          "code_list": "urn:bro:frd:DeterminationProcedure",
+          "nullable": false
+        },
+        {
+          "name": "evaluation_procedure",
+          "type": "text",
+          "field": "evaluationProcedure",
+          "description": "Het protocol of werkvoorschrift dat is toegepast bij de beoordeling van de kwaliteit van de meting.",
+          "unit": "",
+          "code_list": "urn:bro:frd:EvaluationProcedure",
+          "nullable": true
+        }
+      ],
+      "one_of": [
+        {
+          "columns": [
+            "measurement_operator_chamber_of_commerce_number",
+            "measurement_operator_european_company_registration_number"
+          ],
+          "required": false
+        }
+      ],
+      "points": []
+    },
+    {
+      "name": "related_calculated_apparent_formation_resistance",
+      "places": [
+        {
+          "at": "relatedCalculatedApparentFormationResistance",
+          "parent": "related_electromagnetic_measurement",
+          "parent_key": [
+            "object_hash",
+            "related_electromagnetic_measurement_index"
+          ]
+        },
+        {
+          "at": "relatedCalculatedApparentFormationResistance",
+          "parent": "related_geo_electric_measurement",
+          "parent_key": [
+            "object_hash",
+            "related_geo_electric_measurement_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "related_calculated_apparent_formation_resistance_index"
+      ],
+      "index": "related_calculated_apparent_formation_resistance_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "calculation_operator_chamber_of_commerce_number",
+          "type": "text",
+          "field": "calculationOperator/chamberOfCommerceNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "calculation_operator_european_company_registration_number",
+          "type": "text",
+          "field": "calculationOperator/europeanCompanyRegistrationNumber",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "evaluation_procedure",
+          "type": "text",
+          "field": "evaluationProcedure",
+          "description": "Het protocol of werkvoorschrift dat is toegepast bij de beoordeling van de kwaliteit van de berekening.",
+          "unit": "",
+          "code_list": "urn:bro:frd:EvaluationProcedure",
+          "nullable": true
+        }
+      ],
+      "one_of": [
+        {
+          "columns": [
+            "calculation_operator_chamber_of_commerce_number",
+            "calculation_operator_european_company_registration_number"
+          ],
+          "required": false
+        }
+      ],
+      "points": []
+    },
+    {
+      "name": "apparent_formation_resistance_series",
+      "places": [
+        {
+          "at": "apparentFormationResistanceSeries",
+          "parent": "related_calculated_apparent_formation_resistance",
+          "parent_key": [
+            "object_hash",
+            "related_calculated_apparent_formation_resistance_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "related_calculated_apparent_formation_resistance_index",
+        "apparent_formation_resistance_series_index"
+      ],
+      "index": "apparent_formation_resistance_series_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "vertical_position",
+          "type": "float",
+          "field": "verticalPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "apparent_formation_resistance",
+          "type": "float",
+          "field": "apparentFormationResistance",
+          "description": "",
+          "unit": "ohm.m",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "quality_control_status",
+          "type": "text",
+          "field": "qualityControlStatus",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "measure",
+      "places": [
+        {
+          "at": "measure",
+          "parent": "related_geo_electric_measurement",
+          "parent_key": [
+            "object_hash",
+            "related_geo_electric_measurement_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "related_geo_electric_measurement_index",
+        "measure_index"
+      ],
+      "index": "measure_index",
+      "description": "De meetwaarde is de gemeten weerstand over een meetpaar.",
+      "columns": [
+        {
+          "name": "resistance",
+          "type": "float",
+          "field": "resistance",
+          "description": "De weerstand is de gemeten weerstand over een meetpaar.",
+          "unit": "Ohm",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "related_measurement_configuration",
+          "type": "text",
+          "field": "relatedMeasurementConfiguration",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    }
+  ],
+  "omitted": {}
+}

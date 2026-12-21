@@ -21,18 +21,46 @@ def test_an_element_with_element_content_is_a_nullable_object():
 
     assert schema["properties"]["layer"] == {
         "type": ["object", "null"],
+        "bedrock:type": "t:Layer",
         "properties": {
-            "top": {"type": "number", "bro:at": "./t:top", "bro:decode": "number"},
+            "top": {
+                "type": "number",
+                "bedrock:at": "./t:top",
+                "bedrock:decode": "number",
+            },
             "description": {
                 "type": ["string", "null"],
-                "bro:at": "./t:description",
-                "bro:decode": "text",
+                "bedrock:at": "./t:description",
+                "bedrock:decode": "text",
             },
         },
         "required": ["top", "description"],
         "additionalProperties": False,
-        "bro:at": "./t:layer",
+        "bedrock:at": "./t:layer",
     }
+
+
+def test_an_object_names_its_xsd_type_the_same_wherever_it_occurs():
+    schema = object_schema(
+        root(
+            """
+            <xs:element name="layer" type="t:Layer"/>
+            <xs:element name="lens" type="t:Layer"/>
+            <xs:element name="note">
+              <xs:complexType><xs:sequence>
+                <xs:element name="text" type="xs:string"/>
+              </xs:sequence></xs:complexType>
+            </xs:element>""",
+            types=LAYER,
+        ),
+        "Root",
+    )
+    fields = schema["properties"]
+    assert (
+        fields["layer"]["bedrock:type"] == fields["lens"]["bedrock:type"] == "t:Layer"
+    )
+    # an anonymous type has no name to give
+    assert "bedrock:type" not in fields["note"]
 
 
 def test_a_repeating_element_is_an_array_read_from_each_occurrence():
@@ -49,15 +77,15 @@ def test_a_repeating_element_is_an_array_read_from_each_occurrence():
 
     layer = schema["properties"]["layer"]
     assert layer["type"] == "array"
-    assert layer["bro:each"] == "./t:layer"
+    assert layer["bedrock:each"] == "./t:layer"
     assert layer["minItems"] == 1
     assert "maxItems" not in layer
     assert layer["items"]["type"] == "object"
-    assert "bro:at" not in layer["items"]
+    assert "bedrock:at" not in layer["items"]
     assert schema["properties"]["remark"] == {
         "type": "array",
-        "bro:each": "./t:remark",
-        "items": {"type": "string", "bro:decode": "text"},
+        "bedrock:each": "./t:remark",
+        "items": {"type": "string", "bedrock:decode": "text"},
         "maxItems": 3,
     }
 
@@ -200,3 +228,28 @@ def test_an_element_that_can_hold_nothing_is_not_a_field():
     )
 
     assert list(schema["properties"]) == ["name"]
+
+
+def test_an_object_whose_content_is_a_choice_says_so():
+    schema = object_schema(
+        root(
+            """
+            <xs:element name="operator">
+              <xs:complexType><xs:choice>
+                <xs:element name="chamberOfCommerceNumber" type="xs:string"/>
+                <xs:element name="europeanNumber" type="xs:string"/>
+              </xs:choice></xs:complexType>
+            </xs:element>
+            <xs:element name="layer" type="t:Layer"/>""",
+            types=LAYER,
+        ),
+        "Root",
+    )
+    fields = schema["properties"]
+    assert fields["operator"]["bedrock:choice"] is True
+    # each alternative can be absent
+    assert fields["operator"]["properties"]["europeanNumber"]["type"] == [
+        "string",
+        "null",
+    ]
+    assert "bedrock:choice" not in fields["layer"]

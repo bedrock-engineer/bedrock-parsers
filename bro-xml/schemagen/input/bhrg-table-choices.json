@@ -1,0 +1,14 @@
+{
+  "$comment": "Our choices for the BHRG tables, which the object schema cannot make. The root table's name; the tables of lists of values whose names are longer than a database may take (63 characters) without `determination` (and the shear stress changes during horizontal deformation as `horizontal_shear`); and two operator columns renamed whose names are longer than a database may take (63 characters), after BRO's name for the registration object: Geological borehole research (BHR-G). Overrides and omits wait for a corpus of real documents to justify them.",
+  "root": "borehole_research",
+  "columns": {
+    "deliveredLocation/horizontalPositioningOperator/europeanCompanyRegistrationNumber": "horizontal_positioning_operator_european_company_number",
+    "deliveredVerticalPosition/verticalPositioningOperator/europeanCompanyRegistrationNumber": "vertical_positioning_operator_european_company_number"
+  },
+  "tables": {
+    "boreholeSampleAnalysis/investigatedInterval/particleSizeDistributionDetermination/performanceIrregularity": "particle_size_distribution_performance_irregularity",
+    "boreholeSampleAnalysis/investigatedInterval/volumetricMassDryDensityDetermination/performanceIrregularity": "volumetric_mass_dry_density_performance_irregularity",
+    "boreholeSampleAnalysis/investigatedInterval/volumetricMassDensitySolidsDetermination/performanceIrregularity": "volumetric_mass_density_solids_performance_irregularity",
+    "boreholeSampleAnalysis/investigatedInterval/volumetricMassDensitySolidsDetermination/materialIrregularity": "volumetric_mass_density_solids_material_irregularity"
+  }
+}

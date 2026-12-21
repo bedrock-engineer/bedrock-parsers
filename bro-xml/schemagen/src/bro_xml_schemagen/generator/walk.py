@@ -65,17 +65,17 @@ class Element:
 
     # Set by the idiom rules; the walk leaves them empty.
     decode: str | None = None
-    """Read this element as a leaf with this `bro:decode`."""
+    """Read this element as a leaf with this `bedrock:decode`."""
     step: str = ""
     """Appended to the element's own XPath step (`/gml:TimeInstant`, `/@xlink:href`)."""
     keywords: dict = field(default_factory=dict)
-    """Extra `bro:` keywords for the element's schema (`bro:unit`, ...); `bro:domain`
+    """Extra keywords for the element's schema (`bedrock:unit`, ...); `bedrock:domain`
     becomes the `const` codeSpace of a code.
     XPaths in them, like `step`, name elements in Clark notation; emit qualifies them."""
     defs: dict = field(default_factory=dict)
     """`$defs` the element's schema refers to."""
     decoder: dict | None = None
-    """Read the element with this `bro:decoder`, from its parent node."""
+    """Read the element with this `bedrock:decoder`, from its parent node."""
 
     # Set by the supplement.
     record: Record | None = None

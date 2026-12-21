@@ -40,7 +40,7 @@ def test_an_element_reads_an_open_slot_as_the_element_named():
     )
 
     phenomenon_time = schema["properties"]["phenomenonTime"]
-    assert phenomenon_time["bro:at"] == "./t:phenomenonTime/gml:TimeInstant"
+    assert phenomenon_time["bedrock:at"] == "./t:phenomenonTime/gml:TimeInstant"
     assert list(phenomenon_time["properties"]) == ["timePosition"]
 
 
@@ -66,8 +66,8 @@ def test_an_element_takes_the_alternative_as_walked_in_place():
     )
 
     qualifier = schema["properties"]["qualifier"]
-    assert qualifier["bro:at"] == "./t:qualifier/t:Category"
-    assert qualifier["properties"]["quality"]["bro:decode"] == "text"
+    assert qualifier["bedrock:at"] == "./t:qualifier/t:Category"
+    assert qualifier["properties"]["quality"]["bedrock:decode"] == "text"
 
 
 def test_a_decode_types_an_untyped_leaf():
@@ -76,7 +76,7 @@ def test_a_decode_types_an_untyped_leaf():
         cited("decodes", {"value": "integer"}),
     )
 
-    assert schema["properties"]["value"]["bro:decode"] == "integer"
+    assert schema["properties"]["value"]["bedrock:decode"] == "integer"
     assert schema["properties"]["value"]["type"] == "integer"
 
 
@@ -88,7 +88,7 @@ def test_an_id_reads_the_gml_id_first():
 
     result_time = schema["properties"]["resultTime"]
     assert list(result_time["properties"]) == ["id", "timePosition"]
-    assert result_time["properties"]["id"]["bro:at"] == "./@gml:id"
+    assert result_time["properties"]["id"]["bedrock:at"] == "./@gml:id"
     assert result_time["required"][0] == "id"
 
 

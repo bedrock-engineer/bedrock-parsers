@@ -1,11 +1,11 @@
 """Acceptance: each BRO type with a file in input/, against the real XML in bro-xml/testdata/<type>/.
 
 - every document is valid against the XSD of the release it declares: the one
-  input/<type>-xsd-supplement.json names, or for a document saved under an older release, that release's;
+  input/<type>-source.json names, or for a document saved under an older release, that release's;
 - parsing a document with the generated object schema leaves no element text unread,
   and no attribute but those in IGNORED_ATTRIBUTES;
 - what the parser produces is valid against the object schema;
-- the object schema is valid JSON Schema 2020-12 with the bro: keywords;
+- the object schema is valid JSON Schema 2020-12 with the bedrock: and bro: keywords;
 - bro-xml/schemagen/output/schemas/<type>-object.schema.json is what the generator writes.
 """
 
@@ -202,8 +202,9 @@ def test_what_the_parser_produces_is_valid_against_the_object_schema(
     name, path, object_schemas
 ):
     schema = object_schemas[name]
-    produced = Parser(schema).parse(path.read_bytes())
-    assert produced.pop("warnings") == []
+    parsed = Parser(schema).parse(path.read_bytes())
+    assert parsed.warnings == []
+    produced = parsed.object
     formats = FormatChecker()
     formats.checks("bro-date")(lambda value: True)
     errors = [
@@ -223,7 +224,7 @@ def test_the_object_schema_is_valid_against_the_bro_keywords(name, object_schema
 def test_the_bro_keywords_reject_a_misspelled_keyword():
     with pytest.raises(ValidationError):
         object_schema_validator().validate(
-            {"type": "object", "properties": {"a": {"bro:dekode": "text"}}}
+            {"type": "object", "properties": {"a": {"bedrock:dekode": "text"}}}
         )
 
 

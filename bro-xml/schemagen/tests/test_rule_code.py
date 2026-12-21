@@ -25,8 +25,8 @@ def test_a_code_whose_codespace_is_fixed_has_that_codespace_as_a_const():
     assert schema["properties"]["soil"] == {
         "$ref": "#/$defs/Coded",
         "properties": {"codeSpace": {"const": "urn:bro:test:SoilType"}},
-        "bro:at": "./t:soil",
-        "bro:decode": "code",
+        "bedrock:at": "./t:soil",
+        "bedrock:decode": "code",
     }
     assert schema["$defs"]["Coded"] == {
         "title": "Coded",
@@ -44,8 +44,8 @@ def test_a_code_with_an_open_codespace_has_no_code_list():
 
     assert schema["properties"]["kind"] == {
         "$ref": "#/$defs/Coded",
-        "bro:at": "./t:kind",
-        "bro:decode": "code",
+        "bedrock:at": "./t:kind",
+        "bedrock:decode": "code",
     }
 
 
@@ -69,4 +69,4 @@ def test_an_iso_code_list_value_stays_text():
         "Root",
     )
 
-    assert schema["properties"]["role"]["bro:decode"] == "text"
+    assert schema["properties"]["role"]["bedrock:decode"] == "text"

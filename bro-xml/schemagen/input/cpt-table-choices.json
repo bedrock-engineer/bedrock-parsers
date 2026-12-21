@@ -1,0 +1,18 @@
+{
+  "$comment": "Our choices for the CPT tables, which the object schema cannot make: the root table's name, objects that are a table of their own against the rule (`table`) or part of their table (`inline`), tables and columns renamed (a table named after a CSV block's field), and fields left out with the reason. Every path is a path of object-schema fields; one that matches no field fails the relational schema.",
+  "root": "geotechnical_cpt_survey",
+  "table": {
+    "conePenetrometerSurvey/parameters": "25 flags saying which columns of cone_penetration_test_result were measured. As columns of the survey they would read as values: `depth`, `temperature`."
+  },
+  "tables": {
+    "conePenetrometerSurvey/conePenetrationTest/cptResult": "cone_penetration_test_result",
+    "conePenetrometerSurvey/dissipationTest/disResult": "dissipation_test_result"
+  },
+  "omit": {
+    "conePenetrometerSurvey/type": "O&M: the observation type, never given (0 of 97 corpus documents).",
+    "conePenetrometerSurvey/sampledFeature": "O&M: the sampled feature, never given (0 of 97).",
+    "conePenetrometerSurvey/relatedObservation": "O&M: related observations, never given (0 of 97).",
+    "conePenetrometerSurvey/relatedSamplingFeature": "O&M: related sampling features, never given (0 of 97).",
+    "conePenetrometerSurvey/parameter": "O&M: named parameters, never given (0 of 97)."
+  }
+}

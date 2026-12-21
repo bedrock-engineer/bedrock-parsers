@@ -1,0 +1,4 @@
+{
+  "$comment": "Our choices for the GAR tables, which the object schema cannot make. Only the root table's name so far, after BRO's name for the registration object: Groundwater analysis report (GAR). Overrides and omits wait for a corpus of real documents to justify them.",
+  "root": "groundwater_analysis_report"
+}

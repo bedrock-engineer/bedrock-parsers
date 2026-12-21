@@ -6,17 +6,22 @@ from what BRO publishes outside it. It is in `bro-xml/schemagen/`:
 ```
 bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
-│   ├── bro-keywords.schema.json
-│   ├── crs-xsd-supplement.json
-│   └── cpt-xsd-supplement.json         and one for each other BRO type
+│   ├── cpt-source.json                 and one for each other BRO type
+│   ├── cpt-table-choices.json          and one for each other BRO type
+│   ├── crs.json
+│   └── keywords/                       the meta-schemas
+├── relational-schema.schema.json       the format of a relational schema
 ├── src/bro_xml_schemagen/
 │   ├── generator/                      from XSD to object schema: walk, supplement and emit
 │   │   └── rules/                      one module per rule, such as yes_no.py
 │   ├── schemas/                        runs the generator for each BRO type
+│   ├── relational/                     from object schema to relational schema
 │   └── refcodes/                       downloads the code lists
 ├── output/                             generated, so don't edit it
 │   ├── schemas/
 │   │   └── cpt-object.schema.json      and one for each other BRO type
+│   ├── relational_schemas/
+│   │   └── cpt-relational-schema.json  and one for each other BRO type
 │   └── refcodes/                       one file per code list
 └── tests/
 ```
@@ -27,19 +32,19 @@ The XSDs are downloaded once, into `.cache/bro-xsd/` at the root of the repo. Th
 works in these steps:
 
 ```
-cpt-xsd-supplement.json ──► XSD ──► walk ──► rules ──► emit ──► cpt-object.schema.json
-          │                                    ▲
-          └── supplement ──────────────────────┘
+cpt-source.json ──► XSD ──► walk ──► rules ──► emit ──► cpt-object.schema.json
+       │                                ▲
+       └── supplement ──────────────────┘
 ```
 
 - **walk** turns the XSD into a tree of elements. It knows XSD, but not BRO or GML.
 - **rules** rewrite the constructions that BRO and the OGC standards use, one module each. For
   example, a `gml:Point` becomes `{x, y, epsg}`, and `ja`/`nee` becomes a boolean.
 - **supplement** adds what BRO publishes outside the XSD.
-- **emit** writes the tree as JSON Schema with `bro:` keywords. Descriptions come from the XSD, in
+- **emit** writes the tree as JSON Schema with `bedrock:` and `bro:` keywords. Descriptions come from the XSD, in
   Dutch. The XSD of CPT has none, and those of GMW and GLD have few
   ([issue 1](https://github.com/bedrock-engineer/bedrock-parsers/issues/1)). The result is checked
-  against `bro-keywords.schema.json`, which rejects an unknown `bro:` keyword.
+  against the meta-schema `bro.meta.schema.json`, which rejects an unknown `bedrock:` or `bro:` keyword.
 
 ## The input
 
@@ -48,11 +53,12 @@ becoming a boolean, are in the Python code.
 
 | File | What it holds | Whose |
 |---|---|---|
-| `<type>-xsd-supplement.json`, such as `cpt-xsd-supplement.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
-| `crs-xsd-supplement.json` | The CRSs of a location | Facts from BRO |
-| `bro-keywords.schema.json` | Which `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our choices |
+| `<type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
+| `<type>-table-choices.json` | Our choices for the tables of a type, see [Relational schema](../relational-schema.md) | Our choices |
+| `crs.json` | The CRSs of a location | Facts from BRO |
+| `keywords/*.meta.schema.json` | Which `bedrock:` and `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our choices |
 
-**`<type>-xsd-supplement.json`** starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
+**`<type>-source.json`** starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
 
 The rest of the file is the supplement. Each section is one kind of fact, names the fields it is
 about, and gives the `source` that says so:
@@ -68,7 +74,7 @@ about, and gives the `source` that says so:
 Generating fails when a section has no `source`, or names a field that does not exist. So a
 supplement that no longer fits a new XSD is noticed.
 
-**`crs-xsd-supplement.json`** lists the three CRSs that a BRO location can have, with the order
+**`crs.json`** lists the three CRSs that a BRO location can have, with the order
 of the coordinates in `gml:pos`: easting first in RD (EPSG:28992), latitude first in ETRS89 (EPSG:4258)
 and WGS84 (EPSG:4326). BRO's catalogue lists them in
 [§5.2.8](https://docs.geostandaarden.nl/bro/gmw/#x5-2-8-coordinatenpaar).
@@ -82,4 +88,4 @@ group), directly or through another element. For CPT these are `CPT_O` and `CPT_
 
 All elements of a type have the same fields, so a type has one object schema. Generating fails when
 their fields differ, or when the XSD has no such element. The schema lists the elements in
-`bro:source.registrationObjects`, and gets a first field `registrationObject` that says which one was read.
+`bro:registrationObjects`, and gets a first field `registrationObject` that says which one was read.

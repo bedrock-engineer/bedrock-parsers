@@ -2,12 +2,12 @@
 
 Each BRO type has one object schema, in `bro-xml/schemagen/output/schemas/<type>-object.schema.json`.
 It is a JSON Schema (2020-12) of the object a parser returns, plus
-[`bro:` keywords](bro-keywords.md) that say where each value sits in the XML and how to read it.
+[`bedrock:` and `bro:` keywords](bro-keywords.md) that say where each value sits in the XML and how to read it.
 A parser that understands these keywords can read every BRO type, without knowing anything about
 CPTs or monitoring wells. [schemagen](bro-schemagen.md) generates the schemas.
 
 We use JSON Schema because it is a standard, so existing tools can check an object against it and
-generate types from it. The `bro:` keywords are in the same file, so everything about a field is in
+generate types from it. The `bedrock:` and `bro:` keywords are in the same file, so everything about a field is in
 one place.
 
 ## One field, from the XML to the object
@@ -23,9 +23,9 @@ The same field in the object schema:
 ```json
 "finalDepth": {
   "type": "number",
-  "bro:at": "./cptcom:finalDepth",
-  "bro:decode": "quantity",
-  "bro:unit": "m"
+  "bedrock:at": "./cptcom:finalDepth",
+  "bedrock:decode": "quantity",
+  "bedrock:unit": "m"
 }
 ```
 
@@ -35,7 +35,7 @@ And in the object:
 "finalDepth": 20.062
 ```
 
-`type` is plain JSON Schema, and says that the value is a number. The `bro:` keywords say where it is in
+`type` is plain JSON Schema, and says that the value is a number. The `bedrock:` and `bro:` keywords say where it is in
 the XML, how to read it, and that its unit is m.
 
 ## What a CPT becomes
@@ -72,8 +72,8 @@ cpt object                             the object for one CPT
   [BRO data quirks](bro-data-quirks.md#the-measurements-are-not-in-order-of-penetration).
 - `timePosition` is text, not a date. GML also allows a URI and a number there. The same holds
   for every other GML time, such as `beginPosition` and `endPosition` in GLD.
-- `warnings`, next to the fields, is a list of what the parser could not read in the file, and where
-  that is. See [Warnings](bro-keywords.md#warnings).
+- What the parser could not read in the file is not in the object. The parser returns those
+  [warnings](bro-keywords.md#warnings) next to it.
 
 The full output of every test document is next to it, in
 `bro-xml/testdata/<type>/<document>.expected.json`.

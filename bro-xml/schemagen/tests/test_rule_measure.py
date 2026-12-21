@@ -27,9 +27,9 @@ def test_a_measure_whose_unit_is_fixed_is_a_quantity_in_that_unit():
 
     assert schema["properties"]["depth"] == {
         "type": ["number", "null"],
-        "bro:at": "./t:depth",
-        "bro:decode": "quantity",
-        "bro:unit": "m",
+        "bedrock:at": "./t:depth",
+        "bedrock:decode": "quantity",
+        "bedrock:unit": "m",
     }
 
 
@@ -39,5 +39,5 @@ def test_a_measure_with_an_open_unit_carries_its_unit_in_the_value():
     )
 
     assert schema["properties"]["value"]["$ref"] == "#/$defs/Measure"
-    assert schema["properties"]["value"]["bro:decode"] == "measure"
+    assert schema["properties"]["value"]["bedrock:decode"] == "measure"
     assert "Measure" in schema["$defs"]

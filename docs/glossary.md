@@ -14,7 +14,7 @@ The JSON Schema of the object that the parser returns for one file.
 **Relational schema**:
 The tables that the data of a ground investigation data format becomes, with their
 columns and keys.
-_Avoid_: table schema (that is one table), data model (too generic)
+_Avoid_: table schema (that is one table), layout (too generic), data model (too generic)
 
 **schemagen**:
 The program that generates the schemas.
@@ -80,6 +80,12 @@ How strict the BRO was about the data of an entry. IMBRO is the normal one. IMBR
 and allows values to be missing that IMBRO requires.
 _Dutch_: kwaliteitsregime
 
+**Waterbodem**:
+The bottom of a body of water. One of BRO's codes for `local_vertical_reference_point`; on land
+the code is `maaiveld`. Both are ground level: the height where the ground starts. The code stays
+Dutch in the tables; in English text, write "bottom of the water".
+_Avoid_: bed, surface
+
 **Code list**:
 A named list of the refcodes BRO allows for a value, such as `urn:bro:cpt:QualityClass`.
 BRO can add refcodes to it in a new version.
@@ -99,7 +105,8 @@ values, such as the CSV tables in a CPT.
 **Supplement**:
 What BRO publishes outside the XSD and schemagen needs, in one file per BRO type.
 
-**`bro:` keywords**:
+**`bedrock:` and `bro:` keywords**:
 What our object schemas add to JSON Schema that allows us to parse BRO-XML: where a value
-sits in the XML and how to read it. Plain JSON Schema says what the value may be.
+sits in the XML and how to read it. Plain JSON Schema says what the value may be. `bedrock:`
+keywords hold for any XML format, `bro:` keywords only for BRO-XML.
 _Avoid_: vocabulary, dialect, extension

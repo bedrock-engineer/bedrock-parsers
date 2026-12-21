@@ -8,6 +8,10 @@ the rules below, never from the data. So every object of a type gives the same t
 whether or not its optional parts are filled in. A format whose files already hold
 tables, such as AGS, brings its own tables and keys, so these rules don't apply to it.
 
+The relational schema is no database's: any relational database can hold it. So it uses
+only what they all have. There are no array columns, a location is plain numbers and text,
+and names fit every database.
+
 The examples are from BRO's CPTs. Not every rule occurs in a CPT, so some examples name
 another BRO type. What is special about BRO is in
 [BRO relational schema](bro-xml/bro-relational-schema.md).
@@ -24,8 +28,13 @@ What an object becomes depends on how often it can occur. `0..1` means at most o
 | `0..1`, with one value inside | One column in the table it sits in | GMW: `sedimentSump` → `sediment_sump_length` in `monitoring_tube` |
 | `0..1`, with two values inside | Two columns in the table it sits in | BHR-GT: `boringOperator` → two columns in `bhrgt` |
 | `0..*`, `2..*`, `1..3`: a list of objects | Its own table, with one row per item | `dissipationTest` → `dissipation_test` |
-| A list of single values | One list column in the table it sits in | BHR-GT: `boringProcedure` → `boring_procedure VARCHAR[]` in `bhrgt` |
+| A list of single values | Its own table, with one row per value | BHR-GT: `boringProcedure` → `boring_procedure` |
 | The same object in several places | One table, shared by all those places | BHR-G: `soil` → `soil` |
+
+A location becomes three columns: `_x`, `_y` and `_epsg`, the CRS its file gives, such as
+`EPSG:28992`. The table names the three a point (`points`), so a database with geometry can
+make one of them. The Postgres tables do: `standardized_location` is a PostGIS point, made
+from `standardized_location_x`, `standardized_location_y` and `standardized_location_epsg`.
 
 An object that can be absent gets its own table so that a missing row means a missing
 object. Objects with one or two values stay columns, because a table for each of them
@@ -35,11 +44,13 @@ would add a join for very little.
 
 **The primary key** of every table starts with `object_hash`: a hash of the object that the row
 comes from (see [The object hash](#the-object-hash)). The same data always gets the same hash, so
-loading it twice changes nothing. An ID in the data, such as a BRO-ID, is an ordinary column. It
+loading it twice changes nothing. It is always 64 characters, so its type is `char(64)`: a fixed
+length, which every database can use in a key. Some, such as MySQL and Oracle, cannot use text of
+any length. An ID in the data, such as a BRO-ID, is an ordinary column. It
 may be missing, and objects with different data may have the same one.
 
-A row that comes from a list also has its position in that list. Positions start at 1 and are
-named after their table. A row of `cpt_result`, one measurement of a CPT, has the key `object_hash`,
+A row that comes from a list also has its position in that list. Positions are integers, start
+at 1 and are named after their table (in the table of a list of values, after its column). A row of `cpt_result`, one measurement of a CPT, has the key `object_hash`,
 `cpt_result_index`.
 
 When a list sits inside another list, the key has a position for each of them. A BHR-GT, for
@@ -69,16 +80,26 @@ This does not occur in a CPT. In a BHR-G, `soil` can sit in a `layer`, a `layer_
 
 ## Names
 
-Names are in snake_case.
+Names are in snake_case, and every other character becomes `_`: BHR-G's `fraction0to0.2um`
+is `fraction0to0_2um`. A name is at most 63 characters, the least of the common databases
+(Postgres). A longer name is renamed in the choices.
+
+A name is never a word that Postgres, DuckDB, MySQL, SQL Server or Oracle reserve, so every database
+takes it without quotes. SQLite takes all of them. The lists are in `bro-xml/schemagen/src/bro_xml_schemagen/relational/reserved.py`.
+A reserved name gets something in front, like a taken one: GLD's `procedure` becomes `observation_procedure`.
+
+A path names a field: the names of the fields from the object down, joined by `/`, such as
+`trajectory/finalDepth`. Not by `.`, because an XML name can hold a `.` but never a `/`.
 
 | | In the object | In the tables |
 |---|---|---|
 | A table is named after its object or list | `dissipationTest` | `dissipation_test` |
-| Is that name taken? Then its parent goes in front | GMW: `eventData.survey` | `event_data_survey` |
-| A column is named after its field | `trajectory.finalDepth` | `final_depth` |
-| Is that name taken? Then its object goes in front | GLD: `monitoringPoint.broId` | `monitoring_point_bro_id` |
+| Is that name taken? Then its parent goes in front | GMW: `eventData/survey` | `event_data_survey` |
+| A column is named after its field | `trajectory/finalDepth` | `final_depth` |
+| Is that name taken? Then its object goes in front | GLD: `monitoringPoint/broId` | `monitoring_point_bro_id` |
 | Can a column point to two parents with the same key? Then the parent goes in front | BHR-G: `soil_index` of a `shellFraction` | `shell_fraction_soil_index` |
-| An optional object with two values always goes in front | BHR-GT: `boringOperator.chamberOfCommerceNumber` | `boring_operator_chamber_of_commerce_number` |
+| The position in a list of values is named after its column, not its table | BHR-G: `waterContentDetermination/removedMaterial` | `removed_material_index` in `water_content_determination_removed_material` |
+| An optional object with two values always goes in front | BHR-GT: `boringOperator/chamberOfCommerceNumber` | `boring_operator_chamber_of_commerce_number` |
 
 Because a taken name gets something in front, a new field in the source format can rename an
 existing table or column.
@@ -92,8 +113,7 @@ them, so every program that builds tables follows them.
 
 To make the `object_hash` of an object:
 
-1. Leave out the parser's `warnings`, and every field that is `null` or an empty list, at every
-   level.
+1. Leave out every field that is `null` or an empty list, at every level.
 2. Write the rest as JSON according to [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785). That
    standard fixes the order of the fields and how numbers are written, so every programming language
    gives the same text.
@@ -114,10 +134,12 @@ parser improves, every file can be parsed again.
 
 | Column | What it is |
 |---|---|
-| `file_hash` | The SHA-256 hash of the file. The primary key |
+| `file_hash` | The SHA-256 hash of the file, `char(64)` like `object_hash`. The primary key |
+| `type` | The type the file was loaded as, such as `cpt` |
 | `object_hash` | The object the parser made from the file. Empty when it could not make one |
 | `file_name` | The name of the file |
 | `content` | The file itself, byte for byte (`BLOB`) |
+| `warnings` | What the parser could not read in the file. Parsing the file again replaces them |
 
 - **To find the file of a row**, join on `object_hash`. That can give several files, because files with
   the same data have the same one. So there is no foreign key.

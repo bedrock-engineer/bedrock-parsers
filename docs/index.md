@@ -23,13 +23,13 @@ rules changes.
 
 - The **object schema** comes from what the source format publishes about itself, such as an
   XSD. It says what one parsed object looks like, and where in the file each value is.
-- The **relational schema** (planned) comes from the object schema, by fixed rules. It says
+- The **relational schema** comes from the object schema, by fixed rules. It says
   which tables, columns and keys the objects become.
 
 **The parser** reads files in two steps. It needs the schemas, but not schemagen.
 
 - **Parse** reads a file into an object.
-- **Build tables** (planned) makes related tables from one or more objects.
+- **Build tables** makes related tables from one or more objects.
 
 **Codegen** (planned) makes code from a schema, such as types, or the SQL that creates the
 tables. It is a choice per language: the Python parser has no generated code, and reads the
@@ -67,9 +67,9 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 | Part | Status |
 |---|---|
 | Object schemas | Work |
-| Relational schemas | The rules work in a notebook, but not for GMN, GAR and FRD yet. No files yet |
+| Relational schemas | Work, in `bro-xml/schemagen/output/relational_schemas/` |
 | Parse | Works, in a first version in Python |
-| Build tables | Only in the notebook, which puts the tables in DuckDB. It does not have the table `source_file` yet |
+| Build tables | Rows in Python (`bro_xml_parser.project`), which `bro-xml/databases` loads into Postgres. The notebook puts its own tables in DuckDB |
 | Codegen | Planned |
 
 The notebook is `bro-xml/notebooks/bro_struct_to_tables_mo.py`. It shows every table and column, loads the
