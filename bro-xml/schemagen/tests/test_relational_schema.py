@@ -159,17 +159,17 @@ def test_a_shared_table_has_the_columns_of_all_bro_types_together():
         Column("b", "bool", nullable=False),
         Column("c", "float64", unit="m"),
     )
-    columns = together([one, two], {"b": "ours"}).columns
+    columns = together([one, two]).columns
     # not nullable only when it is so in every BRO type, and all of them have it
-    assert [(c.name, c.nullable, c.code_list, c.description) for c in columns] == [
-        ("bro_id", False, "", ""),
-        ("bro_type", False, "", "The BRO type of the object, such as cpt."),
-        ("a", False, "", ""),
-        ("b", True, "", "ours"),
-        ("c", True, "", ""),
+    assert [(c.name, c.nullable, c.code_list) for c in columns] == [
+        ("bro_id", False, ""),
+        ("bro_type", False, ""),
+        ("a", False, ""),
+        ("b", True, ""),
+        ("c", True, ""),
     ]
     with pytest.raises(ValueError, match="bro_x.c differs between the BRO types"):
-        together([one, table(Column("c", "string"))], {})
+        together([one, table(Column("c", "string"))])
 
 
 def test_a_shared_table_is_filled_from_the_fields_of_each_bro_type():

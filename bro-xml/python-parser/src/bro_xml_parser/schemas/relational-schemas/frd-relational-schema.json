@@ -4,11 +4,10 @@
   "tables": [
     {
       "name": "bro_registration_history",
-      "description": "When the entry of an object was registered, and whether it was corrected or removed since. One row per object of every BRO type.",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
-        {"name": "bro_type", "type": "string", "nullable": false, "const": "frd", "description": "The BRO type of the object, such as cpt."},
+        {"name": "bro_type", "type": "string", "nullable": false, "const": "frd"},
         {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
         {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
         {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},

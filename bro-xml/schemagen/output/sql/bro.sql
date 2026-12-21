@@ -18,6 +18,4 @@ create table if not exists bro_registration_history (
   reregistration_time text,
   primary key (object_hash)
 );
-comment on table bro_registration_history is 'When the entry of an object was registered, and whether it was corrected or removed since. One row per object of every BRO type.';
-comment on column bro_registration_history.bro_type is 'The BRO type of the object, such as cpt.';
 comment on column bro_registration_history.registration_status is '[urn:bro:RegistrationStatus]';

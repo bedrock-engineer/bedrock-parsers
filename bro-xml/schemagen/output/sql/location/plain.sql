@@ -23,11 +23,6 @@ create table if not exists bro_location (
   ground_level_positioning_method text,
   primary key (object_hash)
 );
-comment on table bro_location is 'Where an object is. One row per object of each BRO type with a location: CPT, BHR-GT, BHR-G and GMW. A GMN, GLD, GAR or FRD names its wells, so its location is that of those GMWs.';
-comment on column bro_location.bro_type is 'The BRO type of the object, such as cpt.';
-comment on column bro_location.standardized_location_x is 'The longitude in ETRS89, calculated by the BRO. The same CRS for every object, so use it for a map.';
 comment on column bro_location.coordinate_transformation is '[urn:bro:CoordinateTransformation]';
-comment on column bro_location.delivered_location_x is 'The x of the location as delivered, mostly in RD. Use it for distances in meters.';
-comment on column bro_location.local_vertical_reference_point is 'Where depth 0 is: maaiveld (on land) or waterbodem (under water). NAP for a GMW.';
-comment on column bro_location.ground_level_position is '[m] The height where the ground starts, on land or under water, above the vertical datum.';
+comment on column bro_location.ground_level_position is '[m]';
 comment on column bro_location.water_depth is '[m]';

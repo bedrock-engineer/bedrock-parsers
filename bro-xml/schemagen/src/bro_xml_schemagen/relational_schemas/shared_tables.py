@@ -5,7 +5,7 @@ They have fields of objects that most BRO types have at the top, such as
 `schemagen/input/bro-table-choices.json`. The rest follows from the object schemas: the rules of
 `generator.py` turn those objects of each BRO type into a table, and the columns of the
 BRO types together are the shared table. A column is not nullable when no BRO type lets
-it be.
+it be. The shared table has no descriptions, as each XSD describes its own BRO type.
 """
 
 from __future__ import annotations
@@ -20,12 +20,7 @@ from .model import Choice, Column, RelationalSchema, Table
 
 BRO = "bro"
 """The relational schema of the shared tables."""
-BRO_TYPE = Column(
-    "bro_type",
-    "string",
-    nullable=False,
-    description="The BRO type of the object, such as cpt.",
-)
+BRO_TYPE = Column("bro_type", "string", nullable=False)
 
 
 def types() -> list[str]:
@@ -85,8 +80,10 @@ def tables_of(bro_type: str) -> dict[str, Table]:
         objects = [o for o in choice["objects"] if o in fields]
         if not objects:
             continue
-        part = {**schema, "properties": {f: fields[f] for f in ["broId", *objects]}}
-        part["description"] = choice["description"]
+        part = {
+            "$defs": schema.get("$defs", {}),
+            "properties": {f: fields[f] for f in ["broId", *objects]},
+        }
         (tables[name],) = relational_schema_of(
             name,
             part,
@@ -107,22 +104,17 @@ def tables_of(bro_type: str) -> dict[str, Table]:
 def shared_tables() -> dict[str, Table]:
     """The shared tables, for all BRO types together."""
     return {
-        name: together(
-            [t[name] for t in map(tables_of, types()) if name in t],
-            choice.get("descriptions", {}),
-        )
-        for name, choice in shared_choices().items()
+        name: together([t[name] for t in map(tables_of, types()) if name in t])
+        for name in shared_choices()
     }
 
 
-def together(tables: list[Table], descriptions: dict[str, str]) -> Table:
+def together(tables: list[Table]) -> Table:
     """One table with the columns of all `tables`, in their order."""
     columns: dict[str, list[Column]] = {}
     for table in tables:
         for column in table.columns:
             columns.setdefault(column.name, []).append(column)
-    if missing := set(descriptions) - set(columns):
-        raise ValueError(f"{table.name} has no column {sorted(missing)}")
     order = []
     for table in tables:
         at = 0
@@ -142,7 +134,7 @@ def together(tables: list[Table], descriptions: dict[str, str]) -> Table:
                 nullable=len(found) < len(tables) or any(c.nullable for c in found),
                 code_list=first.code_list if len(code_lists) == 1 else "",
                 object_path=None,
-                description=descriptions.get(name, ""),
+                description="",
             )
         )
     shared.insert(order.index("bro_id") + 1, BRO_TYPE)
@@ -188,7 +180,7 @@ def shared_with(bro_type: str) -> Shared:
                     column,
                     object_path=field.object_path,
                     code_list=field.code_list,
-                    description=column.description or field.description,
+                    description=field.description,
                 )
             columns.append(column)
         tables.append(replace(shared_tables()[name], columns=columns))
