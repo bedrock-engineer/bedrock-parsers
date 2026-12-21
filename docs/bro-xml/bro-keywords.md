@@ -7,7 +7,7 @@ This document says how to parse a BRO-XML file with an [object schema](bro-objec
 - **The documented rules** for what a schema can't say, such as where in the file to start, how to read a
   location, and when to warn.
 
-It is the specification of format 2.0, and every parser follows it.
+It is the specification of format 3.0, and every parser follows it.
 
 All XPaths in a schema are XPath 1.0, relative to the node they are evaluated from, and use the
 prefixes in the root's `bedrock:namespaces`.
