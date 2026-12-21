@@ -201,6 +201,20 @@ def test_a_value_of_another_type_is_null_with_a_warning(decode):
     assert parser.parse(document("<t:value/>")) == Parsed({"value": None}, [])
 
 
+def test_only_the_schema_says_which_numbers_stand_for_no_value():
+    """`bedrock:nil` does, and only CSV columns have it."""
+    parser = Parser(
+        schema({"depth": {"bedrock:at": "./t:depth", "bedrock:decode": "number"}})
+    )
+
+    assert parser.parse(document("<t:depth>-999999</t:depth>")) == Parsed(
+        {"depth": -999999.0}, []
+    )
+    assert parser.parse(document("<t:depth>NaN</t:depth>")) == Parsed(
+        {"depth": None}, ['Failed to parse float value: "NaN" at depth']
+    )
+
+
 def test_an_element_that_is_not_in_the_schema_warns_once():
     layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
     parsed = Parser(schema({"layer": layer})).parse(

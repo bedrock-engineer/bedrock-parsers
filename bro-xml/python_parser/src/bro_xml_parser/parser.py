@@ -15,7 +15,6 @@ from lxml import etree
 
 FORMAT_MAJOR = 2
 """The major version of the object schema format (`bedrock:format`) this parser reads."""
-SENTINEL = -999999
 DECIMAL = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
 INTEGER = re.compile(r"[+-]?\d+")
 WHITESPACE = re.compile(r"\s+")
@@ -36,15 +35,6 @@ def to_float(text: str) -> float | None:
 def to_int(text: str) -> int | None:
     stripped = text.strip()
     return int(stripped) if INTEGER.fullmatch(stripped) else None
-
-
-def is_missing_number(raw: str | None) -> bool:
-    return (
-        not raw
-        or raw.strip() == ""
-        or raw.strip() == str(SENTINEL)
-        or raw.strip().lower() == "nan"
-    )
 
 
 def parse_boolean(raw: str | None) -> bool | None:
@@ -364,7 +354,7 @@ class Parser:
         raise ValueError(f"Unknown decode: {decode}")
 
     def number(self, raw: str | None, parse, kind: str, node):
-        if is_missing_number(raw):
+        if raw is None:
             return None
         value = parse(raw)
         if value is None:
