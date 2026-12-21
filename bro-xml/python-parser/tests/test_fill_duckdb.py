@@ -11,13 +11,6 @@ def fill(connection, tables) -> None:
         connection.execute(f"insert or ignore into {name} by name select * from rows")
 
 
-def connect(points: str | None):
-    connection = duckdb.connect()
-    if points == "duckdb-spatial":
-        connection.execute("install spatial; load spatial")
-    return connection
-
-
 def counts(connection, tables) -> dict[str, int]:
     return {
         name: connection.execute(f"select count(*) from {name}").fetchall()[0][0]
@@ -25,15 +18,14 @@ def counts(connection, tables) -> dict[str, int]:
     }
 
 
-@pytest.mark.parametrize("points", [None, "duckdb-spatial"])
 @pytest.mark.parametrize("bro_type", types())
 def test_the_database_holds_every_row_and_loading_again_adds_none(
-    bro_type, points, example_tables
+    bro_type, example_tables
 ):
     tables = example_tables(bro_type)
-    connection = connect(points)
+    connection = duckdb.connect()
     for _ in range(2):
-        connection.execute(sql(bro_type, points))
+        connection.execute(sql(bro_type))
         fill(connection, tables)
         assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
     for name, rows in tables.items():
@@ -48,7 +40,7 @@ def test_the_database_holds_every_row_and_loading_again_adds_none(
 def test_the_corpus_fits(corpus_type, documents):
     """Its CPTs have cases that the examples do not have."""
     tables = to_arrow(corpus_type, documents(corpus_type))
-    connection = connect(None)
+    connection = duckdb.connect()
     connection.execute(sql(corpus_type))
     fill(connection, tables)
     assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
@@ -56,8 +48,8 @@ def test_the_corpus_fits(corpus_type, documents):
 
 @pytest.fixture
 def cpts(example_tables):
-    connection = connect("duckdb-spatial")
-    connection.execute(sql("cpt", "duckdb-spatial"))
+    connection = duckdb.connect()
+    connection.execute(sql("cpt"))
     fill(connection, example_tables("cpt"))
     return connection
 
@@ -74,16 +66,6 @@ def test_a_double_row_an_orphan_and_a_missing_value_are_refused(cpts):
         cpts.execute("insert into cpt_parameters (object_hash) values ('x')")
 
 
-def test_each_location_is_a_point_and_a_fixed_crs_is_in_its_type(cpts):
-    rows = cpts.execute("""
-        select typeof(standardized_location), typeof(delivered_location),
-          st_x(standardized_location) = standardized_location_x,
-          st_y(delivered_location) = delivered_location_y
-        from cpt
-    """).fetchall()
-    assert set(rows) == {("GEOMETRY('EPSG:4258')", "GEOMETRY", True, True)}
-
-
 VIEWS = ("bro_location", "bro_registration_history")
 
 
@@ -92,19 +74,18 @@ def bro_types_in(connection, view: str) -> set[str]:
     return {bro_type for (bro_type,) in rows}
 
 
-@pytest.mark.parametrize("points", [None, "duckdb-spatial"])
-def test_the_views_put_the_bro_types_together(points, example_tables):
-    connection = connect(points)
+def test_the_views_put_the_bro_types_together(example_tables):
+    connection = duckdb.connect()
     rows = 0
     for bro_type in types():
-        connection.execute(sql(bro_type, points))
+        connection.execute(sql(bro_type))
         tables = example_tables(bro_type)
         fill(connection, tables)
         rows += tables[bro_type].num_rows
     # a BRO type can be added later
-    connection.execute(views_sql(["cpt"], points))
+    connection.execute(views_sql(["cpt"]))
     assert bro_types_in(connection, "bro_location") == {"cpt"}
-    connection.execute(views_sql(types(), points))
+    connection.execute(views_sql(types()))
     assert bro_types_in(connection, "bro_location") == {"bhrg", "bhrgt", "cpt", "gmw"}
     assert bro_types_in(connection, "bro_registration_history") == set(types())
     assert counts(connection, VIEWS)["bro_registration_history"] == rows
@@ -119,9 +100,6 @@ def test_the_views_put_the_bro_types_together(points, example_tables):
         from bro_location v join cpt c using (object_hash)
     """).fetchall()
     assert cpts == [(True,)]
-    if points:
-        same = "select distinct st_x(delivered_location) = delivered_location_x from "
-        assert connection.execute(same + "bro_location").fetchall() == [(True,)]
 
 
 def test_an_object_can_be_deleted_from_the_last_table_to_the_first(

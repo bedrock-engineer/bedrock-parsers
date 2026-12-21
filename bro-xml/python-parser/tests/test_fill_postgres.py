@@ -1,6 +1,6 @@
 """Files into Postgres, as docs/bro-xml/fill-a-database.md does it.
 
-Runs when BRO_XML_PARSER_POSTGRES has the URI of a database with PostGIS. The tests put
+Runs when BRO_XML_PARSER_POSTGRES has the URI of a database. The tests put
 their tables in a database schema of their own, `bro_xml_parser_test`, and drop it
 afterwards. Without the URI they are skipped.
 """
@@ -47,21 +47,20 @@ def connection():
         run(
             connection,
             f"{drop} create schema bro_xml_parser_test; "
-            "set search_path to bro_xml_parser_test, public;",
+            "set search_path to bro_xml_parser_test;",
         )
         yield connection
         connection.rollback()
         run(connection, drop)
 
 
-@pytest.mark.parametrize("points", [None, "postgis"])
 @pytest.mark.parametrize("bro_type", types())
 def test_the_database_holds_every_row_and_loading_again_adds_none(
-    bro_type, points, example_tables, connection
+    bro_type, example_tables, connection
 ):
     tables = example_tables(bro_type)
     for _ in range(2):
-        run(connection, sql(bro_type, points))
+        run(connection, sql(bro_type))
         fill(connection, tables)
         for name, rows in tables.items():
             ((count,),) = query(connection, f"select count(*) from {name}")
@@ -78,20 +77,12 @@ def test_the_database_holds_every_row_and_loading_again_adds_none(
             cursor.execute("drop table new_rows")
 
 
-def test_each_location_is_a_point_and_an_object_can_be_deleted(
+def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
     example_tables, connection
 ):
-    run(connection, sql("cpt", "postgis"))
+    run(connection, sql("cpt"))
     tables = example_tables("cpt")
     fill(connection, tables)
-    points = query(
-        connection,
-        "select distinct st_srid(standardized_location), "
-        "'EPSG:' || st_srid(delivered_location) = delivered_location_epsg, "
-        "st_x(delivered_location) = delivered_location_x "
-        "from cpt",
-    )
-    assert points == [(4258, True, True)]
     object_hash = tables["cpt"]["object_hash"][0].as_py()
     # from the last table to the first, as each comes after the ones it points to
     names = [name for name in reversed(tables) if name != "source_file"]
@@ -101,17 +92,16 @@ def test_each_location_is_a_point_and_an_object_can_be_deleted(
     assert count == tables["cpt"].num_rows - 1
 
 
-@pytest.mark.parametrize("points", [None, "postgis"])
-def test_the_views_put_the_bro_types_together(points, example_tables, connection):
+def test_the_views_put_the_bro_types_together(example_tables, connection):
     rows = 0
     for bro_type in types():
-        run(connection, sql(bro_type, points))
+        run(connection, sql(bro_type))
         tables = example_tables(bro_type)
         fill(connection, tables)
         rows += tables[bro_type].num_rows
     # a BRO type can be added later
     for bro_types in (["cpt"], types()):
-        run(connection, views_sql(bro_types, points))
+        run(connection, views_sql(bro_types))
         found = query(connection, "select distinct bro_type from bro_location")
         with_location = {"bhrg", "bhrgt", "cpt", "gmw"} & set(bro_types)
         assert {bro_type for (bro_type,) in found} == with_location

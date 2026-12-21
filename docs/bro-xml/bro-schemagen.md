@@ -28,8 +28,6 @@ bro-xml/schemagen/
 │   │   └── cpt-relational-schema.json  and one for each other BRO type
 │   ├── sql/
 │   │   ├── cpt.sql                     and one for each other BRO type
-│   │   ├── cpt-duckdb-spatial.sql      with points, for each BRO type with a location
-│   │   ├── cpt-postgis.sql
 │   │   ├── source-file.sql
 │   │   └── views/                      the part of each BRO type in each view
 │   └── refcodes/                       one file per code list

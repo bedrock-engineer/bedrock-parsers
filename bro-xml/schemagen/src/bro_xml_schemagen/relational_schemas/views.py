@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 
 from .bro_types import view_decisions
-from .model import OBJECT_HASH, Column, Point, RelationalSchema, Table
+from .model import OBJECT_HASH, Column, RelationalSchema, Table
 
 BRO_ID = "bro_id"
 
@@ -21,7 +21,6 @@ class View:
     name: str
     columns: list[Column]
     """The columns of all BRO types together, after `object_hash`, `bro_id` and `bro_type`."""
-    points: list[Point]
     sources: dict[str, dict[str, str]]
     """For each BRO type, the column of its main table that each column of the view takes."""
 
@@ -39,7 +38,6 @@ def view(name: str, decision: dict, schemas: list[RelationalSchema]) -> View:
     a BRO type has."""
     check_paths(name, decision, schemas)
     tables: list[list[Column]] = []
-    points: dict[str, Point] = {}
     sources: dict[str, dict[str, str]] = {}
     for schema in schemas:
         main = schema.tables[0]
@@ -61,9 +59,7 @@ def view(name: str, decision: dict, schemas: list[RelationalSchema]) -> View:
             continue
         sources[schema.name] = {renamed.get(c.name, c.name): c.name for c in columns}
         tables.append([replace(c, name=renamed.get(c.name, c.name)) for c in columns])
-        names = {column.name for column in columns}
-        points |= {point.name: point for point in main.points if point.x in names}
-    return View(name, together(name, tables), list(points.values()), sources)
+    return View(name, together(name, tables), sources)
 
 
 def check_paths(name: str, decision: dict, schemas: list[RelationalSchema]) -> None:

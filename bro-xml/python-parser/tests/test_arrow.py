@@ -100,11 +100,10 @@ def test_no_example_misses_a_required_value(bro_type, examples):
         to_arrow(bro_type, examples(bro_type))
 
 
-@pytest.mark.parametrize("points", [None, "duckdb-spatial", "postgis"])
 @pytest.mark.parametrize("bro_type", types())
-def test_the_sql_creates_the_tables_that_to_arrow_gives_and_no_other(bro_type, points):
+def test_the_sql_creates_the_tables_that_to_arrow_gives_and_no_other(bro_type):
     created = re.findall(
-        r"^create table if not exists (\w+)", sql(bro_type, points), re.MULTILINE
+        r"^create table if not exists (\w+)", sql(bro_type), re.MULTILINE
     )
     assert created == list(to_arrow(bro_type, []))
 
@@ -114,14 +113,12 @@ def test_the_database_fills_in_when_a_file_was_loaded():
     assert "loaded_at timestamptz not null default" in sql("cpt")
 
 
-def test_an_unknown_bro_type_or_database_names_the_ones_there_are():
+def test_an_unknown_bro_type_names_the_ones_there_are():
     assert "cpt" in types()
     with pytest.raises(ValueError, match="No BRO type CPT, only bhrg, bhrgt, cpt"):
         to_arrow("CPT", [])
-    with pytest.raises(
-        ValueError, match="No points for mysql, only for duckdb-spatial"
-    ):
-        sql("cpt", "mysql")
+    with pytest.raises(ValueError, match="No BRO type CPT"):
+        sql("CPT")
     with pytest.raises(ValueError, match="No BRO type CPT"):
         views_sql(["CPT"])
 

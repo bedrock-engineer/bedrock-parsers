@@ -29,8 +29,8 @@ RELATIONAL_SCHEMA_SUFFIX = "-relational-schema.json"
 """`cpt-relational-schema.json`: one file per BRO type, in `RELATIONAL_SCHEMAS`.
 `source-file` is written by hand, in `INPUT`."""
 SQL = OUTPUT / "sql"
-"""The SQL that creates the tables: `cpt.sql`, and `cpt-postgis.sql` with
-points. `views/` has the part of each BRO type in each view."""
+"""The SQL that creates the tables: `cpt.sql` and so on.
+`views/` has the part of each BRO type in each view."""
 REFCODES = OUTPUT / "refcodes"
 
 PARSER_SCHEMAS = [BRO_XML / "python-parser" / "src" / "bro_xml_parser" / "schemas"]
