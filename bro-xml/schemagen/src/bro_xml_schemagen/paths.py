@@ -11,7 +11,7 @@ SOURCE_SUFFIX = "-source.json"
 """`cpt-source.json`: one file per BRO type, in `INPUT`."""
 TABLE_CHOICES_SUFFIX = "-table-choices.json"
 """`cpt-table-choices.json`: our choices for the tables of a BRO type, in `INPUT`."""
-META_SCHEMA = SCHEMAGEN / "keywords" / "bro.meta.schema.json"
+META_SCHEMA = INPUT / "keywords" / "bro.meta.schema.json"
 RELATIONAL_SCHEMA_SCHEMA = SCHEMAGEN / "relational-schema.schema.json"
 """The format of the relational schemas, in JSON Schema."""
 

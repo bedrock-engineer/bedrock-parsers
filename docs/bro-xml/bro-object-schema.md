@@ -60,9 +60,9 @@ bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
 │   ├── crs.json
 │   ├── cpt-source.json                 and one for each other BRO type
-│   └── cpt-table-choices.json          our choices for the tables, see relational-schema.md
-├── keywords/
-│   └── bro.meta.schema.json            the bro: keywords, see "The meta-schema"
+│   ├── cpt-table-choices.json          our choices for the tables, see relational-schema.md
+│   └── keywords/
+│       └── bro.meta.schema.json        the bro: keywords, see "The meta-schema"
 ├── relational-schema.schema.json       the format of a relational schema
 ├── src/bro_xml_schemagen/
 │   ├── generator/                      from XSD to object schema: walk, supplement and emit
@@ -104,6 +104,7 @@ becoming a boolean, are in the Python code.
 | File | What it holds | Whose |
 |---|---|---|
 | `<type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
+| `keywords/bro.meta.schema.json` | The format of an object schema: which `bro:` keywords exist, and what each may hold | Ours |
 | `crs.json` | The CRSs of a location | Facts from BRO |
 
 **`<type>-source.json`** is where the generator starts for a BRO type. It starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
@@ -129,11 +130,11 @@ and WGS84 (EPSG:4326). BRO's catalogue lists them in
 
 ### The meta-schema
 
-`bro-xml/schemagen/keywords/bro.meta.schema.json` is the format of the object schemas: JSON Schema
-2020-12 plus every `bro:` keyword, with what each may hold. It is not input to the generator: the
-generator writes this format, and a parser reads it. It is JSON Schema rather than Python, so JSON
-Schema tools and parsers in other languages can use it. Every generated schema is checked against
-it, and an unknown `bro:` keyword is an error.
+`bro-xml/schemagen/input/keywords/bro.meta.schema.json` is the format of the object schemas: JSON Schema
+2020-12 plus every `bro:` keyword, with what each may hold. The generator writes this format and
+checks every schema it writes against it, so an unknown `bro:` keyword is an error; a parser reads
+the format. It is JSON Schema rather than Python, so JSON Schema tools and parsers in other languages
+can use it.
 
 ### The elements that can hold a BRO entry
 
