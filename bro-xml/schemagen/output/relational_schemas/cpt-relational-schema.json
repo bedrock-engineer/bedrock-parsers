@@ -1592,10 +1592,10 @@
     }
   ],
   "omitted": {
-    "conePenetrometerSurvey/type": "O&M: the observation type, never given (0 of 97 corpus documents).",
-    "conePenetrometerSurvey/sampledFeature": "O&M: the sampled feature, never given (0 of 97).",
-    "conePenetrometerSurvey/relatedObservation": "O&M: related observations, never given (0 of 97).",
-    "conePenetrometerSurvey/relatedSamplingFeature": "O&M: related sampling features, never given (0 of 97).",
-    "conePenetrometerSurvey/parameter": "O&M: named parameters, never given (0 of 97)."
+    "conePenetrometerSurvey/type": "From O&M's sampling feature; BRO does not use it.",
+    "conePenetrometerSurvey/sampledFeature": "From O&M's sampling feature; BRO does not use it.",
+    "conePenetrometerSurvey/relatedObservation": "From O&M's sampling feature; BRO does not use it.",
+    "conePenetrometerSurvey/relatedSamplingFeature": "From O&M's sampling feature; BRO does not use it.",
+    "conePenetrometerSurvey/parameter": "From O&M's sampling feature; BRO does not use it."
   }
 }

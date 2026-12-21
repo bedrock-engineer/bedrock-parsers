@@ -1,4 +1,3 @@
 {
-  "$comment": "Our choices for the GMN tables, which the object schema cannot make. Only the root table's name so far, after BRO's name for the registration object: Groundwater monitoring network (GMN). Overrides and omits wait for a corpus of real documents to justify them.",
   "root": "groundwater_monitoring_net"
 }
