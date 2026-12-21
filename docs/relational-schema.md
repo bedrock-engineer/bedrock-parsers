@@ -97,7 +97,8 @@ columns left out:
   `"nullable": false`, exactly one has a value.
 - **`points`** lists the columns that together are a location. It has a `crs` when every row has the same one, such as
   `EPSG:4258` for `standardized_location`.
-- **`omitted`**, next to the tables, lists what is in the object but in no table, with the reason.
+- **`omitted`**, next to the tables, lists what is in the object but in no table, with the reason. When a file does
+  have a value there, `warnings` in [`source_file`](#the-source-files) says so.
 - **A table in several places** has an `objectPath` in each foreign key, instead of one of its own. See the next section.
 
 A key that would be empty is left out.
@@ -183,7 +184,7 @@ parser improves, every file can be parsed again.
 | `content` | The file itself, byte for byte |
 | `bro_type` | The BRO type of the file, such as `cpt`. Empty when the parser could not find one |
 | `object_hash` | The object the parser made from the file. Empty when it could not make one |
-| `warnings` | What the parser could not read in the file, or why it could not read the file at all |
+| `warnings` | What the parser could not read in the file, or why it could not read the file at all. Also which values are in no table |
 | `loaded_at` | When the row was added. The database fills it in |
 
 - **To find the file of a row**, join on `object_hash`. That can give several files, because files with

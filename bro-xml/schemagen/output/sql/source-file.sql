@@ -16,5 +16,5 @@ comment on column source_file.file_name is 'The name of the file, without its fo
 comment on column source_file.content is 'The file itself, byte for byte.';
 comment on column source_file.bro_type is 'The BRO type of the file, such as cpt. Empty when the parser could not find one.';
 comment on column source_file.object_hash is 'The object that the parser made from the file. Files with the same data have the same one. Empty when the parser could not make one.';
-comment on column source_file.warnings is 'What the parser could not read in the file.';
+comment on column source_file.warnings is 'What the parser could not read in the file, and which values are in no table.';
 comment on column source_file.loaded_at is 'When the row was added to the database. The database fills it in.';

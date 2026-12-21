@@ -85,6 +85,28 @@ def value(instance: dict, column: dict):
     return node
 
 
+def has_value(node) -> bool:
+    """Whether there is a value in `node`, at any level."""
+    if isinstance(node, dict):
+        return any(has_value(item) for item in node.values())
+    if isinstance(node, list):
+        return any(has_value(item) for item in node)
+    return node is not None
+
+
+def left_out(relational_schema: dict, parsed: dict) -> list[str]:
+    """A warning for each object property that is in no table (`omitted` in the relational
+    schema), but has a value in this parsed object."""
+    paths = [
+        names(omitted["objectPath"]) for omitted in relational_schema.get("omitted", [])
+    ]
+    return [
+        f"Not in the tables: {'/'.join(path)}"
+        for path in paths
+        if any(has_value(node) for node in instances(parsed, path))
+    ]
+
+
 def project(
     relational_schema: dict, parsed: dict, object_hash: str
 ) -> dict[str, list[dict]]:

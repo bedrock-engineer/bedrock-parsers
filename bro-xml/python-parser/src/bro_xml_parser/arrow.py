@@ -14,7 +14,7 @@ from .bro_type import find_bro_type
 from .files import SOURCE_FILE, object_schema, relational_schema, types
 from .object_hash import object_hash
 from .parser import Parser, UnreadableFile
-from .rows import project
+from .rows import left_out, project
 
 ARROW = {
     "string": pa.string(),
@@ -38,7 +38,9 @@ def to_arrow(files: File | Iterable[File]) -> dict[str, pa.Table]:
 
     `source_file` has every file once. When two files have the same data, the other
     tables have it once. A file that can't be read, or that misses a required value, is only
-    in `source_file`, with the reason in `warnings`. It also gives a Python warning."""
+    in `source_file`, with the reason in `warnings`. It also gives a Python warning. For a
+    file that is in the tables, `warnings` says what could not be read, and which values are
+    in no table."""
     parsers: dict[str, Parser] = {}
     schemas: dict[str, dict] = {}
     source_files: dict[str, dict] = {}
@@ -62,7 +64,8 @@ def to_arrow(files: File | Iterable[File]) -> dict[str, pa.Table]:
                 f"{file_name} is left out of the tables. {error}", stacklevel=2
             )
         else:
-            hash_, problems = object_hash(parsed.object), parsed.warnings
+            hash_ = object_hash(parsed.object)
+            problems = parsed.warnings + left_out(schemas[bro_type], parsed.object)
             if hash_ not in parts[bro_type]:
                 rows = project(schemas[bro_type], parsed.object, hash_)
                 parts[bro_type][hash_] = arrow_tables(schemas[bro_type], rows)

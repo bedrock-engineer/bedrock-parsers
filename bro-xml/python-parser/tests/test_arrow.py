@@ -149,6 +149,26 @@ def test_a_file_without_a_required_value_is_left_out_and_the_others_are_not(
     assert (left_out["object_hash"], loaded["warnings"]) == (None, [])
 
 
+def test_a_value_that_is_in_no_table_gives_a_warning(examples):
+    file = examples("cpt")[0]
+    start = b"<conePenetrometerSurvey"
+    before, after = file.read_bytes().split(start)
+    tag, inside = after.split(b">", 1)
+    feature = (
+        b'<sampledFeature xmlns="http://www.opengis.net/sampling/2.0" '
+        b'xmlns:x="http://www.w3.org/1999/xlink" x:href="urn:a"/>'
+    )
+    changed = before + start + tag + b">" + feature + inside
+    tables = to_arrow([file, ("x.xml", changed)])
+    # the CPT is still in the tables
+    assert tables["cpt"].num_rows == 2
+    as_it_is, with_the_value = tables["source_file"]["warnings"].to_pylist()
+    assert as_it_is == []
+    assert with_the_value == [
+        "Not in the tables: conePenetrometerSurvey/sampledFeature"
+    ]
+
+
 @pytest.mark.parametrize("bro_type", types())
 def test_no_example_misses_a_required_value(bro_type, examples):
     with warnings.catch_warnings():
