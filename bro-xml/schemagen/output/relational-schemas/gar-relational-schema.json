@@ -3,7 +3,7 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd", "version": "1.0.0"},
   "tables": [
     {
-      "name": "groundwater_analysis_report",
+      "name": "gar",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "name": "groundwater_monitoring_net",
+      "name": "gar_groundwater_monitoring_net",
       "objectPath": "/groundwaterMonitoringNet",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -60,11 +60,11 @@
       ],
       "primaryKey": ["object_hash", "groundwater_monitoring_net_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "groundwater_analysis_report", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "gar", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "field_measurement",
+      "name": "gar_field_measurement",
       "objectPath": "/fieldResearch/fieldMeasurement",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -76,11 +76,11 @@
       ],
       "primaryKey": ["object_hash", "field_measurement_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "groundwater_analysis_report", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "gar", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "laboratory_analysis",
+      "name": "gar_laboratory_analysis",
       "objectPath": "/laboratoryAnalysis",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -90,14 +90,14 @@
       ],
       "primaryKey": ["object_hash", "laboratory_analysis_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "groundwater_analysis_report", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "gar", "columns": ["object_hash"]}}
       ],
       "choice": [
         {"columns": ["responsible_laboratory_chamber_of_commerce_number", "responsible_laboratory_european_company_registration_number"]}
       ]
     },
     {
-      "name": "analysis_process",
+      "name": "gar_analysis_process",
       "objectPath": "/analysisProcess",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -110,14 +110,14 @@
       ],
       "primaryKey": ["object_hash", "laboratory_analysis_index", "analysis_process_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "laboratory_analysis_index"], "references": {"table": "laboratory_analysis", "columns": ["object_hash", "laboratory_analysis_index"]}}
+        {"columns": ["object_hash", "laboratory_analysis_index"], "references": {"table": "gar_laboratory_analysis", "columns": ["object_hash", "laboratory_analysis_index"]}}
       ],
       "choice": [
         {"columns": ["analysis_date", "analysis_date_void_reason"]}
       ]
     },
     {
-      "name": "analysis",
+      "name": "gar_analysis",
       "objectPath": "/analysis",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -134,7 +134,7 @@
       ],
       "primaryKey": ["object_hash", "laboratory_analysis_index", "analysis_process_index", "analysis_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "laboratory_analysis_index", "analysis_process_index"], "references": {"table": "analysis_process", "columns": ["object_hash", "laboratory_analysis_index", "analysis_process_index"]}}
+        {"columns": ["object_hash", "laboratory_analysis_index", "analysis_process_index"], "references": {"table": "gar_analysis_process", "columns": ["object_hash", "laboratory_analysis_index", "analysis_process_index"]}}
       ]
     }
   ]

@@ -4,9 +4,10 @@ The Python package `bro-xml-parser` reads BRO-XML files into Arrow tables, and h
 tables in a database, with their keys. It does not connect to a database itself: the database's own Python
 package does that.
 
-- `to_arrow("cpt", files)` gives every table by its name in the database, such as `cpt.dissipation_test`. A
+- `to_arrow("cpt", files)` gives every table by its name in the database, such as `cpt_dissipation_test`. A
   table comes after the ones it points to, so you can load them in this order.
 - `sql("cpt", "duckdb")` gives the SQL that creates those tables. Tables that are already there stay.
+  They go into the default database schema.
 
 There is SQL for four databases:
 
@@ -78,5 +79,4 @@ with postgres.connect("postgresql://…") as connection, connection.cursor() as 
 The first table, `source_file`, holds every file, with what the parser could not read in it. See
 [Relational schema](../relational-schema.md#the-source-files). To leave it out, skip `source_file` in the loop.
 
-To delete a CPT from Postgres, delete its row in `cpt.geotechnical_cpt_survey`: its rows in the other tables of `cpt` go
-with it. DuckDB can't do that, so there you delete the rows of each table, starting with the last one.
+To delete a CPT from Postgres, delete its row in `cpt`: its rows in the other CPT tables go with it. DuckDB can't do that, so there you delete the rows of each table, starting with the last one.

@@ -9,12 +9,12 @@ def test_the_tables_come_parents_first_with_the_source_files_in_front(examples):
     schema = relational_schema("cpt")
     assert list(tables) == [
         "source_file",
-        *(f"cpt.{table['name']}" for table in schema["tables"]),
+        *(table["name"] for table in schema["tables"]),
     ]
     files = examples("cpt")
     assert tables["source_file"]["file_name"].to_pylist() == [f.name for f in files]
     assert tables["source_file"]["content"][0].as_py() == files[0].read_bytes()
-    assert tables["cpt.geotechnical_cpt_survey"].num_rows == len(files)
+    assert tables["cpt"].num_rows == len(files)
 
 
 def test_a_file_can_be_a_path_or_a_name_with_its_content(examples):
@@ -33,7 +33,7 @@ def test_files_with_the_same_data_give_one_object(examples):
     source_file = tables["source_file"]
     assert source_file["file_name"].to_pylist() == ["a.xml", "c.xml"]
     assert len(set(source_file["object_hash"].to_pylist())) == 1
-    assert tables["cpt.geotechnical_cpt_survey"].num_rows == 1
+    assert tables["cpt"].num_rows == 1
 
 
 @pytest.mark.parametrize(

@@ -24,8 +24,8 @@ lists the recipes:
 | `just refcodes` | Downloads the code lists that the object schemas name, from BRO's refcodes API |
 | `just expected [types]` | Rewrites the expected output of every test document. It records what the parser does, right or wrong, so read the diff before you commit it |
 
-The tests that fill a Postgres database only run when `BRO_XML_PARSER_POSTGRES` has the URI of a database with PostGIS
-that they may empty. One way to get that is Docker:
+The tests that fill a Postgres database only run when `BRO_XML_PARSER_POSTGRES` has the URI of a database with PostGIS.
+They only touch the database schema `bro_xml_parser_test`, which they make and drop. One way to get such a database is Docker:
 
 ```
 docker run --rm -e POSTGRES_PASSWORD=test -p 55432:5432 postgis/postgis:17-3.5

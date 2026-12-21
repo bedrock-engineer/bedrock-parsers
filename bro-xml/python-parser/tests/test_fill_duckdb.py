@@ -64,14 +64,14 @@ def cpts(example_tables):
 
 def test_a_double_row_an_orphan_and_a_missing_value_are_refused(cpts):
     with pytest.raises(duckdb.ConstraintException, match="[Dd]uplicate"):
-        cpts.execute("insert into cpt.parameters by name select * from cpt.parameters")
+        cpts.execute("insert into cpt_parameters by name select * from cpt_parameters")
     with pytest.raises(duckdb.ConstraintException, match="foreign key"):
         cpts.execute(
-            "insert into cpt.dissipation_test by name "
-            "select * replace ('none' as object_hash) from cpt.dissipation_test"
+            "insert into cpt_dissipation_test by name "
+            "select * replace ('none' as object_hash) from cpt_dissipation_test"
         )
     with pytest.raises(duckdb.ConstraintException, match="NOT NULL"):
-        cpts.execute("insert into cpt.parameters (object_hash) values ('x')")
+        cpts.execute("insert into cpt_parameters (object_hash) values ('x')")
 
 
 def test_each_location_is_a_point_and_a_fixed_crs_is_in_its_type(cpts):
@@ -79,6 +79,6 @@ def test_each_location_is_a_point_and_a_fixed_crs_is_in_its_type(cpts):
         select typeof(standardized_location), typeof(delivered_location),
           st_x(standardized_location) = standardized_location_x,
           st_y(delivered_location) = delivered_location_y
-        from cpt.geotechnical_cpt_survey
+        from cpt
     """).fetchall()
     assert set(rows) == {("GEOMETRY('EPSG:4258')", "GEOMETRY", True, True)}

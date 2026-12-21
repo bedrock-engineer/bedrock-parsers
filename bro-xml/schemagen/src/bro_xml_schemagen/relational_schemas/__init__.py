@@ -1,5 +1,6 @@
-"""The relational schema of each BRO type with a `schemagen/input/<type>-table-choices.json`:
-the tables its object schema becomes, with our choices (`generator.py`), written to
+"""The relational schema of each BRO type: the tables its object schema becomes
+(`generator.py`), with our choices if there is a
+`schemagen/input/<type>-table-choices.json`, written to
 `schemagen/output/relational-schemas/`. The relational schema of `source_file`, which all
 types share, is written by hand in `schemagen/input/`. A loader reads the written file with `read`,
 and never needs the generator."""
@@ -10,18 +11,19 @@ import json
 
 from ..paths import (
     INPUT,
+    OBJECT_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
-    TABLE_CHOICES_SUFFIX,
+    SCHEMAS,
 )
 from .model import RelationalSchema, to_text
 
 
 def types() -> list[str]:
-    """The BRO types we have table choices for."""
+    """The BRO types that have an object schema."""
     return sorted(
-        p.name.removesuffix(TABLE_CHOICES_SUFFIX)
-        for p in INPUT.glob(f"*{TABLE_CHOICES_SUFFIX}")
+        p.name.removesuffix(OBJECT_SCHEMA_SUFFIX)
+        for p in SCHEMAS.glob(f"*{OBJECT_SCHEMA_SUFFIX}")
     )
 
 

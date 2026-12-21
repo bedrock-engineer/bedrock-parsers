@@ -7,7 +7,7 @@ from what BRO publishes outside it. It is in `bro-xml/schemagen/`:
 bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
 │   ├── cpt-source.json                 and one for each other BRO type
-│   ├── cpt-table-choices.json          and one for each other BRO type
+│   ├── cpt-table-choices.json          and one for each other BRO type that needs choices
 │   ├── source-file-relational-schema.json   the table source_file, which all types share
 │   ├── crs.json
 │   └── keywords/                       the meta-schemas

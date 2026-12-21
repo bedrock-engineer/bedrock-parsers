@@ -30,7 +30,7 @@ File = str | Path | tuple[str, bytes]
 
 def to_arrow(bro_type: str, files: File | Iterable[File]) -> dict[str, pa.Table]:
     """The tables of BRO-XML files of one type, such as `cpt`, by their name in the
-    database: `source_file`, then `cpt.geotechnical_cpt_survey` and so on. Each table
+    database: `source_file`, then `cpt`, `cpt_dissipation_test` and so on. Each table
     comes after the ones it points to, so they can be loaded in this order.
 
     `source_file` has every file once. When two files have the same data, the other
@@ -68,7 +68,7 @@ def to_arrow(bro_type: str, files: File | Iterable[File]) -> dict[str, pa.Table]
             relational_schema(SOURCE_FILE), {"source_file": list(source_files.values())}
         ),
         **{
-            f"{bro_type}.{name}": pa.concat_tables(
+            name: pa.concat_tables(
                 [table, *(tables[name] for tables in parts.values())]
             )
             for name, table in empty.items()

@@ -25,10 +25,12 @@
   an object apart (`separate`).
 - A table is named after its object, a column after its field, in snake_case,
   with any other character an underscore (BHR-G's `fraction0to0.2um` is
-  `fraction0to0_2um`).
-  Table names that clash, or that a database reserves (`reserved.py`), each get one more part of
+  `fraction0to0_2um`). Table names that clash each get one more part of
   their path in front until none do (GMW's `survey` and `event_data_survey`).
-  Columns of one table that would share a name, or whose name a database reserves,
+  Then each gets the BRO type in front, as types share names: `cpt_dissipation_test`. The
+  table of the registration object is the type itself: `cpt`. An index leaves the
+  type out: `dissipation_test_index`.
+  Columns of one table that would share a name, or whose name a database reserves (`reserved.py`),
   get the name of the object they sit in in front (`delivered_location`,
   `standardized_location`, `delivered_vertical_position_offset`).
 - Its type follows the field's decode: text, codes and BRO's partial dates and
@@ -51,7 +53,7 @@
   The schema's description and unit become the column's comment.
 
 The choices (`schemagen/input/<type>-table-choices.json`) are ours, what the schema cannot
-decide: the root table, objects that are part of their table (`inline`) or a
+decide: objects that are part of their table (`inline`) or a
 table of their own (`table`) against the rule, objects kept apart (`separate`),
 tables and columns to rename, and fields to leave out with the reason.
 A path in the choices names a field by the names of the fields from the object down,
@@ -310,15 +312,16 @@ class Walk:
         self.placements[id(table)].append((at, parent))
 
     def name_tables(self) -> None:
-        """Each table is named after its object. Names that clash, or that a database
-        reserves, get one more part of their path in front, again until none do:
-        GMW's `survey` and `event_data_survey`. The choices name a table outright."""
+        """Each table is named after its object. Names that clash get one more part of
+        their path in front, again until none do: GMW's `survey` and
+        `event_data_survey`. The choices name a table outright. The BRO type comes in
+        front later (`put_type_in_front`)."""
         renames = self.choices.get("tables", {})
         fixed = {}
         for table in self.tables:
             path = self.base[id(table)]
             if not path:
-                fixed[id(table)] = self.choices["root"]
+                fixed[id(table)] = self.name
             elif path in renames:
                 fixed[id(table)] = renames[path]
         parts = {
@@ -333,7 +336,7 @@ class Walk:
                 **{i: "_".join(snake(p) for p in parts[i][-used[i] :]) for i in parts},
             }
             uses = Counter(names.values())
-            clashing = [i for i in parts if uses[names[i]] > 1 or names[i] in RESERVED]
+            clashing = [i for i in parts if uses[names[i]] > 1]
             growing = [i for i in clashing if used[i] < len(parts[i])]
             if not growing:
                 break
@@ -341,12 +344,23 @@ class Walk:
                 used[i] += 1
         for table in self.tables:
             table.name = names[id(table)]
-            check_name(table.name, self.name)
         repeated = [n for n, count in Counter(names.values()).items() if count > 1]
         if repeated:
             raise ValueError(
                 f"{self.name}: two tables named {repeated[0]}; rename one in the choices"
             )
+
+    def put_type_in_front(self) -> None:
+        """The BRO type in front of each table's name: `cpt_dissipation_test`."""
+        names = {
+            table.name: f"{self.name}_{table.name}" if table.foreign_keys else self.name
+            for table in self.tables
+        }
+        for table in self.tables:
+            table.name = names[table.name]
+            check_name(table.name, self.name)
+            for foreign_key in table.foreign_keys:
+                foreign_key.references.table = names[foreign_key.references.table]
 
     def key_tables(self) -> None:
         """The keys (see `Table.primary_key`), and the columns of the keys. A shared table points to each parent by the parent's key; where two parents
@@ -744,6 +758,7 @@ def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSc
         table.choice.append(Choice([c.name for c in columns], nullable=not required))
     walk.tables = parents_first(walk)
     walk.key_tables()
+    walk.put_type_in_front()
     stale = set(walk.omit) - set(walk.omitted)
     known = set(walk.base.values()) | {path for path, _ in walk.sources.values()}
     stale |= {
@@ -788,9 +803,8 @@ def parents_first(walk: Walk) -> list[Table]:
 
 def build(name: str) -> RelationalSchema:
     """The relational schema of a BRO type, from its object schema and choices."""
-    choices = json.loads(
-        (INPUT / f"{name}{TABLE_CHOICES_SUFFIX}").read_text(encoding="utf-8")
-    )
+    path = INPUT / f"{name}{TABLE_CHOICES_SUFFIX}"
+    choices = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     schema = json.loads(
         (SCHEMAS / f"{name}{OBJECT_SCHEMA_SUFFIX}").read_text(encoding="utf-8")
     )

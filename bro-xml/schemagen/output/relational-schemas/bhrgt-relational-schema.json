@@ -3,7 +3,7 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd", "version": "2.1.2"},
   "tables": [
     {
-      "name": "borehole_research",
+      "name": "bhrgt",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "name": "intermediate_event",
+      "name": "bhrgt_intermediate_event",
       "objectPath": "/reportHistory/intermediateEvent",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -113,14 +113,14 @@
       ],
       "primaryKey": ["object_hash", "intermediate_event_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ],
       "choice": [
         {"columns": ["event_date", "event_date_void_reason"], "nullable": false}
       ]
     },
     {
-      "name": "excavated_layer",
+      "name": "bhrgt_excavated_layer",
       "objectPath": "/boring/excavatedLayer",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -131,11 +131,11 @@
       ],
       "primaryKey": ["object_hash", "excavated_layer_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "bored_interval",
+      "name": "bhrgt_bored_interval",
       "objectPath": "/boring/boredInterval",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -147,11 +147,11 @@
       ],
       "primaryKey": ["object_hash", "bored_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "boring_velocity",
+      "name": "bhrgt_boring_velocity",
       "objectPath": "/boring/boringVelocity",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -161,11 +161,11 @@
       ],
       "primaryKey": ["object_hash", "boring_velocity_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "sampled_interval",
+      "name": "bhrgt_sampled_interval",
       "objectPath": "/boring/sampledInterval",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -179,11 +179,11 @@
       ],
       "primaryKey": ["object_hash", "sampled_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "sampler",
+      "name": "bhrgt_sampler",
       "objectPath": "/sampler",
       "description": "Het apparaat dat gebruikt is voor het steken of kernen.",
       "columns": [
@@ -203,11 +203,11 @@
       ],
       "primaryKey": ["object_hash", "sampled_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "sampled_interval_index"], "references": {"table": "sampled_interval", "columns": ["object_hash", "sampled_interval_index"]}}
+        {"columns": ["object_hash", "sampled_interval_index"], "references": {"table": "bhrgt_sampled_interval", "columns": ["object_hash", "sampled_interval_index"]}}
       ]
     },
     {
-      "name": "core_recovery",
+      "name": "bhrgt_core_recovery",
       "objectPath": "/coreRecovery",
       "description": "De hoeveelheid materiaal die bij het bemonsteren van gesteente uit een gekernd interval is verkregen.",
       "columns": [
@@ -220,11 +220,11 @@
       ],
       "primaryKey": ["object_hash", "sampled_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "sampled_interval_index"], "references": {"table": "sampled_interval", "columns": ["object_hash", "sampled_interval_index"]}}
+        {"columns": ["object_hash", "sampled_interval_index"], "references": {"table": "bhrgt_sampled_interval", "columns": ["object_hash", "sampled_interval_index"]}}
       ]
     },
     {
-      "name": "contaminated_interval",
+      "name": "bhrgt_contaminated_interval",
       "objectPath": "/boring/contaminatedInterval",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -234,11 +234,11 @@
       ],
       "primaryKey": ["object_hash", "contaminated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "completed_interval",
+      "name": "bhrgt_completed_interval",
       "objectPath": "/boring/completedInterval",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -254,11 +254,11 @@
       ],
       "primaryKey": ["object_hash", "completed_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "site_characteristic",
+      "name": "bhrgt_site_characteristic",
       "objectPath": "/siteCharacteristic",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -268,11 +268,11 @@
       ],
       "primaryKey": ["object_hash"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "fluid_mud_layer",
+      "name": "bhrgt_fluid_mud_layer",
       "objectPath": "/fluidMudLayer",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -283,11 +283,11 @@
       ],
       "primaryKey": ["object_hash"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "borehole_sample_description",
+      "name": "bhrgt_borehole_sample_description",
       "objectPath": "/boreholeSampleDescription",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -299,7 +299,7 @@
       ],
       "primaryKey": ["object_hash"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ],
       "choice": [
         {"columns": ["description_report_date", "description_report_date_void_reason"], "nullable": false},
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "name": "descriptive_borehole_log",
+      "name": "bhrgt_descriptive_borehole_log",
       "objectPath": "/descriptiveBoreholeLog",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -323,11 +323,11 @@
       ],
       "primaryKey": ["object_hash", "descriptive_borehole_log_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_sample_description", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt_borehole_sample_description", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "layer",
+      "name": "bhrgt_layer",
       "objectPath": "/layer",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -348,11 +348,11 @@
       ],
       "primaryKey": ["object_hash", "descriptive_borehole_log_index", "layer_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "descriptive_borehole_log_index"], "references": {"table": "descriptive_borehole_log", "columns": ["object_hash", "descriptive_borehole_log_index"]}}
+        {"columns": ["object_hash", "descriptive_borehole_log_index"], "references": {"table": "bhrgt_descriptive_borehole_log", "columns": ["object_hash", "descriptive_borehole_log_index"]}}
       ]
     },
     {
-      "name": "soil",
+      "name": "bhrgt_soil",
       "objectPath": "/soil",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -389,11 +389,11 @@
       ],
       "primaryKey": ["object_hash", "descriptive_borehole_log_index", "layer_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"], "references": {"table": "layer", "columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"]}}
+        {"columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"], "references": {"table": "bhrgt_layer", "columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"]}}
       ]
     },
     {
-      "name": "grainshape",
+      "name": "bhrgt_grainshape",
       "objectPath": "/grainshape",
       "description": "De vorm van de gemiddelde korrel van een bepaalde groottefractie.",
       "columns": [
@@ -407,11 +407,11 @@
       ],
       "primaryKey": ["object_hash", "descriptive_borehole_log_index", "layer_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"], "references": {"table": "soil", "columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"]}}
+        {"columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"], "references": {"table": "bhrgt_soil", "columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"]}}
       ]
     },
     {
-      "name": "rock",
+      "name": "bhrgt_rock",
       "objectPath": "/rock",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -434,11 +434,11 @@
       ],
       "primaryKey": ["object_hash", "descriptive_borehole_log_index", "layer_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"], "references": {"table": "layer", "columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"]}}
+        {"columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"], "references": {"table": "bhrgt_layer", "columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"]}}
       ]
     },
     {
-      "name": "weathering_degree",
+      "name": "bhrgt_weathering_degree",
       "objectPath": "/weatheringDegree",
       "description": "De mate waarin het gesteente verweerd is.",
       "columns": [
@@ -451,11 +451,11 @@
       ],
       "primaryKey": ["object_hash", "descriptive_borehole_log_index", "layer_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"], "references": {"table": "rock", "columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"]}}
+        {"columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"], "references": {"table": "bhrgt_rock", "columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"]}}
       ]
     },
     {
-      "name": "not_described_interval",
+      "name": "bhrgt_not_described_interval",
       "objectPath": "/notDescribedInterval",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -467,11 +467,11 @@
       ],
       "primaryKey": ["object_hash", "descriptive_borehole_log_index", "not_described_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "descriptive_borehole_log_index"], "references": {"table": "descriptive_borehole_log", "columns": ["object_hash", "descriptive_borehole_log_index"]}}
+        {"columns": ["object_hash", "descriptive_borehole_log_index"], "references": {"table": "bhrgt_descriptive_borehole_log", "columns": ["object_hash", "descriptive_borehole_log_index"]}}
       ]
     },
     {
-      "name": "post_sedimentary_discontinuity",
+      "name": "bhrgt_post_sedimentary_discontinuity",
       "objectPath": "/postSedimentaryDiscontinuity",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -489,11 +489,11 @@
       ],
       "primaryKey": ["object_hash", "descriptive_borehole_log_index", "post_sedimentary_discontinuity_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "descriptive_borehole_log_index"], "references": {"table": "descriptive_borehole_log", "columns": ["object_hash", "descriptive_borehole_log_index"]}}
+        {"columns": ["object_hash", "descriptive_borehole_log_index"], "references": {"table": "bhrgt_descriptive_borehole_log", "columns": ["object_hash", "descriptive_borehole_log_index"]}}
       ]
     },
     {
-      "name": "borehole_sample_analysis",
+      "name": "bhrgt_borehole_sample_analysis",
       "objectPath": "/boreholeSampleAnalysis",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -504,14 +504,14 @@
       ],
       "primaryKey": ["object_hash"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt", "columns": ["object_hash"]}}
       ],
       "choice": [
         {"columns": ["analysis_operator_chamber_of_commerce_number", "analysis_operator_european_company_registration_number"]}
       ]
     },
     {
-      "name": "investigated_interval",
+      "name": "bhrgt_investigated_interval",
       "objectPath": "/investigatedInterval",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -529,11 +529,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_sample_analysis", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "bhrgt_borehole_sample_analysis", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "investigated_material",
+      "name": "bhrgt_investigated_material",
       "objectPath": "/investigatedMaterial",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -549,11 +549,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "settlement_characteristics_determination",
+      "name": "bhrgt_settlement_characteristics_determination",
       "objectPath": "/settlementCharacteristicsDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -573,11 +573,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "saturation_stage_at_compression",
+      "name": "bhrgt_saturation_stage_at_compression",
       "objectPath": "/saturationStageAtCompression",
       "description": "De fase in de bepaling waarin het proefstuk wordt verzadigd.",
       "columns": [
@@ -594,11 +594,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "settlement_characteristics_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_settlement_characteristics_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "determination_step",
+      "name": "bhrgt_determination_step",
       "objectPath": "/determinationStep",
       "description": "De periode in de bepaling gedurende welke de bepalingscondities constant zijn gehouden.",
       "columns": [
@@ -615,11 +615,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "determination_step_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "settlement_characteristics_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_settlement_characteristics_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "height_change_during_settlement",
+      "name": "bhrgt_height_change_during_settlement",
       "objectPath": "/heightChangeDuringSettlement",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -631,11 +631,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "determination_step_index", "height_change_during_settlement_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "determination_step_index"], "references": {"table": "determination_step", "columns": ["object_hash", "investigated_interval_index", "determination_step_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index", "determination_step_index"], "references": {"table": "bhrgt_determination_step", "columns": ["object_hash", "investigated_interval_index", "determination_step_index"]}}
       ]
     },
     {
-      "name": "stress_change_during_settlement",
+      "name": "bhrgt_stress_change_during_settlement",
       "objectPath": "/stressChangeDuringSettlement",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -650,11 +650,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "determination_step_index", "stress_change_during_settlement_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "determination_step_index"], "references": {"table": "determination_step", "columns": ["object_hash", "investigated_interval_index", "determination_step_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index", "determination_step_index"], "references": {"table": "bhrgt_determination_step", "columns": ["object_hash", "investigated_interval_index", "determination_step_index"]}}
       ]
     },
     {
-      "name": "maximum_undrained_shear_strength_determination",
+      "name": "bhrgt_maximum_undrained_shear_strength_determination",
       "objectPath": "/maximumUndrainedShearStrengthDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -670,11 +670,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "particle_size_distribution_determination",
+      "name": "bhrgt_particle_size_distribution_determination",
       "objectPath": "/particleSizeDistributionDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -694,11 +694,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "standard_distribution_fraction_smaller63um",
+      "name": "bhrgt_standard_distribution_fraction_smaller63um",
       "objectPath": "/basicParticleSizeDistribution/standardDistributionFractionSmaller63um",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -710,11 +710,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "detailed_distribution_fraction_smaller63um",
+      "name": "bhrgt_detailed_distribution_fraction_smaller63um",
       "objectPath": "/basicParticleSizeDistribution/detailedDistributionFractionSmaller63um",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -729,11 +729,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "standard_distribution_fraction_larger63um",
+      "name": "bhrgt_standard_distribution_fraction_larger63um",
       "objectPath": "/basicParticleSizeDistribution/standardDistributionFractionLarger63um",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -757,11 +757,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "detailed_distribution_fraction_larger63um",
+      "name": "bhrgt_detailed_distribution_fraction_larger63um",
       "objectPath": "/basicParticleSizeDistribution/detailedDistributionFractionLarger63um",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -799,11 +799,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "water_content_determination",
+      "name": "bhrgt_water_content_determination",
       "objectPath": "/waterContentDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -816,11 +816,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "determination_result",
+      "name": "bhrgt_determination_result",
       "objectPath": "/determinationResult",
       "description": "Het watergehalte van het materiaal.",
       "columns": [
@@ -834,11 +834,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "determination_result_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "water_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_water_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "organic_matter_content_determination",
+      "name": "bhrgt_organic_matter_content_determination",
       "objectPath": "/organicMatterContentDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -852,11 +852,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "carbonate_content_determination",
+      "name": "bhrgt_carbonate_content_determination",
       "objectPath": "/carbonateContentDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -869,11 +869,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "volumetric_mass_density_determination",
+      "name": "bhrgt_volumetric_mass_density_determination",
       "objectPath": "/volumetricMassDensityDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -886,11 +886,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "volumetric_mass_density_solids_determination",
+      "name": "bhrgt_volumetric_mass_density_solids_determination",
       "objectPath": "/volumetricMassDensitySolidsDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -905,11 +905,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "shear_stress_change_during_loading_determination",
+      "name": "bhrgt_shear_stress_change_during_loading_determination",
       "objectPath": "/shearStressChangeDuringLoadingDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -939,11 +939,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "drainage_strip_correction",
+      "name": "bhrgt_drainage_strip_correction",
       "objectPath": "/drainageStripCorrection",
       "description": "De correctie van de invloed van drainagestroken op het resultaat.",
       "columns": [
@@ -956,11 +956,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "shear_stress_change_during_loading_determination", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "bhrgt_shear_stress_change_during_loading_determination", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
       ]
     },
     {
-      "name": "made_specimen_for_loading",
+      "name": "bhrgt_made_specimen_for_loading",
       "objectPath": "/madeSpecimenForLoading",
       "description": "Het proefstuk dat is gemaakt van het materiaal waaruit het onderzochte interval bestaat.",
       "columns": [
@@ -974,11 +974,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "shear_stress_change_during_loading_determination", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "bhrgt_shear_stress_change_during_loading_determination", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
       ]
     },
     {
-      "name": "saturation_stage_at_loading",
+      "name": "bhrgt_saturation_stage_at_loading",
       "objectPath": "/saturationStageAtLoading",
       "description": "De fase in de bepaling waarin het proefstuk wordt verzadigd.",
       "columns": [
@@ -999,11 +999,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "shear_stress_change_during_loading_determination", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "bhrgt_shear_stress_change_during_loading_determination", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
       ]
     },
     {
-      "name": "consolidation_stage_at_loading",
+      "name": "bhrgt_consolidation_stage_at_loading",
       "objectPath": "/consolidationStageAtLoading",
       "description": "De fase in de bepaling waarin het proefstuk wordt geconsolideerd.",
       "columns": [
@@ -1019,11 +1019,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "shear_stress_change_during_loading_determination", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "bhrgt_shear_stress_change_during_loading_determination", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
       ]
     },
     {
-      "name": "volume_change_during_consolidation",
+      "name": "bhrgt_volume_change_during_consolidation",
       "objectPath": "/volumeChangeDuringConsolidation",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -1037,11 +1037,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index", "volume_change_during_consolidation_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "consolidation_stage_at_loading", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "bhrgt_consolidation_stage_at_loading", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
       ]
     },
     {
-      "name": "shear_stress_change_during_loading",
+      "name": "bhrgt_shear_stress_change_during_loading",
       "objectPath": "/loadStage/shearStressChangeDuringLoading",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -1057,11 +1057,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index", "shear_stress_change_during_loading_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "shear_stress_change_during_loading_determination", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"], "references": {"table": "bhrgt_shear_stress_change_during_loading_determination", "columns": ["object_hash", "investigated_interval_index", "shear_stress_change_during_loading_determination_index"]}}
       ]
     },
     {
-      "name": "shear_stress_change_during_horizontal_deformation_determination",
+      "name": "bhrgt_shear_stress_change_horizontal_deformation_determination",
       "objectPath": "/shearStressChangeDuringHorizontalDeformationDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -1088,11 +1088,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "made_specimen_for_horizontal_deformation",
+      "name": "bhrgt_made_specimen_for_horizontal_deformation",
       "objectPath": "/madeSpecimenForHorizontalDeformation",
       "description": "Het proefstuk dat is gemaakt van het materiaal waaruit het onderzochte interval bestaat.",
       "columns": [
@@ -1104,11 +1104,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "shear_stress_change_during_horizontal_deformation_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_shear_stress_change_horizontal_deformation_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "consolidation_step",
+      "name": "bhrgt_consolidation_step",
       "objectPath": "/consolidationStageAtHorizontalDeformation/consolidationStep",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -1119,11 +1119,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "consolidation_step_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "shear_stress_change_during_horizontal_deformation_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_shear_stress_change_horizontal_deformation_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "height_change_during_consolidation",
+      "name": "bhrgt_height_change_during_consolidation",
       "objectPath": "/heightChangeDuringConsolidation",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -1135,11 +1135,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "consolidation_step_index", "height_change_during_consolidation_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "consolidation_step_index"], "references": {"table": "consolidation_step", "columns": ["object_hash", "investigated_interval_index", "consolidation_step_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index", "consolidation_step_index"], "references": {"table": "bhrgt_consolidation_step", "columns": ["object_hash", "investigated_interval_index", "consolidation_step_index"]}}
       ]
     },
     {
-      "name": "shear_stress_change_during_horizontal_deformation",
+      "name": "bhrgt_shear_stress_change_during_horizontal_deformation",
       "objectPath": "/shearStage/shearStressChangeDuringHorizontalDeformation",
       "description": "De verandering van de schuifspanning in een proefstuk tijdens de horizontale vervorming.",
       "columns": [
@@ -1153,11 +1153,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "shear_stress_change_during_horizontal_deformation_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "shear_stress_change_during_horizontal_deformation_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_shear_stress_change_horizontal_deformation_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "consistency_limits_determination",
+      "name": "bhrgt_consistency_limits_determination",
       "objectPath": "/consistencyLimitsDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -1174,11 +1174,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "plasticity_at_specific_water_content",
+      "name": "bhrgt_plasticity_at_specific_water_content",
       "objectPath": "/plasticityAtSpecificWaterContent",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -1190,11 +1190,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "plasticity_at_specific_water_content_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "consistency_limits_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_consistency_limits_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "saturated_permeability_determination",
+      "name": "bhrgt_saturated_permeability_determination",
       "objectPath": "/saturatedPermeabilityDetermination",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -1219,11 +1219,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "saturated_permeability_at_specific_density",
+      "name": "bhrgt_saturated_permeability_at_specific_density",
       "objectPath": "/saturatedPermeabilityAtSpecificDensity",
       "description": "De snelheid waarmee water door de met waterverzadigde grond stroomt bij een bepaalde droge volumieke massa.",
       "columns": [
@@ -1235,11 +1235,11 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index", "saturated_permeability_at_specific_density_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "saturated_permeability_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_saturated_permeability_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
-      "name": "saturated_permeability_at_specific_load",
+      "name": "bhrgt_saturated_permeability_at_specific_load",
       "objectPath": "/saturatedPermeabilityAtSpecificLoad",
       "description": "De snelheid waarmee water door de met waterverzadigde grond stroomt bij een bepaalde belasting.",
       "columns": [
@@ -1250,7 +1250,7 @@
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "saturated_permeability_determination", "columns": ["object_hash", "investigated_interval_index"]}}
+        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "bhrgt_saturated_permeability_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     }
   ]
