@@ -4,7 +4,7 @@ create table if not exists source_file (
   file_hash text not null,
   file_name text not null,
   content bytea not null,
-  type text,
+  bro_type text,
   object_hash text,
   warnings text[] not null,
   loaded_at timestamptz not null default current_timestamp,
@@ -14,7 +14,7 @@ comment on table source_file is 'Every file itself, also the ones the parser cou
 comment on column source_file.file_hash is 'The SHA-256 hash of the file.';
 comment on column source_file.file_name is 'The name of the file, without its folder.';
 comment on column source_file.content is 'The file itself, byte for byte.';
-comment on column source_file.type is 'The BRO type of the file, such as cpt. Empty when the parser could not find one.';
+comment on column source_file.bro_type is 'The BRO type of the file, such as cpt. Empty when the parser could not find one.';
 comment on column source_file.object_hash is 'The object that the parser made from the file. Files with the same data have the same one. Empty when the parser could not make one.';
 comment on column source_file.warnings is 'What the parser could not read in the file.';
 comment on column source_file.loaded_at is 'When the row was added to the database. The database fills it in.';

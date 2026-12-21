@@ -70,7 +70,7 @@ def to_arrow(files: File | Iterable[File]) -> dict[str, pa.Table]:
             "file_hash": file_hash,
             "file_name": file_name,
             "content": content,
-            "type": bro_type,
+            "bro_type": bro_type,
             "object_hash": hash_,
             "warnings": problems,
         }

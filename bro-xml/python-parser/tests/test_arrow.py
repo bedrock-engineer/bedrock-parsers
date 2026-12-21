@@ -38,7 +38,9 @@ def test_files_of_every_bro_type_can_be_read_together(examples, example_tables):
     # the BRO types mixed, and not in the order of the tables
     files = [file for bro_type in types() for file in examples(bro_type)]
     tables = to_arrow(sorted(files, key=lambda file: file.name, reverse=True))
-    found = {row["file_name"]: row["type"] for row in tables["source_file"].to_pylist()}
+    found = {
+        row["file_name"]: row["bro_type"] for row in tables["source_file"].to_pylist()
+    }
     assert found == {file.name: file.parent.name for file in files}
     names = ["source_file"]
     for bro_type in types():
@@ -108,7 +110,7 @@ def test_a_file_that_can_not_be_read_is_only_a_source_file(content, bro_type, re
         tables = to_arrow([("x.xml", content)])
     (row,) = tables.pop("source_file").to_pylist()
     assert (row["content"], row["object_hash"]) == (content, None)
-    assert row["type"] == bro_type
+    assert row["bro_type"] == bro_type
     assert (bro_type in tables) if bro_type else not tables
     (warning,) = row["warnings"]
     assert reason in warning

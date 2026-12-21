@@ -172,7 +172,7 @@ same `object_hash`.
 
 ### The source files
 
-The parser also gives every file itself, in one table for all formats and types: `source_file`. Values the parser could not read are still in there, and so are the files it refuses,
+The parser also gives every file itself, in one table for all formats and BRO types: `source_file`. Values the parser could not read are still in there, and so are the files it refuses,
 such as one without a [required value](bro-xml/bro-keywords.md#required-values). And when the
 parser improves, every file can be parsed again.
 
@@ -181,7 +181,7 @@ parser improves, every file can be parsed again.
 | `file_hash` | The SHA-256 hash of the file. The primary key |
 | `file_name` | The name of the file |
 | `content` | The file itself, byte for byte |
-| `type` | The BRO type of the file, such as `cpt`. Empty when the parser could not find one |
+| `bro_type` | The BRO type of the file, such as `cpt`. Empty when the parser could not find one |
 | `object_hash` | The object the parser made from the file. Empty when it could not make one |
 | `warnings` | What the parser could not read in the file, or why it could not read the file at all |
 | `loaded_at` | When the row was added. The database fills it in |

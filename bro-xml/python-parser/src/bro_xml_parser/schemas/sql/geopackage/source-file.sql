@@ -5,7 +5,7 @@ create table if not exists source_file (
   file_hash TEXT not null,
   file_name TEXT not null,
   content BLOB not null,
-  type TEXT,
+  bro_type TEXT,
   object_hash TEXT,
   warnings TEXT not null,
   loaded_at DATETIME not null default (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),

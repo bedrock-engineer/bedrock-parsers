@@ -8,7 +8,7 @@
         {"name": "file_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64, "description": "The SHA-256 hash of the file."},
         {"name": "file_name", "type": "string", "nullable": false, "description": "The name of the file, without its folder."},
         {"name": "content", "type": "binary", "nullable": false, "description": "The file itself, byte for byte."},
-        {"name": "type", "type": "string", "description": "The BRO type of the file, such as cpt. Empty when the parser could not find one."},
+        {"name": "bro_type", "type": "string", "description": "The BRO type of the file, such as cpt. Empty when the parser could not find one."},
         {"name": "object_hash", "type": "string", "minLength": 64, "maxLength": 64, "description": "The object that the parser made from the file. Files with the same data have the same one. Empty when the parser could not make one."},
         {"name": "warnings", "type": "list<string>", "nullable": false, "description": "What the parser could not read in the file."},
         {"name": "loaded_at", "type": "timestamp[us, tz=UTC]", "nullable": false, "default": "current_timestamp", "description": "When the row was added to the database. The database fills it in."}
