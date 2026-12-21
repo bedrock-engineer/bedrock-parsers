@@ -1,1601 +1,266 @@
 {
-  "type": "cpt",
-  "object_hash_type": "char(64)",
-  "index_type": "integer",
-  "source": {
-    "objectSchema": {
-      "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd",
-      "version": "1.1.1"
-    }
-  },
+  "name": "cpt",
+  "source": {"xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd", "version": "1.1.1"},
   "tables": [
     {
       "name": "geotechnical_cpt_survey",
-      "places": [
-        {
-          "at": "",
-          "parent": null,
-          "parent_key": []
-        }
-      ],
-      "key": [
-        "object_hash"
-      ],
-      "index": null,
-      "description": "",
       "columns": [
-        {
-          "name": "registration_object",
-          "type": "text",
-          "field": "registrationObject",
-          "description": "The name of the element in the BRO-XML file that held the BRO entry.",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "bro_id",
-          "type": "text",
-          "field": "broId",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "delivery_accountable_party",
-          "type": "text",
-          "field": "deliveryAccountableParty",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "object_id_accountable_party",
-          "type": "text",
-          "field": "objectIdAccountableParty",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "delivery_responsible_party",
-          "type": "text",
-          "field": "deliveryResponsibleParty",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "quality_regime",
-          "type": "text",
-          "field": "qualityRegime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "delivery_context",
-          "type": "text",
-          "field": "deliveryContext",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:cpt:DeliveryContext",
-          "nullable": false
-        },
-        {
-          "name": "survey_purpose",
-          "type": "text",
-          "field": "surveyPurpose",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:cpt:SurveyPurpose",
-          "nullable": false
-        },
-        {
-          "name": "research_report_date",
-          "type": "text",
-          "field": "researchReportDate",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "research_report_date_void_reason",
-          "type": "text",
-          "field": "researchReportDate/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "cpt_standard",
-          "type": "text",
-          "field": "cptStandard",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:cpt:CPTStandard",
-          "nullable": false
-        },
-        {
-          "name": "additional_investigation_performed",
-          "type": "text",
-          "field": "additionalInvestigationPerformed",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "standardized_location_x",
-          "type": "float",
-          "field": "standardizedLocation/location/x",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "standardized_location_y",
-          "type": "float",
-          "field": "standardizedLocation/location/y",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "standardized_location_epsg",
-          "type": "text",
-          "field": "standardizedLocation/location/epsg",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "coordinate_transformation",
-          "type": "text",
-          "field": "standardizedLocation/coordinateTransformation",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:CoordinateTransformation",
-          "nullable": false
-        },
-        {
-          "name": "research_operator",
-          "type": "text",
-          "field": "researchOperator",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "delivered_location_x",
-          "type": "float",
-          "field": "deliveredLocation/location/x",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "delivered_location_y",
-          "type": "float",
-          "field": "deliveredLocation/location/y",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "delivered_location_epsg",
-          "type": "text",
-          "field": "deliveredLocation/location/epsg",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "horizontal_positioning_date",
-          "type": "text",
-          "field": "deliveredLocation/horizontalPositioningDate",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "horizontal_positioning_date_void_reason",
-          "type": "text",
-          "field": "deliveredLocation/horizontalPositioningDate/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "horizontal_positioning_method",
-          "type": "text",
-          "field": "deliveredLocation/horizontalPositioningMethod",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:cpt:HorizontalPositioningMethod",
-          "nullable": false
-        },
-        {
-          "name": "horizontal_positioning_operator",
-          "type": "text",
-          "field": "deliveredLocation/horizontalPositioningOperator",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "local_vertical_reference_point",
-          "type": "text",
-          "field": "deliveredVerticalPosition/localVerticalReferencePoint",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:cpt:LocalVerticalReferencePoint",
-          "nullable": false
-        },
-        {
-          "name": "delivered_vertical_position_offset",
-          "type": "float",
-          "field": "deliveredVerticalPosition/offset",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "water_depth",
-          "type": "float",
-          "field": "deliveredVerticalPosition/waterDepth",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "vertical_datum",
-          "type": "text",
-          "field": "deliveredVerticalPosition/verticalDatum",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:cpt:VerticalDatum",
-          "nullable": false
-        },
-        {
-          "name": "vertical_positioning_date",
-          "type": "text",
-          "field": "deliveredVerticalPosition/verticalPositioningDate",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "vertical_positioning_date_void_reason",
-          "type": "text",
-          "field": "deliveredVerticalPosition/verticalPositioningDate/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "vertical_positioning_method",
-          "type": "text",
-          "field": "deliveredVerticalPosition/verticalPositioningMethod",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:cpt:VerticalPositioningMethod",
-          "nullable": false
-        },
-        {
-          "name": "vertical_positioning_operator",
-          "type": "text",
-          "field": "deliveredVerticalPosition/verticalPositioningOperator",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "dissipation_test_performed",
-          "type": "boolean",
-          "field": "conePenetrometerSurvey/dissipationTestPerformed",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "final_processing_date",
-          "type": "text",
-          "field": "conePenetrometerSurvey/finalProcessingDate",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "final_processing_date_void_reason",
-          "type": "text",
-          "field": "conePenetrometerSurvey/finalProcessingDate/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "cpt_method",
-          "type": "text",
-          "field": "conePenetrometerSurvey/cptMethod",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:cpt:CPTMethod",
-          "nullable": false
-        },
-        {
-          "name": "quality_class",
-          "type": "text",
-          "field": "conePenetrometerSurvey/qualityClass",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:cpt:QualityClass",
-          "nullable": false
-        },
-        {
-          "name": "stop_criterion",
-          "type": "text",
-          "field": "conePenetrometerSurvey/stopCriterion",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:cpt:StopCriterion",
-          "nullable": false
-        },
-        {
-          "name": "sensor_azimuth",
-          "type": "float",
-          "field": "conePenetrometerSurvey/sensorAzimuth",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "predrilled_depth",
-          "type": "float",
-          "field": "conePenetrometerSurvey/trajectory/predrilledDepth",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "final_depth",
-          "type": "float",
-          "field": "conePenetrometerSurvey/trajectory/finalDepth",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "description",
-          "type": "text",
-          "field": "conePenetrometerSurvey/conePenetrometer/description",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "cone_penetrometer_type",
-          "type": "text",
-          "field": "conePenetrometerSurvey/conePenetrometer/conePenetrometerType",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "cone_surface_area",
-          "type": "float",
-          "field": "conePenetrometerSurvey/conePenetrometer/coneSurfaceArea",
-          "description": "",
-          "unit": "mm2",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "cone_diameter",
-          "type": "float",
-          "field": "conePenetrometerSurvey/conePenetrometer/coneDiameter",
-          "description": "",
-          "unit": "mm",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "cone_surface_quotient",
-          "type": "float",
-          "field": "conePenetrometerSurvey/conePenetrometer/coneSurfaceQuotient",
-          "description": "",
-          "unit": "1",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "cone_to_friction_sleeve_distance",
-          "type": "float",
-          "field": "conePenetrometerSurvey/conePenetrometer/coneToFrictionSleeveDistance",
-          "description": "",
-          "unit": "mm",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "friction_sleeve_surface_area",
-          "type": "float",
-          "field": "conePenetrometerSurvey/conePenetrometer/frictionSleeveSurfaceArea",
-          "description": "",
-          "unit": "mm2",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "friction_sleeve_surface_quotient",
-          "type": "float",
-          "field": "conePenetrometerSurvey/conePenetrometer/frictionSleeveSurfaceQuotient",
-          "description": "",
-          "unit": "1",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "phenomenon_time",
-          "type": "text",
-          "field": "conePenetrometerSurvey/conePenetrationTest/phenomenonTime/timePosition",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "result_time",
-          "type": "text",
-          "field": "conePenetrometerSurvey/conePenetrationTest/resultTime/timePosition",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "interruption_processing_performed",
-          "type": "text",
-          "field": "conePenetrometerSurvey/procedure/interruptionProcessingPerformed",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "expert_correction_performed",
-          "type": "text",
-          "field": "conePenetrometerSurvey/procedure/expertCorrectionPerformed",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "signal_processing_performed",
-          "type": "text",
-          "field": "conePenetrometerSurvey/procedure/signalProcessingPerformed",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "object_registration_time",
-          "type": "text",
-          "field": "registrationHistory/objectRegistrationTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "registration_status",
-          "type": "text",
-          "field": "registrationHistory/registrationStatus",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:RegistrationStatus",
-          "nullable": false
-        },
-        {
-          "name": "latest_addition_time",
-          "type": "text",
-          "field": "registrationHistory/latestAdditionTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "registration_completion_time",
-          "type": "text",
-          "field": "registrationHistory/registrationCompletionTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "corrected",
-          "type": "boolean",
-          "field": "registrationHistory/corrected",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "latest_correction_time",
-          "type": "text",
-          "field": "registrationHistory/latestCorrectionTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "under_review",
-          "type": "boolean",
-          "field": "registrationHistory/underReview",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "under_review_time",
-          "type": "text",
-          "field": "registrationHistory/underReviewTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "deregistered",
-          "type": "boolean",
-          "field": "registrationHistory/deregistered",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "deregistration_time",
-          "type": "text",
-          "field": "registrationHistory/deregistrationTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "reregistered",
-          "type": "boolean",
-          "field": "registrationHistory/reregistered",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "reregistration_time",
-          "type": "text",
-          "field": "registrationHistory/reregistrationTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
+        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
+        {"name": "delivery_accountable_party", "type": "string", "objectPath": "/deliveryAccountableParty"},
+        {"name": "object_id_accountable_party", "type": "string", "objectPath": "/objectIdAccountableParty"},
+        {"name": "delivery_responsible_party", "type": "string", "objectPath": "/deliveryResponsibleParty"},
+        {"name": "quality_regime", "type": "string", "nullable": false, "objectPath": "/qualityRegime"},
+        {"name": "delivery_context", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:DeliveryContext", "objectPath": "/deliveryContext"},
+        {"name": "survey_purpose", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:SurveyPurpose", "objectPath": "/surveyPurpose"},
+        {"name": "research_report_date", "type": "string", "objectPath": "/researchReportDate"},
+        {"name": "research_report_date_void_reason", "type": "string", "objectPath": "/researchReportDate/voidReason"},
+        {"name": "cpt_standard", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:CPTStandard", "objectPath": "/cptStandard"},
+        {"name": "additional_investigation_performed", "type": "string", "nullable": false, "objectPath": "/additionalInvestigationPerformed"},
+        {"name": "standardized_location_x", "type": "float64", "nullable": false, "objectPath": "/standardizedLocation/location/x"},
+        {"name": "standardized_location_y", "type": "float64", "nullable": false, "objectPath": "/standardizedLocation/location/y"},
+        {"name": "standardized_location_epsg", "type": "string", "nullable": false, "objectPath": "/standardizedLocation/location/epsg"},
+        {"name": "coordinate_transformation", "type": "string", "nullable": false, "codeList": "urn:bro:CoordinateTransformation", "objectPath": "/standardizedLocation/coordinateTransformation"},
+        {"name": "research_operator", "type": "string", "objectPath": "/researchOperator"},
+        {"name": "delivered_location_x", "type": "float64", "nullable": false, "objectPath": "/deliveredLocation/location/x"},
+        {"name": "delivered_location_y", "type": "float64", "nullable": false, "objectPath": "/deliveredLocation/location/y"},
+        {"name": "delivered_location_epsg", "type": "string", "nullable": false, "objectPath": "/deliveredLocation/location/epsg"},
+        {"name": "horizontal_positioning_date", "type": "string", "objectPath": "/deliveredLocation/horizontalPositioningDate"},
+        {"name": "horizontal_positioning_date_void_reason", "type": "string", "objectPath": "/deliveredLocation/horizontalPositioningDate/voidReason"},
+        {"name": "horizontal_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:HorizontalPositioningMethod", "objectPath": "/deliveredLocation/horizontalPositioningMethod"},
+        {"name": "horizontal_positioning_operator", "type": "string", "objectPath": "/deliveredLocation/horizontalPositioningOperator"},
+        {"name": "local_vertical_reference_point", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:LocalVerticalReferencePoint", "objectPath": "/deliveredVerticalPosition/localVerticalReferencePoint"},
+        {"name": "delivered_vertical_position_offset", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/offset"},
+        {"name": "water_depth", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/waterDepth"},
+        {"name": "vertical_datum", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:VerticalDatum", "objectPath": "/deliveredVerticalPosition/verticalDatum"},
+        {"name": "vertical_positioning_date", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningDate"},
+        {"name": "vertical_positioning_date_void_reason", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningDate/voidReason"},
+        {"name": "vertical_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:VerticalPositioningMethod", "objectPath": "/deliveredVerticalPosition/verticalPositioningMethod"},
+        {"name": "vertical_positioning_operator", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningOperator"},
+        {"name": "dissipation_test_performed", "type": "bool", "nullable": false, "objectPath": "/conePenetrometerSurvey/dissipationTestPerformed"},
+        {"name": "final_processing_date", "type": "string", "objectPath": "/conePenetrometerSurvey/finalProcessingDate"},
+        {"name": "final_processing_date_void_reason", "type": "string", "objectPath": "/conePenetrometerSurvey/finalProcessingDate/voidReason"},
+        {"name": "cpt_method", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:CPTMethod", "objectPath": "/conePenetrometerSurvey/cptMethod"},
+        {"name": "quality_class", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:QualityClass", "objectPath": "/conePenetrometerSurvey/qualityClass"},
+        {"name": "stop_criterion", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:StopCriterion", "objectPath": "/conePenetrometerSurvey/stopCriterion"},
+        {"name": "sensor_azimuth", "type": "float64", "unit": "deg", "objectPath": "/conePenetrometerSurvey/sensorAzimuth"},
+        {"name": "predrilled_depth", "type": "float64", "unit": "m", "objectPath": "/conePenetrometerSurvey/trajectory/predrilledDepth"},
+        {"name": "final_depth", "type": "float64", "nullable": false, "unit": "m", "objectPath": "/conePenetrometerSurvey/trajectory/finalDepth"},
+        {"name": "description", "type": "string", "nullable": false, "objectPath": "/conePenetrometerSurvey/conePenetrometer/description"},
+        {"name": "cone_penetrometer_type", "type": "string", "nullable": false, "objectPath": "/conePenetrometerSurvey/conePenetrometer/conePenetrometerType"},
+        {"name": "cone_surface_area", "type": "float64", "unit": "mm2", "objectPath": "/conePenetrometerSurvey/conePenetrometer/coneSurfaceArea"},
+        {"name": "cone_diameter", "type": "float64", "unit": "mm", "objectPath": "/conePenetrometerSurvey/conePenetrometer/coneDiameter"},
+        {"name": "cone_surface_quotient", "type": "float64", "unit": "1", "objectPath": "/conePenetrometerSurvey/conePenetrometer/coneSurfaceQuotient"},
+        {"name": "cone_to_friction_sleeve_distance", "type": "float64", "unit": "mm", "objectPath": "/conePenetrometerSurvey/conePenetrometer/coneToFrictionSleeveDistance"},
+        {"name": "friction_sleeve_surface_area", "type": "float64", "unit": "mm2", "objectPath": "/conePenetrometerSurvey/conePenetrometer/frictionSleeveSurfaceArea"},
+        {"name": "friction_sleeve_surface_quotient", "type": "float64", "unit": "1", "objectPath": "/conePenetrometerSurvey/conePenetrometer/frictionSleeveSurfaceQuotient"},
+        {"name": "phenomenon_time", "type": "string", "nullable": false, "objectPath": "/conePenetrometerSurvey/conePenetrationTest/phenomenonTime/timePosition"},
+        {"name": "result_time", "type": "string", "nullable": false, "objectPath": "/conePenetrometerSurvey/conePenetrationTest/resultTime/timePosition"},
+        {"name": "interruption_processing_performed", "type": "string", "nullable": false, "objectPath": "/conePenetrometerSurvey/procedure/interruptionProcessingPerformed"},
+        {"name": "expert_correction_performed", "type": "string", "nullable": false, "objectPath": "/conePenetrometerSurvey/procedure/expertCorrectionPerformed"},
+        {"name": "signal_processing_performed", "type": "string", "nullable": false, "objectPath": "/conePenetrometerSurvey/procedure/signalProcessingPerformed"},
+        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
+        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
+        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
+        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
+        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
+        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
+        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
+        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
+        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
+        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
+        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
+        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"}
       ],
-      "one_of": [
-        {
-          "columns": [
-            "research_report_date",
-            "research_report_date_void_reason"
-          ],
-          "required": true
-        },
-        {
-          "columns": [
-            "horizontal_positioning_date",
-            "horizontal_positioning_date_void_reason"
-          ],
-          "required": true
-        },
-        {
-          "columns": [
-            "vertical_positioning_date",
-            "vertical_positioning_date_void_reason"
-          ],
-          "required": false
-        },
-        {
-          "columns": [
-            "final_processing_date",
-            "final_processing_date_void_reason"
-          ],
-          "required": true
-        }
+      "primaryKey": ["object_hash"],
+      "choice": [
+        {"columns": ["research_report_date", "research_report_date_void_reason"], "nullable": false},
+        {"columns": ["horizontal_positioning_date", "horizontal_positioning_date_void_reason"], "nullable": false},
+        {"columns": ["vertical_positioning_date", "vertical_positioning_date_void_reason"]},
+        {"columns": ["final_processing_date", "final_processing_date_void_reason"], "nullable": false}
       ],
       "points": [
-        {
-          "name": "standardized_location",
-          "x": "standardized_location_x",
-          "y": "standardized_location_y",
-          "epsg": "standardized_location_epsg"
-        },
-        {
-          "name": "delivered_location",
-          "x": "delivered_location_x",
-          "y": "delivered_location_y",
-          "epsg": "delivered_location_epsg"
-        }
+        {"name": "standardized_location", "x": "standardized_location_x", "y": "standardized_location_y", "epsg": "standardized_location_epsg"},
+        {"name": "delivered_location", "x": "delivered_location_x", "y": "delivered_location_y", "epsg": "delivered_location_epsg"}
       ]
     },
     {
       "name": "additional_investigation",
-      "places": [
-        {
-          "at": "additionalInvestigation",
-          "parent": "geotechnical_cpt_survey",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash"
-      ],
-      "index": null,
-      "description": "",
+      "objectPath": "/additionalInvestigation",
       "columns": [
-        {
-          "name": "investigation_date",
-          "type": "text",
-          "field": "investigationDate",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "investigation_date_void_reason",
-          "type": "text",
-          "field": "investigationDate/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "conditions",
-          "type": "text",
-          "field": "conditions",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "surface_description",
-          "type": "text",
-          "field": "surfaceDescription",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "groundwater_level",
-          "type": "float",
-          "field": "groundwaterLevel",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "investigation_date", "type": "string", "objectPath": "/investigationDate"},
+        {"name": "investigation_date_void_reason", "type": "string", "objectPath": "/investigationDate/voidReason"},
+        {"name": "conditions", "type": "string", "objectPath": "/conditions"},
+        {"name": "surface_description", "type": "string", "objectPath": "/surfaceDescription"},
+        {"name": "groundwater_level", "type": "float64", "unit": "m", "objectPath": "/groundwaterLevel"}
       ],
-      "one_of": [
-        {
-          "columns": [
-            "investigation_date",
-            "investigation_date_void_reason"
-          ],
-          "required": true
-        }
+      "primaryKey": ["object_hash"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
       ],
-      "points": []
+      "choice": [
+        {"columns": ["investigation_date", "investigation_date_void_reason"], "nullable": false}
+      ]
     },
     {
       "name": "removed_layer",
-      "places": [
-        {
-          "at": "removedLayer",
-          "parent": "additional_investigation",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "removed_layer_index"
-      ],
-      "index": "removed_layer_index",
-      "description": "",
+      "objectPath": "/removedLayer",
       "columns": [
-        {
-          "name": "sequence_number",
-          "type": "integer",
-          "field": "sequenceNumber",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "upper_boundary",
-          "type": "float",
-          "field": "upperBoundary",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "lower_boundary",
-          "type": "float",
-          "field": "lowerBoundary",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "description",
-          "type": "text",
-          "field": "description",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "removed_layer_index", "type": "int32", "nullable": false},
+        {"name": "sequence_number", "type": "int32", "nullable": false, "objectPath": "/sequenceNumber"},
+        {"name": "upper_boundary", "type": "float64", "nullable": false, "unit": "m", "objectPath": "/upperBoundary"},
+        {"name": "lower_boundary", "type": "float64", "nullable": false, "unit": "m", "objectPath": "/lowerBoundary"},
+        {"name": "description", "type": "string", "nullable": false, "objectPath": "/description"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "removed_layer_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "additional_investigation", "columns": ["object_hash"]}}
+      ]
     },
     {
       "name": "zero_load_measurement",
-      "places": [
-        {
-          "at": "conePenetrometerSurvey/conePenetrometer/zeroLoadMeasurement",
-          "parent": "geotechnical_cpt_survey",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash"
-      ],
-      "index": null,
-      "description": "",
+      "objectPath": "/conePenetrometerSurvey/conePenetrometer/zeroLoadMeasurement",
       "columns": [
-        {
-          "name": "cone_resistance_before",
-          "type": "float",
-          "field": "coneResistanceBefore",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "cone_resistance_after",
-          "type": "float",
-          "field": "coneResistanceAfter",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "electrical_conductivity_before",
-          "type": "float",
-          "field": "electricalConductivityBefore",
-          "description": "",
-          "unit": "S/m",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "electrical_conductivity_after",
-          "type": "float",
-          "field": "electricalConductivityAfter",
-          "description": "",
-          "unit": "S/m",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_ew_before",
-          "type": "float",
-          "field": "inclinationEWBefore",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_ew_after",
-          "type": "float",
-          "field": "inclinationEWAfter",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_ns_before",
-          "type": "float",
-          "field": "inclinationNSBefore",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_ns_after",
-          "type": "float",
-          "field": "inclinationNSAfter",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_resultant_before",
-          "type": "float",
-          "field": "inclinationResultantBefore",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_resultant_after",
-          "type": "float",
-          "field": "inclinationResultantAfter",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "local_friction_before",
-          "type": "float",
-          "field": "localFrictionBefore",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "local_friction_after",
-          "type": "float",
-          "field": "localFrictionAfter",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u1_before",
-          "type": "float",
-          "field": "porePressureU1Before",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u1_after",
-          "type": "float",
-          "field": "porePressureU1After",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u2_before",
-          "type": "float",
-          "field": "porePressureU2Before",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u2_after",
-          "type": "float",
-          "field": "porePressureU2After",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u3_before",
-          "type": "float",
-          "field": "porePressureU3Before",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u3_after",
-          "type": "float",
-          "field": "porePressureU3After",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "cone_resistance_before", "type": "float64", "nullable": false, "unit": "MPa", "objectPath": "/coneResistanceBefore"},
+        {"name": "cone_resistance_after", "type": "float64", "nullable": false, "unit": "MPa", "objectPath": "/coneResistanceAfter"},
+        {"name": "electrical_conductivity_before", "type": "float64", "unit": "S/m", "objectPath": "/electricalConductivityBefore"},
+        {"name": "electrical_conductivity_after", "type": "float64", "unit": "S/m", "objectPath": "/electricalConductivityAfter"},
+        {"name": "inclination_ew_before", "type": "float64", "unit": "deg", "objectPath": "/inclinationEWBefore"},
+        {"name": "inclination_ew_after", "type": "float64", "unit": "deg", "objectPath": "/inclinationEWAfter"},
+        {"name": "inclination_ns_before", "type": "float64", "unit": "deg", "objectPath": "/inclinationNSBefore"},
+        {"name": "inclination_ns_after", "type": "float64", "unit": "deg", "objectPath": "/inclinationNSAfter"},
+        {"name": "inclination_resultant_before", "type": "float64", "unit": "deg", "objectPath": "/inclinationResultantBefore"},
+        {"name": "inclination_resultant_after", "type": "float64", "unit": "deg", "objectPath": "/inclinationResultantAfter"},
+        {"name": "local_friction_before", "type": "float64", "unit": "MPa", "objectPath": "/localFrictionBefore"},
+        {"name": "local_friction_after", "type": "float64", "unit": "MPa", "objectPath": "/localFrictionAfter"},
+        {"name": "pore_pressure_u1_before", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU1Before"},
+        {"name": "pore_pressure_u1_after", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU1After"},
+        {"name": "pore_pressure_u2_before", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU2Before"},
+        {"name": "pore_pressure_u2_after", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU2After"},
+        {"name": "pore_pressure_u3_before", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU3Before"},
+        {"name": "pore_pressure_u3_after", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU3After"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
+      ]
     },
     {
       "name": "cone_penetration_test_result",
-      "places": [
-        {
-          "at": "conePenetrometerSurvey/conePenetrationTest/cptResult",
-          "parent": "geotechnical_cpt_survey",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "cone_penetration_test_result_index"
-      ],
-      "index": "cone_penetration_test_result_index",
-      "description": "",
+      "objectPath": "/conePenetrometerSurvey/conePenetrationTest/cptResult",
       "columns": [
-        {
-          "name": "penetration_length",
-          "type": "float",
-          "field": "penetrationLength",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "depth",
-          "type": "float",
-          "field": "depth",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "elapsed_time",
-          "type": "float",
-          "field": "elapsedTime",
-          "description": "",
-          "unit": "s",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "cone_resistance",
-          "type": "float",
-          "field": "coneResistance",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "corrected_cone_resistance",
-          "type": "float",
-          "field": "correctedConeResistance",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "net_cone_resistance",
-          "type": "float",
-          "field": "netConeResistance",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "magnetic_field_strength_x",
-          "type": "float",
-          "field": "magneticFieldStrengthX",
-          "description": "",
-          "unit": "nT",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "magnetic_field_strength_y",
-          "type": "float",
-          "field": "magneticFieldStrengthY",
-          "description": "",
-          "unit": "nT",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "magnetic_field_strength_z",
-          "type": "float",
-          "field": "magneticFieldStrengthZ",
-          "description": "",
-          "unit": "nT",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "magnetic_field_strength_total",
-          "type": "float",
-          "field": "magneticFieldStrengthTotal",
-          "description": "",
-          "unit": "nT",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "electrical_conductivity",
-          "type": "float",
-          "field": "electricalConductivity",
-          "description": "",
-          "unit": "S/m",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_ew",
-          "type": "float",
-          "field": "inclinationEW",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_ns",
-          "type": "float",
-          "field": "inclinationNS",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_x",
-          "type": "float",
-          "field": "inclinationX",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_y",
-          "type": "float",
-          "field": "inclinationY",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "inclination_resultant",
-          "type": "float",
-          "field": "inclinationResultant",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "magnetic_inclination",
-          "type": "float",
-          "field": "magneticInclination",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "magnetic_declination",
-          "type": "float",
-          "field": "magneticDeclination",
-          "description": "",
-          "unit": "deg",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "local_friction",
-          "type": "float",
-          "field": "localFriction",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_ratio",
-          "type": "float",
-          "field": "poreRatio",
-          "description": "",
-          "unit": "1",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "temperature",
-          "type": "float",
-          "field": "temperature",
-          "description": "",
-          "unit": "degC",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u1",
-          "type": "float",
-          "field": "porePressureU1",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u2",
-          "type": "float",
-          "field": "porePressureU2",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u3",
-          "type": "float",
-          "field": "porePressureU3",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "friction_ratio",
-          "type": "float",
-          "field": "frictionRatio",
-          "description": "",
-          "unit": "%",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "cone_penetration_test_result_index", "type": "int32", "nullable": false},
+        {"name": "penetration_length", "type": "float64", "unit": "m", "objectPath": "/penetrationLength"},
+        {"name": "depth", "type": "float64", "unit": "m", "objectPath": "/depth"},
+        {"name": "elapsed_time", "type": "float64", "unit": "s", "objectPath": "/elapsedTime"},
+        {"name": "cone_resistance", "type": "float64", "unit": "MPa", "objectPath": "/coneResistance"},
+        {"name": "corrected_cone_resistance", "type": "float64", "unit": "MPa", "objectPath": "/correctedConeResistance"},
+        {"name": "net_cone_resistance", "type": "float64", "unit": "MPa", "objectPath": "/netConeResistance"},
+        {"name": "magnetic_field_strength_x", "type": "float64", "unit": "nT", "objectPath": "/magneticFieldStrengthX"},
+        {"name": "magnetic_field_strength_y", "type": "float64", "unit": "nT", "objectPath": "/magneticFieldStrengthY"},
+        {"name": "magnetic_field_strength_z", "type": "float64", "unit": "nT", "objectPath": "/magneticFieldStrengthZ"},
+        {"name": "magnetic_field_strength_total", "type": "float64", "unit": "nT", "objectPath": "/magneticFieldStrengthTotal"},
+        {"name": "electrical_conductivity", "type": "float64", "unit": "S/m", "objectPath": "/electricalConductivity"},
+        {"name": "inclination_ew", "type": "float64", "unit": "deg", "objectPath": "/inclinationEW"},
+        {"name": "inclination_ns", "type": "float64", "unit": "deg", "objectPath": "/inclinationNS"},
+        {"name": "inclination_x", "type": "float64", "unit": "deg", "objectPath": "/inclinationX"},
+        {"name": "inclination_y", "type": "float64", "unit": "deg", "objectPath": "/inclinationY"},
+        {"name": "inclination_resultant", "type": "float64", "unit": "deg", "objectPath": "/inclinationResultant"},
+        {"name": "magnetic_inclination", "type": "float64", "unit": "deg", "objectPath": "/magneticInclination"},
+        {"name": "magnetic_declination", "type": "float64", "unit": "deg", "objectPath": "/magneticDeclination"},
+        {"name": "local_friction", "type": "float64", "unit": "MPa", "objectPath": "/localFriction"},
+        {"name": "pore_ratio", "type": "float64", "unit": "1", "objectPath": "/poreRatio"},
+        {"name": "temperature", "type": "float64", "unit": "degC", "objectPath": "/temperature"},
+        {"name": "pore_pressure_u1", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU1"},
+        {"name": "pore_pressure_u2", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU2"},
+        {"name": "pore_pressure_u3", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU3"},
+        {"name": "friction_ratio", "type": "float64", "unit": "%", "objectPath": "/frictionRatio"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "cone_penetration_test_result_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
+      ]
     },
     {
       "name": "dissipation_test",
-      "places": [
-        {
-          "at": "conePenetrometerSurvey/dissipationTest",
-          "parent": "geotechnical_cpt_survey",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "dissipation_test_index"
-      ],
-      "index": "dissipation_test_index",
-      "description": "",
+      "objectPath": "/conePenetrometerSurvey/dissipationTest",
       "columns": [
-        {
-          "name": "phenomenon_time",
-          "type": "text",
-          "field": "phenomenonTime/timePosition",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "result_time",
-          "type": "text",
-          "field": "resultTime/timePosition",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "penetration_length",
-          "type": "float",
-          "field": "penetrationLength",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "dissipation_test_index", "type": "int32", "nullable": false},
+        {"name": "phenomenon_time", "type": "string", "nullable": false, "objectPath": "/phenomenonTime/timePosition"},
+        {"name": "result_time", "type": "string", "nullable": false, "objectPath": "/resultTime/timePosition"},
+        {"name": "penetration_length", "type": "float64", "nullable": false, "unit": "m", "objectPath": "/penetrationLength"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "dissipation_test_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
+      ]
     },
     {
       "name": "dissipation_test_result",
-      "places": [
-        {
-          "at": "disResult",
-          "parent": "dissipation_test",
-          "parent_key": [
-            "object_hash",
-            "dissipation_test_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "dissipation_test_index",
-        "dissipation_test_result_index"
-      ],
-      "index": "dissipation_test_result_index",
-      "description": "",
+      "objectPath": "/disResult",
       "columns": [
-        {
-          "name": "elapsed_time",
-          "type": "float",
-          "field": "elapsedTime",
-          "description": "",
-          "unit": "s",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "cone_resistance",
-          "type": "float",
-          "field": "coneResistance",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u1",
-          "type": "float",
-          "field": "porePressureU1",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u2",
-          "type": "float",
-          "field": "porePressureU2",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "pore_pressure_u3",
-          "type": "float",
-          "field": "porePressureU3",
-          "description": "",
-          "unit": "MPa",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "dissipation_test_index", "type": "int32", "nullable": false},
+        {"name": "dissipation_test_result_index", "type": "int32", "nullable": false},
+        {"name": "elapsed_time", "type": "float64", "unit": "s", "objectPath": "/elapsedTime"},
+        {"name": "cone_resistance", "type": "float64", "unit": "MPa", "objectPath": "/coneResistance"},
+        {"name": "pore_pressure_u1", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU1"},
+        {"name": "pore_pressure_u2", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU2"},
+        {"name": "pore_pressure_u3", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU3"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "dissipation_test_index", "dissipation_test_result_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "dissipation_test_index"], "references": {"table": "dissipation_test", "columns": ["object_hash", "dissipation_test_index"]}}
+      ]
     },
     {
       "name": "parameters",
-      "places": [
-        {
-          "at": "conePenetrometerSurvey/parameters",
-          "parent": "geotechnical_cpt_survey",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash"
-      ],
-      "index": null,
-      "description": "",
+      "objectPath": "/conePenetrometerSurvey/parameters",
       "columns": [
-        {
-          "name": "penetration_length",
-          "type": "boolean",
-          "field": "penetrationLength",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "depth",
-          "type": "boolean",
-          "field": "depth",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "elapsed_time",
-          "type": "boolean",
-          "field": "elapsedTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "cone_resistance",
-          "type": "boolean",
-          "field": "coneResistance",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "corrected_cone_resistance",
-          "type": "boolean",
-          "field": "correctedConeResistance",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "net_cone_resistance",
-          "type": "boolean",
-          "field": "netConeResistance",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "magnetic_field_strength_x",
-          "type": "boolean",
-          "field": "magneticFieldStrengthX",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "magnetic_field_strength_y",
-          "type": "boolean",
-          "field": "magneticFieldStrengthY",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "magnetic_field_strength_z",
-          "type": "boolean",
-          "field": "magneticFieldStrengthZ",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "magnetic_field_strength_total",
-          "type": "boolean",
-          "field": "magneticFieldStrengthTotal",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "electrical_conductivity",
-          "type": "boolean",
-          "field": "electricalConductivity",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "inclination_ew",
-          "type": "boolean",
-          "field": "inclinationEW",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "inclination_ns",
-          "type": "boolean",
-          "field": "inclinationNS",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "inclination_x",
-          "type": "boolean",
-          "field": "inclinationX",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "inclination_y",
-          "type": "boolean",
-          "field": "inclinationY",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "inclination_resultant",
-          "type": "boolean",
-          "field": "inclinationResultant",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "magnetic_inclination",
-          "type": "boolean",
-          "field": "magneticInclination",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "magnetic_declination",
-          "type": "boolean",
-          "field": "magneticDeclination",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "local_friction",
-          "type": "boolean",
-          "field": "localFriction",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "pore_ratio",
-          "type": "boolean",
-          "field": "poreRatio",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "temperature",
-          "type": "boolean",
-          "field": "temperature",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "pore_pressure_u1",
-          "type": "boolean",
-          "field": "porePressureU1",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "pore_pressure_u2",
-          "type": "boolean",
-          "field": "porePressureU2",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "pore_pressure_u3",
-          "type": "boolean",
-          "field": "porePressureU3",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "friction_ratio",
-          "type": "boolean",
-          "field": "frictionRatio",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "penetration_length", "type": "bool", "nullable": false, "objectPath": "/penetrationLength"},
+        {"name": "depth", "type": "bool", "nullable": false, "objectPath": "/depth"},
+        {"name": "elapsed_time", "type": "bool", "nullable": false, "objectPath": "/elapsedTime"},
+        {"name": "cone_resistance", "type": "bool", "nullable": false, "objectPath": "/coneResistance"},
+        {"name": "corrected_cone_resistance", "type": "bool", "nullable": false, "objectPath": "/correctedConeResistance"},
+        {"name": "net_cone_resistance", "type": "bool", "nullable": false, "objectPath": "/netConeResistance"},
+        {"name": "magnetic_field_strength_x", "type": "bool", "nullable": false, "objectPath": "/magneticFieldStrengthX"},
+        {"name": "magnetic_field_strength_y", "type": "bool", "nullable": false, "objectPath": "/magneticFieldStrengthY"},
+        {"name": "magnetic_field_strength_z", "type": "bool", "nullable": false, "objectPath": "/magneticFieldStrengthZ"},
+        {"name": "magnetic_field_strength_total", "type": "bool", "nullable": false, "objectPath": "/magneticFieldStrengthTotal"},
+        {"name": "electrical_conductivity", "type": "bool", "nullable": false, "objectPath": "/electricalConductivity"},
+        {"name": "inclination_ew", "type": "bool", "nullable": false, "objectPath": "/inclinationEW"},
+        {"name": "inclination_ns", "type": "bool", "nullable": false, "objectPath": "/inclinationNS"},
+        {"name": "inclination_x", "type": "bool", "nullable": false, "objectPath": "/inclinationX"},
+        {"name": "inclination_y", "type": "bool", "nullable": false, "objectPath": "/inclinationY"},
+        {"name": "inclination_resultant", "type": "bool", "nullable": false, "objectPath": "/inclinationResultant"},
+        {"name": "magnetic_inclination", "type": "bool", "nullable": false, "objectPath": "/magneticInclination"},
+        {"name": "magnetic_declination", "type": "bool", "nullable": false, "objectPath": "/magneticDeclination"},
+        {"name": "local_friction", "type": "bool", "nullable": false, "objectPath": "/localFriction"},
+        {"name": "pore_ratio", "type": "bool", "nullable": false, "objectPath": "/poreRatio"},
+        {"name": "temperature", "type": "bool", "nullable": false, "objectPath": "/temperature"},
+        {"name": "pore_pressure_u1", "type": "bool", "nullable": false, "objectPath": "/porePressureU1"},
+        {"name": "pore_pressure_u2", "type": "bool", "nullable": false, "objectPath": "/porePressureU2"},
+        {"name": "pore_pressure_u3", "type": "bool", "nullable": false, "objectPath": "/porePressureU3"},
+        {"name": "friction_ratio", "type": "bool", "nullable": false, "objectPath": "/frictionRatio"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
+      ]
     }
   ],
-  "omitted": {
-    "conePenetrometerSurvey/type": "O&M: the observation type, never given (0 of 97 corpus documents).",
-    "conePenetrometerSurvey/sampledFeature": "O&M: the sampled feature, never given (0 of 97).",
-    "conePenetrometerSurvey/relatedObservation": "O&M: related observations, never given (0 of 97).",
-    "conePenetrometerSurvey/relatedSamplingFeature": "O&M: related sampling features, never given (0 of 97).",
-    "conePenetrometerSurvey/parameter": "O&M: named parameters, never given (0 of 97)."
-  }
+  "omitted": [
+    {"objectPath": "/conePenetrometerSurvey/type", "reason": "O&M: the observation type, never given (0 of 97 corpus documents)."},
+    {"objectPath": "/conePenetrometerSurvey/sampledFeature", "reason": "O&M: the sampled feature, never given (0 of 97)."},
+    {"objectPath": "/conePenetrometerSurvey/relatedObservation", "reason": "O&M: related observations, never given (0 of 97)."},
+    {"objectPath": "/conePenetrometerSurvey/relatedSamplingFeature", "reason": "O&M: related sampling features, never given (0 of 97)."},
+    {"objectPath": "/conePenetrometerSurvey/parameter", "reason": "O&M: named parameters, never given (0 of 97)."}
+  ]
 }

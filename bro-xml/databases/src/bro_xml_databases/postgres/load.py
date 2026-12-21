@@ -71,7 +71,7 @@ def execute(connection, sql: str) -> None:
 
 def prepare(connection, relational_schema: RelationalSchema, parser: Parser) -> None:
     """Create the schema, or rebuild its tables when the relational schema changed."""
-    postgres_schema = relational_schema.type
+    postgres_schema = relational_schema.name
     execute(connection, source_file_ddl() + schema_ddl(postgres_schema))
     with connection.cursor() as cursor:
         cursor.execute(f"select sha256 from {postgres_schema}.relational_schema")
@@ -99,7 +99,7 @@ def rebuild(connection, relational_schema: RelationalSchema, parser: Parser) -> 
     with connection.cursor() as cursor:
         cursor.execute(
             f"select content from {SOURCE_FILE} where type = $1 and object_hash is not null",
-            parameters=(relational_schema.type,),
+            parameters=(relational_schema.name,),
         )
         stored = cursor.fetchall()
     objects = {}
@@ -133,7 +133,7 @@ def append(
                     table.name,
                     data,
                     mode="append",
-                    db_schema_name=relational_schema.type,
+                    db_schema_name=relational_schema.name,
                 )
             counts[table.name] = data.num_rows
     return counts
@@ -148,7 +148,7 @@ def load(
     relational_schema = read(name)
     parser = Parser(object_schema(name))
     report = Report()
-    root = f"{relational_schema.type}.{relational_schema.tables[0].name}"
+    root = f"{relational_schema.name}.{relational_schema.tables[0].name}"
     with adbc.connect(uri) as connection:
         prepare(connection, relational_schema, parser)
         connection.commit()
@@ -187,7 +187,7 @@ def load(
                 source_files.append(
                     {
                         "file_hash": file_hash,
-                        "type": relational_schema.type,
+                        "type": relational_schema.name,
                         OBJECT_HASH: hash_,
                         "file_name": Path(file_name).name,
                         "content": xml,

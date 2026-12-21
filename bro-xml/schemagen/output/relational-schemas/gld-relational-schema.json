@@ -1,993 +1,294 @@
 {
-  "type": "gld",
-  "object_hash_type": "char(64)",
-  "index_type": "integer",
-  "source": {
-    "objectSchema": {
-      "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd",
-      "version": "1.0.0"
-    }
-  },
+  "name": "gld",
+  "source": {"xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd", "version": "1.0.0"},
   "tables": [
     {
       "name": "groundwater_level_dossier",
-      "places": [
-        {
-          "at": "",
-          "parent": null,
-          "parent_key": []
-        }
-      ],
-      "key": [
-        "object_hash"
-      ],
-      "index": null,
-      "description": "",
       "columns": [
-        {
-          "name": "registration_object",
-          "type": "text",
-          "field": "registrationObject",
-          "description": "The name of the element in the BRO-XML file that held the BRO entry.",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "bro_id",
-          "type": "text",
-          "field": "broId",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "delivery_accountable_party",
-          "type": "text",
-          "field": "deliveryAccountableParty",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "object_id_accountable_party",
-          "type": "text",
-          "field": "objectIdAccountableParty",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "delivery_responsible_party",
-          "type": "text",
-          "field": "deliveryResponsibleParty",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "quality_regime",
-          "type": "text",
-          "field": "qualityRegime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "object_registration_time",
-          "type": "text",
-          "field": "registrationHistory/objectRegistrationTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "registration_status",
-          "type": "text",
-          "field": "registrationHistory/registrationStatus",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:RegistrationStatus",
-          "nullable": false
-        },
-        {
-          "name": "latest_addition_time",
-          "type": "text",
-          "field": "registrationHistory/latestAdditionTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "registration_completion_time",
-          "type": "text",
-          "field": "registrationHistory/registrationCompletionTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "corrected",
-          "type": "boolean",
-          "field": "registrationHistory/corrected",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "latest_correction_time",
-          "type": "text",
-          "field": "registrationHistory/latestCorrectionTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "under_review",
-          "type": "boolean",
-          "field": "registrationHistory/underReview",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "under_review_time",
-          "type": "text",
-          "field": "registrationHistory/underReviewTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "deregistered",
-          "type": "boolean",
-          "field": "registrationHistory/deregistered",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "deregistration_time",
-          "type": "text",
-          "field": "registrationHistory/deregistrationTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "reregistered",
-          "type": "boolean",
-          "field": "registrationHistory/reregistered",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "reregistration_time",
-          "type": "text",
-          "field": "registrationHistory/reregistrationTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "research_first_date",
-          "type": "text",
-          "field": "researchFirstDate",
-          "description": "De datum waarop de eerste meting van het grondwaterstandonderzoek is uitgevoerd.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de begindatum van de observatieperiode van de entiteit Observatie behorende bij de observatie met de oudste begindatum.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "research_last_date",
-          "type": "text",
-          "field": "researchLastDate",
-          "description": "De datum van de recentste meting die beschikbaar is van het grondwaterstandonderzoek.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de einddatum van de observatieperiode van de entiteit Observatie behorende bij de observatie met de meest recente einddatum.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "monitoring_point_bro_id",
-          "type": "text",
-          "field": "monitoringPoint/broId",
-          "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond.",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "tube_number",
-          "type": "integer",
-          "field": "monitoringPoint/tubeNumber",
-          "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond.",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
+        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
+        {"name": "delivery_accountable_party", "type": "string", "objectPath": "/deliveryAccountableParty"},
+        {"name": "object_id_accountable_party", "type": "string", "objectPath": "/objectIdAccountableParty"},
+        {"name": "delivery_responsible_party", "type": "string", "objectPath": "/deliveryResponsibleParty"},
+        {"name": "quality_regime", "type": "string", "nullable": false, "objectPath": "/qualityRegime"},
+        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
+        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
+        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
+        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
+        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
+        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
+        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
+        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
+        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
+        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
+        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
+        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"},
+        {"name": "research_first_date", "type": "string", "objectPath": "/researchFirstDate", "description": "De datum waarop de eerste meting van het grondwaterstandonderzoek is uitgevoerd.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de begindatum van de observatieperiode van de entiteit Observatie behorende bij de observatie met de oudste begindatum."},
+        {"name": "research_last_date", "type": "string", "objectPath": "/researchLastDate", "description": "De datum van de recentste meting die beschikbaar is van het grondwaterstandonderzoek.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de einddatum van de observatieperiode van de entiteit Observatie behorende bij de observatie met de meest recente einddatum."},
+        {"name": "monitoring_point_bro_id", "type": "string", "nullable": false, "objectPath": "/monitoringPoint/broId", "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond."},
+        {"name": "tube_number", "type": "int32", "nullable": false, "objectPath": "/monitoringPoint/tubeNumber", "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond."}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash"]
     },
     {
       "name": "groundwater_monitoring_net",
-      "places": [
-        {
-          "at": "groundwaterMonitoringNet",
-          "parent": "groundwater_level_dossier",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "groundwater_monitoring_net_index"
-      ],
-      "index": "groundwater_monitoring_net_index",
-      "description": "",
+      "objectPath": "/groundwaterMonitoringNet",
       "columns": [
-        {
-          "name": "bro_id",
-          "type": "text",
-          "field": "broId",
-          "description": "De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "groundwater_monitoring_net_index", "type": "int32", "nullable": false},
+        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId", "description": "De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond."}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "groundwater_monitoring_net_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "groundwater_level_dossier", "columns": ["object_hash"]}}
+      ]
     },
     {
       "name": "observation",
-      "places": [
-        {
-          "at": "observation",
-          "parent": "groundwater_level_dossier",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index"
-      ],
-      "index": "observation_index",
-      "description": "",
+      "objectPath": "/observation",
       "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "field": "id",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "type",
-          "type": "text",
-          "field": "type",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "begin_position",
-          "type": "text",
-          "field": "phenomenonTime/beginPosition",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "end_position",
-          "type": "text",
-          "field": "phenomenonTime/endPosition",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "result_time",
-          "type": "text",
-          "field": "resultTime/timePosition",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "observed_property",
-          "type": "text",
-          "field": "observedProperty",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "feature_of_interest",
-          "type": "text",
-          "field": "featureOfInterest",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "result_id",
-          "type": "text",
-          "field": "result/id",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "id", "type": "string", "objectPath": "/id"},
+        {"name": "type", "type": "string", "objectPath": "/type"},
+        {"name": "begin_position", "type": "string", "nullable": false, "objectPath": "/phenomenonTime/beginPosition"},
+        {"name": "end_position", "type": "string", "nullable": false, "objectPath": "/phenomenonTime/endPosition"},
+        {"name": "result_time", "type": "string", "nullable": false, "objectPath": "/resultTime/timePosition"},
+        {"name": "observed_property", "type": "string", "objectPath": "/observedProperty"},
+        {"name": "feature_of_interest", "type": "string", "objectPath": "/featureOfInterest"},
+        {"name": "result_id", "type": "string", "objectPath": "/result/id"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "groundwater_level_dossier", "columns": ["object_hash"]}}
+      ]
     },
     {
       "name": "observation_metadata",
-      "places": [
-        {
-          "at": "metadata",
-          "parent": "observation",
-          "parent_key": [
-            "object_hash",
-            "observation_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index"
-      ],
-      "index": null,
-      "description": "",
+      "objectPath": "/metadata",
       "columns": [
-        {
-          "name": "date_stamp_date",
-          "type": "text",
-          "field": "dateStamp/date",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "date_stamp_date_time",
-          "type": "text",
-          "field": "dateStamp/dateTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "status",
-          "type": "text",
-          "field": "status",
-          "description": "Indicates the statues of the observation. E.g. unreleased, verified etc.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "date_stamp_date", "type": "string", "objectPath": "/dateStamp/date"},
+        {"name": "date_stamp_date_time", "type": "string", "objectPath": "/dateStamp/dateTime"},
+        {"name": "status", "type": "string", "objectPath": "/status", "description": "Indicates the statues of the observation. E.g. unreleased, verified etc."}
       ],
-      "one_of": [
-        {
-          "columns": [
-            "date_stamp_date",
-            "date_stamp_date_time"
-          ],
-          "required": true
-        }
+      "primaryKey": ["object_hash", "observation_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}}
       ],
-      "points": []
+      "choice": [
+        {"columns": ["date_stamp_date", "date_stamp_date_time"], "nullable": false}
+      ]
     },
     {
       "name": "contact",
-      "places": [
-        {
-          "at": "contact",
-          "parent": "observation_metadata",
-          "parent_key": [
-            "object_hash",
-            "observation_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index",
-        "contact_index"
-      ],
-      "index": "contact_index",
-      "description": "",
+      "objectPath": "/contact",
       "columns": [
-        {
-          "name": "organisation_name",
-          "type": "text",
-          "field": "organisationName",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "role",
-          "type": "text",
-          "field": "role",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "contact_index", "type": "int32", "nullable": false},
+        {"name": "organisation_name", "type": "string", "objectPath": "/organisationName"},
+        {"name": "role", "type": "string", "nullable": false, "objectPath": "/role"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index", "contact_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation_metadata", "columns": ["object_hash", "observation_index"]}}
+      ]
     },
     {
       "name": "related_observation",
-      "places": [
-        {
-          "at": "relatedObservation",
-          "parent": "observation",
-          "parent_key": [
-            "object_hash",
-            "observation_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index",
-        "related_observation_index"
-      ],
-      "index": "related_observation_index",
-      "description": "",
+      "objectPath": "/relatedObservation",
       "columns": [
-        {
-          "name": "role",
-          "type": "text",
-          "field": "role",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "related_observation",
-          "type": "text",
-          "field": "relatedObservation",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "related_observation_index", "type": "int32", "nullable": false},
+        {"name": "role", "type": "string", "nullable": false, "objectPath": "/role"},
+        {"name": "related_observation", "type": "string", "nullable": false, "objectPath": "/relatedObservation"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index", "related_observation_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}}
+      ]
     },
     {
       "name": "valid_time",
-      "places": [
-        {
-          "at": "validTime",
-          "parent": "observation",
-          "parent_key": [
-            "object_hash",
-            "observation_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index"
-      ],
-      "index": null,
-      "description": "",
+      "objectPath": "/validTime",
       "columns": [
-        {
-          "name": "begin_position",
-          "type": "text",
-          "field": "beginPosition",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "end_position",
-          "type": "text",
-          "field": "endPosition",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "begin_position", "type": "string", "nullable": false, "objectPath": "/beginPosition"},
+        {"name": "end_position", "type": "string", "nullable": false, "objectPath": "/endPosition"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}}
+      ]
     },
     {
       "name": "observation_procedure",
-      "places": [
-        {
-          "at": "procedure",
-          "parent": "observation",
-          "parent_key": [
-            "object_hash",
-            "observation_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index"
-      ],
-      "index": null,
-      "description": "",
+      "objectPath": "/procedure",
       "columns": [
-        {
-          "name": "id",
-          "type": "text",
-          "field": "id",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "process_type",
-          "type": "text",
-          "field": "processType",
-          "description": "A defintion of the type of process used in the observation. This may be a Sensor, ManualMethod, Algorithm or Simulation (including models).",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "process_reference",
-          "type": "text",
-          "field": "processReference",
-          "description": "Reference to an external process definition.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "id", "type": "string", "objectPath": "/id"},
+        {"name": "process_type", "type": "string", "nullable": false, "objectPath": "/processType", "description": "A defintion of the type of process used in the observation. This may be a Sensor, ManualMethod, Algorithm or Simulation (including models)."},
+        {"name": "process_reference", "type": "string", "objectPath": "/processReference", "description": "Reference to an external process definition."}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}}
+      ]
     },
     {
       "name": "parameter",
-      "places": [
-        {
-          "at": "parameter",
-          "parent": "observation_metadata",
-          "parent_key": [
-            "object_hash",
-            "observation_metadata_observation_index"
-          ]
-        },
-        {
-          "at": "parameter",
-          "parent": "observation_procedure",
-          "parent_key": [
-            "object_hash",
-            "observation_procedure_observation_index"
-          ]
-        },
-        {
-          "at": "parameter",
-          "parent": "observation",
-          "parent_key": [
-            "object_hash",
-            "observation_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "parameter_index"
-      ],
-      "index": "parameter_index",
       "description": "A soft-typed parameter to allow extension through name-value pairs.",
       "columns": [
-        {
-          "name": "name",
-          "type": "text",
-          "field": "name",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "value",
-          "type": "text",
-          "field": "value",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "value_code_space",
-          "type": "text",
-          "field": "value/codeSpace",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "parameter_index", "type": "int32", "nullable": false},
+        {"name": "observation_metadata_observation_index", "type": "int32"},
+        {"name": "observation_procedure_observation_index", "type": "int32"},
+        {"name": "observation_index", "type": "int32"},
+        {"name": "name", "type": "string", "nullable": false, "objectPath": "/name"},
+        {"name": "value", "type": "string", "nullable": false, "objectPath": "/value"},
+        {"name": "value_code_space", "type": "string", "nullable": false, "objectPath": "/value/codeSpace"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "parameter_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_metadata_observation_index"], "references": {"table": "observation_metadata", "columns": ["object_hash", "observation_index"]}, "objectPath": "/parameter"},
+        {"columns": ["object_hash", "observation_procedure_observation_index"], "references": {"table": "observation_procedure", "columns": ["object_hash", "observation_index"]}, "objectPath": "/parameter"},
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}, "objectPath": "/parameter"}
+      ]
     },
     {
       "name": "point",
-      "places": [
-        {
-          "at": "result/point",
-          "parent": "observation",
-          "parent_key": [
-            "object_hash",
-            "observation_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index",
-        "point_index"
-      ],
-      "index": "point_index",
-      "description": "",
+      "objectPath": "/result/point",
       "columns": [
-        {
-          "name": "time",
-          "type": "text",
-          "field": "time",
-          "description": "The time instant for the data point.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "value",
-          "type": "float",
-          "field": "value/value",
-          "description": "The value of a measurement timeseries is a measure",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "value_uom",
-          "type": "text",
-          "field": "value/uom",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "point_index", "type": "int32", "nullable": false},
+        {"name": "time", "type": "string", "objectPath": "/time", "description": "The time instant for the data point."},
+        {"name": "value", "type": "float64", "objectPath": "/value/value", "description": "The value of a measurement timeseries is a measure"},
+        {"name": "value_uom", "type": "string", "objectPath": "/value/uom"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index", "point_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}}
+      ]
     },
     {
       "name": "point_metadata",
-      "places": [
-        {
-          "at": "metadata",
-          "parent": "point",
-          "parent_key": [
-            "object_hash",
-            "observation_index",
-            "point_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index",
-        "point_index"
-      ],
-      "index": null,
-      "description": "",
+      "objectPath": "/metadata",
       "columns": [
-        {
-          "name": "interpolation_type",
-          "type": "text",
-          "field": "interpolationType",
-          "description": "The interpolation type of the time series point. This describes the nature of the value to the time with which it is associated. E.g. average in the preceeding interval. The URL codes are available at http://www.opengis.net/def/waterml/2.0/interpolationType/",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "censored_reason",
-          "type": "text",
-          "field": "censoredReason",
-          "description": "Specifies the reason the value has been censored. e.g. left/right censoring,",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "point_index", "type": "int32", "nullable": false},
+        {"name": "interpolation_type", "type": "string", "objectPath": "/interpolationType", "description": "The interpolation type of the time series point. This describes the nature of the value to the time with which it is associated. E.g. average in the preceeding interval. The URL codes are available at http://www.opengis.net/def/waterml/2.0/interpolationType/"},
+        {"name": "censored_reason", "type": "string", "objectPath": "/censoredReason", "description": "Specifies the reason the value has been censored. e.g. left/right censoring,"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index", "point_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index", "point_index"], "references": {"table": "point", "columns": ["object_hash", "observation_index", "point_index"]}}
+      ]
     },
     {
       "name": "qualifier",
-      "places": [
-        {
-          "at": "qualifier",
-          "parent": "point_metadata",
-          "parent_key": [
-            "object_hash",
-            "observation_index",
-            "point_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index",
-        "point_index",
-        "qualifier_index"
-      ],
-      "index": "qualifier_index",
+      "objectPath": "/qualifier",
       "description": "A general qualifier for the point to define influencing conditions, or other qualifying information. A broader, more flexible location for qualifiers.",
       "columns": [
-        {
-          "name": "identifier",
-          "type": "text",
-          "field": "identifier",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "label",
-          "type": "text",
-          "field": "label",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "description",
-          "type": "text",
-          "field": "description",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "code_space",
-          "type": "text",
-          "field": "codeSpace",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "value",
-          "type": "text",
-          "field": "value",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "point_index", "type": "int32", "nullable": false},
+        {"name": "qualifier_index", "type": "int32", "nullable": false},
+        {"name": "identifier", "type": "string", "objectPath": "/identifier"},
+        {"name": "label", "type": "string", "objectPath": "/label"},
+        {"name": "description", "type": "string", "objectPath": "/description"},
+        {"name": "code_space", "type": "string", "objectPath": "/codeSpace"},
+        {"name": "value", "type": "string", "objectPath": "/value"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index", "point_index"], "references": {"table": "point_metadata", "columns": ["object_hash", "observation_index", "point_index"]}}
+      ]
     },
     {
       "name": "quality",
-      "places": [
-        {
-          "at": "quality",
-          "parent": "qualifier",
-          "parent_key": [
-            "object_hash",
-            "observation_index",
-            "point_index",
-            "qualifier_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index",
-        "point_index",
-        "qualifier_index",
-        "quality_index"
-      ],
-      "index": "quality_index",
-      "description": "",
+      "objectPath": "/quality",
       "columns": [
-        {
-          "name": "quality",
-          "type": "text",
-          "field": "",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "point_index", "type": "int32", "nullable": false},
+        {"name": "qualifier_index", "type": "int32", "nullable": false},
+        {"name": "quality_index", "type": "int32", "nullable": false},
+        {"name": "quality", "type": "string", "nullable": false, "objectPath": ""}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index", "quality_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
+      ]
     },
     {
       "name": "nil_values",
-      "places": [
-        {
-          "at": "nilValues",
-          "parent": "qualifier",
-          "parent_key": [
-            "object_hash",
-            "observation_index",
-            "point_index",
-            "qualifier_index"
-          ]
-        }
+      "objectPath": "/nilValues",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "point_index", "type": "int32", "nullable": false},
+        {"name": "qualifier_index", "type": "int32", "nullable": false}
       ],
-      "key": [
-        "object_hash",
-        "observation_index",
-        "point_index",
-        "qualifier_index"
-      ],
-      "index": null,
-      "description": "",
-      "columns": [],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
+      ]
     },
     {
       "name": "nil_value",
-      "places": [
-        {
-          "at": "nilValue",
-          "parent": "nil_values",
-          "parent_key": [
-            "object_hash",
-            "observation_index",
-            "point_index",
-            "qualifier_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index",
-        "point_index",
-        "qualifier_index",
-        "nil_value_index"
-      ],
-      "index": "nil_value_index",
-      "description": "",
+      "objectPath": "/nilValue",
       "columns": [
-        {
-          "name": "nil_value",
-          "type": "text",
-          "field": "",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "point_index", "type": "int32", "nullable": false},
+        {"name": "qualifier_index", "type": "int32", "nullable": false},
+        {"name": "nil_value_index", "type": "int32", "nullable": false},
+        {"name": "nil_value", "type": "string", "nullable": false, "objectPath": ""}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index", "nil_value_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "nil_values", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
+      ]
     },
     {
       "name": "qualifier_constraint",
-      "places": [
-        {
-          "at": "constraint",
-          "parent": "qualifier",
-          "parent_key": [
-            "object_hash",
-            "observation_index",
-            "point_index",
-            "qualifier_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index",
-        "point_index",
-        "qualifier_index"
-      ],
-      "index": null,
-      "description": "",
+      "objectPath": "/constraint",
       "columns": [
-        {
-          "name": "pattern",
-          "type": "text",
-          "field": "pattern",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "point_index", "type": "int32", "nullable": false},
+        {"name": "qualifier_index", "type": "int32", "nullable": false},
+        {"name": "pattern", "type": "string", "objectPath": "/pattern"}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
+      ]
     },
     {
       "name": "value",
-      "places": [
-        {
-          "at": "value",
-          "parent": "qualifier_constraint",
-          "parent_key": [
-            "object_hash",
-            "observation_index",
-            "point_index",
-            "qualifier_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "observation_index",
-        "point_index",
-        "qualifier_index",
-        "value_index"
-      ],
-      "index": "value_index",
-      "description": "",
+      "objectPath": "/value",
       "columns": [
-        {
-          "name": "value",
-          "type": "text",
-          "field": "",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "point_index", "type": "int32", "nullable": false},
+        {"name": "qualifier_index", "type": "int32", "nullable": false},
+        {"name": "value_index", "type": "int32", "nullable": false},
+        {"name": "value", "type": "string", "nullable": false, "objectPath": ""}
       ],
-      "one_of": [],
-      "points": []
+      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index", "value_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier_constraint", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
+      ]
     }
   ],
-  "omitted": {}
+  "omitted": []
 }

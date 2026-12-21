@@ -19,12 +19,9 @@ import hashlib
 import json
 
 from bro_xml_schemagen.relational_schemas.model import (
-    OBJECT_HASH,
-    OBJECT_HASH_TYPE,
     Column,
     Point,
     RelationalSchema,
-    Table,
 )
 
 
@@ -33,20 +30,26 @@ def sql_text(value: str) -> str:
 
 
 POSTGRES_TYPES = {
-    "text": "text",
-    "boolean": "boolean",
-    "float": "double precision",
-    "integer": "integer",
+    "string": "text",
+    "bool": "boolean",
+    "int32": "integer",
+    "float64": "double precision",
 }
 
 
-def postgres_type(kind: str) -> str:
-    """A type of the relational schema in Postgres: `char(64)` is the same in both."""
-    return kind if kind.startswith("char(") else POSTGRES_TYPES[kind]
+SHA256 = "char(64)"
+"""The type of a hash."""
+
+
+def postgres_type(column: Column) -> str:
+    """The Postgres type of a column: a text of a fixed length is a `char`."""
+    if column.max_length and column.min_length == column.max_length:
+        return f"char({column.max_length})"
+    return POSTGRES_TYPES[column.type]
 
 
 def column_sql(column: Column) -> str:
-    kind = postgres_type(column.type)
+    kind = postgres_type(column)
     return f"{column.name} {kind}{'' if column.nullable else ' not null'}"
 
 
@@ -73,27 +76,14 @@ def relational_schema_hash(relational_schema: RelationalSchema) -> str:
     ).hexdigest()
 
 
-def key_columns(relational_schema: RelationalSchema, table: Table) -> list[str]:
-    """The columns a table has before its own: its key and, for a shared table,
-    the columns that point to its parents, which may be null."""
-    index = postgres_type(relational_schema.index_type)
-    columns = [
-        f"{OBJECT_HASH} {postgres_type(relational_schema.object_hash_type)} not null"
-    ]
-    columns += [f"{name} {index} not null" for name in table.key[1:]]
-    columns += [f"{name} {index}" for name in table.parent_columns]
-    return columns
-
-
 SOURCE_FILE = "public.source_file"
 
 
 def source_file_ddl() -> str:
-    sha256 = postgres_type(OBJECT_HASH_TYPE)
     return f"""create table if not exists {SOURCE_FILE} (
-  file_hash {sha256} primary key,
+  file_hash {SHA256} primary key,
   type text not null,
-  object_hash {sha256},
+  object_hash {SHA256},
   file_name text not null,
   content bytea not null,
   warnings text[] not null,
@@ -123,34 +113,31 @@ comment on table {postgres_schema}.relational_schema is 'The relational schema t
 
 
 def tables_ddl(relational_schema: RelationalSchema) -> str:
-    postgres_schema = relational_schema.type
+    postgres_schema = relational_schema.name
     statements = []
     for table in relational_schema.tables:
         name = f"{postgres_schema}.{table.name}"
-        lines = key_columns(relational_schema, table) + [
-            column_sql(c) for c in table.columns
-        ]
+        lines = [column_sql(c) for c in table.columns]
         lines += [point_sql(p) for p in table.points]
-        lines.append(f"primary key ({', '.join(table.key)})")
-        for place in table.places:
-            if place.parent is None:
-                continue
-            parent = relational_schema.table(place.parent)
+        lines.append(f"primary key ({', '.join(table.primary_key)})")
+        for foreign_key in table.foreign_keys:
+            parent = foreign_key.references
             lines.append(
-                f"foreign key ({', '.join(place.parent_key)}) references "
-                f"{postgres_schema}.{parent.name} ({', '.join(parent.key)}) on delete cascade"
+                f"foreign key ({', '.join(foreign_key.columns)}) references "
+                f"{postgres_schema}.{parent.table} ({', '.join(parent.columns)}) on delete cascade"
             )
-        for one_of in table.one_of:
+        for choice in table.choice:
             lines.append(
-                f"check (num_nonnulls({', '.join(one_of.columns)}) "
-                f"{'=' if one_of.required else '<='} 1)"
+                f"check (num_nonnulls({', '.join(choice.columns)}) "
+                f"{'<=' if choice.nullable else '='} 1)"
             )
         if table.shared:
-            # a row lies in exactly one of its places
-            lies_in = " + ".join(
-                f"({table.place_condition(place)})::int" for place in table.places
+            # a row points to exactly one parent
+            parents = " + ".join(
+                f"({table.points_to_condition(foreign_key)})::int"
+                for foreign_key in table.foreign_keys
             )
-            lines.append(f"check ({lies_in} = 1)")
+            lines.append(f"check ({parents} = 1)")
         body = ",\n  ".join(lines)
         statements.append(f"create table {name} (\n  {body}\n);")
         if table.description:
@@ -167,17 +154,16 @@ def tables_ddl(relational_schema: RelationalSchema) -> str:
             statements.append(
                 f"comment on column {name}.{point.name} is {sql_text(text)};"
             )
-        for place in table.places:
-            if place.parent_key != table.key[: len(place.parent_key)]:
-                statements.append(
-                    f"create index on {name} ({', '.join(place.parent_key)});"
-                )
+        for foreign_key in table.foreign_keys:
+            columns = foreign_key.columns
+            if columns != table.primary_key[: len(columns)]:
+                statements.append(f"create index on {name} ({', '.join(columns)});")
         for point in table.points:
             statements.append(f"create index on {name} using gist ({point.name});")
     statements.append(
         f"insert into {postgres_schema}.relational_schema (sha256, object_schema) values "
         f"({sql_text(relational_schema_hash(relational_schema))}, "
-        f"{sql_text(json.dumps(relational_schema.source['objectSchema'], sort_keys=True))});"
+        f"{sql_text(json.dumps(relational_schema.source, sort_keys=True))});"
     )
     return "\n\n".join(statements) + "\n"
 
@@ -190,12 +176,12 @@ def drop_tables_ddl(table_names: list[str], postgres_schema: str) -> str:
 
 
 def ddl(relational_schema: RelationalSchema) -> str:
-    header = f"-- GENERATED by bro_xml_databases from bro-xml/schemagen/output/relational-schemas/{relational_schema.type}-relational-schema.json. Do not edit.\n\n"
+    header = f"-- GENERATED by bro_xml_databases from bro-xml/schemagen/output/relational-schemas/{relational_schema.name}-relational-schema.json. Do not edit.\n\n"
     return (
         header
         + source_file_ddl()
         + "\n"
-        + schema_ddl(relational_schema.type)
+        + schema_ddl(relational_schema.name)
         + "\n"
         + tables_ddl(relational_schema)
     )

@@ -13,7 +13,7 @@ from ..paths import (
     RELATIONAL_SCHEMAS,
     TABLE_CHOICES_SUFFIX,
 )
-from .model import RelationalSchema
+from .model import RelationalSchema, to_text
 
 
 def types() -> list[str]:
@@ -37,8 +37,7 @@ def write(name: str) -> str:
     relational_schema = build(name)
     RELATIONAL_SCHEMAS.mkdir(parents=True, exist_ok=True)
     (RELATIONAL_SCHEMAS / f"{name}{RELATIONAL_SCHEMA_SUFFIX}").write_text(
-        json.dumps(relational_schema.to_json(), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+        to_text(relational_schema.to_json()), encoding="utf-8", newline="\n"
     )
     columns = sum(len(t.columns) for t in relational_schema.tables)
     return f"{name}: {len(relational_schema.tables)} tables, {columns} columns"

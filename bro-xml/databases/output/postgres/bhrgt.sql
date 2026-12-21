@@ -2378,4 +2378,4 @@ comment on column bhrgt.saturated_permeability_at_specific_load.saturated_permea
 
 Het gemiddelde van minimaal 4 metingen wordt vastgelegd. Het symbool voor de verzadigde waterdoorlatendheid is k. Vanwege de grote variatie in het bereik van de verzadigde waterdoorlatendheid, wordt de waarde in machten van tien vastgelegd.';
 
-insert into bhrgt.relational_schema (sha256, object_schema) values ('1c491fad8502a434a038ca877ae0f469c9de3dd610d6b93f83d1e870192c7bf5', '{"version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');
+insert into bhrgt.relational_schema (sha256, object_schema) values ('c1b08776125718882575525808e8f139c8a4f4cadfda0cdd31d7242bf580297b', '{"version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');
