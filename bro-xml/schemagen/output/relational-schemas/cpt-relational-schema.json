@@ -257,10 +257,10 @@
     }
   ],
   "omitted": [
-    {"objectPath": "/conePenetrometerSurvey/type", "reason": "O&M: the observation type, never given (0 of 97 corpus documents)."},
-    {"objectPath": "/conePenetrometerSurvey/sampledFeature", "reason": "O&M: the sampled feature, never given (0 of 97)."},
-    {"objectPath": "/conePenetrometerSurvey/relatedObservation", "reason": "O&M: related observations, never given (0 of 97)."},
-    {"objectPath": "/conePenetrometerSurvey/relatedSamplingFeature", "reason": "O&M: related sampling features, never given (0 of 97)."},
-    {"objectPath": "/conePenetrometerSurvey/parameter", "reason": "O&M: named parameters, never given (0 of 97)."}
+    {"objectPath": "/conePenetrometerSurvey/type", "reason": "From O&M's sampling feature; BRO does not use it."},
+    {"objectPath": "/conePenetrometerSurvey/sampledFeature", "reason": "From O&M's sampling feature; BRO does not use it."},
+    {"objectPath": "/conePenetrometerSurvey/relatedObservation", "reason": "From O&M's sampling feature; BRO does not use it."},
+    {"objectPath": "/conePenetrometerSurvey/relatedSamplingFeature", "reason": "From O&M's sampling feature; BRO does not use it."},
+    {"objectPath": "/conePenetrometerSurvey/parameter", "reason": "From O&M's sampling feature; BRO does not use it."}
   ]
 }
