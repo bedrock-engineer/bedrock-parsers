@@ -21,7 +21,7 @@ schemas *types:
 relational-schemas *types:
     uv run python -m bro_xml_schemagen.relational {{types}}
 
-# Regenerate the Postgres DDL in bro-xml/databases/output/ddl from the relational schemas
+# Regenerate the Postgres DDL in bro-xml/databases/output/postgres from the relational schemas
 ddl *types:
     uv run bro-databases ddl {{types}}
 

@@ -1,6 +1,6 @@
 """bro-databases ddl [types…]
     write the Postgres DDL of each type's relational schema (default: every type
-    with one) to bro-xml/databases/output/ddl/
+    with one) to bro-xml/databases/output/postgres/
 
 bro-databases load <type> <postgres URI> <file or directory>…
 
@@ -14,15 +14,15 @@ import sys
 
 from bro_xml_schemagen.relational import read, types
 
-from .paths import DDL
+from .paths import POSTGRES_DDL
 from .postgres import load
 from .postgres.ddl import ddl
 
 
 def write_ddl(name: str) -> None:
-    DDL.mkdir(parents=True, exist_ok=True)
-    (DDL / f"{name}.sql").write_text(ddl(read(name)), encoding="utf-8")
-    print(f"{name}: {DDL / f'{name}.sql'}")
+    POSTGRES_DDL.mkdir(parents=True, exist_ok=True)
+    (POSTGRES_DDL / f"{name}.sql").write_text(ddl(read(name)), encoding="utf-8")
+    print(f"{name}: {POSTGRES_DDL / f'{name}.sql'}")
 
 
 def main(argv: list[str] | None = None) -> None:
