@@ -12,12 +12,12 @@ from bro_xml_schemagen.paths import (
 )
 from bro_xml_schemagen.relational_schemas import generate, names, read
 from bro_xml_schemagen.relational_schemas.generator import (
-    build,
     check_name,
     relational_schema_of,
     snake,
 )
-from bro_xml_schemagen.relational_schemas.model import to_text
+from bro_xml_schemagen.relational_schemas.model import Column, Table, to_text
+from bro_xml_schemagen.relational_schemas.shared_tables import build, together
 from jsonschema import Draft202012Validator
 
 NAMES = names()
@@ -126,8 +126,8 @@ def test_no_two_relational_schemas_have_a_table_with_the_same_name():
 @pytest.mark.parametrize("name", sorted(set(NAMES) - {"bro", "source-file"}))
 def test_a_shared_table_is_the_same_in_every_bro_type(name):
     def same(table: dict) -> dict:
-        """Without what differs: where the values are, and their code lists."""
-        differs = ("objectPath", "const", "codeList")
+        """Without what each BRO type has of its own."""
+        differs = ("objectPath", "const", "codeList", "description")
         columns = [
             {key: value for key, value in column.items() if key not in differs}
             for column in table["columns"]
@@ -143,6 +143,33 @@ def test_a_shared_table_is_the_same_in_every_bro_type(name):
         assert same(tables[table]) == shared[table]
         (bro_type,) = [c for c in tables[table]["columns"] if c["name"] == "bro_type"]
         assert bro_type["const"] == name
+
+
+def test_a_shared_table_has_the_columns_of_all_bro_types_together():
+    def table(*columns: Column) -> Table:
+        bro_id = Column("bro_id", "string", nullable=False, object_path="/broId")
+        return Table("bro_x", columns=[bro_id, *columns], primary_key=["bro_id"])
+
+    one = table(
+        Column("a", "string", nullable=False, code_list="urn:one"),
+        Column("c", "float64", nullable=False, unit="m"),
+    )
+    two = table(
+        Column("a", "string", nullable=False, code_list="urn:two"),
+        Column("b", "bool", nullable=False),
+        Column("c", "float64", unit="m"),
+    )
+    columns = together([one, two], {"b": "ours"}).columns
+    # not nullable only when it is so in every BRO type, and all of them have it
+    assert [(c.name, c.nullable, c.code_list, c.description) for c in columns] == [
+        ("bro_id", False, "", ""),
+        ("bro_type", False, "", "The BRO type of the object, such as cpt."),
+        ("a", False, "", ""),
+        ("b", True, "", "ours"),
+        ("c", True, "", ""),
+    ]
+    with pytest.raises(ValueError, match="bro_x.c differs between the BRO types"):
+        together([one, table(Column("c", "string"))], {})
 
 
 def test_a_shared_table_is_filled_from_the_fields_of_each_bro_type():

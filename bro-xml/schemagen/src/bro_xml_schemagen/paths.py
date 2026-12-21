@@ -27,7 +27,7 @@ OBJECT_SCHEMA_SUFFIX = "-object.schema.json"
 RELATIONAL_SCHEMAS = OUTPUT / "relational-schemas"
 RELATIONAL_SCHEMA_SUFFIX = "-relational-schema.json"
 """`cpt-relational-schema.json`: one file per BRO type, in `RELATIONAL_SCHEMAS`.
-One in `INPUT` is written by hand: `source-file` and `bro`, for the tables that all BRO types share."""
+`bro` has the tables that all BRO types share. `source-file` is written by hand, in `INPUT`."""
 SQL = OUTPUT / "sql"
 """The SQL that creates the tables: `cpt.sql`, and `location/` for `bro_location`, which
 differs per database."""

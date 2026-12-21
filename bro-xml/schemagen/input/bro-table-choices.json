@@ -1,0 +1,32 @@
+{
+  "$comment": "The tables that all BRO types share. Each has the fields of some objects at the top of the object, in every BRO type that has them. `keep`: fields that stay in the main table of the BRO type.",
+  "bro_registration_history": {
+    "description": "When the entry of an object was registered, and whether it was corrected or removed since. One row per object of every BRO type.",
+    "objects": [
+      "registrationHistory"
+    ]
+  },
+  "bro_location": {
+    "description": "Where an object is. One row per object of each BRO type with a location: CPT, BHR-GT, BHR-G and GMW. A GMN, GLD, GAR or FRD names its wells, so its location is that of those GMWs.",
+    "objects": [
+      "standardizedLocation",
+      "deliveredLocation",
+      "deliveredVerticalPosition"
+    ],
+    "keep": {
+      "deliveredLocation/horizontalPositioningOperator": "CPT and the boreholes describe the operator differently: CPT with a text, the boreholes with an object.",
+      "deliveredVerticalPosition/verticalPositioningOperator": "CPT and the boreholes describe the operator differently: CPT with a text, the boreholes with an object."
+    },
+    "columns": {
+      "deliveredVerticalPosition/offset": "ground_level_position",
+      "deliveredVerticalPosition/verticalPositioningDate": "ground_level_positioning_date",
+      "deliveredVerticalPosition/verticalPositioningMethod": "ground_level_positioning_method"
+    },
+    "descriptions": {
+      "standardized_location_x": "The longitude in ETRS89, calculated by the BRO. The same CRS for every object, so use it for a map.",
+      "delivered_location_x": "The x of the location as delivered, mostly in RD. Use it for distances in meters.",
+      "local_vertical_reference_point": "Where depth 0 is: maaiveld (on land) or waterbodem (under water). NAP for a GMW.",
+      "ground_level_position": "The height where the ground starts, on land or under water, above the vertical datum."
+    }
+  }
+}

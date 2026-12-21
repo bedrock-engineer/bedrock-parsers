@@ -16,33 +16,20 @@ create table if not exists bro_location (
   horizontal_positioning_method text,
   local_vertical_reference_point text,
   ground_level_position double precision,
+  water_depth double precision,
   vertical_datum text,
   ground_level_positioning_date text,
   ground_level_positioning_date_void_reason text,
   ground_level_positioning_method text,
-  water_depth double precision,
   standardized_location geometry('EPSG:4258') generated always as (st_setcrs(st_point(standardized_location_x, standardized_location_y), 'EPSG:4258')) virtual,
   delivered_location geometry generated always as (st_point(delivered_location_x, delivered_location_y)) virtual,
   primary key (object_hash)
 );
 comment on table bro_location is 'Where an object is. One row per object of each BRO type with a location: CPT, BHR-GT, BHR-G and GMW. A GMN, GLD, GAR or FRD names its wells, so its location is that of those GMWs.';
-comment on column bro_location.object_hash is 'The object. The main table of each BRO type points to it.';
-comment on column bro_location.bro_id is 'The BRO entry, such as CPT000000099543. Each version of an entry is an object of its own.';
 comment on column bro_location.bro_type is 'The BRO type of the object, such as cpt.';
-comment on column bro_location.standardized_location_x is 'The longitude in ETRS89 (EPSG:4258), calculated by the BRO. The same CRS for every object, so use it for a map.';
-comment on column bro_location.standardized_location_y is 'The latitude in ETRS89.';
-comment on column bro_location.standardized_location_epsg is 'Always EPSG:4258.';
-comment on column bro_location.coordinate_transformation is '[urn:bro:CoordinateTransformation] How the BRO calculated the standardized location.';
+comment on column bro_location.standardized_location_x is 'The longitude in ETRS89, calculated by the BRO. The same CRS for every object, so use it for a map.';
+comment on column bro_location.coordinate_transformation is '[urn:bro:CoordinateTransformation]';
 comment on column bro_location.delivered_location_x is 'The x of the location as delivered, mostly in RD. Use it for distances in meters.';
-comment on column bro_location.delivered_location_y is 'The y of the location as delivered.';
-comment on column bro_location.delivered_location_epsg is 'The CRS of the delivered location, such as EPSG:28992.';
-comment on column bro_location.horizontal_positioning_date is 'When the location was measured. Can be only a year.';
-comment on column bro_location.horizontal_positioning_date_void_reason is 'Why that date is missing.';
-comment on column bro_location.horizontal_positioning_method is 'How the location was measured.';
 comment on column bro_location.local_vertical_reference_point is 'Where depth 0 is: maaiveld (on land) or waterbodem (under water). NAP for a GMW.';
 comment on column bro_location.ground_level_position is '[m] The height where the ground starts, on land or under water, above the vertical datum.';
-comment on column bro_location.vertical_datum is 'What that height is relative to: NAP, MSL or LAT.';
-comment on column bro_location.ground_level_positioning_date is 'When the height was measured. Can be only a year.';
-comment on column bro_location.ground_level_positioning_date_void_reason is 'Why that date is missing.';
-comment on column bro_location.ground_level_positioning_method is 'How the height was measured.';
-comment on column bro_location.water_depth is '[m] The depth of the water. Only under water.';
+comment on column bro_location.water_depth is '[m]';

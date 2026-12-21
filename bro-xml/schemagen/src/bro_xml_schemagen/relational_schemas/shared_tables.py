@@ -1,112 +1,206 @@
 """The tables that all BRO types share: `bro_registration_history` and `bro_location`.
 
-They are written by hand, in `schemagen/input/bro-relational-schema.json`, with the object path that
-fills each column. The relational schema of a BRO type has the same tables, with its own
-object paths and code lists. A choice of the BRO type (`shared`) gives the field for a column
-that is filled from another one: GMW has a `groundLevelPosition`. Null: no field fills it.
+They have fields of objects that most BRO types have at the top, such as
+`deliveredLocation`. Which objects, and which fields get another name, is in
+`schemagen/input/bro-table-choices.json`. The rest follows from the object schemas: the rules of
+`generator.py` turn those objects of each BRO type into a table, and the columns of the
+BRO types together are the shared table. A column is not nullable when no BRO type lets
+it be.
 """
 
 from __future__ import annotations
 
 import json
-from copy import deepcopy
 from dataclasses import replace
+from functools import cache
 
-from ..paths import INPUT, RELATIONAL_SCHEMA_SUFFIX
-from .model import RelationalSchema, Table
+from ..paths import INPUT, OBJECT_SCHEMA_SUFFIX, SCHEMAS, TABLE_CHOICES_SUFFIX
+from .generator import Shared, nullable, relational_schema_of
+from .model import Choice, Column, RelationalSchema, Table
 
 BRO = "bro"
 """The relational schema of the shared tables."""
-BRO_ID = "/broId"
-"""Is in the main table of a BRO type too."""
+BRO_TYPE = Column(
+    "bro_type",
+    "string",
+    nullable=False,
+    description="The BRO type of the object, such as cpt.",
+)
 
 
-def written_by_hand() -> RelationalSchema:
-    path = INPUT / f"{BRO}{RELATIONAL_SCHEMA_SUFFIX}"
-    return RelationalSchema.from_json(json.loads(path.read_text(encoding="utf-8")))
+def types() -> list[str]:
+    """The BRO types that have an object schema."""
+    return sorted(
+        p.name.removesuffix(OBJECT_SCHEMA_SUFFIX)
+        for p in SCHEMAS.glob(f"*{OBJECT_SCHEMA_SUFFIX}")
+    )
 
 
-def without_object_paths() -> RelationalSchema:
-    """The shared tables of no BRO type in particular: each has its own object paths."""
-    schema = written_by_hand()
-    for table in schema.tables:
-        table.columns = [replace(c, object_path=None) for c in table.columns]
-    return schema
+def object_schema(bro_type: str) -> dict:
+    path = SCHEMAS / f"{bro_type}{OBJECT_SCHEMA_SUFFIX}"
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def points(tables: list[Table]) -> dict[str, str]:
-    """The CRS that is fixed for each point, by the object path of its x."""
+def choices(name: str) -> dict:
+    """Our choices for the tables of a BRO type, or for the shared ones (`bro`)."""
+    path = INPUT / f"{name}{TABLE_CHOICES_SUFFIX}"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def shared_choices() -> dict[str, dict]:
+    """Our choices for each shared table, by its name."""
+    return {k: v for k, v in choices(BRO).items() if not k.startswith("$")}
+
+
+def has(schema: dict, path: str) -> bool:
+    """An object schema has a field at `path`."""
+    for name in path.split("/"):
+        schema = schema.get("properties", {}).get(name)
+        if schema is None:
+            return False
+    return True
+
+
+def kept(bro_type: str) -> dict[str, str]:
+    """The fields that stay in the main table of a BRO type, with the reason."""
+    every = {
+        path: reason
+        for choice in shared_choices().values()
+        for path, reason in choice.get("keep", {}).items()
+    }
+    own = choices(bro_type).get("keep", {})
+    schema = object_schema(bro_type)
+    if stale := [path for path in own if not has(schema, path)]:
+        raise ValueError(f"{bro_type}: a choice matches no field: {stale}")
+    return {p: reason for p, reason in (every | own).items() if has(schema, p)}
+
+
+@cache
+def tables_of(bro_type: str) -> dict[str, Table]:
+    """The shared tables as this BRO type alone would have them."""
+    schema, keep = object_schema(bro_type), kept(bro_type)
+    tables = {}
+    for name, choice in shared_choices().items():
+        fields = schema["properties"]
+        objects = [o for o in choice["objects"] if o in fields]
+        if not objects:
+            continue
+        part = {**schema, "properties": {f: fields[f] for f in ["broId", *objects]}}
+        part["description"] = choice["description"]
+        (tables[name],) = relational_schema_of(
+            name,
+            part,
+            {
+                "omit": {p: r for p, r in keep.items() if has(part, p)},
+                "inline": {o: "one table" for o in objects if nullable(fields[o])},
+                "columns": {
+                    p: column
+                    for p, column in choice.get("columns", {}).items()
+                    if has(part, p) and p not in keep
+                },
+            },
+        ).tables
+    return tables
+
+
+@cache
+def shared_tables() -> dict[str, Table]:
+    """The shared tables, for all BRO types together."""
     return {
-        column.object_path: point.crs
-        for table in tables
-        for point in table.points
-        for column in table.columns
-        if column.name == point.x
+        name: together(
+            [t[name] for t in map(tables_of, types()) if name in t],
+            choice.get("descriptions", {}),
+        )
+        for name, choice in shared_choices().items()
     }
 
 
-class SharedTables:
-    """The shared tables for one BRO type."""
+def together(tables: list[Table], descriptions: dict[str, str]) -> Table:
+    """One table with the columns of all `tables`, in their order."""
+    columns: dict[str, list[Column]] = {}
+    for table in tables:
+        for column in table.columns:
+            columns.setdefault(column.name, []).append(column)
+    if missing := set(descriptions) - set(columns):
+        raise ValueError(f"{table.name} has no column {sorted(missing)}")
+    order = []
+    for table in tables:
+        at = 0
+        for column in table.columns:
+            if column.name not in order:
+                order.insert(at, column.name)
+            at = order.index(column.name) + 1
+    shared = []
+    for name in order:
+        first, *others = found = columns[name]
+        if any((c.type, c.unit) != (first.type, first.unit) for c in others):
+            raise ValueError(f"{table.name}.{name} differs between the BRO types")
+        code_lists = {c.code_list for c in found}
+        shared.append(
+            replace(
+                first,
+                nullable=len(found) < len(tables) or any(c.nullable for c in found),
+                code_list=first.code_list if len(code_lists) == 1 else "",
+                object_path=None,
+                description=descriptions.get(name, ""),
+            )
+        )
+    shared.insert(order.index("bro_id") + 1, BRO_TYPE)
+    alternatives: dict[tuple, list[Choice]] = {}
+    for table in tables:
+        for choice in table.choice:
+            alternatives.setdefault(tuple(choice.columns), []).append(choice)
+    points = {point.name: point for table in tables for point in table.points}
+    if any(point != points[point.name] for table in tables for point in table.points):
+        raise ValueError(f"{table.name}: a point differs between the BRO types")
+    return replace(
+        tables[0],
+        columns=shared,
+        choice=[
+            Choice(
+                list(names),
+                nullable=len(found) < len(tables) or any(c.nullable for c in found),
+            )
+            for names, found in alternatives.items()
+        ],
+        points=list(points.values()),
+    )
 
-    def __init__(self, bro_type: str, choices: dict[str, dict[str, str | None]]):
-        self.bro_type = bro_type
-        self.tables = deepcopy(written_by_hand().tables)
-        for name, fields in choices.items():
-            table = next(t for t in self.tables if t.name == name)
-            columns = {c.name: c for c in table.columns}
-            for column, path in fields.items():
-                columns[column].object_path = f"/{path}" if path else None
-        self.paths = {
-            column.object_path
-            for table in self.tables
-            for column in table.value_columns
-            if column.object_path != BRO_ID
-        }
 
-    def holds(self, path: str) -> bool:
-        """A shared table has the value at `path`: a location is there as its x, y and
-        epsg."""
-        return path in self.paths or f"{path}/x" in self.paths
+def schema_of_shared_tables() -> RelationalSchema:
+    """The relational schema of the shared tables, of no BRO type in particular."""
+    return RelationalSchema(BRO, list(shared_tables().values()))
 
-    def filled(self, values: Table, main: Table) -> list[Table]:
-        """The shared tables that this BRO type has values for. `values` has a column for
-        each of them, as the object schema gives it."""
-        given = {c.object_path: c for c in values.columns}
-        bro_id = [c for c in main.columns if c.object_path == BRO_ID]
-        tables = []
-        for table in self.tables:
-            if not any(c.object_path in given for c in table.value_columns):
-                continue
-            for column in table.columns:
-                if column.name == "bro_type":
-                    column.const = self.bro_type
-                if column.object_path is None:
-                    continue
-                found = given.pop(column.object_path, None)
-                if column.object_path == BRO_ID:
-                    (found,) = bro_id
-                self.check(table, column, found)
-                if found is None:
-                    column.object_path = None
-                else:
-                    column.code_list = found.code_list
-            tables.append(table)
-        if given:
-            raise ValueError(f"{self.bro_type}: no shared column for {sorted(given)}")
-        if points(tables) != points([values]):
-            raise ValueError(f"{self.bro_type}: a shared point has another CRS")
-        return tables
 
-    def check(self, table: Table, column, found) -> None:
-        """The column of the shared table fits what the object schema gives for it."""
-        where = f"{self.bro_type}: {table.name}.{column.name}"
-        if found is None:
-            if not column.nullable:
-                raise ValueError(f"{where} is not nullable, but has no field")
-            return
-        if (found.type, found.unit) != (column.type, column.unit):
-            raise ValueError(f"{where} is a {found.type} in [{found.unit}]")
-        if found.nullable and not column.nullable:
-            raise ValueError(f"{where} is not nullable, but its field is")
-        if column.code_list and found.code_list != column.code_list:
-            raise ValueError(f"{where} has the code list {found.code_list}")
+def shared_with(bro_type: str) -> Shared:
+    """What the shared tables take from a BRO type, and those tables with its own object
+    paths, code lists and descriptions."""
+    tables = []
+    for name, own in tables_of(bro_type).items():
+        fields = {column.name: column for column in own.columns}
+        columns = []
+        for column in shared_tables()[name].columns:
+            if column.name == BRO_TYPE.name:
+                column = replace(column, const=bro_type)
+            elif column.name in fields:
+                field = fields[column.name]
+                column = replace(
+                    column,
+                    object_path=field.object_path,
+                    code_list=field.code_list,
+                    description=column.description or field.description,
+                )
+            columns.append(column)
+        tables.append(replace(shared_tables()[name], columns=columns))
+    objects = {
+        o for name in tables_of(bro_type) for o in shared_choices()[name]["objects"]
+    }
+    return Shared(objects, set(kept(bro_type)), tables)
+
+
+def build(bro_type: str) -> RelationalSchema:
+    """The relational schema of a BRO type, from the object schemas and our choices."""
+    own = {k: v for k, v in choices(bro_type).items() if k != "keep"}
+    return relational_schema_of(
+        bro_type, object_schema(bro_type), own, shared_with(bro_type)
+    )

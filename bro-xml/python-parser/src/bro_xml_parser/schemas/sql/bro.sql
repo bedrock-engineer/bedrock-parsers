@@ -19,18 +19,5 @@ create table if not exists bro_registration_history (
   primary key (object_hash)
 );
 comment on table bro_registration_history is 'When the entry of an object was registered, and whether it was corrected or removed since. One row per object of every BRO type.';
-comment on column bro_registration_history.object_hash is 'The object. The main table of each BRO type points to it.';
-comment on column bro_registration_history.bro_id is 'The BRO entry, such as CPT000000099543. Each version of an entry is an object of its own.';
 comment on column bro_registration_history.bro_type is 'The BRO type of the object, such as cpt.';
-comment on column bro_registration_history.object_registration_time is 'When the entry was registered.';
-comment on column bro_registration_history.registration_status is '[urn:bro:RegistrationStatus] How far the registration is, such as voltooid.';
-comment on column bro_registration_history.latest_addition_time is 'When data was last added.';
-comment on column bro_registration_history.registration_completion_time is 'When the registration was completed.';
-comment on column bro_registration_history.corrected is 'Whether the data was corrected.';
-comment on column bro_registration_history.latest_correction_time is 'When the data was last corrected.';
-comment on column bro_registration_history.under_review is 'Whether someone doubts the data and it is being checked.';
-comment on column bro_registration_history.under_review_time is 'When that check started.';
-comment on column bro_registration_history.deregistered is 'Whether the entry was removed from the registration.';
-comment on column bro_registration_history.deregistration_time is 'When it was removed.';
-comment on column bro_registration_history.reregistered is 'Whether the entry was put back after it was removed.';
-comment on column bro_registration_history.reregistration_time is 'When it was put back.';
+comment on column bro_registration_history.registration_status is '[urn:bro:RegistrationStatus]';

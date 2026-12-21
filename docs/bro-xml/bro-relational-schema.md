@@ -39,13 +39,17 @@ and each version of it is an object of its own.
 ## The tables that all BRO types share
 
 Both have one row per object, with its `object_hash` as the key, its `bro_id` and its `bro_type`, such as `cpt`. The
-main table of a BRO type points to them with a foreign key, so an object always has a row there. The columns, and the
-fields that fill them, are in `bro-xml/schemagen/input/bro-relational-schema.json`.
+main table of a BRO type points to them with a foreign key, so an object always has a row there.
+
+We only chose which objects go into them. The columns follow from the object schemas, by the same rules as every other
+table. A column can be empty unless every BRO type requires it. The choices are in
+`bro-xml/schemagen/input/bro-table-choices.json`.
 
 ### `bro_location`
 
-Every BRO type that has a location describes it with nearly the same fields. In one table, "what is near this
-spot?" is one query for all BRO types.
+Every BRO type that has a location describes it with nearly the same fields, in `standardizedLocation`,
+`deliveredLocation` and `deliveredVerticalPosition`. In one table, "what is near this spot?" is one query for all
+BRO types.
 
 | Column | What it is |
 |---|---|
@@ -56,13 +60,13 @@ spot?" is one query for all BRO types.
 | `horizontal_positioning_method` | How the point was measured |
 | `local_vertical_reference_point` | Where depth 0 is: `maaiveld` (on land) or `waterbodem` (under water). `NAP` for a GMW |
 | `ground_level_position` | The height where the ground starts, on land or under water, in m above the vertical datum |
+| `water_depth` | The depth of the water in m, only under water |
 | `vertical_datum` | What that height is relative to: `NAP`, `MSL` or `LAT` |
 | `ground_level_positioning_date`, `…_void_reason` | When the height was measured, or why that date is missing |
 | `ground_level_positioning_method` | How the height was measured |
-| `water_depth` | The depth of the water in m, only under water |
 
 - **The ground level** is `offset` in the XML of a CPT or borehole, and `groundLevelPosition` in
-  that of a GMW. A GMW also has an `offset`, which should always be 0. It stays in `gmw`, as
+  that of a GMW. We use the name of the GMW for all of them. A GMW also has an `offset`, which should always be 0. It stays in `gmw`, as
   `delivered_vertical_position_offset`.
 - **A GMN, GLD, GAR or FRD has no row.** It names its monitoring wells, so its location is that of those
   GMWs.

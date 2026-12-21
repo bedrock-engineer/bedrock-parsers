@@ -11,21 +11,11 @@ import json
 
 from ..paths import (
     INPUT,
-    OBJECT_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
-    SCHEMAS,
 )
 from .model import RelationalSchema, to_text
-from .shared_tables import BRO, without_object_paths
-
-
-def types() -> list[str]:
-    """The BRO types that have an object schema."""
-    return sorted(
-        p.name.removesuffix(OBJECT_SCHEMA_SUFFIX)
-        for p in SCHEMAS.glob(f"*{OBJECT_SCHEMA_SUFFIX}")
-    )
+from .shared_tables import BRO, build, schema_of_shared_tables, types
 
 
 def handwritten() -> list[str]:
@@ -38,18 +28,16 @@ def handwritten() -> list[str]:
 
 def names() -> list[str]:
     """Every relational schema."""
-    return handwritten() + types()
+    return [*handwritten(), BRO, *types()]
 
 
 def generate(name: str) -> RelationalSchema:
     """The relational schema of a BRO type from its object schema, or a handwritten one."""
     if name == BRO:
-        return without_object_paths()
+        return schema_of_shared_tables()
     if name in handwritten():
         path = INPUT / f"{name}{RELATIONAL_SCHEMA_SUFFIX}"
         return RelationalSchema.from_json(json.loads(path.read_text(encoding="utf-8")))
-    from .generator import build
-
     return build(name)
 
 

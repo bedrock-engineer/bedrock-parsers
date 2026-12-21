@@ -8,7 +8,7 @@ bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
 │   ├── cpt-source.json                 and one for each other BRO type
 │   ├── cpt-table-choices.json          and one for each other BRO type that needs choices
-│   ├── bro-relational-schema.json      the tables that all BRO types share, by hand
+│   ├── bro-table-choices.json          for the tables that all BRO types share
 │   ├── source-file-relational-schema.json   the table of the files themselves, by hand
 │   ├── crs.json
 │   └── keywords/                       the meta-schemas
@@ -68,7 +68,7 @@ becoming a boolean, are in the Python code.
 |---|---|---|
 | `<bro type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
 | `<bro type>-table-choices.json` | Our choices for the tables of a BRO type, see [Relational schema](../relational-schema.md) | Our choices |
-| `bro-relational-schema.json` | The tables that all BRO types share, and which field fills each column, see [BRO relational schema](bro-relational-schema.md#the-tables-that-all-bro-types-share) | Our choices |
+| `bro-table-choices.json` | Which objects go into the tables that all BRO types share, see [BRO relational schema](bro-relational-schema.md#the-tables-that-all-bro-types-share) | Our choices |
 | `source-file-relational-schema.json` | The table [`source_file`](../relational-schema.md#the-source-files) | Our choices |
 | `crs.json` | The CRSs of a location | Facts from BRO |
 | `keywords/*.meta.schema.json` | Which `bedrock:` and `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our choices |
