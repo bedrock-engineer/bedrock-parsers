@@ -1,4 +1,4 @@
-"""The tables against the corpus of real documents (bro-xml/testdata/corpus/<type>.tar.zst):
+"""The tables against the corpus of real documents (bro-xml/testdata/<type>/corpus.tar.zst):
 every value lands in exactly one cell, the rows fit their Arrow schema and no
 constraint of the DDL rejects them, and what the relational schema leaves out
 never holds a value."""

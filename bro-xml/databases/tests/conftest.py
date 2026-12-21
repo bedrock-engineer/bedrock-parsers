@@ -1,6 +1,6 @@
-"""The corpus of real documents the tests read: one zstd-compressed tar per type
-in bro-xml/testdata/corpus/. A test that takes `corpus_type` runs once per type
-that has one."""
+"""The corpus of real documents the tests read: a zstd-compressed tar,
+bro-xml/testdata/<type>/corpus.tar.zst, beside its manifest (corpus.json). A test
+that takes `corpus_type` runs once per type that has one."""
 
 import io
 import tarfile
@@ -10,14 +10,12 @@ from pathlib import Path
 import pytest
 import zstandard
 
-CORPUS = Path(__file__).resolve().parents[2] / "testdata" / "corpus"
+TESTDATA = Path(__file__).resolve().parents[2] / "testdata"
 
 
 def pytest_generate_tests(metafunc):
     if "corpus_type" in metafunc.fixturenames:
-        types = sorted(
-            p.name.removesuffix(".tar.zst") for p in CORPUS.glob("*.tar.zst")
-        )
+        types = sorted(p.parent.name for p in TESTDATA.glob("*/corpus.tar.zst"))
         metafunc.parametrize("corpus_type", types, scope="module")
 
 
@@ -26,7 +24,7 @@ def read_corpus(name: str) -> list[tuple[str, bytes]]:
     data = (
         zstandard.ZstdDecompressor()
         .decompressobj()
-        .decompress((CORPUS / f"{name}.tar.zst").read_bytes())
+        .decompress((TESTDATA / name / "corpus.tar.zst").read_bytes())
     )
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
         return [
