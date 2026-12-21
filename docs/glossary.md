@@ -16,7 +16,19 @@ The tables that the data of a ground investigation data format becomes, with the
 columns and keys.
 _Avoid_: table schema (that is one table), layout (too generic), data model (too generic)
 
+**schemagen**:
+The program that generates the schemas.
+
+**Parser**:
+The program that reads files in two steps: it parses a file into an object, and builds related
+tables from those objects.
+
 ## BRO
+
+**BRO**:
+The Dutch Subsurface Register: the public register with data about the subsurface of the
+Netherlands. Dutch public authorities have to deliver their data to it.
+_Dutch_: Basisregistratie Ondergrond
 
 **BRO-XML**:
 The XML format of the BRO, with an XSD for each BRO type. One file in this format is a
@@ -25,13 +37,26 @@ _Dutch_: IMBRO/XML
 _Avoid_: IMBRO (also the name of a quality regime), a BRO-XML (say: a BRO-XML file)
 
 **BRO entry**:
-One entry in the BRO, such as one CPT or one monitoring well, with its own BRO-ID. Its data
-can change over time, so a BRO-XML file holds the entry as it was when the file was made.
+One entry in the BRO, such as one CPT or one monitoring well, with its own BRO-ID. It is also
+called a BRO registration object, after the name in BRO's XSD. We prefer "BRO entry". You can
+request one from the BRO's API as a BRO-XML file. Its data can change over time, so there can be
+several versions of it.
 _Dutch_: registratieobject (in a text that isn't about the BRO: BRO-registratieobject)
-_Avoid_: BRO object, registration object, record (that is a SWE record), document
+_Avoid_: registration object without "BRO" in front (except in a name from BRO's XSD, such as
+`registrationObject`), BRO object, record (that is a SWE record), document
+
+**BRO-ID**:
+The ID of a BRO entry, such as `CPT000000179849`. All versions of an entry have the same one.
 
 **BRO type**:
-A kind of BRO entry: CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR or FRD. Each has its own XSD.
+A kind of BRO entry, with its own XSD. The BRO has more types than the eight we read, such as
+BHR-P (soil boreholes) and SFR (soil profiles). We read the five of groundwater monitoring, see
+below, and:
+
+- **CPT**: a cone penetration test.
+- **BHR-GT**: a geotechnical borehole.
+- **BHR-G**: a geological borehole.
+
 _Dutch_: type registratieobject
 _Avoid_: BRO object type, domain
 
@@ -41,7 +66,8 @@ the others are located through it
 ([BRO's explanation](https://storymaps.arcgis.com/stories/4db18f8d6789481793962e0379323447)).
 
 - **GMW**: the well. It has one or more tubes, each with one filter.
-- **GMN**: a network of measuring points, each of them a tube, with the purpose of the monitoring.
+- **GMN**: a network of measuring points, with the purpose of the monitoring. Each point is in one tube
+  at a time, and that tube can be replaced.
 - **GLD**: groundwater levels, measured in a filter.
 - **GAR**: the composition of the groundwater, measured in a filter.
 - **FRD**: the formation resistance, measured along a tube.
@@ -55,6 +81,11 @@ the code is `maaiveld`. Both are ground level: the height where the ground start
 Dutch in the tables; in English text, write "bottom of the water".
 _Avoid_: bed, surface
 
+**Quality regime**:
+How strict the BRO was about the data of an entry. IMBRO is the normal one. IMBRO/A is for older data,
+and allows values to be missing that IMBRO requires.
+_Dutch_: kwaliteitsregime
+
 **Code list**:
 A named list of the refcodes BRO allows for a value, such as `urn:bro:cpt:QualityClass`.
 BRO can add refcodes to it in a new version.
@@ -65,6 +96,14 @@ _Avoid_: domain, enumeration
 One code in a code list, such as `klasse2` in `urn:bro:cpt:QualityClass`. BRO publishes
 each one with a description in Dutch.
 _Dutch_: waarde
+
+**GML, O&M and SWE**:
+Three international standards that BRO's XSDs build on. GML describes locations and times. O&M
+(Observations & Measurements) describes what was measured and how. SWE describes blocks of measured
+values, such as the CSV tables in a CPT.
+
+**Supplement**:
+What BRO publishes outside the XSD and schemagen needs, in one file per BRO type.
 
 **`bedrock:` and `bro:` keywords**:
 What our object schemas add to JSON Schema that allows us to parse BRO-XML: where a value

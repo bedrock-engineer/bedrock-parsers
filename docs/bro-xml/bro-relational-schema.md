@@ -1,18 +1,13 @@
 # BRO relational schema
 
-The tables of CPT, BHR-GT, BHR-G, GMW and GLD follow the general rules in
-[Relational schema](../relational-schema.md). This document covers what is special about
-BRO: the tables that all types share, how BRO's values become columns, and the exceptions.
-
-The rules run in the notebook `bro-xml/notebooks/bro_struct_to_tables_mo.py`. It shows every
-table and column, loads the test documents into DuckDB, and checks that no value is lost. It does not
-have the table `source_file` yet. The relational schemas are not written to files yet.
+The tables of every BRO type follow the general rules in [Relational schema](../relational-schema.md).
+This document covers what is special about BRO: the tables that all types share, how BRO's values
+become columns, and the exceptions.
 
 ## The tables of a BRO type
 
-Each BRO type has its own database schema (`cpt`, `bhrgt`, `bhrg`, `gmw`, `gld`), with a main
-table of the same name. These are the tables of a CPT, with how often each one can occur inside
-its parent:
+Each BRO type has its own database schema, such as `cpt` or `bhrgt`, with a main table of the same
+name. These are the tables of a CPT, with how often each one can occur inside its parent:
 
 ```
 cpt.cpt
@@ -37,9 +32,9 @@ and each version of it is an object of its own.
 - **To count BRO entries**, first pick one `object_hash` for each `bro_id`. The newest data is in the
   one with the latest times in `bro.registration_history`. A GMW can also be there twice with the same
   times: with its current values and with its history. The column `registration_object` in `gmw.gmw`
-  [says which one it is](bro-data-quirks.md#a-gmw-comes-as-it-is-now-or-as-it-was-first-delivered).
-- **A GLD names its monitoring well by BRO-ID**, so it joins on `bro_id`. There is no foreign key,
-  because that `bro_id` can occur more than once.
+  [says which one it is](bro-data-quirks.md#a-gmw-or-gmn-comes-as-it-is-now-or-as-it-was-first-delivered).
+- **A GMN, GLD, GAR or FRD names its monitoring wells by BRO-ID**, so it joins on `bro_id`. There is no
+  foreign key, because that `bro_id` can occur more than once.
 
 ## The tables that all types share
 
@@ -69,7 +64,8 @@ table with one row per object, so "what is near this spot?" is one query for all
 - **The ground level** is `offset` in the XML of a CPT or borehole, and `groundLevelPosition` in
   that of a GMW. A GMW also has an `offset`, which is always 0. It gets no column, and building
   the tables stops if it is ever something else.
-- **A GLD has no row.** It names its monitoring well, so its location is that of the GMW.
+- **A GMN, GLD, GAR or FRD has no row.** It names its monitoring wells, so its location is that of those
+  GMWs.
 - **A GMW may come without a location.** For a CPT or borehole the BRO requires one, and the table
   does too.
 - **The operators** who measured the position stay in the tables of their own type, because CPT and
@@ -80,8 +76,8 @@ table with one row per object, so "what is near this spot?" is one query for all
 ### `bro.registration_history`
 
 When an entry was registered, and whether it was corrected or removed since. Every type has this,
-with the same 12 fields, so it is one table with `object_hash` as its key, and with the `bro_id`. A GLD
-does have a row here.
+with the same 12 fields, so it is one table with `object_hash` as its key, and with the `bro_id`. The types
+without a location do have a row here.
 
 ## How BRO's values become columns
 

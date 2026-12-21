@@ -66,42 +66,6 @@ enough: you also need to know of which log. These are two rows of `layer`, from 
 **A foreign key** points to the parent: the table the object sits in. For `cpt_result` that
 is `cpt`, and for `layer` it is `descriptive_borehole_log`.
 
-### The object hash
-
-To make the `object_hash` of an object:
-
-1. Leave out every field that is `null` or an empty list, at every level.
-2. Write the rest as JSON according to [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785). That
-   standard fixes the order of the fields and how numbers are written, so every programming language
-   gives the same text.
-3. Take the SHA-256 hash of that text in UTF-8, as 64 hexadecimal digits in lower case.
-
-Empty fields are left out so that a new field in the object schema only changes the hash of objects
-that have a value for it. Those objects do get a new hash, and so does every object with a field
-that is renamed or read in another way.
-
-Files that differ only in something the parser doesn't return, such as their line breaks, have the
-same `object_hash`.
-
-## The source files
-
-The database also keeps every file itself, in one table for all formats and types: `source_file`.
-Values the parser could not read are still in there, and so are the files it refuses. And when the
-parser improves, every file can be parsed again.
-
-| Column | What it is |
-|---|---|
-| `file_hash` | The SHA-256 hash of the file, `char(64)` like `object_hash`. The primary key |
-| `type` | The type the file was loaded as, such as `cpt` |
-| `object_hash` | The object the parser made from the file. Empty when it could not make one |
-| `file_name` | The name of the file |
-| `content` | The file itself, byte for byte (`BLOB`) |
-| `warnings` | What the parser could not read in the file. Parsing the file again replaces them |
-
-- **To find the file of a row**, join on `object_hash`. That can give several files, because files with
-  the same data have the same one. So there is no foreign key.
-- **Leave this table out** when you give someone the database without the original files.
-
 ## An object in several places
 
 Two objects are the same when they have the same name and the same fields. If such an object
@@ -139,3 +103,44 @@ A path names a field: the names of the fields from the object down, joined by `/
 
 Because a taken name gets something in front, a new field in the source format can rename an
 existing table or column.
+
+## Building the tables
+
+The rules above say which tables there are, and only need the object schema. The rules below are for filling
+them, so every program that builds tables follows them.
+
+### The object hash
+
+To make the `object_hash` of an object:
+
+1. Leave out every field that is `null` or an empty list, at every level.
+2. Write the rest as JSON according to [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785). That
+   standard fixes the order of the fields and how numbers are written, so every programming language
+   gives the same text.
+3. Take the SHA-256 hash of that text in UTF-8, as 64 hexadecimal digits in lower case.
+
+Empty fields are left out so that a new field in the object schema only changes the hash of objects
+that have a value for it. Those objects do get a new hash, and so does every object with a field
+that is renamed or read in another way.
+
+Files that differ only in something the parser doesn't return, such as their line breaks, have the
+same `object_hash`.
+
+### The source files
+
+The database also keeps every file itself, in one table for all formats and types: `source_file`.
+Values the parser could not read are still in there, and so are the files it refuses. And when the
+parser improves, every file can be parsed again.
+
+| Column | What it is |
+|---|---|
+| `file_hash` | The SHA-256 hash of the file, `char(64)` like `object_hash`. The primary key |
+| `type` | The type the file was loaded as, such as `cpt` |
+| `object_hash` | The object the parser made from the file. Empty when it could not make one |
+| `file_name` | The name of the file |
+| `content` | The file itself, byte for byte (`BLOB`) |
+| `warnings` | What the parser could not read in the file. Parsing the file again replaces them |
+
+- **To find the file of a row**, join on `object_hash`. That can give several files, because files with
+  the same data have the same one. So there is no foreign key.
+- **Leave this table out** when you give someone the database without the original files.
