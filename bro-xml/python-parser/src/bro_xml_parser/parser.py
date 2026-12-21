@@ -123,16 +123,23 @@ def quoted(text: str) -> str:
     return f'"{text}"' if len(text) <= 60 else f'"{text[:60]}…"'
 
 
+def local_name(node) -> str:
+    """The name of an element without its namespace, or that of an attribute after an `@`."""
+    if isinstance(node, str):
+        return f"@{etree.QName(node.attrname).localname}"
+    return etree.QName(node).localname
+
+
 def steps(node, start, *, positions: bool) -> str:
     """The path from `start` to an element or attribute, by local names. With
     `positions`, an element that occurs more than once in its parent has its number,
     from 1: `dissipationTest[2]/disResult`."""
     names = []
     if isinstance(node, str):
-        names.append(f"@{etree.QName(node.attrname).localname}")
+        names.append(local_name(node))
         node = node.getparent()
     while node is not start:
-        name = etree.QName(node).localname
+        name = local_name(node)
         if positions:
             before = sum(1 for _ in node.itersiblings(node.tag, preceding=True))
             if before or next(node.itersiblings(node.tag), None) is not None:
@@ -360,7 +367,7 @@ class Parser:
         for item_node in items:
             value, found = self.run(item_node, item)
             if found:
-                self.require(value, item, node, etree.QName(item_node).localname)
+                self.require(value, item, node, local_name(item_node))
                 out.append(value)
         return out, len(items) > 0
 

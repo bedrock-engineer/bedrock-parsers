@@ -178,6 +178,19 @@ def test_an_id_is_read_from_the_gml_id_attribute():
     assert parsed.object["layer"] == {"id": "obs_1", "top": "2"}
 
 
+def test_a_list_can_be_read_from_attributes():
+    ids = {
+        "type": "array",
+        "bedrock:each": "./t:layer/@gml:id",
+        "items": {"type": ["string", "null"], "bedrock:decode": "text"},
+    }
+    body = '<t:layer gml:id="a"/><t:layer/><t:layer gml:id="b"/>'
+
+    assert Parser(schema({"ids": ids})).parse(document(body)).object == {
+        "ids": ["a", "b"]
+    }
+
+
 CRS = {
     "EPSG:28992": {"name": "RD", "pos": ["easting", "northing"]},
     "EPSG:4258": {"name": "ETRS89", "pos": ["latitude", "longitude"]},
