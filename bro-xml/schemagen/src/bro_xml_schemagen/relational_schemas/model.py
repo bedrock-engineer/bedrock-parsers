@@ -1,5 +1,5 @@
 """The relational schema as data: what `generator.py` writes to
-`schemagen/output/relational-schemas/<type>-relational-schema.json`, and what a
+`schemagen/output/relational-schemas/<bro type>-relational-schema.json`, and what a
 loader reads from there (`RelationalSchema.from_json`). Its format is
 `schemagen/relational-schema.schema.json`. The keys in the file are these names in
 camelCase, and a key with its default is left out.
@@ -53,7 +53,7 @@ class ForeignKey:
     columns: list[str]
     references: References
     object_path: str | None = None
-    """In a shared table, where its objects are below the object of this parent."""
+    """In a table in several places, where its objects are below the object of this parent."""
 
 
 @dataclass
@@ -98,7 +98,12 @@ class Table:
     @property
     def shared(self) -> bool:
         """The same object in several places: each row points to one of them."""
-        return len(self.foreign_keys) > 1
+        return any(k.object_path is not None for k in self.foreign_keys)
+
+    @property
+    def whole_object(self) -> bool:
+        """One row for the whole object: the main table."""
+        return self.object_path is None and not self.shared
 
     @property
     def index(self) -> str | None:
@@ -134,20 +139,23 @@ class Table:
         """Where the table's objects are below the object of one of its parents."""
         return foreign_key.object_path if self.shared else self.object_path
 
-    def pointers(self, foreign_key: ForeignKey) -> tuple[list[str], list[str]]:
-        """The pointer columns of a shared table that are set when a row points to
-        this one parent, and those that are null then."""
+    def points_to_condition(self, foreign_key: ForeignKey) -> str:
+        """SQL that holds when a row of a shared table points to this one parent: the
+        columns of this foreign key are set and the others are null."""
         own = [n for n in foreign_key.columns if n not in self.primary_key]
-        return own, [n for n in self.parent_columns if n not in own]
+        others = [n for n in self.parent_columns if n not in own]
+        return " and ".join(
+            [f"{n} is not null" for n in own] + [f"{n} is null" for n in others]
+        )
 
 
 @dataclass
 class RelationalSchema:
     name: str
-    source: dict
-    """What the object schema was generated from: its `bedrock:source`."""
     tables: list[Table]
-    omitted: dict[str, str]
+    source: dict = field(default_factory=dict)
+    """What the object schema was generated from: its `bedrock:source`."""
+    omitted: dict[str, str] = field(default_factory=dict)
     """The object path of each value that is in no table, with the reason."""
 
     def to_json(self) -> dict:
@@ -167,8 +175,8 @@ class RelationalSchema:
         """The relational schema that `to_json` gave `data`."""
         return cls(
             name=data["name"],
-            source=data.get("source", {}),
             tables=[read_as(Table, table) for table in data["tables"]],
+            source=data.get("source", {}),
             omitted={o["objectPath"]: o["reason"] for o in data.get("omitted", [])},
         )
 
@@ -177,7 +185,7 @@ class RelationalSchema:
 
     def paths(self, table: Table) -> list[str]:
         """Every path in the document where the object of a table occurs."""
-        if not table.foreign_keys:
+        if table.whole_object:
             return [""]
         return [
             above + table.object_path_in(foreign_key)
@@ -186,13 +194,16 @@ class RelationalSchema:
         ]
 
     def cells(self) -> dict[str, tuple[str, str]]:
-        """The (table, column) that holds each value path of the document."""
-        return {
-            path + column.object_path: (table.name, column.name)
-            for table in self.tables
-            for path in self.paths(table)
-            for column in table.value_columns
-        }
+        """The one (table, column) that holds each value path of the document."""
+        cells: dict[str, tuple[str, str]] = {}
+        for table in self.tables:
+            for path in self.paths(table):
+                for column in table.value_columns:
+                    at = path + column.object_path
+                    if at in cells:
+                        raise ValueError(f"{self.name}: {at} is in two columns")
+                    cells[at] = (table.name, column.name)
+        return cells
 
 
 PARTS = {

@@ -3,7 +3,7 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd", "version": "1.0.0"},
   "tables": [
     {
-      "name": "groundwater_level_dossier",
+      "name": "gld",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
@@ -32,7 +32,7 @@
       "primaryKey": ["object_hash"]
     },
     {
-      "name": "groundwater_monitoring_net",
+      "name": "gld_groundwater_monitoring_net",
       "objectPath": "/groundwaterMonitoringNet",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -41,11 +41,11 @@
       ],
       "primaryKey": ["object_hash", "groundwater_monitoring_net_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "groundwater_level_dossier", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "gld", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "observation",
+      "name": "gld_observation",
       "objectPath": "/observation",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -61,11 +61,11 @@
       ],
       "primaryKey": ["object_hash", "observation_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "groundwater_level_dossier", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "gld", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "observation_metadata",
+      "name": "gld_observation_metadata",
       "objectPath": "/metadata",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -76,14 +76,14 @@
       ],
       "primaryKey": ["object_hash", "observation_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}}
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "gld_observation", "columns": ["object_hash", "observation_index"]}}
       ],
       "choice": [
         {"columns": ["date_stamp_date", "date_stamp_date_time"], "nullable": false}
       ]
     },
     {
-      "name": "contact",
+      "name": "gld_contact",
       "objectPath": "/contact",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -94,11 +94,11 @@
       ],
       "primaryKey": ["object_hash", "observation_index", "contact_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation_metadata", "columns": ["object_hash", "observation_index"]}}
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "gld_observation_metadata", "columns": ["object_hash", "observation_index"]}}
       ]
     },
     {
-      "name": "related_observation",
+      "name": "gld_related_observation",
       "objectPath": "/relatedObservation",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -109,11 +109,11 @@
       ],
       "primaryKey": ["object_hash", "observation_index", "related_observation_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}}
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "gld_observation", "columns": ["object_hash", "observation_index"]}}
       ]
     },
     {
-      "name": "valid_time",
+      "name": "gld_valid_time",
       "objectPath": "/validTime",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -123,11 +123,11 @@
       ],
       "primaryKey": ["object_hash", "observation_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}}
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "gld_observation", "columns": ["object_hash", "observation_index"]}}
       ]
     },
     {
-      "name": "observation_procedure",
+      "name": "gld_procedure",
       "objectPath": "/procedure",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -138,17 +138,17 @@
       ],
       "primaryKey": ["object_hash", "observation_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}}
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "gld_observation", "columns": ["object_hash", "observation_index"]}}
       ]
     },
     {
-      "name": "parameter",
+      "name": "gld_parameter",
       "description": "A soft-typed parameter to allow extension through name-value pairs.",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "parameter_index", "type": "int32", "nullable": false},
         {"name": "observation_metadata_observation_index", "type": "int32"},
-        {"name": "observation_procedure_observation_index", "type": "int32"},
+        {"name": "procedure_observation_index", "type": "int32"},
         {"name": "observation_index", "type": "int32"},
         {"name": "name", "type": "string", "nullable": false, "objectPath": "/name"},
         {"name": "value", "type": "string", "nullable": false, "objectPath": "/value"},
@@ -156,13 +156,13 @@
       ],
       "primaryKey": ["object_hash", "parameter_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_metadata_observation_index"], "references": {"table": "observation_metadata", "columns": ["object_hash", "observation_index"]}, "objectPath": "/parameter"},
-        {"columns": ["object_hash", "observation_procedure_observation_index"], "references": {"table": "observation_procedure", "columns": ["object_hash", "observation_index"]}, "objectPath": "/parameter"},
-        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}, "objectPath": "/parameter"}
+        {"columns": ["object_hash", "observation_metadata_observation_index"], "references": {"table": "gld_observation_metadata", "columns": ["object_hash", "observation_index"]}, "objectPath": "/parameter"},
+        {"columns": ["object_hash", "procedure_observation_index"], "references": {"table": "gld_procedure", "columns": ["object_hash", "observation_index"]}, "objectPath": "/parameter"},
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "gld_observation", "columns": ["object_hash", "observation_index"]}, "objectPath": "/parameter"}
       ]
     },
     {
-      "name": "point",
+      "name": "gld_point",
       "objectPath": "/result/point",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -174,11 +174,11 @@
       ],
       "primaryKey": ["object_hash", "observation_index", "point_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_index"], "references": {"table": "observation", "columns": ["object_hash", "observation_index"]}}
+        {"columns": ["object_hash", "observation_index"], "references": {"table": "gld_observation", "columns": ["object_hash", "observation_index"]}}
       ]
     },
     {
-      "name": "point_metadata",
+      "name": "gld_point_metadata",
       "objectPath": "/metadata",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -189,11 +189,11 @@
       ],
       "primaryKey": ["object_hash", "observation_index", "point_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_index", "point_index"], "references": {"table": "point", "columns": ["object_hash", "observation_index", "point_index"]}}
+        {"columns": ["object_hash", "observation_index", "point_index"], "references": {"table": "gld_point", "columns": ["object_hash", "observation_index", "point_index"]}}
       ]
     },
     {
-      "name": "qualifier",
+      "name": "gld_qualifier",
       "objectPath": "/qualifier",
       "description": "A general qualifier for the point to define influencing conditions, or other qualifying information. A broader, more flexible location for qualifiers.",
       "columns": [
@@ -204,89 +204,44 @@
         {"name": "identifier", "type": "string", "objectPath": "/identifier"},
         {"name": "label", "type": "string", "objectPath": "/label"},
         {"name": "description", "type": "string", "objectPath": "/description"},
+        {"name": "quality", "type": "list<string>", "nullable": false, "objectPath": "/quality"},
         {"name": "code_space", "type": "string", "objectPath": "/codeSpace"},
         {"name": "value", "type": "string", "objectPath": "/value"}
       ],
       "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_index", "point_index"], "references": {"table": "point_metadata", "columns": ["object_hash", "observation_index", "point_index"]}}
+        {"columns": ["object_hash", "observation_index", "point_index"], "references": {"table": "gld_point_metadata", "columns": ["object_hash", "observation_index", "point_index"]}}
       ]
     },
     {
-      "name": "quality",
-      "objectPath": "/quality",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "observation_index", "type": "int32", "nullable": false},
-        {"name": "point_index", "type": "int32", "nullable": false},
-        {"name": "qualifier_index", "type": "int32", "nullable": false},
-        {"name": "quality_index", "type": "int32", "nullable": false},
-        {"name": "quality", "type": "string", "nullable": false, "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index", "quality_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
-      ]
-    },
-    {
-      "name": "nil_values",
+      "name": "gld_nil_values",
       "objectPath": "/nilValues",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "observation_index", "type": "int32", "nullable": false},
         {"name": "point_index", "type": "int32", "nullable": false},
-        {"name": "qualifier_index", "type": "int32", "nullable": false}
+        {"name": "qualifier_index", "type": "int32", "nullable": false},
+        {"name": "nil_value", "type": "list<string>", "nullable": false, "objectPath": "/nilValue"}
       ],
       "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
+        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "gld_qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
       ]
     },
     {
-      "name": "nil_value",
-      "objectPath": "/nilValue",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "observation_index", "type": "int32", "nullable": false},
-        {"name": "point_index", "type": "int32", "nullable": false},
-        {"name": "qualifier_index", "type": "int32", "nullable": false},
-        {"name": "nil_value_index", "type": "int32", "nullable": false},
-        {"name": "nil_value", "type": "string", "nullable": false, "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index", "nil_value_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "nil_values", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
-      ]
-    },
-    {
-      "name": "qualifier_constraint",
+      "name": "gld_constraint",
       "objectPath": "/constraint",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "observation_index", "type": "int32", "nullable": false},
         {"name": "point_index", "type": "int32", "nullable": false},
         {"name": "qualifier_index", "type": "int32", "nullable": false},
+        {"name": "value", "type": "list<string>", "nullable": false, "objectPath": "/value"},
         {"name": "pattern", "type": "string", "objectPath": "/pattern"}
       ],
       "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
-      ]
-    },
-    {
-      "name": "value",
-      "objectPath": "/value",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "observation_index", "type": "int32", "nullable": false},
-        {"name": "point_index", "type": "int32", "nullable": false},
-        {"name": "qualifier_index", "type": "int32", "nullable": false},
-        {"name": "value_index", "type": "int32", "nullable": false},
-        {"name": "value", "type": "string", "nullable": false, "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index", "value_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier_constraint", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
+        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "gld_qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
       ]
     }
   ]

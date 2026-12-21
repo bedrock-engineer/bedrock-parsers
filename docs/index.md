@@ -24,16 +24,16 @@ rules changes.
 - The **object schema** comes from what the source format publishes about itself, such as an
   XSD. It says what one parsed object looks like, and where in the file each value is.
 - The **relational schema** comes from the object schema, by fixed rules. It says
-  which tables, columns and keys the objects become.
+  which tables, columns and keys the objects become. schemagen makes the SQL that creates those tables from it.
 
-**The parser** reads files in two steps. It needs the schemas, but not schemagen.
+**The parser** reads files in two steps. Its package has a copy of the schemas and the SQL, so it does not need
+schemagen.
 
 - **Parse** reads a file into an object.
 - **Build tables** makes related tables from one or more objects.
 
-**Codegen** makes code from a schema, such as types, or the SQL that creates the tables. It is
-a choice per language: the Python parser has no generated code, and reads the schemas while it
-runs. The Postgres DDL is generated from the relational schema.
+**Codegen** (planned) makes code from a schema, such as types. It is a decision per language: the Python parser has no generated code, and reads the
+object schema while it runs.
 
 **Documented rules** are what a schema can't say. They are written by hand, once per language.
 To parse BRO-XML, for example, they say how to read a location, which is in
@@ -58,9 +58,8 @@ reads it into tables directly, without an object schema.
    schema, exactly?
 1. [Relational schema](relational-schema.md): how do objects become tables, for every format?
 1. [BRO relational schema](bro-xml/bro-relational-schema.md): which tables do BRO's objects become?
-1. [Arrow tables and databases](bro-xml/arrow-and-databases.md): how do you get the tables of BRO-XML files, as
-   dataframes or in a database?
 1. [BRO data quirks](bro-xml/bro-data-quirks.md): what is odd about BRO's API and data?
+1. [Fill a database](bro-xml/fill-a-database.md): how do you get BRO-XML files into DuckDB or Postgres?
 
 ## What works today
 
@@ -69,10 +68,11 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 | Part | Status |
 |---|---|
 | Object schemas | Work |
-| Relational schemas | Work, in schemagen: `bro-xml/schemagen/output/relational-schemas/` |
-| Parse | Works, in Python |
-| Build tables | In Python: `bro_xml_parser.to_arrow` gives Arrow tables, which any dataframe library reads, and `bro-xml/databases` loads them into Postgres, SQLite or a GeoPackage. See [Arrow tables and databases](bro-xml/arrow-and-databases.md) |
-| Codegen | The Postgres and SQLite DDL, in `bro-xml/databases/output/`. Nothing else yet |
+| Relational schemas | Work |
+| SQL | Works, for DuckDB and Postgres |
+| Parse | Works, in a first version in Python |
+| Build tables | Works, in Python: `to_arrow` gives Arrow tables. The notebook still has its own rules, and puts its own tables in DuckDB |
+| Codegen | Planned |
 
 The notebook is `bro-xml/notebooks/bro_struct_to_tables_mo.py`. It shows every table and column, loads the
 test documents into DuckDB, and checks that no value is lost.

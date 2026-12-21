@@ -16,9 +16,9 @@ def test_a_field_with_a_dot_in_its_name_is_read_from_its_field():
         },
     }
     schema = {"properties": {"broId": {"type": "string"}, "sieve": fractions}}
-    relational_schema = relational_schema_of("x", schema, {"root": "x"})
+    relational_schema = relational_schema_of("x", schema, {})
     parsed = {"broId": "X1", "sieve": [{"fraction0to0.2um": 1.5}]}
-    (row,) = project(relational_schema.to_json(), parsed, "X1")["sieve"]
+    (row,) = project(relational_schema.to_json(), parsed, "X1")["x_sieve"]
     assert row["fraction0to0_2um"] == 1.5
 
 
@@ -30,7 +30,7 @@ def test_a_location_is_its_x_y_and_epsg():
                 "location": {"type": "object", "bedrock:decode": "gmlLocation"}
             }
         },
-        {"root": "x"},
+        {},
     )
     parsed = {"location": {"x": 4.9, "y": 52.4, "epsg": "EPSG:4258"}}
     (row,) = project(relational_schema.to_json(), parsed, "X1")["x"]
@@ -59,39 +59,44 @@ def test_rows_are_numbered_in_document_order_within_their_parent():
     rows = project(relational_schema.to_json(), parsed, "CPT1")
     assert [
         (r["dissipation_test_index"], r["penetration_length"])
-        for r in rows["dissipation_test"]
+        for r in rows["cpt_dissipation_test"]
     ] == [(1, 3.0), (2, 7.0)]
     assert [
         (r["dissipation_test_index"], r["dissipation_test_result_index"])
-        for r in rows["dissipation_test_result"]
+        for r in rows["cpt_dissipation_test_result"]
     ] == [(1, 1), (1, 2), (2, 1)]
-    assert rows["additional_investigation"] == []
+    assert rows["cpt_additional_investigation"] == []
 
 
-def test_a_list_of_values_is_a_row_per_value_in_document_order():
+def test_a_list_of_values_is_one_cell_in_document_order():
     code = {"$ref": "#/$defs/Coded", "bedrock:decode": "code"}
+    optional = {
+        "type": ["object", "null"],
+        "properties": {
+            "note": {"type": "array", "items": {"type": "string"}},
+            "name": {"type": "string"},
+        },
+    }
     schema = {
         "properties": {
-            "broId": {"type": "string"},
             "method": {"type": "array", "items": code, "minItems": 1},
-            "note": {"type": "array", "items": {"type": "string"}},
+            "remark": {"type": "array", "items": {"type": "string"}},
+            "report": optional,
         }
     }
-    relational_schema = relational_schema_of("x", schema, {"root": "x"})
+    relational_schema = relational_schema_of("x", schema, {"inline": {"report": "why"}})
     parsed = {
-        "broId": "X1",
         "method": [
-            {"code": "b", "codeSpace": "urn:x"},
-            {"code": "a", "codeSpace": "urn:x"},
+            {"code": "b", "codeSpace": "urn:1"},
+            {"code": "a", "codeSpace": "urn:2"},
         ],
-        "note": ["first", "second"],
+        "remark": [],
+        "report": None,
     }
-    rows = project(relational_schema.to_json(), parsed, "X1")
-    assert [(r["method_index"], r["method"]) for r in rows["method"]] == [
-        (1, "b"),
-        (2, "a"),
-    ]
-    assert [r["note"] for r in rows["note"]] == ["first", "second"]
+    (row,) = project(relational_schema.to_json(), parsed, "X1")["x"]
+    assert (row["method"], row["method_code_space"]) == (["b", "a"], ["urn:1", "urn:2"])
+    # no values is an empty list; no object that has the list is null
+    assert (row["remark"], row["note"]) == ([], None)
 
 
 def test_a_shared_table_numbers_its_rows_in_the_document_and_points_to_one_parent():
@@ -109,7 +114,7 @@ def test_a_shared_table_numbers_its_rows_in_the_document_and_points_to_one_paren
         },
     }
     schema = {"properties": {"broId": {"type": "string"}, "layer": layer}}
-    relational_schema = relational_schema_of("x", schema, {"root": "x"})
+    relational_schema = relational_schema_of("x", schema, {})
     parsed = {
         "broId": "X1",
         "layer": [
@@ -117,7 +122,7 @@ def test_a_shared_table_numbers_its_rows_in_the_document_and_points_to_one_paren
             {"component": [{"soil": {"name": "peat"}}]},
         ],
     }
-    rows = project(relational_schema.to_json(), parsed, "X1")["soil"]
+    rows = project(relational_schema.to_json(), parsed, "X1")["x_soil"]
     assert [
         (r["soil_index"], r["name"], r["layer_index"], r["component_index"])
         for r in rows

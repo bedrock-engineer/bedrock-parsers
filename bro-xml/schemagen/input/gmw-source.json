@@ -1,10 +1,10 @@
 {
-  "$comment": "BRO's XSD for GMW and what BRO publishes about GMW beside its XSD, each with where BRO says so.",
+  "$comment": "BRO's XSD for GMW, and what BRO publishes about GMW beside its XSD, with where BRO says so.",
   "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd",
   "required": {
     "source": {
-      "description": "BRO's own model of a well, gmwcom:GroundwaterMonitoringWellType in gmwcommon 1.1.0, has deliveredLocation, deliveredVerticalPosition and standardizedLocation minOccurs=\"1\". The dispatch type dsgmw:GMW_PO_DPType, which every GMW message extends, makes them minOccurs=\"0\" without saying why. CPT, BHR-GT and BHR-G require their locations in their dispatch XSDs.",
-      "url": "https://schema.broservices.nl/xsd/gmwcommon/1.1.0/gmwcommon.xsd"
+      "description": "Catalogus Grondwatermonitoringput (GMW) §6.3.1.20 aangeleverde locatie, §6.3.1.21 aangeleverde verticale positie, §6.3.1.22 gestandaardiseerde locatie: each \"Kardinaliteit 1\". The XSD has minOccurs=\"0\".",
+      "url": "https://docs.geostandaarden.nl/bro/gmw/"
     },
     "fields": [
       "deliveredLocation",

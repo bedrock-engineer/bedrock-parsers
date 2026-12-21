@@ -1,0 +1,29 @@
+{
+  "$comment": "The views that put BRO types together. Each has the columns that the main tables have for some objects at the top of the object. `columns`: columns of the view that take the first of these fields that the BRO type has, because they mean the same. The other fields are not in the view. `notInView`: fields that are only in the main table.",
+  "bro_registration_history": {
+    "objects": [
+      "registrationHistory"
+    ]
+  },
+  "bro_location": {
+    "objects": [
+      "standardizedLocation",
+      "deliveredLocation",
+      "deliveredVerticalPosition"
+    ],
+    "columns": {
+      "ground_level_position": [
+        "deliveredVerticalPosition/groundLevelPosition",
+        "deliveredVerticalPosition/offset"
+      ],
+      "vertical_positioning_method": [
+        "deliveredVerticalPosition/verticalPositioningMethod",
+        "deliveredVerticalPosition/groundLevelPositioningMethod"
+      ]
+    },
+    "notInView": {
+      "deliveredLocation/horizontalPositioningOperator": "CPT and the boreholes describe the operator differently: CPT with a text, the boreholes with an object.",
+      "deliveredVerticalPosition/verticalPositioningOperator": "CPT and the boreholes describe the operator differently: CPT with a text, the boreholes with an object."
+    }
+  }
+}

@@ -3,7 +3,7 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd", "version": "1.1.1"},
   "tables": [
     {
-      "name": "geotechnical_cpt_survey",
+      "name": "cpt",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "additional_investigation",
+      "name": "cpt_additional_investigation",
       "objectPath": "/additionalInvestigation",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -98,14 +98,14 @@
       ],
       "primaryKey": ["object_hash"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "cpt", "columns": ["object_hash"]}}
       ],
       "choice": [
         {"columns": ["investigation_date", "investigation_date_void_reason"], "nullable": false}
       ]
     },
     {
-      "name": "removed_layer",
+      "name": "cpt_removed_layer",
       "objectPath": "/removedLayer",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -117,11 +117,11 @@
       ],
       "primaryKey": ["object_hash", "removed_layer_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "additional_investigation", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "cpt_additional_investigation", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "zero_load_measurement",
+      "name": "cpt_zero_load_measurement",
       "objectPath": "/conePenetrometerSurvey/conePenetrometer/zeroLoadMeasurement",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -146,15 +146,15 @@
       ],
       "primaryKey": ["object_hash"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "cpt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "cone_penetration_test_result",
+      "name": "cpt_result",
       "objectPath": "/conePenetrometerSurvey/conePenetrationTest/cptResult",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "cone_penetration_test_result_index", "type": "int32", "nullable": false},
+        {"name": "result_index", "type": "int32", "nullable": false},
         {"name": "penetration_length", "type": "float64", "unit": "m", "objectPath": "/penetrationLength"},
         {"name": "depth", "type": "float64", "unit": "m", "objectPath": "/depth"},
         {"name": "elapsed_time", "type": "float64", "unit": "s", "objectPath": "/elapsedTime"},
@@ -181,13 +181,13 @@
         {"name": "pore_pressure_u3", "type": "float64", "unit": "MPa", "objectPath": "/porePressureU3"},
         {"name": "friction_ratio", "type": "float64", "unit": "%", "objectPath": "/frictionRatio"}
       ],
-      "primaryKey": ["object_hash", "cone_penetration_test_result_index"],
+      "primaryKey": ["object_hash", "result_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "cpt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "dissipation_test",
+      "name": "cpt_dissipation_test",
       "objectPath": "/conePenetrometerSurvey/dissipationTest",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -198,11 +198,11 @@
       ],
       "primaryKey": ["object_hash", "dissipation_test_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "cpt", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "dissipation_test_result",
+      "name": "cpt_dissipation_test_result",
       "objectPath": "/disResult",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -216,11 +216,11 @@
       ],
       "primaryKey": ["object_hash", "dissipation_test_index", "dissipation_test_result_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "dissipation_test_index"], "references": {"table": "dissipation_test", "columns": ["object_hash", "dissipation_test_index"]}}
+        {"columns": ["object_hash", "dissipation_test_index"], "references": {"table": "cpt_dissipation_test", "columns": ["object_hash", "dissipation_test_index"]}}
       ]
     },
     {
-      "name": "parameters",
+      "name": "cpt_parameters",
       "objectPath": "/conePenetrometerSurvey/parameters",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -252,7 +252,7 @@
       ],
       "primaryKey": ["object_hash"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "cpt", "columns": ["object_hash"]}}
       ]
     }
   ],

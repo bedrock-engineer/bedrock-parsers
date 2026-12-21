@@ -19,7 +19,7 @@ The JSON Schema of the object that the parser returns for one file.
 **Relational schema**:
 The tables that the data of a ground investigation data format becomes, with their
 columns and keys.
-_Avoid_: table schema (that is one table), data model (too generic)
+_Avoid_: table schema (that is one table), layout (too generic), data model (too generic)
 
 **Column**:
 A named value that every row of a table has, such as `final_depth`. Most columns get their value from
@@ -89,6 +89,12 @@ _Avoid_: well for the tube, filter for the tube
 How strict the BRO was about the data of an entry. IMBRO is the normal one. IMBRO/A is for older data,
 and allows values to be missing that IMBRO requires.
 _Dutch_: kwaliteitsregime
+
+**Waterbodem**:
+The bottom of a body of water. One of BRO's codes for `local_vertical_reference_point`; on land
+the code is `maaiveld`. Both are ground level: the height where the ground starts. The code stays
+Dutch in the tables; in English text, write "bottom of the water".
+_Avoid_: bed, surface
 
 **Code list**:
 A named list of the refcodes BRO allows for a value, such as `urn:bro:cpt:QualityClass`.

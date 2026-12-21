@@ -1,23 +1,23 @@
 [tool.uv.workspace]
-members = ["bro-xml/python-parser", "bro-xml/schemagen", "bro-xml/databases"]
+members = ["bro-xml/python-parser", "bro-xml/schemagen"]
 
 [tool.uv.sources]
 bro-xml-schemagen = { workspace = true }
 bro-xml-parser = { workspace = true }
-bro-xml-databases = { workspace = true }
 
 [dependency-groups]
 dev = [
     "bro-xml-schemagen",
     "bro-xml-parser",
-    "bro-xml-databases",
+    "adbc-driver-postgresql>=1.8",
     "duckdb>=1.4",
     "jsonschema>=4.25",
     "pytest>=9",
     "ruff>=0.14",
+    "zstandard>=0.25",
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["bro-xml/python-parser", "bro-xml/schemagen", "bro-xml/databases"]
+testpaths = ["bro-xml/python-parser", "bro-xml/schemagen"]
 # every package has its own tests/ folder, so test module names repeat
 addopts = ["--import-mode=importlib"]

@@ -1,5 +1,5 @@
 """Copy what schemagen generates into each parser, so that a parser is complete without
-schemagen: the object schemas and the relational schemas, not the code lists.
+schemagen: the object schemas, the relational schemas and the SQL, not the code lists.
 
 uv run python -m bro_xml_schemagen.copy_to_parsers
 """
@@ -9,9 +9,9 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
-from .paths import OUTPUT, PARSER_SCHEMAS, RELATIONAL_SCHEMAS, SCHEMAS
+from .paths import OUTPUT, PARSER_SCHEMAS, RELATIONAL_SCHEMAS, SCHEMAS, SQL
 
-COPIED = (SCHEMAS, RELATIONAL_SCHEMAS)
+COPIED = (SCHEMAS, RELATIONAL_SCHEMAS, SQL)
 
 
 def files(root: Path) -> dict[str, bytes]:

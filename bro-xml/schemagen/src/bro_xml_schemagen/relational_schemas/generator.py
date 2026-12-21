@@ -8,10 +8,8 @@
   can turn either way round, with the reason.
 - An object that only wraps one value (GML's `phenomenonTime/timePosition`) is
   that value: a column named after the object.
-- A list of values (BHR-GT's `boringProcedure`: codes) is a table too, with a row
-  per value, in document order: not every database has array columns. A code list
-  the schema fixes leaves only the codes. Its index is named after its column
-  (`removed_material_index`), not after the table, whose name can be long.
+- A list of values (BHR-GT's `boringProcedure`: codes) is one column with a list, in
+  document order. It is empty when the document has none.
 - A row is keyed by the `object_hash` of the object it comes from
   (`bro_xml_parser/object_hash.py`) and its position in each list it lies in, counting from 1
   within its parent's row: an electrode is (object_hash, monitoring_tube_index,
@@ -27,20 +25,22 @@
   an object apart (`separate`).
 - A table is named after its object, a column after its field, in snake_case,
   with any other character an underscore (BHR-G's `fraction0to0.2um` is
-  `fraction0to0_2um`).
-  Table names that clash, or that a database reserves (`reserved.py`), each get one more part of
+  `fraction0to0_2um`). Table names that clash each get one more part of
   their path in front until none do (GMW's `survey` and `event_data_survey`).
-  Columns of one table that would share a name, or whose name a database reserves,
+  Then each gets the BRO type in front, as types share names: `cpt_dissipation_test`. The
+  table of the registration object is the type itself: `cpt`. An index leaves the
+  type out: `dissipation_test_index`.
+  Columns of one table that would share a name, or whose name a database reserves (`reserved.py`),
   get the name of the object they sit in in front (`delivered_location`,
   `standardized_location`, `delivered_vertical_position_offset`).
 - Its type follows the field's decode: text, codes and BRO's partial dates and
   times are `string` (so `onbekend` and `2004` keep their meaning), numbers are
-  `float64` or `int32`. The types are Arrow's: each database's DDL maps them
-  (`bro_xml_databases/postgres/ddl.py`).
+  `float64` or `int32`. The types are Arrow's: `sql/generator.py` has
+  the type of each database.
 - A location is three columns, `_x`, `_y` and `_epsg`, as in the object schema:
   every database can hold those, and the table names them a point (`points`), so
-  a database with geometry can make one. Each keeps the CRS its document gives;
-  when the object schema fixes the CRS, the point has it (`crs`).
+  a database with geometry can make one. Each keeps the CRS its document gives. When
+  the object schema fixes the CRS (`standardizedLocation`), the point has it too.
 - The columns of the keys come first: `object_hash` is a `string` of 64
   characters, and each index is an `int32`.
 - A choice (`bedrock:choice`: GMW's survey is a CPT or a borehole research) holds one
@@ -52,8 +52,8 @@
   its own has no row, so its table needs no exception.
   The schema's description and unit become the column's comment.
 
-The decisions (`schemagen/input/<type>-table-decisions.json`) are ours, what the schema cannot
-decide: the root table, objects that are part of their table (`inline`) or a
+The decisions (`schemagen/input/<bro type>-table-decisions.json`) are ours, what the schema cannot
+decide: objects that are part of their table (`inline`) or a
 table of their own (`table`) against the rule, objects kept apart (`separate`),
 tables and columns to rename, and fields to leave out with the reason.
 A path in the decisions names a field by the names of the fields from the object down,
@@ -63,11 +63,9 @@ XML name can hold (`fraction0to0.2um`) and `/` cannot.
 
 from __future__ import annotations
 
-import json
 import re
 from collections import Counter
 
-from ..paths import INPUT, OBJECT_SCHEMA_SUFFIX, SCHEMAS, TABLE_DECISIONS_SUFFIX
 from .model import (
     OBJECT_HASH,
     Choice,
@@ -150,6 +148,8 @@ class Walk:
         # per column: the path of its field, and the object it sits in within
         # its table (None at the table's own level), for naming it at the end
         self.sources: dict[int, tuple[str, str | None]] = {}
+        # per column: what follows the name of its field (`_uom`, `_void_reason`)
+        self.suffixes: dict[int, str] = {}
         self.objects: set[str] = set()
         # per table: the path of its object where it was first met, which its
         # columns' fields and its places below it are relative to
@@ -167,8 +167,6 @@ class Walk:
         self.locations: list[Column] = []
         # the CRS of a location, by the column's id, if the schema fixes it
         self.crs: dict[int, str] = {}
-        # the tables of a list of values, by id
-        self.values: set[int] = set()
 
     def resolve(self, node: dict) -> dict:
         while "$ref" in node:
@@ -314,15 +312,16 @@ class Walk:
         self.placements[id(table)].append((at, parent))
 
     def name_tables(self) -> None:
-        """Each table is named after its object. Names that clash, or that a database
-        reserves, get one more part of their path in front, again until none do:
-        GMW's `survey` and `event_data_survey`. The decisions name a table outright."""
+        """Each table is named after its object. Names that clash get one more part of
+        their path in front, again until none do: GMW's `survey` and
+        `event_data_survey`. The decisions name a table outright. The BRO type comes in
+        front later (`put_type_in_front`)."""
         renames = self.decisions.get("tables", {})
         fixed = {}
         for table in self.tables:
             path = self.base[id(table)]
             if not path:
-                fixed[id(table)] = self.decisions["root"]
+                fixed[id(table)] = self.name
             elif path in renames:
                 fixed[id(table)] = renames[path]
         parts = {
@@ -337,7 +336,7 @@ class Walk:
                 **{i: "_".join(snake(p) for p in parts[i][-used[i] :]) for i in parts},
             }
             uses = Counter(names.values())
-            clashing = [i for i in parts if uses[names[i]] > 1 or names[i] in RESERVED]
+            clashing = [i for i in parts if uses[names[i]] > 1]
             growing = [i for i in clashing if used[i] < len(parts[i])]
             if not growing:
                 break
@@ -345,12 +344,23 @@ class Walk:
                 used[i] += 1
         for table in self.tables:
             table.name = names[id(table)]
-            check_name(table.name, self.name)
         repeated = [n for n, count in Counter(names.values()).items() if count > 1]
         if repeated:
             raise ValueError(
                 f"{self.name}: two tables named {repeated[0]}; rename one in the decisions"
             )
+
+    def put_type_in_front(self) -> None:
+        """The BRO type in front of each table's name: `cpt_dissipation_test`."""
+        names = {
+            table.name: f"{self.name}_{table.name}" if table.foreign_keys else self.name
+            for table in self.tables
+        }
+        for table in self.tables:
+            table.name = names[table.name]
+            check_name(table.name, self.name)
+            for foreign_key in table.foreign_keys:
+                foreign_key.references.table = names[foreign_key.references.table]
 
     def key_tables(self) -> None:
         """The keys (see `Table.primary_key`), and the columns of the keys. A shared table points to each parent by the parent's key; where two parents
@@ -364,10 +374,7 @@ class Walk:
                 continue
             if len(placements) == 1:
                 ((at, parent),) = placements
-                # a list of values: after its one column, as its table's name
-                # can be long (`water_content_determination_removed_material`)
-                own = table.columns[0].name if id(table) in self.values else table.name
-                index = [f"{own}_index"] if self.listed[id(table)] else []
+                index = [f"{table.name}_index"] if self.listed[id(table)] else []
                 table.primary_key = parent.primary_key + index
                 table.object_path = object_path(at)
                 table.foreign_keys = [foreign_key(parent.primary_key, parent)]
@@ -401,19 +408,23 @@ class Walk:
         leaf: dict,
         required: bool,
         inside: str | None = None,
+        listed: bool = False,
     ) -> None:
-        """The columns of one value. Most values are one column. A measure is its
+        """The columns of one value, or of a list of them (`listed`). Most values are one column. A measure is its
         number and `_uom`, a code whose code list the schema leaves open its code
         and `_code_space`, and a date that can be void its date and
         `_void_reason`: what the schema fixes is the column's metadata instead."""
         field_of = path.removeprefix(self.base[id(table)]).strip("/")
 
-        def add(name, kind, field_, nullable, **metadata) -> Column:
-            column = Column(name, kind, nullable, object_path=object_path(field_))
+        def add(column_name, kind, field_, nullable, **metadata) -> Column:
+            column = Column(
+                column_name, kind, nullable, object_path=object_path(field_)
+            )
             for key, value in metadata.items():
                 setattr(column, key, value)
             table.columns.append(column)
             self.sources[id(column)] = (path, inside)
+            self.suffixes[id(column)] = column_name.removeprefix(name)
             return column
 
         if "csv" in leaf:
@@ -431,6 +442,9 @@ class Walk:
             return
         decode = leaf.get("bedrock:decode", "text")
         description = leaf.get("description", "")
+        if listed and TYPES.get(decode) != "string":
+            raise ValueError(f"{self.name}: {path} is a list of {decode} values")
+        text = "list<string>" if listed else "string"
         if decode == "measure":
             add(
                 name,
@@ -445,7 +459,7 @@ class Walk:
             code_list = fixed(leaf, "codeSpace")
             add(
                 name,
-                "string",
+                text,
                 field_of,
                 not required,
                 code_list=code_list,
@@ -454,7 +468,7 @@ class Walk:
             if not code_list:
                 add(
                     f"{name}_code_space",
-                    "string",
+                    text,
                     join(field_of, "codeSpace"),
                     not required,
                 )
@@ -476,7 +490,7 @@ class Walk:
             return
         add(
             name,
-            TYPES[decode],
+            text if listed else TYPES[decode],
             field_of,
             not required,
             unit=leaf.get("bedrock:unit", ""),
@@ -502,7 +516,8 @@ class Walk:
             owner = inside or self.base[id(table)].rsplit("/", 1)[-1]
             if column.name in RESERVED and owner:
                 column.name = in_front(snake(owner), column.name)
-            column.name = renames.get(path, column.name)
+            if path in renames:
+                column.name = renames[path] + self.suffixes[id(column)]
             check_name(column.name, f"{self.name}: {table.name}")
         repeated = [
             n
@@ -551,6 +566,10 @@ class Walk:
             if len(found) != 1:
                 raise ValueError(
                     f"{self.name}: the alternative {at} is {len(found)} columns, not one"
+                )
+            if found[0].type == "list<string>":
+                raise ValueError(
+                    f"{self.name}: the alternative {at} is a list, which is never null"
                 )
             columns += found
         self.chosen |= {id(c) for c in columns}
@@ -609,13 +628,17 @@ class Walk:
                     self.walk(resolved, path, items)
                     self.choose(resolved, path, items, start, True)
             elif kind == "values":
-                # a table of the values, one per row: its codes, or its values. A
-                # value that is not there is no item, so the column is not null.
-                if values := self.table_for(name, raw, path, table, True):
-                    self.values.add(id(values))
-                    self.column(
-                        values, path, snake(name), self.resolve(raw)["items"], True
-                    )
+                # a list without values is empty, not null
+                items = self.resolve(raw)["items"]
+                self.column(
+                    table,
+                    path,
+                    snake(name),
+                    {**items, "description": raw.get("description", "")},
+                    not optional,
+                    inside,
+                    listed=True,
+                )
             elif kind == "object" and (inner := self.wrapped(resolved)):
                 leaf_name, leaf = inner
                 self.column(
@@ -739,6 +762,7 @@ def relational_schema_of(name: str, schema: dict, decisions: dict) -> Relational
         table.choice.append(Choice([c.name for c in columns], nullable=not required))
     walk.tables = parents_first(walk)
     walk.key_tables()
+    walk.put_type_in_front()
     stale = set(walk.omit) - set(walk.omitted)
     known = set(walk.base.values()) | {path for path, _ in walk.sources.values()}
     stale |= {
@@ -779,14 +803,3 @@ def parents_first(walk: Walk) -> list[Table]:
         waiting.remove(ready)
         ordered.append(ready)
     return ordered
-
-
-def build(name: str) -> RelationalSchema:
-    """The relational schema of a BRO type, from its object schema and decisions."""
-    decisions = json.loads(
-        (INPUT / f"{name}{TABLE_DECISIONS_SUFFIX}").read_text(encoding="utf-8")
-    )
-    schema = json.loads(
-        (SCHEMAS / f"{name}{OBJECT_SCHEMA_SUFFIX}").read_text(encoding="utf-8")
-    )
-    return relational_schema_of(name, schema, decisions)

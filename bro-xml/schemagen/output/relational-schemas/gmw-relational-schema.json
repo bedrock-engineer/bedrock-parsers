@@ -3,7 +3,7 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd", "version": "1.1.4"},
   "tables": [
     {
-      "name": "groundwater_monitoring_well",
+      "name": "gmw",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "name": "intermediate_event",
+      "name": "gmw_intermediate_event",
       "objectPath": "/wellHistory/intermediateEvent",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -79,14 +79,14 @@
       ],
       "primaryKey": ["object_hash", "intermediate_event_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "groundwater_monitoring_well", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "gmw", "columns": ["object_hash"]}}
       ],
       "choice": [
         {"columns": ["event_date", "event_date_void_reason"], "nullable": false}
       ]
     },
     {
-      "name": "event_data",
+      "name": "gmw_event_data",
       "objectPath": "/eventData",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -94,11 +94,11 @@
       ],
       "primaryKey": ["object_hash", "intermediate_event_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "intermediate_event", "columns": ["object_hash", "intermediate_event_index"]}}
+        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "gmw_intermediate_event", "columns": ["object_hash", "intermediate_event_index"]}}
       ]
     },
     {
-      "name": "tube_data",
+      "name": "gmw_tube_data",
       "objectPath": "/tubeData",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -122,11 +122,11 @@
       ],
       "primaryKey": ["object_hash", "intermediate_event_index", "tube_data_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "event_data", "columns": ["object_hash", "intermediate_event_index"]}}
+        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "gmw_event_data", "columns": ["object_hash", "intermediate_event_index"]}}
       ]
     },
     {
-      "name": "electrode_data",
+      "name": "gmw_electrode_data",
       "objectPath": "/electrodeData",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -140,11 +140,11 @@
       ],
       "primaryKey": ["object_hash", "intermediate_event_index", "electrode_data_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "event_data", "columns": ["object_hash", "intermediate_event_index"]}}
+        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "gmw_event_data", "columns": ["object_hash", "intermediate_event_index"]}}
       ]
     },
     {
-      "name": "well_data",
+      "name": "gmw_well_data",
       "objectPath": "/wellData",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -157,11 +157,11 @@
       ],
       "primaryKey": ["object_hash", "intermediate_event_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "event_data", "columns": ["object_hash", "intermediate_event_index"]}}
+        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "gmw_event_data", "columns": ["object_hash", "intermediate_event_index"]}}
       ]
     },
     {
-      "name": "event_data_survey",
+      "name": "gmw_event_data_survey",
       "objectPath": "/survey",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -172,14 +172,14 @@
       ],
       "primaryKey": ["object_hash", "intermediate_event_index", "event_data_survey_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "event_data", "columns": ["object_hash", "intermediate_event_index"]}}
+        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "gmw_event_data", "columns": ["object_hash", "intermediate_event_index"]}}
       ],
       "choice": [
         {"columns": ["geotechnical_cpt_survey_data", "borehole_research_data"], "nullable": false}
       ]
     },
     {
-      "name": "monitoring_tube",
+      "name": "gmw_monitoring_tube",
       "objectPath": "/monitoringTube",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -209,11 +209,11 @@
       ],
       "primaryKey": ["object_hash", "monitoring_tube_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "groundwater_monitoring_well", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "gmw", "columns": ["object_hash"]}}
       ]
     },
     {
-      "name": "inserted_part",
+      "name": "gmw_inserted_part",
       "objectPath": "/insertedPart",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -224,11 +224,11 @@
       ],
       "primaryKey": ["object_hash", "monitoring_tube_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "monitoring_tube_index"], "references": {"table": "monitoring_tube", "columns": ["object_hash", "monitoring_tube_index"]}}
+        {"columns": ["object_hash", "monitoring_tube_index"], "references": {"table": "gmw_monitoring_tube", "columns": ["object_hash", "monitoring_tube_index"]}}
       ]
     },
     {
-      "name": "geo_ohm_cable",
+      "name": "gmw_geo_ohm_cable",
       "objectPath": "/geoOhmCable",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -239,11 +239,11 @@
       ],
       "primaryKey": ["object_hash", "monitoring_tube_index", "geo_ohm_cable_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "monitoring_tube_index"], "references": {"table": "monitoring_tube", "columns": ["object_hash", "monitoring_tube_index"]}}
+        {"columns": ["object_hash", "monitoring_tube_index"], "references": {"table": "gmw_monitoring_tube", "columns": ["object_hash", "monitoring_tube_index"]}}
       ]
     },
     {
-      "name": "electrode",
+      "name": "gmw_electrode",
       "objectPath": "/electrode",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -257,11 +257,11 @@
       ],
       "primaryKey": ["object_hash", "monitoring_tube_index", "geo_ohm_cable_index", "electrode_index"],
       "foreignKeys": [
-        {"columns": ["object_hash", "monitoring_tube_index", "geo_ohm_cable_index"], "references": {"table": "geo_ohm_cable", "columns": ["object_hash", "monitoring_tube_index", "geo_ohm_cable_index"]}}
+        {"columns": ["object_hash", "monitoring_tube_index", "geo_ohm_cable_index"], "references": {"table": "gmw_geo_ohm_cable", "columns": ["object_hash", "monitoring_tube_index", "geo_ohm_cable_index"]}}
       ]
     },
     {
-      "name": "survey",
+      "name": "gmw_survey",
       "objectPath": "/survey",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -271,7 +271,7 @@
       ],
       "primaryKey": ["object_hash", "survey_index"],
       "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "groundwater_monitoring_well", "columns": ["object_hash"]}}
+        {"columns": ["object_hash"], "references": {"table": "gmw", "columns": ["object_hash"]}}
       ],
       "choice": [
         {"columns": ["borehole_research", "geotechnical_cpt_survey"], "nullable": false}

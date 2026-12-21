@@ -7,7 +7,7 @@ import sqlite3
 
 import pytest
 from bro_xml_schemagen.paths import RELATIONAL_SCHEMA_SUFFIX, RELATIONAL_SCHEMAS
-from bro_xml_schemagen.relational_schemas import types
+from bro_xml_schemagen.relational_schemas import names as relational_schemas
 from bro_xml_schemagen.relational_schemas.reserved import (
     DUCKDB,
     MYSQL,
@@ -16,7 +16,7 @@ from bro_xml_schemagen.relational_schemas.reserved import (
     SQL_SERVER,
 )
 
-TYPES = types()
+TYPES = relational_schemas()
 
 
 def names(name: str) -> set[str]:

@@ -1,15 +1,16 @@
-"""The schemas that come with this package: a copy of what schemagen generates
-(`just schemas` makes it)."""
+"""The schemas and the SQL that come with this package: a copy of what schemagen
+generates (`just schemas` makes it)."""
 
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from pathlib import Path
 
 SCHEMAS = Path(__file__).parent / "schemas"
+SQL = SCHEMAS / "sql"
 SOURCE_FILE = "source-file"
-"""The relational schema of `source_file` and `source_file_warning`, the files
-themselves."""
+"""The relational schema of the table `source_file`."""
 
 
 def types() -> list[str]:
@@ -27,11 +28,36 @@ def object_schema(bro_type: str) -> dict:
 
 
 def relational_schema(name: str) -> dict:
-    """The tables of a BRO type, such as `cpt`, or of the files themselves:
-    `source-file`."""
+    """The tables of a BRO type, such as `cpt`. Or `source-file`, for the table of the
+    files themselves."""
     if name != SOURCE_FILE:
         check(name)
     return read_json("relational-schemas", f"{name}-relational-schema.json")
+
+
+def sql(bro_type: str) -> str:
+    """The SQL that creates every table that `to_arrow` returns for a BRO type, in DuckDB
+    or Postgres. It leaves tables that are already there as they are."""
+    files = [SQL / f"{SOURCE_FILE}.sql", SQL / f"{check(bro_type)}.sql"]
+    return "\n".join(file.read_text(encoding="utf-8") for file in files)
+
+
+def views_sql(bro_types: Iterable[str]) -> str:
+    """The SQL that creates the views `bro_location` and `bro_registration_history`, which
+    put these BRO types together. Create their tables first. To add a BRO type later, run it
+    again with all of them.
+
+    A BRO type without a location, such as `gld`, is not in `bro_location`. That view is
+    left out when none of them has one."""
+    bro_types = [check(bro_type) for bro_type in dict.fromkeys(bro_types)]
+    statements = []
+    for view in sorted((SQL / "views").iterdir()):
+        files = [view / f"{bro_type}.sql" for bro_type in bro_types]
+        parts = [file.read_text(encoding="utf-8") for file in files if file.exists()]
+        if parts:
+            select = "union all\n".join(parts)
+            statements.append(f"create or replace view {view.name} as\n{select};\n")
+    return "\n".join(statements)
 
 
 def check(bro_type: str) -> str:

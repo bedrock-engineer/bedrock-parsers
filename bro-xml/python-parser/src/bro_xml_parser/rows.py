@@ -1,12 +1,11 @@
 """A parsed object as the rows of its type's tables.
 
-The projection needs nothing but the parsed object and the relational schema, as it is
-in the file (`relational_schema`): each table reads the instances of its object below
-each row of its parent, at its object path (one, or one per list item or CSV row), keys
-each by its parent's key and its position in the list it is (a shared table: in the
-document, pointing to the row it was found in), and reads each column from its object
-path. A code is read as its code. A table of a list of values has a row per value,
-whose column reads the value itself (object path "").
+The projection needs nothing but the relational schema: each table reads the instances of its
+object below each row of its parent, at its object path (one, or one per list
+item or CSV row), keys each by its parent's key and its position in the list it
+is (a shared table: in the document, pointing to the row it was found in), and
+reads each column from its object path. A code is read as its code. A list of values is
+one column with a list.
 """
 
 from __future__ import annotations
@@ -46,7 +45,25 @@ def document_order(node, order: dict[int, int] | None = None) -> dict[int, int]:
     return order
 
 
+def values(node, path: list[str]) -> list | None:
+    """What is at `path` in each item of the list on the way there. None when the object
+    that has the list is absent."""
+    if isinstance(node, list):
+        items = [item[path[0]] for item in node] if path else node
+        return items
+    if node is None:
+        return None
+    return values(node.get(path[0]), path[1:])
+
+
+def text(item) -> str:
+    return item["code"] if isinstance(item, dict) else str(item)
+
+
 def value(instance: dict, column: dict):
+    if column["type"].startswith("list<"):
+        found = values(instance, names(column["objectPath"]))
+        return None if found is None else [text(item) for item in found]
     node = instance
     for name in names(column["objectPath"]):
         if not isinstance(node, dict):
@@ -75,26 +92,24 @@ def project(
     order = document_order(parsed)
     rows: dict[str, list[dict]] = {}
     found: dict[str, list[dict]] = {}  # per table: the object of each row
-    keys: dict[str, dict[int, tuple]] = {}  # per table: object id → key after the hash
+    keys: dict[
+        str, dict[int, tuple]
+    ] = {}  # per table: object id → key after object_hash
     for table in relational_schema["tables"]:
         name = table["name"]
         hash_column, *indexes = table["primaryKey"]
         foreign_keys = table.get("foreignKeys", [])
         # the same object in several places: each row points to one of its parents
-        shared = len(foreign_keys) > 1
+        shared = any("objectPath" in foreign_key for foreign_key in foreign_keys)
+        # one row for the whole object: the main table
+        whole_object = "objectPath" not in table and not shared
         # (object, the foreign key to its parent, the object of the row it lies in)
-        objects = [] if foreign_keys else [(parsed, None, None)]
-        for foreign_key in foreign_keys:
+        objects = [(parsed, None, None)] if whole_object else []
+        for foreign_key in [] if whole_object else foreign_keys:
             path = names((foreign_key if shared else table)["objectPath"])
             for owner in found[foreign_key["references"]["table"]]:
                 objects += [(o, foreign_key, owner) for o in instances(owner, path)]
-        # a text in a list of values is no object: it takes its owner's place,
-        # and the stable sort keeps it in its list's order
-        objects.sort(
-            key=lambda found: order[
-                id(found[0] if isinstance(found[0], dict) else found[2])
-            ]
-        )
+        objects.sort(key=lambda found: order[id(found[0])])
         found[name] = [o for o, _, _ in objects]
         keys[name] = {}
         positions: dict[int, int] = {}  # per row of the parent: items so far
@@ -115,11 +130,7 @@ def project(
                 key = above
             keys[name][id(instance)] = key
             # the columns of the keys that are not set below point to another parent
-            row = {
-                column["name"]: None
-                for column in table["columns"]
-                if "default" not in column
-            }
+            row = {column["name"]: None for column in table["columns"]}
             row[hash_column] = object_hash
             row.update(zip(indexes, key, strict=True))
             if shared:

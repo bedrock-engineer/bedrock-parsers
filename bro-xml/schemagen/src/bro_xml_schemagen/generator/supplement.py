@@ -1,5 +1,5 @@
 """The supplement: what BRO publishes beside its XSD, as data
-(the rest of `schemagen/input/<type>-source.json`).
+(the rest of `schemagen/input/<bro type>-source.json`).
 
 Each section holds one kind of fact with the `source` that states it (a
 `description`, and a `url` when there is one), and lists the fields it applies to by
@@ -16,10 +16,10 @@ their path of output field names in the parsed object
 - `decodes`: the `bedrock:decode` of an untyped leaf.
 - `ids`: elements whose `gml:id` BRO registers as an identifier, read into an `id`
   field. Most `gml:id`s are document-local labels.
-- `notUsed`: fields the XSD allows but BRO says the type does not use; they are left
+- `required`: fields that the XSD lets be absent but BRO requires. A parser refuses a file
+  without one.
+- `notUsed`: fields the XSD allows but BRO says the BRO type does not use; they are left
   out.
-- `required`: optional fields that BRO says are always there; they are read as
-  required. Naming a field the XSD already requires is an error.
 
 A path that matches no field, or a section without a source, is an error, so the
 supplement cannot silently go stale when BRO issues a new XSD.
@@ -34,7 +34,7 @@ from .rules.columns import Record
 from .rules.property import unwrap
 from .walk import Element
 
-SECTIONS = ("records", "elements", "decodes", "ids", "notUsed", "required")
+SECTIONS = ("records", "elements", "decodes", "ids", "required", "notUsed")
 
 
 @dataclass(frozen=True)
@@ -119,10 +119,6 @@ class Supplement:
         if patch.decode is not None:
             element.decode = patch.decode
             element.children = []
-        if patch.required:
-            if element.min_occurs > 0:
-                raise ValueError(f"{path}: required already in the XSD")
-            element.min_occurs = 1
         return element
 
     def after_rules(self, element: Element, path: str) -> Element:
@@ -131,6 +127,12 @@ class Supplement:
             if patch.record is not None and element.decoder is None:
                 raise ValueError(f"{path}: a record for what is not a DataArray")
             element.read_id = patch.id
+            if patch.required:
+                if element.min_occurs or element.nillable:
+                    raise ValueError(
+                        f"{path}: the XSD requires it already, or lets it be nil"
+                    )
+                element.min_occurs = 1
         return element
 
     def check(self) -> None:

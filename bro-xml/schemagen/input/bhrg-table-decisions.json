@@ -1,14 +1,7 @@
 {
   "$comment": "Renamed: names over 63 characters, the most a database may take.",
-  "root": "borehole_research",
   "columns": {
     "deliveredLocation/horizontalPositioningOperator/europeanCompanyRegistrationNumber": "horizontal_positioning_operator_european_company_number",
     "deliveredVerticalPosition/verticalPositioningOperator/europeanCompanyRegistrationNumber": "vertical_positioning_operator_european_company_number"
-  },
-  "tables": {
-    "boreholeSampleAnalysis/investigatedInterval/particleSizeDistributionDetermination/performanceIrregularity": "particle_size_distribution_performance_irregularity",
-    "boreholeSampleAnalysis/investigatedInterval/volumetricMassDryDensityDetermination/performanceIrregularity": "volumetric_mass_dry_density_performance_irregularity",
-    "boreholeSampleAnalysis/investigatedInterval/volumetricMassDensitySolidsDetermination/performanceIrregularity": "volumetric_mass_density_solids_performance_irregularity",
-    "boreholeSampleAnalysis/investigatedInterval/volumetricMassDensitySolidsDetermination/materialIrregularity": "volumetric_mass_density_solids_material_irregularity"
   }
 }

@@ -12,34 +12,22 @@ It is the specification of format 2.0, and every parser follows it.
 All XPaths in a schema are XPath 1.0, relative to the node they are evaluated from, and use the
 prefixes in the root's `bedrock:namespaces`.
 
-## The meta-schema
+## The meta-schemas
 
-`bro-xml/schemagen/input/keywords/bro.meta.schema.json` is the format of the object schemas: JSON Schema
-2020-12 plus every `bedrock:` and `bro:` keyword, with what each may hold. schemagen writes this format and
-checks every schema it writes against it, so an unknown `bedrock:` or `bro:` keyword is an error; a parser reads
-the format. It is JSON Schema rather than Python, so JSON Schema tools and parsers in other languages
-can use it.
-
-The prefix says who a keyword holds for. A `bedrock:` keyword holds for XML in general, or for GML and
-SWE Common: another XML format, such as DOV-XML or DIGGS, would use it too. A `bro:` keyword holds only
-for BRO-XML: `bro:registrationObjects` and `bro:voidReason`. The prefix also keeps our keywords apart
-from JSON Schema's own (`bedrock:format` beside `format`, `bedrock:type` beside `type`).
-
-The keywords come in vocabularies, one meta-schema each, and `bro.meta.schema.json` combines them:
+Which keywords exist, and what each may hold, is in the meta-schemas in `bro-xml/schemagen/input/keywords/`:
 
 | File | Keywords | Holds for |
 |---|---|---|
-| `bedrock-xml.meta.schema.json` | `format`, `source`, `namespaces`, `type`, `choice`, `at`, `each`, `decode`, `unit` | Any XML format |
-| `bedrock-gml.meta.schema.json` | `crs`, `nil`, `decoder`, and the decodes `code`, `measure`, `quantity` and `gmlLocation` | XML formats built on GML and SWE Common |
-| `bro.meta.schema.json` | `bro:registrationObjects`, `bro:voidReason`; BRO's `name` for each CRS | BRO-XML |
+| `bedrock-xml.meta.schema.json` | `bedrock:format`, `source`, `namespaces`, `type`, `choice`, `at`, `each`, `decode` and `unit` | Any XML format |
+| `bedrock-gml.meta.schema.json` | `bedrock:crs`, `nil` and `decoder` | XML formats that use GML and SWE |
+| `bro.meta.schema.json` | `bro:registrationObjects` and `bro:voidReason` | BRO-XML |
 
-A vocabulary only says what each of its keywords may hold. The format's meta-schema, here
-`bro.meta.schema.json`, decides the rest: which decodes its parser implements (`bedrock:decode` is
-any string in a vocabulary), what it adds to a vocabulary's keyword (BRO's `name` in a CRS), and
-which keywords exist at all, so that an unknown one is an error. A format for DOV-XML would combine
-`bedrock-xml` with a vocabulary of its own and leave out `bedrock-gml`. The keywords of every
-vocabulary apply in every subschema: each meta-schema has `$dynamicAnchor: meta`, as JSON Schema's
-own vocabularies do.
+So the prefix says who a keyword is for. Another XML format, such as DOV-XML or DIGGS, could use the `bedrock:` keywords
+too. The prefix also keeps our keywords apart from JSON Schema's own, such as `bedrock:type` and `type`.
+
+`bro.meta.schema.json` is the format of our object schemas. It combines JSON Schema with the other two files, lists the
+values of `bedrock:decode` that a parser must know, and adds BRO's name to each CRS. schemagen checks every object
+schema against it, and an unknown `bedrock:` or `bro:` keyword is an error.
 
 ## Format version
 
@@ -89,7 +77,7 @@ The empty value is `[]` for an array and `null` for everything else.
 
 An **object** reads each of its `properties` in order and always has every key: a property that was
 not found has its empty value. An object counts as found. Its `bedrock:type`, the XSD type, and
-`bedrock:choice`, which says exactly one of its fields is there, are not for reading: a parser ignores them.
+`bedrock:choice`, which says that exactly one of its fields is there, are not for reading: a parser ignores them.
 
 An **array** selects its item nodes with `bedrock:each` and reads `items` from each. An item that is not
 found (a leaf without text) is skipped. The array counts as found when `bedrock:each` selected at least
@@ -185,16 +173,33 @@ read from the enclosing node.
 - **Count**: when `count` selects a number of rows that differs from the number of decoded rows, warn.
 - **Order**: rows stay in the order of the document. Every row has every column of the record.
 
+## Required values
+
+An object always follows its schema. When a field that can't be `null` has no value, the parser refuses the file with an
+error that names the field. That goes for a value that is missing, and for one that can't be read:
+
+```
+Required value missing: qualityRegime, deliveredLocation
+Required value missing: observation[2]/resultTime/timePosition (3 times)
+```
+
+The names are those of the fields. The path in front of a field has the names of the elements, as in a
+[warning](#warnings).
+
+When you read many files with `to_arrow`, a file that is refused does not stop the rest. It gives a Python warning with the name of the
+file, and is only in [`source_file`](../relational-schema.md#the-source-files), with the reason.
+
 ## Warnings
 
-A parser reads what it can, and says in `warnings` what it could not read. A parser returns the warnings
-beside the object, not in it: they are a list of texts about the file, and the object is exactly what the
-schema describes. For a document that is valid and that the schema covers, the list is empty, except for a `NaN` or `INF` (see [Numbers](#numbers)).
+A parser reads what it can, and says in warnings what it could not read. It returns the
+warnings next to the object, not in it, so the object is exactly what the schema describes. For a document that is valid and that the schema covers,
+it is empty, except for a `NaN` or `INF` (see [Numbers](#numbers)).
 
 There are three kinds:
 
 - **A value that can't be read**, such as a date that is not a date, a number in another unit, or a point in
-  another CRS. The field becomes `null`. The sections above say when.
+  another CRS. The field becomes `null`. The sections above say when. If the field can't be `null`, the file is
+  [refused](#required-values).
 - **A CSV block that is not as expected**, such as a row with too few cells. [Columns](#columns) says when.
 - **Something in the file that was not read**: an element that is not in the schema, or that occurs more often
   than the schema says, text next to the elements inside an object, or a second BRO entry in the file.

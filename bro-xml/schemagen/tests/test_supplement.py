@@ -92,19 +92,21 @@ def test_an_id_reads_the_gml_id_first():
     assert result_time["required"][0] == "id"
 
 
-def test_a_required_field_is_no_longer_null():
+def test_a_required_field_can_not_be_null():
     schema = supplemented(
-        root('<xs:element name="layer" type="t:Layer"/>', types=LAYER),
-        cited("required", ["layer.remark"]),
+        root('<xs:element name="layer" type="t:Layer" minOccurs="0"/>', types=LAYER),
+        cited("required", ["layer", "layer.remark"]),
     )
 
     layer = schema["properties"]["layer"]
-    assert "remark" in layer["required"]
-    assert layer["properties"]["remark"]["type"] == "string"
+    assert (layer["type"], layer["properties"]["remark"]["type"]) == (
+        "object",
+        "string",
+    )
 
 
-def test_a_required_field_the_xsd_already_requires_is_an_error():
-    with pytest.raises(ValueError, match="layer.top: required already in the XSD"):
+def test_a_field_that_the_xsd_requires_already_is_an_error():
+    with pytest.raises(ValueError, match="layer.top: the XSD requires it already"):
         supplemented(
             root('<xs:element name="layer" type="t:Layer"/>', types=LAYER),
             cited("required", ["layer.top"]),

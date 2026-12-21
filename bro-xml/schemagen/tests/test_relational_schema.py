@@ -1,28 +1,28 @@
 """The rules that turn an object schema into tables, on small cases, and the
-committed relational schema of each type against what the generator writes. What
+committed relational schema of each BRO type against what the generator writes. What
 the rows look like is in bro-xml/python-parser/tests/test_rows.py."""
 
 import json
 
 import pytest
 from bro_xml_schemagen.paths import (
-    INPUT,
     RELATIONAL_SCHEMA_SCHEMA,
     RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
 )
-from bro_xml_schemagen.relational_schemas import SOURCE_FILE, names, read, types
+from bro_xml_schemagen.relational_schemas import generate, names, read, types
+from bro_xml_schemagen.relational_schemas.bro_types import build
 from bro_xml_schemagen.relational_schemas.generator import (
-    build,
     check_name,
     relational_schema_of,
     snake,
 )
-from bro_xml_schemagen.relational_schemas.model import RelationalSchema, to_text
+from bro_xml_schemagen.relational_schemas.model import Column, to_text
+from bro_xml_schemagen.relational_schemas.views import together, view, views
 from jsonschema import Draft202012Validator
 
-TYPES = types()
 NAMES = names()
+VIEWS = {v.name: v for v in views([read(name) for name in types()])}
 
 
 def committed(name: str) -> dict:
@@ -61,8 +61,8 @@ def test_a_field_with_a_dot_in_its_name_keeps_it_in_its_path():
         },
     }
     schema = {"properties": {"broId": {"type": "string"}, "sieve": fractions}}
-    relational_schema = relational_schema_of("x", schema, {"root": "x"})
-    (column,) = relational_schema.table("sieve").value_columns
+    relational_schema = relational_schema_of("x", schema, {})
+    (column,) = relational_schema.table("x_sieve").value_columns
     # paths join field names with /, which an XML name cannot hold
     assert (column.name, column.object_path) == (
         "fraction0to0_2um",
@@ -70,19 +70,12 @@ def test_a_field_with_a_dot_in_its_name_keeps_it_in_its_path():
     )
 
 
-@pytest.mark.parametrize("name", TYPES)
+@pytest.mark.parametrize("name", NAMES)
 def test_the_committed_relational_schema_is_what_the_generator_writes(name):
     path = RELATIONAL_SCHEMAS / f"{name}{RELATIONAL_SCHEMA_SUFFIX}"
-    assert path.read_text(encoding="utf-8") == to_text(build(name).to_json())
+    assert path.read_text(encoding="utf-8") == to_text(generate(name).to_json())
     # and what a loader reads from it is the same relational schema
-    assert read(name) == build(name)
-
-
-def test_the_relational_schema_of_the_files_is_the_one_written_by_hand():
-    written = INPUT / f"{SOURCE_FILE}{RELATIONAL_SCHEMA_SUFFIX}"
-    assert read(SOURCE_FILE) == RelationalSchema.from_json(
-        json.loads(written.read_text(encoding="utf-8"))
-    )
+    assert read(name) == generate(name)
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -96,7 +89,7 @@ def test_the_committed_relational_schema_is_valid_against_its_schema(name):
     assert not errors, "\n".join(errors)
 
 
-@pytest.mark.parametrize("name", TYPES)
+@pytest.mark.parametrize("name", NAMES)
 def test_every_key_names_columns_and_tables_that_are_there(name):
     earlier: dict[str, dict] = {}
     for table in committed(name)["tables"]:
@@ -118,8 +111,78 @@ def test_every_key_names_columns_and_tables_that_are_there(name):
         in_keys = {c for k in foreign_keys for c in k["columns"]}
         in_keys |= set(table["primaryKey"])
         without_path = {n for n, c in columns.items() if "objectPath" not in c}
-        assert without_path == in_keys, table["name"]
+        # source_file is about the file, not about an object
+        if name != "source-file":
+            assert without_path == in_keys, table["name"]
         earlier[table["name"]] = table
+
+
+def test_no_two_relational_schemas_have_a_table_with_the_same_name():
+    tables = [table["name"] for name in NAMES for table in committed(name)["tables"]]
+    assert len(tables) == len(set(tables))
+    assert set(VIEWS) & set(tables) == set()
+
+
+def test_a_view_has_the_columns_of_all_bro_types_together():
+    one = [Column("a", "string"), Column("c", "float64", unit="m")]
+    two = [Column("a", "string"), Column("b", "bool"), Column("c", "float64", unit="m")]
+    assert [c.name for c in together("x", [one, two])] == ["a", "b", "c"]
+    with pytest.raises(ValueError, match="x.c differs between the BRO types"):
+        together("x", [one, [Column("c", "string")]])
+
+
+def test_a_view_has_the_bro_types_that_have_its_objects():
+    assert set(VIEWS["bro_registration_history"].sources) == set(types())
+    # a GMN names its wells, so it has no location of its own
+    assert set(VIEWS["bro_location"].sources) == {"bhrg", "bhrgt", "cpt", "gmw"}
+
+
+def test_the_ground_level_has_one_name_in_the_view_and_the_name_of_its_field_in_the_tables():
+    location = VIEWS["bro_location"]
+
+    def path_of(bro_type: str, column: str) -> str:
+        """The field that a column of the view takes from a BRO type."""
+        source = location.sources[bro_type][column]
+        columns = build(bro_type).table(bro_type).columns
+        return next(c.object_path for c in columns if c.name == source)
+
+    position = "/deliveredVerticalPosition"
+    offset = "delivered_vertical_position_offset"
+    for bro_type in ("bhrg", "bhrgt", "cpt"):
+        assert location.sources[bro_type]["ground_level_position"] == offset
+        assert path_of(bro_type, "ground_level_position") == f"{position}/offset"
+        assert path_of(bro_type, "vertical_positioning_method") == (
+            f"{position}/verticalPositioningMethod"
+        )
+    gmw = path_of("gmw", "ground_level_position")
+    assert gmw == f"{position}/groundLevelPosition"
+    assert path_of("gmw", "vertical_positioning_method") == (
+        f"{position}/groundLevelPositioningMethod"
+    )
+    # a GMW's own offset is always 0, so it is only in its table
+    assert offset in [c.name for c in build("gmw").table("gmw").columns]
+    names = [c.name for c in location.columns]
+    assert offset not in names
+    assert offset not in location.sources["gmw"].values()
+    # the operators are in the main table only
+    assert [name for name in names if "operator" in name] == []
+
+
+def test_a_renamed_date_takes_the_reason_why_it_is_missing_along():
+    date = "deliveredVerticalPosition/verticalPositioningDate"
+    decision = {
+        "objects": ["deliveredVerticalPosition"],
+        "columns": {"measured": [date]},
+    }
+    sources = view("x", decision, [read("cpt")]).sources["cpt"]
+    assert sources["measured"] == "vertical_positioning_date"
+    assert sources["measured_void_reason"] == "vertical_positioning_date_void_reason"
+
+
+def test_a_decision_for_a_view_that_matches_no_field_is_an_error():
+    decision = {"objects": ["deliveredLocation"], "columns": {"depth": ["a/b"]}}
+    with pytest.raises(ValueError, match="x: a decision matches no field: a/b"):
+        view("x", decision, [read("cpt")])
 
 
 def test_the_file_leaves_out_what_is_empty_and_has_a_line_per_column():
@@ -128,7 +191,7 @@ def test_the_file_leaves_out_what_is_empty_and_has_a_line_per_column():
     layer = {"type": "array", "items": {"properties": {"depth": depth, "note": text}}}
     schema = {"properties": {"broId": {"type": "string"}, "layer": layer}}
     relational_schema = relational_schema_of(
-        "x", schema, {"root": "x", "omit": {"layer/note": "why"}}
+        "x", schema, {"omit": {"layer/note": "why"}}
     )
     assert (
         to_text(relational_schema.to_json())
@@ -144,7 +207,7 @@ def test_the_file_leaves_out_what_is_empty_and_has_a_line_per_column():
       "primaryKey": ["object_hash"]
     },
     {
-      "name": "layer",
+      "name": "x_layer",
       "objectPath": "/layer",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -169,19 +232,19 @@ def test_an_object_held_once_is_part_of_its_table_and_one_that_can_be_absent_a_t
     relational_schema = build("cpt")
     names = {t.name for t in relational_schema.tables}
     # Lists (dissipationTest), CSV blocks, and objects that can be absent.
-    assert {"dissipation_test", "cone_penetration_test_result"} <= names
-    assert {"additional_investigation", "zero_load_measurement"} <= names
+    assert {"cpt_dissipation_test", "cpt_result"} <= names
+    assert {"cpt_additional_investigation", "cpt_zero_load_measurement"} <= names
     # trajectory is held once: its fields are columns of the survey.
-    assert "trajectory" not in names
-    survey = relational_schema.table("geotechnical_cpt_survey")
+    assert "cpt_trajectory" not in names
+    survey = relational_schema.table("cpt")
     final_depth = next(c for c in survey.columns if c.name == "final_depth")
     assert final_depth.object_path == "/conePenetrometerSurvey/trajectory/finalDepth"
     # parameters is held once too, but the decisions make it a table.
-    assert "parameters" in names
+    assert "cpt_parameters" in names
 
 
 def test_a_wrapped_value_is_a_column_named_after_its_wrapper():
-    test = build("cpt").table("dissipation_test")
+    test = build("cpt").table("cpt_dissipation_test")
     first = test.value_columns[0]
     assert (first.name, first.object_path) == (
         "phenomenon_time",
@@ -190,7 +253,7 @@ def test_a_wrapped_value_is_a_column_named_after_its_wrapper():
 
 
 def test_a_field_the_schema_requires_and_does_not_let_be_nil_is_not_null():
-    survey = build("cpt").table("geotechnical_cpt_survey")
+    survey = build("cpt").table("cpt")
     columns = {c.name: c.nullable for c in survey.columns}
     # finalDepth is 1..1; predrilledDepth is 1..1 but nillable.
     assert (columns["predrilled_depth"], columns["final_depth"]) == (True, False)
@@ -205,7 +268,7 @@ def small_relational_schema(decisions: dict) -> list:
         "properties": {"location": point, "note": {"type": "string"}},
     }
     schema = {"properties": {"broId": {"type": "string"}, "a": optional, "b": optional}}
-    return relational_schema_of("x", schema, {"root": "x", **decisions}).tables
+    return relational_schema_of("x", schema, decisions).tables
 
 
 def test_an_inlined_optional_object_gives_nullable_columns_named_after_it_on_a_clash():
@@ -235,8 +298,7 @@ def test_a_location_is_three_columns_that_the_table_names_a_point():
 
 
 def test_a_point_has_the_crs_that_the_object_schema_fixes():
-    survey = build("cpt").table("geotechnical_cpt_survey")
-    assert [(p.name, p.crs) for p in survey.points] == [
+    assert [(p.name, p.crs) for p in build("cpt").table("cpt").points] == [
         ("standardized_location", "EPSG:4258"),
         ("delivered_location", ""),
     ]
@@ -254,9 +316,9 @@ def test_a_bro_id_is_an_ordinary_column_and_the_key_is_the_object_hash():
             "monitoringTube": {"type": "array", "items": tube},
         }
     }
-    relational_schema = relational_schema_of("x", schema, {"root": "x"})
+    relational_schema = relational_schema_of("x", schema, {})
     assert [c.name for c in relational_schema.table("x").value_columns] == ["bro_id"]
-    monitoring_tube = relational_schema.table("monitoring_tube")
+    monitoring_tube = relational_schema.table("x_monitoring_tube")
     assert monitoring_tube.primary_key == ["object_hash", "monitoring_tube_index"]
     assert [(c.name, c.object_path) for c in monitoring_tube.value_columns] == [
         ("bro_id", "/broId"),
@@ -264,25 +326,23 @@ def test_a_bro_id_is_an_ordinary_column_and_the_key_is_the_object_hash():
     ]
 
 
-def test_a_choice_that_says_what_the_rule_says_already_is_refused():
+def test_a_decision_that_says_what_the_rule_says_already_is_refused():
     with pytest.raises(ValueError, match="is a table already"):
         small_relational_schema({"table": {"a": "why"}})
 
 
 def test_a_row_is_keyed_by_its_position_in_each_list_it_lies_in():
     relational_schema = build("cpt")
-    assert relational_schema.table("geotechnical_cpt_survey").primary_key == [
-        "object_hash"
-    ]
+    assert relational_schema.table("cpt").primary_key == ["object_hash"]
     # held once per survey: the survey's key
-    assert relational_schema.table("zero_load_measurement").primary_key == [
+    assert relational_schema.table("cpt_zero_load_measurement").primary_key == [
         "object_hash"
     ]
-    assert relational_schema.table("dissipation_test").primary_key == [
+    assert relational_schema.table("cpt_dissipation_test").primary_key == [
         "object_hash",
         "dissipation_test_index",
     ]
-    result = relational_schema.table("dissipation_test_result")
+    result = relational_schema.table("cpt_dissipation_test_result")
     assert result.primary_key == [
         "object_hash",
         "dissipation_test_index",
@@ -290,30 +350,36 @@ def test_a_row_is_keyed_by_its_position_in_each_list_it_lies_in():
     ]
     # the parent's key is the start of the key, and the foreign key
     (foreign_key,) = result.foreign_keys
-    assert foreign_key.references.table == "dissipation_test"
+    assert foreign_key.references.table == "cpt_dissipation_test"
     assert foreign_key.columns == ["object_hash", "dissipation_test_index"]
 
 
-def test_a_list_of_values_is_a_table_with_a_row_per_value():
+def test_a_list_of_values_is_one_column():
     code = {"$ref": "#/$defs/Coded", "bedrock:decode": "code"}
+    fixed = {**code, "properties": {"codeSpace": {"const": "urn:colour"}}}
     schema = {
         "properties": {
-            "broId": {"type": "string"},
             "method": {"type": "array", "items": code, "minItems": 1},
+            "colour": {"type": "array", "items": fixed, "description": "Kleuren"},
             "note": {"type": "array", "items": {"type": "string"}},
         }
     }
-    relational_schema = relational_schema_of("x", schema, {"root": "x"})
-    assert [c.name for c in relational_schema.table("x").value_columns] == ["bro_id"]
-    method = relational_schema.table("method")
-    # its index is named after its one column, which reads the value itself
-    assert method.primary_key == ["object_hash", "method_index"]
+    (root,) = relational_schema_of("x", schema, {}).tables
     assert [
-        (c.name, c.type, c.object_path, c.nullable) for c in method.value_columns
+        (c.name, c.type, c.object_path, c.code_list, c.description, c.nullable)
+        for c in root.value_columns
     ] == [
-        ("method", "string", "", False),
-        ("method_code_space", "string", "/codeSpace", False),
+        ("method", "list<string>", "/method", "", "", False),
+        ("method_code_space", "list<string>", "/method/codeSpace", "", "", False),
+        ("colour", "list<string>", "/colour", "urn:colour", "Kleuren", False),
+        ("note", "list<string>", "/note", "", "", False),
     ]
+
+
+def test_a_list_of_numbers_is_refused():
+    depth = {"type": "array", "items": {"type": "number", "bedrock:decode": "number"}}
+    with pytest.raises(ValueError, match="depth is a list of number values"):
+        relational_schema_of("x", {"properties": {"depth": depth}}, {})
 
 
 def layers(decisions: dict | None = None, types=("t:Soil", "t:Soil")):
@@ -340,7 +406,7 @@ def layers(decisions: dict | None = None, types=("t:Soil", "t:Soil")):
             },
         }
     }
-    return relational_schema_of("x", schema, {"root": "x", **(decisions or {})})
+    return relational_schema_of("x", schema, decisions or {})
 
 
 def parents(table) -> list[str]:
@@ -349,38 +415,40 @@ def parents(table) -> list[str]:
 
 def test_the_same_object_in_several_places_is_one_table_pointing_to_one_of_them():
     relational_schema = layers()
-    soil = relational_schema.table("soil")
+    soil = relational_schema.table("x_soil")
     assert [(k.references.table, k.object_path) for k in soil.foreign_keys] == [
-        ("layer", "/soil"),
-        ("component", "/soil"),
+        ("x_layer", "/soil"),
+        ("x_component", "/soil"),
     ]
     # a soil is held once in a component, but has the table it has in a layer
-    assert relational_schema.table("component").value_columns == []
+    assert relational_schema.table("x_component").value_columns == []
     # it points to a layer by the layer's key, to a component by the component's,
     # which starts with the layer's
     assert soil.primary_key == ["object_hash", "soil_index"]
     assert soil.parent_columns == ["layer_index", "component_index"]
     # a row lies in a layer when only the layer's key is set
-    assert soil.pointers(soil.foreign_keys[0]) == (["layer_index"], ["component_index"])
+    assert soil.points_to_condition(soil.foreign_keys[0]) == (
+        "layer_index is not null and component_index is null"
+    )
 
 
 def test_an_object_kept_apart_follows_the_rule_in_each_place():
     relational_schema = layers({"separate": {"layer/component/soil": "why"}})
-    assert parents(relational_schema.table("soil")) == ["layer"]
+    assert parents(relational_schema.table("x_soil")) == ["x_layer"]
     # held once in a component: its fields are columns there
-    columns = relational_schema.table("component").value_columns
+    columns = relational_schema.table("x_component").value_columns
     assert [c.object_path for c in columns] == ["/soil/name", "/soil/colour"]
 
 
 def test_objects_with_the_same_fields_but_different_xsd_types_are_not_shared():
     relational_schema = layers(types=("t:Soil", "t:SoilArchive"))
-    assert parents(relational_schema.table("soil")) == ["layer"]
+    assert parents(relational_schema.table("x_soil")) == ["x_layer"]
     # held once in a component: its fields are columns there
-    columns = relational_schema.table("component").value_columns
+    columns = relational_schema.table("x_component").value_columns
     assert [c.object_path for c in columns] == ["/soil/name", "/soil/colour"]
 
 
-def test_table_names_that_clash_or_are_reserved_grow_their_path_until_unique():
+def test_table_names_that_clash_grow_their_path_until_unique():
     def listed(*fields, **lists):
         properties = {f: {"type": "string"} for f in fields}
         return {"type": "array", "items": {"properties": {**properties, **lists}}}
@@ -392,18 +460,18 @@ def test_table_names_that_clash_or_are_reserved_grow_their_path_until_unique():
             # to whichever comes first
             "event": listed("a", survey=listed("c", "d")),
             "survey": listed("a", "b"),
-            # GLD: `constraint` is reserved
+            # GLD: `constraint` is reserved, but with the BRO type in front it is not
             "qualifier": listed("a", constraint=listed("e", "f")),
         }
     }
-    names = [t.name for t in relational_schema_of("x", schema, {"root": "x"}).tables]
+    names = [t.name for t in relational_schema_of("x", schema, {}).tables]
     assert names == [
         "x",
-        "event",
-        "event_survey",
-        "survey",
-        "qualifier",
-        "qualifier_constraint",
+        "x_event",
+        "x_event_survey",
+        "x_survey",
+        "x_qualifier",
+        "x_constraint",
     ]
 
 
@@ -426,7 +494,7 @@ def test_a_choice_holds_one_value_and_one_that_can_be_absent_is_part_of_its_tabl
             "survey": {"type": "array", "items": survey},
         }
     }
-    relational_schema = relational_schema_of("x", schema, {"root": "x"})
+    relational_schema = relational_schema_of("x", schema, {})
     # an absent operator is both numbers null: no table of its own, and its
     # columns carry its name
     root = relational_schema.table("x")
@@ -439,5 +507,5 @@ def test_a_choice_holds_one_value_and_one_that_can_be_absent_is_part_of_its_tabl
         ("boring_operator_chamber_of_commerce_number", True)
     ]
     # each survey is one of the two
-    (choice,) = relational_schema.table("survey").choice
+    (choice,) = relational_schema.table("x_survey").choice
     assert (choice.columns, choice.nullable) == (["cpt", "borehole_research"], False)
