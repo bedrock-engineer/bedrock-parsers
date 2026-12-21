@@ -2,9 +2,9 @@
 -- and bro-xml/tables/input/choices/frd.json. Do not edit.
 
 create table if not exists public.source_file (
-  file_hash text primary key,
+  file_hash char(64) primary key,
   type text not null,
-  object_hash text,
+  object_hash char(64),
   file_name text not null,
   content bytea not null,
   warnings text[] not null,
@@ -29,7 +29,7 @@ create table if not exists frd.relational_schema (
 comment on table frd.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
 
 create table frd.formation_resistance_dossier (
-  object_hash text not null,
+  object_hash char(64) not null,
   registration_object text not null,
   bro_id text not null,
   delivery_accountable_party text,
@@ -75,7 +75,7 @@ comment on column frd.formation_resistance_dossier.groundwater_monitoring_tube_b
 comment on column frd.formation_resistance_dossier.tube_number is 'Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond.';
 
 create table frd.groundwater_monitoring_net (
-  object_hash text not null,
+  object_hash char(64) not null,
   groundwater_monitoring_net_index integer not null,
   bro_id text not null,
   primary key (object_hash, groundwater_monitoring_net_index),
@@ -85,7 +85,7 @@ create table frd.groundwater_monitoring_net (
 comment on column frd.groundwater_monitoring_net.bro_id is 'De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.';
 
 create table frd.instrument_configuration (
-  object_hash text not null,
+  object_hash char(64) not null,
   instrument_configuration_index integer not null,
   instrument_configuration_id text not null,
   relative_position_transmitter_coil double precision,
@@ -120,7 +120,7 @@ comment on column frd.instrument_configuration.coil_frequency is '[kHz] De frequ
 comment on column frd.instrument_configuration.instrument_length is '[cm] De totale lengte van het instrument.';
 
 create table frd.measurement_configuration (
-  object_hash text not null,
+  object_hash char(64) not null,
   measurement_configuration_index integer not null,
   measurement_configuration_id text not null,
   electrode1_cable_number integer not null,
@@ -142,7 +142,7 @@ comment on column frd.measurement_configuration.electrode2_cable_number is 'Het 
 comment on column frd.measurement_configuration.electrode2_electrode_number is 'Het identificerende nummer van de elektrode van een geo-ohmkabel in de grondwatermonitoringput in de basisregistratie ondergrond.';
 
 create table frd.current_pair (
-  object_hash text not null,
+  object_hash char(64) not null,
   measurement_configuration_index integer not null,
   electrode1_cable_number integer not null,
   electrode1_electrode_number integer not null,
@@ -163,7 +163,7 @@ comment on column frd.current_pair.electrode2_cable_number is 'Het identificeren
 comment on column frd.current_pair.electrode2_electrode_number is 'Het identificerende nummer van de elektrode van een geo-ohmkabel in de grondwatermonitoringput in de basisregistratie ondergrond.';
 
 create table frd.related_electromagnetic_measurement (
-  object_hash text not null,
+  object_hash char(64) not null,
   related_electromagnetic_measurement_index integer not null,
   measurement_date text not null,
   measurement_operator_chamber_of_commerce_number text,
@@ -183,7 +183,7 @@ comment on column frd.related_electromagnetic_measurement.determination_procedur
 comment on column frd.related_electromagnetic_measurement.evaluation_procedure is '[urn:bro:frd:EvaluationProcedure] Het protocol of werkvoorschrift dat is toegepast bij de beoordeling van de kwaliteit van de meting.';
 
 create table frd.measurement_series (
-  object_hash text not null,
+  object_hash char(64) not null,
   related_electromagnetic_measurement_index integer not null,
   measurement_series_index integer not null,
   vertical_position double precision not null,
@@ -200,7 +200,7 @@ comment on column frd.measurement_series.primary_value is '[mS/m]';
 comment on column frd.measurement_series.secondary_value is '[mS/m]';
 
 create table frd.related_geo_electric_measurement (
-  object_hash text not null,
+  object_hash char(64) not null,
   related_geo_electric_measurement_index integer not null,
   measurement_date text not null,
   measurement_operator_chamber_of_commerce_number text,
@@ -221,7 +221,7 @@ comment on column frd.related_geo_electric_measurement.determination_procedure i
 comment on column frd.related_geo_electric_measurement.evaluation_procedure is '[urn:bro:frd:EvaluationProcedure] Het protocol of werkvoorschrift dat is toegepast bij de beoordeling van de kwaliteit van de meting.';
 
 create table frd.related_calculated_apparent_formation_resistance (
-  object_hash text not null,
+  object_hash char(64) not null,
   related_calculated_apparent_formation_resistance_index integer not null,
   related_electromagnetic_measurement_index integer,
   related_geo_electric_measurement_index integer,
@@ -242,7 +242,7 @@ create index on frd.related_calculated_apparent_formation_resistance (object_has
 create index on frd.related_calculated_apparent_formation_resistance (object_hash, related_geo_electric_measurement_index);
 
 create table frd.apparent_formation_resistance_series (
-  object_hash text not null,
+  object_hash char(64) not null,
   related_calculated_apparent_formation_resistance_index integer not null,
   apparent_formation_resistance_series_index integer not null,
   vertical_position double precision not null,
@@ -257,7 +257,7 @@ comment on column frd.apparent_formation_resistance_series.vertical_position is 
 comment on column frd.apparent_formation_resistance_series.apparent_formation_resistance is '[ohm.m]';
 
 create table frd.measure (
-  object_hash text not null,
+  object_hash char(64) not null,
   related_geo_electric_measurement_index integer not null,
   measure_index integer not null,
   resistance double precision,
@@ -270,4 +270,4 @@ comment on table frd.measure is 'De meetwaarde is de gemeten weerstand over een 
 
 comment on column frd.measure.resistance is '[Ohm] De weerstand is de gemeten weerstand over een meetpaar.';
 
-insert into frd.relational_schema (sha256, object_schema) values ('2981c86674fa957a2da4ea3eff1cd52e9ec508a95d9039c31ac270708c47963b', '{"registrationObjects": ["FRD_O", "FRD_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd"}');
+insert into frd.relational_schema (sha256, object_schema) values ('c1c60849bc75b4d51eeefd67065b0d97f5820e458277bbb7e22473631d7bb2ca', '{"registrationObjects": ["FRD_O", "FRD_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd"}');

@@ -16,7 +16,13 @@ from __future__ import annotations
 import hashlib
 import json
 
-from ..relational_schema import OBJECT_HASH, Column, RelationalSchema, Table
+from ..relational_schema import (
+    OBJECT_HASH,
+    OBJECT_HASH_TYPE,
+    Column,
+    RelationalSchema,
+    Table,
+)
 
 
 def sql_text(value: str) -> str:
@@ -33,8 +39,13 @@ POSTGRES_TYPES = {
 }
 
 
+def postgres_type(kind: str) -> str:
+    """A type of the relational schema in Postgres: `char(64)` is the same in both."""
+    return kind if kind.startswith("char(") else POSTGRES_TYPES[kind]
+
+
 def column_sql(column: Column) -> str:
-    kind = POSTGRES_TYPES[column.item_type] + ("[]" if column.is_list else "")
+    kind = postgres_type(column.item_type) + ("[]" if column.is_list else "")
     return f"{column.name} {kind}{'' if column.nullable else ' not null'}"
 
 
@@ -51,12 +62,15 @@ def relational_schema_hash(relational_schema: RelationalSchema) -> str:
     ).hexdigest()
 
 
-def key_columns(table: Table) -> list[str]:
+def key_columns(relational_schema: RelationalSchema, table: Table) -> list[str]:
     """The columns a table has before its own: its key and, for a shared table,
     the columns that point to its parents, which may be null."""
-    columns = [f"{OBJECT_HASH} text not null"]
-    columns += [f"{name} integer not null" for name in table.key[1:]]
-    columns += [f"{name} integer" for name in table.parent_columns]
+    index = postgres_type(relational_schema.index_type)
+    columns = [
+        f"{OBJECT_HASH} {postgres_type(relational_schema.object_hash_type)} not null"
+    ]
+    columns += [f"{name} {index} not null" for name in table.key[1:]]
+    columns += [f"{name} {index}" for name in table.parent_columns]
     return columns
 
 
@@ -64,10 +78,11 @@ SOURCE_FILE = "public.source_file"
 
 
 def source_file_ddl() -> str:
+    sha256 = postgres_type(OBJECT_HASH_TYPE)
     return f"""create table if not exists {SOURCE_FILE} (
-  file_hash text primary key,
+  file_hash {sha256} primary key,
   type text not null,
-  object_hash text,
+  object_hash {sha256},
   file_name text not null,
   content bytea not null,
   warnings text[] not null,
@@ -101,7 +116,9 @@ def tables_ddl(relational_schema: RelationalSchema) -> str:
     statements = []
     for table in relational_schema.tables:
         name = f"{postgres_schema}.{table.name}"
-        lines = key_columns(table) + [column_sql(c) for c in table.columns]
+        lines = key_columns(relational_schema, table) + [
+            column_sql(c) for c in table.columns
+        ]
         lines.append(f"primary key ({', '.join(table.key)})")
         for place in table.places:
             if place.parent is None:

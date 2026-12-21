@@ -1,6 +1,8 @@
 {
   "type": "gmn",
   "postgres_schema": "gmn",
+  "object_hash_type": "char(64)",
+  "index_type": "integer",
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd",

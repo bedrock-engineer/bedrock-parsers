@@ -1,6 +1,7 @@
 """The object hash (docs/relational-schema.md), which every language must make the same."""
 
 import hashlib
+import re
 
 from bro_xml_tables.object_hash import object_hash
 
@@ -24,3 +25,8 @@ def test_the_hash_is_the_sha256_of_the_rfc_8785_text_in_utf_8():
     assert object_hash({"b": "é", "a": 1.5, "c": None}) == (
         hashlib.sha256(text.encode("utf-8")).hexdigest()
     )
+
+
+def test_the_hash_always_has_64_characters_so_it_fits_its_fixed_length_type():
+    for value in [{}, {"a": 1}, {"a": "é" * 10_000}]:
+        assert re.fullmatch("[0-9a-f]{64}", object_hash(value))

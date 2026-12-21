@@ -2,9 +2,9 @@
 -- and bro-xml/tables/input/choices/gmw.json. Do not edit.
 
 create table if not exists public.source_file (
-  file_hash text primary key,
+  file_hash char(64) primary key,
   type text not null,
-  object_hash text,
+  object_hash char(64),
   file_name text not null,
   content bytea not null,
   warnings text[] not null,
@@ -29,7 +29,7 @@ create table if not exists gmw.relational_schema (
 comment on table gmw.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
 
 create table gmw.groundwater_monitoring_well (
-  object_hash text not null,
+  object_hash char(64) not null,
   registration_object text not null,
   bro_id text not null,
   delivery_accountable_party text,
@@ -89,7 +89,7 @@ comment on column gmw.groundwater_monitoring_well.well_head_protector is '[urn:b
 comment on column gmw.groundwater_monitoring_well.registration_status is '[urn:bro:RegistrationStatus]';
 
 create table gmw.delivered_location (
-  object_hash text not null,
+  object_hash char(64) not null,
   location geometry(Point) not null,
   horizontal_positioning_method text not null,
   primary key (object_hash),
@@ -101,7 +101,7 @@ comment on column gmw.delivered_location.horizontal_positioning_method is '[urn:
 create index on gmw.delivered_location using gist (location);
 
 create table gmw.delivered_vertical_position (
-  object_hash text not null,
+  object_hash char(64) not null,
   local_vertical_reference_point text not null,
   delivered_vertical_position_offset double precision not null,
   vertical_datum text not null,
@@ -122,7 +122,7 @@ comment on column gmw.delivered_vertical_position.ground_level_position is '[m]'
 comment on column gmw.delivered_vertical_position.ground_level_positioning_method is '[urn:bro:gmw:GroundLevelPositioningMethod]';
 
 create table gmw.standardized_location (
-  object_hash text not null,
+  object_hash char(64) not null,
   location geometry(Point) not null,
   coordinate_transformation text not null,
   primary key (object_hash),
@@ -138,7 +138,7 @@ comment on column gmw.standardized_location.coordinate_transformation is '[urn:b
 create index on gmw.standardized_location using gist (location);
 
 create table gmw.intermediate_event (
-  object_hash text not null,
+  object_hash char(64) not null,
   intermediate_event_index integer not null,
   event_name text not null,
   event_date text,
@@ -151,14 +151,14 @@ create table gmw.intermediate_event (
 comment on column gmw.intermediate_event.event_name is '[urn:bro:gmw:EventName]';
 
 create table gmw.event_data (
-  object_hash text not null,
+  object_hash char(64) not null,
   intermediate_event_index integer not null,
   primary key (object_hash, intermediate_event_index),
   foreign key (object_hash, intermediate_event_index) references gmw.intermediate_event (object_hash, intermediate_event_index) on delete cascade
 );
 
 create table gmw.tube_data (
-  object_hash text not null,
+  object_hash char(64) not null,
   intermediate_event_index integer not null,
   tube_data_index integer not null,
   tube_number integer not null,
@@ -205,7 +205,7 @@ comment on column gmw.tube_data.inserted_part_diameter is '[mm]';
 comment on column gmw.tube_data.inserted_part_material is '[urn:bro:gmw:TubeMaterial]';
 
 create table gmw.electrode_data (
-  object_hash text not null,
+  object_hash char(64) not null,
   intermediate_event_index integer not null,
   electrode_data_index integer not null,
   tube_number integer not null,
@@ -222,7 +222,7 @@ comment on column gmw.electrode_data.electrode_status is '[urn:bro:gmw:Electrode
 comment on column gmw.electrode_data.electrode_position is '[m]';
 
 create table gmw.well_data (
-  object_hash text not null,
+  object_hash char(64) not null,
   intermediate_event_index integer not null,
   owner text,
   maintenance_responsible_party text,
@@ -240,7 +240,7 @@ comment on column gmw.well_data.ground_level_positioning_method is '[urn:bro:gmw
 comment on column gmw.well_data.well_head_protector is '[urn:bro:gmw:WellHeadProtector]';
 
 create table gmw.event_data_survey (
-  object_hash text not null,
+  object_hash char(64) not null,
   intermediate_event_index integer not null,
   event_data_survey_index integer not null,
   geotechnical_cpt_survey_data text,
@@ -251,7 +251,7 @@ create table gmw.event_data_survey (
 );
 
 create table gmw.monitoring_tube (
-  object_hash text not null,
+  object_hash char(64) not null,
   monitoring_tube_index integer not null,
   tube_number integer not null,
   tube_type text not null,
@@ -310,7 +310,7 @@ comment on column gmw.monitoring_tube.plain_tube_part is '[m]';
 comment on column gmw.monitoring_tube.sediment_sump is '[m]';
 
 create table gmw.inserted_part (
-  object_hash text not null,
+  object_hash char(64) not null,
   monitoring_tube_index integer not null,
   inserted_part_length double precision not null,
   inserted_part_diameter double precision not null,
@@ -326,7 +326,7 @@ comment on column gmw.inserted_part.inserted_part_diameter is '[mm]';
 comment on column gmw.inserted_part.inserted_part_material is '[urn:bro:gmw:TubeMaterial]';
 
 create table gmw.geo_ohm_cable (
-  object_hash text not null,
+  object_hash char(64) not null,
   monitoring_tube_index integer not null,
   geo_ohm_cable_index integer not null,
   cable_number integer not null,
@@ -336,7 +336,7 @@ create table gmw.geo_ohm_cable (
 );
 
 create table gmw.electrode (
-  object_hash text not null,
+  object_hash char(64) not null,
   monitoring_tube_index integer not null,
   geo_ohm_cable_index integer not null,
   electrode_index integer not null,
@@ -355,7 +355,7 @@ comment on column gmw.electrode.electrode_status is '[urn:bro:gmw:ElectrodeStatu
 comment on column gmw.electrode.electrode_position is '[m]';
 
 create table gmw.survey (
-  object_hash text not null,
+  object_hash char(64) not null,
   survey_index integer not null,
   borehole_research text,
   geotechnical_cpt_survey text,
@@ -364,4 +364,4 @@ create table gmw.survey (
   check (num_nonnulls(borehole_research, geotechnical_cpt_survey) = 1)
 );
 
-insert into gmw.relational_schema (sha256, object_schema) values ('6afb31e2c01f3716bff7b4155db37a12e525f6cc698879398d1434f422bcd4df', '{"registrationObjects": ["GMW_PO", "GMW_PO_DP", "GMW_PPO", "GMW_PPO_DP"], "version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');
+insert into gmw.relational_schema (sha256, object_schema) values ('0b0b835c3dd3aa1b9f60e346da92e229d0e2b3c032600cb050fa059f1f5010a8', '{"registrationObjects": ["GMW_PO", "GMW_PO_DP", "GMW_PPO", "GMW_PPO_DP"], "version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');

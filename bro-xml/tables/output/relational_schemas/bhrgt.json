@@ -1,6 +1,8 @@
 {
   "type": "bhrgt",
   "postgres_schema": "bhrgt",
+  "object_hash_type": "char(64)",
+  "index_type": "integer",
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd",

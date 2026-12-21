@@ -2,9 +2,9 @@
 -- and bro-xml/tables/input/choices/gld.json. Do not edit.
 
 create table if not exists public.source_file (
-  file_hash text primary key,
+  file_hash char(64) primary key,
   type text not null,
-  object_hash text,
+  object_hash char(64),
   file_name text not null,
   content bytea not null,
   warnings text[] not null,
@@ -29,7 +29,7 @@ create table if not exists gld.relational_schema (
 comment on table gld.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
 
 create table gld.groundwater_level_dossier (
-  object_hash text not null,
+  object_hash char(64) not null,
   registration_object text not null,
   bro_id text not null,
   delivery_accountable_party text,
@@ -72,7 +72,7 @@ comment on column gld.groundwater_level_dossier.monitoring_point_bro_id is 'De i
 comment on column gld.groundwater_level_dossier.tube_number is 'Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond.';
 
 create table gld.groundwater_monitoring_net (
-  object_hash text not null,
+  object_hash char(64) not null,
   groundwater_monitoring_net_index integer not null,
   bro_id text not null,
   primary key (object_hash, groundwater_monitoring_net_index),
@@ -82,7 +82,7 @@ create table gld.groundwater_monitoring_net (
 comment on column gld.groundwater_monitoring_net.bro_id is 'De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.';
 
 create table gld.observation (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   id text,
   type text,
@@ -97,7 +97,7 @@ create table gld.observation (
 );
 
 create table gld.observation_metadata (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   date_stamp_date text,
   date_stamp_date_time text,
@@ -110,7 +110,7 @@ create table gld.observation_metadata (
 comment on column gld.observation_metadata.status is 'Indicates the statues of the observation. E.g. unreleased, verified etc.';
 
 create table gld.contact (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   contact_index integer not null,
   organisation_name text,
@@ -120,7 +120,7 @@ create table gld.contact (
 );
 
 create table gld.related_observation (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   related_observation_index integer not null,
   role text not null,
@@ -130,7 +130,7 @@ create table gld.related_observation (
 );
 
 create table gld.valid_time (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   begin_position text not null,
   end_position text not null,
@@ -139,7 +139,7 @@ create table gld.valid_time (
 );
 
 create table gld.procedure (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   id text,
   process_type text not null,
@@ -153,7 +153,7 @@ comment on column gld.procedure.process_type is 'A defintion of the type of proc
 comment on column gld.procedure.process_reference is 'Reference to an external process definition.';
 
 create table gld.parameter (
-  object_hash text not null,
+  object_hash char(64) not null,
   parameter_index integer not null,
   observation_metadata_observation_index integer,
   procedure_observation_index integer,
@@ -177,7 +177,7 @@ create index on gld.parameter (object_hash, procedure_observation_index);
 create index on gld.parameter (object_hash, observation_index);
 
 create table gld.point (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   point_index integer not null,
   time text,
@@ -192,7 +192,7 @@ comment on column gld.point.time is 'The time instant for the data point.';
 comment on column gld.point.value is 'The value of a measurement timeseries is a measure';
 
 create table gld.point_metadata (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   point_index integer not null,
   interpolation_type text,
@@ -206,7 +206,7 @@ comment on column gld.point_metadata.interpolation_type is 'The interpolation ty
 comment on column gld.point_metadata.censored_reason is 'Specifies the reason the value has been censored. e.g. left/right censoring,';
 
 create table gld.qualifier (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   point_index integer not null,
   qualifier_index integer not null,
@@ -223,7 +223,7 @@ create table gld.qualifier (
 comment on table gld.qualifier is 'A general qualifier for the point to define influencing conditions, or other qualifying information. A broader, more flexible location for qualifiers.';
 
 create table gld.nil_values (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   point_index integer not null,
   qualifier_index integer not null,
@@ -233,7 +233,7 @@ create table gld.nil_values (
 );
 
 create table gld.qualifier_constraint (
-  object_hash text not null,
+  object_hash char(64) not null,
   observation_index integer not null,
   point_index integer not null,
   qualifier_index integer not null,
@@ -243,4 +243,4 @@ create table gld.qualifier_constraint (
   foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier (object_hash, observation_index, point_index, qualifier_index) on delete cascade
 );
 
-insert into gld.relational_schema (sha256, object_schema) values ('b9b0de555b8908f492c43cb68991ea40c3304c67241fa2f5b38bfb47987fd2e8', '{"registrationObjects": ["GLD_O", "GLD_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd"}');
+insert into gld.relational_schema (sha256, object_schema) values ('6efe70a7d3e1d0a4897b8efd4038c887fe69e0677f5d311ab155619efa1624a4', '{"registrationObjects": ["GLD_O", "GLD_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd"}');

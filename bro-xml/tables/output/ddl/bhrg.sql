@@ -2,9 +2,9 @@
 -- and bro-xml/tables/input/choices/bhrg.json. Do not edit.
 
 create table if not exists public.source_file (
-  file_hash text primary key,
+  file_hash char(64) primary key,
   type text not null,
-  object_hash text,
+  object_hash char(64),
   file_name text not null,
   content bytea not null,
   warnings text[] not null,
@@ -29,7 +29,7 @@ create table if not exists bhrg.relational_schema (
 comment on table bhrg.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
 
 create table bhrg.borehole_research (
-  object_hash text not null,
+  object_hash char(64) not null,
   registration_object text not null,
   bro_id text not null,
   delivery_accountable_party text,
@@ -248,7 +248,7 @@ create index on bhrg.borehole_research using gist (delivered_location);
 create index on bhrg.borehole_research using gist (standardized_location);
 
 create table bhrg.event (
-  object_hash text not null,
+  object_hash char(64) not null,
   event_index integer not null,
   date text,
   date_void_reason text,
@@ -269,7 +269,7 @@ comment on column bhrg.event.name is '[urn:bro:bhrg:EventName] De benaming van d
 Het gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond gegenereerd.';
 
 create table bhrg.site_characteristic (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_use text,
   position_on_ground_body text,
   landscape_element text,
@@ -307,7 +307,7 @@ comment on column bhrg.site_characteristic.temporary_change is '[urn:bro:bhrg:Te
 Het is goede praktijk dat de uitvoerder van het booronderzoek bijzonderheden over de toestand van het terrein zoals hij die aantreft vastlegt. Omdat niet alle veranderingen voor hem zichtbaar zullen zijn, wordt ervan uitgegaan dat de opdrachtgever de uitvoerder informeert over de omstandigheden die voor het onderzoek van belang zijn.';
 
 create table bhrg.excavated_layer (
-  object_hash text not null,
+  object_hash char(64) not null,
   excavated_layer_index integer not null,
   upper_boundary double precision not null,
   lower_boundary double precision not null,
@@ -323,7 +323,7 @@ comment on column bhrg.excavated_layer.lower_boundary is '[m] De diepte van de o
 comment on column bhrg.excavated_layer.excavated_material is '[urn:bro:bhrg:ExcavatedMaterial] De omschrijving van het materiaal waaruit de weggegraven laag bestaat.';
 
 create table bhrg.bored_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   bored_interval_index integer not null,
   begin_depth double precision,
   end_depth double precision,
@@ -348,7 +348,7 @@ comment on column bhrg.bored_interval.bored_diameter is '[mm] De diameter van he
 Het gaat om de diameter van het gat dat door boren is ontstaan. Het uiteindelijk gat kan groter zijn doordat de wand afbrokkelt of gedeeltelijk instort. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht kan de geboorde diameter niet bekend zijn.';
 
 create table bhrg.sampled_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   sampled_interval_index integer not null,
   begin_depth double precision,
   end_depth double precision,
@@ -379,7 +379,7 @@ comment on column bhrg.sampled_interval.orientated_sampled is 'De aanduiding die
 Voor bepaalde vormen van boormonsteranalyse is het nodig de bemonstering zo uit te voeren dat de oriëntatie van de structuur van de ondergrond behouden blijft. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven zelden vastgelegd.';
 
 create table bhrg.sampler (
-  object_hash text not null,
+  object_hash char(64) not null,
   sampled_interval_index integer not null,
   sampler_type text not null,
   sample_container_diameter double precision,
@@ -425,7 +425,7 @@ comment on column bhrg.sampler.piston_present is 'De aanduiding die aangeeft of 
 Een zuiger dient om de bemonstering te vergemakkelijken en helpt het monster in het apparaat te houden en beperkt het risico op verstoring. De zuiger staat tijdens monstername op een vaste positie.';
 
 create table bhrg.contaminated_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   contaminated_interval_index integer not null,
   begin_depth double precision,
   end_depth double precision,
@@ -438,7 +438,7 @@ comment on column bhrg.contaminated_interval.begin_depth is '[m] De diepte vanaf
 comment on column bhrg.contaminated_interval.end_depth is '[m] De diepte tot waar de verontreiniging is geconstateerd.';
 
 create table bhrg.completed_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   completed_interval_index integer not null,
   begin_depth double precision,
   end_depth double precision,
@@ -477,7 +477,7 @@ comment on column bhrg.completed_interval.backfill_material_certified is 'De aan
 De huidige certificaten zijn de productcertificaten voor zand en grind voor drinkwaterproductie en voor filterzand voor milieukundig grondwateronderzoek. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven zelden vastgelegd.';
 
 create table bhrg.fluid_mud_layer (
-  object_hash text not null,
+  object_hash char(64) not null,
   thickness double precision not null,
   colour text,
   upper_boundary_positioning_method text,
@@ -499,7 +499,7 @@ De dikte van de sliblaag wordt bepaald door de bovenkant en de onderkant van de 
 comment on column bhrg.fluid_mud_layer.lower_boundary_positioning_method is '[urn:bro:bhrg:FluidMudLayerPositioningMethod] De werkwijze die is gevolgd voor de bepaling van de onderkant van de sliblaag.';
 
 create table bhrg.borehole_sample_description (
-  object_hash text not null,
+  object_hash char(64) not null,
   description_report_date text,
   description_report_date_void_reason text,
   description_procedure text not null,
@@ -525,7 +525,7 @@ comment on column bhrg.borehole_sample_description.utensil is '[urn:bro:bhrg:Ute
 Het gegeven wordt alleen vastgelegd bij de uitgebreide beschrijving en alleen wanneer er in aanvulling op de procedure extra hulpmiddelen zijn gebruikt. De hulpmiddelen worden gebruikt om eigenschappen van de zandfractie op een meer betrouwbare wijze te bepalen. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht zijn de hulpmiddelen niet methodisch vastgelegd, en worden om die reden onder IMBRO/A expliciet vastgelegd. Bij archiefgegevens zijn de gebruikte hulpmiddelen niet altijd en niet volledig vastgelegd. Aan het eventueel ontbreken van het gegeven kan geen bijzondere betekenis worden gegeven.';
 
 create table bhrg.descriptive_borehole_log (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   description_quality text not null,
   described_samples_quality text,
@@ -570,7 +570,7 @@ comment on column bhrg.descriptive_borehole_log.mean_lowest_groundwater_level is
 De diepte van het niveau wordt geschat op basis van aspecten als kleur, de aanwezigheid van ijzervlekken of concreties. De terreintoestand en het al dan niet aanwezig zijn van bepaalde planten kunnen bijdragen aan de bepaling. Het kan voorkomen dat de gemiddeld laagste grondwaterstand niet is waargenomen. Gewoonlijk betekent dit ook dat de laagste grondwaterstand niet is bereikt maar in bijzondere gevallen, zoals wanneer de grond recent is opgebracht, kan het zijn dat de stand van het grondwater nog niet tot waarneembare veranderingen in de grond heeft geleid. Het kan ook voorkomen dat het interval waarin de gemiddeld laagste grondwaterstand zich bevindt niet is beschreven of niet is bemonsterd. Wanneer het gegeven niet is waargenomen ontbreekt het gegeven. IMBRO/A Aan het eventueel ontbreken van het gegeven bij archiefgegevens kan geen bijzondere betekenis worden gegeven.';
 
 create table bhrg.layer (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   layer_index integer not null,
   upper_boundary double precision not null,
@@ -657,7 +657,7 @@ comment on column bhrg.layer.vertical_trend is '[urn:bro:bhrg:VerticalTrend] Een
 Het gegeven geeft inzicht in de omstandigheden waaronder de laag is gevormd. IMBRO/A Bij archiefgegevens is naast de geleidelijke verticale verandering ook een afwijking aan de bovenkant of onderkant van de laag in de grootte van de korrels en daarmee vergelijkbare elementen of de samenstelling van het materiaal als verticale trend vastgelegd.';
 
 create table bhrg.archeological_constituent (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   layer_index integer not null,
   archeological_constituent_index integer not null,
@@ -681,7 +681,7 @@ comment on column bhrg.archeological_constituent.archive_class is '[urn:bro:bhrg
 IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van archeologische bestanddelen maakt geen onderdeel uit van de beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 of Berendsen en Stouthamer tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de archiefklasse in plaats van de percentageklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
 
 create table bhrg.layer_component (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   layer_index integer not null,
   layer_component_index integer not null,
@@ -697,7 +697,7 @@ comment on column bhrg.layer_component.layer_proportion is '[%] Het aandeel in h
 Het aandeel wordt geschat.';
 
 create table bhrg.thin_stratum (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   layer_index integer not null,
   thin_stratum_index integer not null,
@@ -733,7 +733,7 @@ comment on column bhrg.thin_stratum.geological_origin is '[urn:bro:bhrg:Geologic
 Het gegeven wordt alleen vastgelegd wanneer een laag onder bepaalde omstandigheden is gevormd. Het kan gebruikers direct inzicht geven in de plaats van de eenheid in een geologisch model. Het gegeven heeft eerder een interpretatief dan een beschrijvend karakter, maar het niveau van interpretatie is zo globaal dat iedere beschrijver in het vakgebied geacht wordt over de noodzakelijke kennis te beschikken. Ook zijn deze gegevens het beste direct bij de beschrijving van boormonsters vast te leggen in plaats van achteraf op basis van alleen de boormonsterbeschrijving. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is de genetische typering meestal vastgelegd op het niveau van de Laag.';
 
 create table bhrg.soil (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   descriptive_borehole_log_index integer,
   layer_index integer,
@@ -871,7 +871,7 @@ create index on bhrg.soil (object_hash, descriptive_borehole_log_index, layer_in
 create index on bhrg.soil (object_hash, descriptive_borehole_log_index, layer_index);
 
 create table bhrg.particular_constituent (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   particular_constituent_index integer not null,
   constituent_type text not null,
@@ -896,7 +896,7 @@ comment on column bhrg.particular_constituent.archive_class is '[urn:bro:bhrg:Ar
 IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Wanneer bijzondere bestanddelen zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 of onder Berendsen en Stouthamer tot stand is gekomen (beschrijfkwaliteit geologischNEN5104Archief en fysischGeografischStandaardArchief), is niet bekend hoe het aandeel is bepaald. In dat geval wordt de archiefklasse in plaats van de percentageklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
 
 create table bhrg.anomalous_layer (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   anomalous_layer_index integer not null,
   soil_type text,
@@ -947,7 +947,7 @@ comment on column bhrg.anomalous_layer.cemented is 'De aanduiding die aangeeft o
 Het gegeven wordt alleen vastgelegd wanneer dat in de context van het onderzoek relevant is.';
 
 create table bhrg.chunk (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   chunk_index integer not null,
   soil_type text not null,
@@ -984,7 +984,7 @@ comment on column bhrg.chunk.geological_origin is '[urn:bro:bhrg:GeologicalOrigi
 comment on column bhrg.chunk.cemented is 'De aanduiding die aangeeft of het materiaal verkit is.';
 
 create table bhrg.gravel_fraction (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   gravel_median_class text not null,
   angularity text,
@@ -1041,7 +1041,7 @@ comment on column bhrg.gravel_fraction.gravel_provenance is '[urn:bro:bhrg:Grave
 IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is zelden informatie over de herkomst van het grind vastgelegd. Het gegeven is onder de Archeologische Standaard Boorbeschrijvingsmethode (ASB) en onder Berendsen en Stouthamer, niet vastgelegd.';
 
 create table bhrg.gravel_constituent (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   gravel_constituent_index integer not null,
   gravel_type text not null,
@@ -1066,7 +1066,7 @@ comment on column bhrg.gravel_constituent.archive_class is '[urn:bro:bhrg:Archiv
 IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van grindbestanddelen maakt geen onderdeel uit van de beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) of Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief) tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de fractieaandeel archief in plaats van de fractieaandeel vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
 
 create table bhrg.sand_fraction (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   dark_grain_content_class text,
   dark_grain_content_class_archive text,
@@ -1131,7 +1131,7 @@ IMBRO/A Het beschrijven van granuul maakt geen onderdeel uit van de Archeologisc
 comment on column bhrg.sand_fraction.estimated_median is '[um] De geschatte mediane korrelgrootte in de massa van de zandfractie.';
 
 create table bhrg.sand_constituent (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   sand_constituent_index integer not null,
   grain_colour text not null,
@@ -1154,7 +1154,7 @@ comment on column bhrg.sand_constituent.archive_class is '[urn:bro:bhrg:ArchiveC
 IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van zandbestanddelen maakt geen onderdeel uit van de beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 of Berendsen en Stouthamer tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de archiefklasse in plaats van de percentageklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
 
 create table bhrg.shell_fraction (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   grit_content_class text,
   fragment_content_class text,
@@ -1206,7 +1206,7 @@ Het gegeven geeft nadere informatie over de omstandigheden waaronder de laag is 
 comment on column bhrg.shell_fraction.weathering_degree is '[urn:bro:bhrg:WeatheringDegree] De mate van chemische verwering uitgedrukt in een klasse.';
 
 create table bhrg.shell_fraction_archive (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   grit_content_class text,
   fragment_content_class text,
@@ -1253,7 +1253,7 @@ IMBRO/A Schelpen of schelpfragmenten kunnen dikwandig (2 millimeter of dikker) o
 comment on column bhrg.shell_fraction_archive.weathering_degree is '[urn:bro:bhrg:WeatheringDegree] De mate van chemische verwering uitgedrukt in een klasse.';
 
 create table bhrg.shell_constituent (
-  object_hash text not null,
+  object_hash char(64) not null,
   shell_constituent_index integer not null,
   shell_fraction_soil_index integer,
   shell_fraction_archive_soil_index integer,
@@ -1290,7 +1290,7 @@ create index on bhrg.shell_constituent (object_hash, shell_fraction_soil_index);
 create index on bhrg.shell_constituent (object_hash, shell_fraction_archive_soil_index);
 
 create table bhrg.peat_fraction (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   peat_type text,
   primary key (object_hash, soil_index),
@@ -1304,7 +1304,7 @@ comment on column bhrg.peat_fraction.peat_type is '[urn:bro:bhrg:PeatType] Een n
 Het gegeven heeft eerder een interpretatief dan een beschrijvend karakter, maar het niveau van interpretatie is zo globaal dat iedere beschrijver in het vakgebied geacht wordt over de noodzakelijke kennis te beschikken. Het gegeven wordt alleen vastgelegd wanneer de waarde bepaald kan worden. De uitvoerder beoordeelt zelf wanneer dat het geval is.';
 
 create table bhrg.peat_constituent (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   peat_constituent_index integer not null,
   plant_remain_type text not null,
@@ -1327,7 +1327,7 @@ comment on column bhrg.peat_constituent.archive_class is '[urn:bro:bhrg:ArchiveC
 IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van organische bestanddelen maakt geen onderdeel uit van de beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 of Berendsen en Stouthamer tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de archiefklasse in plaats van de percentageklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
 
 create table bhrg.munsell_colour (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   munsell_hue text not null,
   munsell_value text not null,
@@ -1347,7 +1347,7 @@ comment on column bhrg.munsell_colour.munsell_value is '[urn:bro:bhrg:MunsellVal
 comment on column bhrg.munsell_colour.munsell_chroma is '[urn:bro:bhrg:MunsellChroma] De mate van zuiverheid uitgedrukt in een getal.';
 
 create table bhrg.mottle (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   mottle_index integer not null,
   colour text not null,
@@ -1368,7 +1368,7 @@ IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is
 comment on column bhrg.mottle.in_bands is 'De aanduiding die aangeeft of de vlekken in banden voorkomen.';
 
 create table bhrg.inclusion (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   inclusion_index integer not null,
   soil_type text not null,
@@ -1397,7 +1397,7 @@ comment on column bhrg.inclusion.colour is '[urn:bro:bhrg:Colour] De kleur van h
 comment on column bhrg.inclusion.geological_origin is '[urn:bro:bhrg:GeologicalOrigin] De typering van de eenheid naar wording, voor zover dat voor een goed begrip relevant is.';
 
 create table bhrg.sediment_lens (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   sediment_lens_index integer not null,
   soil_type text not null,
@@ -1426,7 +1426,7 @@ comment on column bhrg.sediment_lens.colour is '[urn:bro:bhrg:Colour] De kleur v
 comment on column bhrg.sediment_lens.geological_origin is '[urn:bro:bhrg:GeologicalOrigin] De typering van de eenheid naar wording, voor zover dat voor een goed begrip relevant is.';
 
 create table bhrg.animal_fossil (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   animal_fossil_index integer not null,
   animal_fossil_type text not null,
@@ -1449,7 +1449,7 @@ comment on column bhrg.animal_fossil.archive_class is '[urn:bro:bhrg:ArchiveClas
 IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van dierlijke fossielen geen onderdeel uit van de procedure NEN 5104. Wanneer dierlijke fossielen zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen (beschrijfkwaliteit geologischNEN5104Archief), is niet bekend hoe het aandeel is bepaald. In dat geval wordt de archiefklasse in plaats van de percentageklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
 
 create table bhrg.fraction_distribution (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   fraction_distribution_complete boolean not null,
   estimated_mass_proportion_organic_matter double precision,
@@ -1493,7 +1493,7 @@ comment on column bhrg.fraction_distribution.estimated_volume_proportion_gravel 
 Schelprijke gronden zijn gronden die voor ten minste dertig procent uit schelpmateriaal bestaan. Voor de fractieverdeling van schelprijke gronden wordt de bijdrage van organische stof aan het mengsel genegeerd, en het geheel van de minerale fracties plus schelpmateriaal op honderd procent gesteld. IMBRO/A Voor de invoering van de Standaard Boor Beschrijvingsmethode 6 werd de fractieverdeling van schelprijke gronden op een andere manier bepaald. Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven niet vastgelegd.';
 
 create table bhrg.fine_fraction_distribution_gravelly_mineral_soil (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   estimated_mass_proportion_sand double precision,
   estimated_mass_proportion_silt double precision,
@@ -1511,7 +1511,7 @@ comment on column bhrg.fine_fraction_distribution_gravelly_mineral_soil.estimate
 comment on column bhrg.fine_fraction_distribution_gravelly_mineral_soil.estimated_mass_proportion_lutum is '[%] Het geschat aandeel lutum in de massa van het geheel van vier minerale fracties, te weten grind, zand, silt en lutum.';
 
 create table bhrg.fine_fraction_distribution_shelly_soil (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   estimated_volume_proportion_sand double precision not null,
   estimated_volume_proportion_silt double precision not null,
@@ -1529,7 +1529,7 @@ comment on column bhrg.fine_fraction_distribution_shelly_soil.estimated_volume_p
 comment on column bhrg.fine_fraction_distribution_shelly_soil.estimated_volume_proportion_lutum is '[%] Het geschat aandeel lutum in het volume van de vijf fracties die in schelprijke grond worden onderscheiden te weten lutum, silt, zand, grind en schelpmateriaal.';
 
 create table bhrg.fine_fraction_distribution_shelly_soil_archive (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   estimated_mass_proportion_sand double precision,
   estimated_mass_proportion_silt double precision,
@@ -1547,7 +1547,7 @@ comment on column bhrg.fine_fraction_distribution_shelly_soil_archive.estimated_
 comment on column bhrg.fine_fraction_distribution_shelly_soil_archive.estimated_mass_proportion_lutum is '[%] Het geschat aandeel lutum in de massa van het geheel van vier minerale fracties, te weten grind, zand, silt en lutum.';
 
 create table bhrg.fine_fraction_distribution_organic_soil (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   estimated_mass_proportion_sand double precision,
   estimated_mass_proportion_silt double precision,
@@ -1565,7 +1565,7 @@ comment on column bhrg.fine_fraction_distribution_organic_soil.estimated_mass_pr
 comment on column bhrg.fine_fraction_distribution_organic_soil.estimated_mass_proportion_lutum is '[%] Het geschat aandeel lutum in de massa van het geheel van de drie fijne minerale fracties plus organische stof.';
 
 create table bhrg.fine_fraction_distribution_non_gravelly_mineral_soil (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_index integer not null,
   estimated_mass_proportion_sand double precision,
   estimated_mass_proportion_silt double precision,
@@ -1583,7 +1583,7 @@ comment on column bhrg.fine_fraction_distribution_non_gravelly_mineral_soil.esti
 comment on column bhrg.fine_fraction_distribution_non_gravelly_mineral_soil.estimated_mass_proportion_lutum is '[%] Het geschat aandeel lutum in de massa van het geheel van de drie fijne minerale fracties.';
 
 create table bhrg.not_described_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   not_described_interval_index integer not null,
   begin_depth double precision,
@@ -1604,7 +1604,7 @@ comment on column bhrg.not_described_interval.no_description_reason is '[urn:bro
 Een van de redenen waarom een interval niet is beschreven, is dat een beschrijving niet in standaardtermen te vatten is, omdat de samenhang van de lagen te zeer verstoord is door een post-sedimentaire discontinuïteit. In dat geval wordt aanbevolen een foto van het interval te maken en die in de registratie te doen opnemen.';
 
 create table bhrg.post_sedimentary_discontinuity (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   post_sedimentary_discontinuity_index integer not null,
   begin_depth double precision,
@@ -1621,7 +1621,7 @@ comment on column bhrg.post_sedimentary_discontinuity.end_depth is '[m] De diept
 comment on column bhrg.post_sedimentary_discontinuity.discontinuity_type is '[urn:bro:bhrg:DiscontinuityType] De typering van het vlak dat de laagopbouw verstoort naar oorsprong.';
 
 create table bhrg.borehole_sample_analysis (
-  object_hash text not null,
+  object_hash char(64) not null,
   analysis_report_date text not null,
   analysis_procedure text not null,
   analysis_operator_chamber_of_commerce_number text,
@@ -1640,7 +1640,7 @@ comment on column bhrg.borehole_sample_analysis.analysis_procedure is '[urn:bro:
 In de praktijkrichtlijn zijn (worden) afspraken opgenomen die aangeven hoe monsters behandeld worden en algemene afspraken die aanvullend zijn op de internationale bepalingsprocedures. De praktijkrichtlijn van de Geologische Dienst Nederland is er nog niet en is naar verwachting gereed in 2023.';
 
 create table bhrg.investigated_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   begin_depth double precision,
   end_depth double precision,
@@ -1683,7 +1683,7 @@ comment on column bhrg.investigated_interval.described is 'De aanduiding die aan
 Wanneer een bepaling een proefstuk uit een niet verstoord boormonster vereist en praktisch de volledige doorsnede van een boormonster omvat, kan het materiaal niet voorafgaand aan de bepaling worden beschreven. Het wordt dan na afloop van de bepaling alsnog beschreven. Maar, omdat bepaalde eigenschappen tijdens de proef veranderd zijn, kunnen alleen de onveranderlijke eigenschappen worden beschreven. Daarmee heeft de beschrijving van het interval niet dezelfde kwaliteit als normaal beschreven intervallen. Om die reden worden de gegevens buiten het deelonderzoek boormonsterbeschrijving gehouden en als onderdeel van de bepaling vastgelegd. In het boorprofiel is het interval opgenomen als een Niet beschreven interval met als reden proefstukUitgenomen. Overigens moet in het werkveld procedureel nog worden vastgelegd wat ''praktisch de volledige doorsnede'' inhoudt.';
 
 create table bhrg.investigated_material (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   special_material text,
   geological_soil_name text,
@@ -1753,7 +1753,7 @@ Fragmenten zijn stukjes schelp die groter zijn dan 2 millimeter.';
 comment on column bhrg.investigated_material.whole_shell_content_class is '[urn:bro:bhrg:VolumePercentageClass] Het deel van het volume van het schelpmateriaal dat uit hele schelpen bestaat.';
 
 create table bhrg.anomalous_material (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   anomalous_material_index integer not null,
   material_shape text not null,
@@ -1779,7 +1779,7 @@ comment on column bhrg.anomalous_material.rock_type is '[urn:bro:bhrg:RockType] 
 comment on column bhrg.anomalous_material.percentage_class is '[urn:bro:bhrg:VolumePercentageClass] Het procentuele aandeel in het volume, uitgedrukt in een klasse.';
 
 create table bhrg.particle_size_distribution_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   particle_size_distribution_determination_index integer not null,
   determination_procedure text not null,
@@ -1857,7 +1857,7 @@ comment on column bhrg.particle_size_distribution_determination.fraction63um_to2
 comment on column bhrg.particle_size_distribution_determination.fraction_larger2mm is '[%] Het aandeel van de korrels met een diameter van 2 mm en groter in de massa van het droge materiaal.';
 
 create table bhrg.standard_distribution_fraction_smaller63um (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   particle_size_distribution_determination_index integer not null,
   fraction0to0.2um double precision not null,
@@ -1900,7 +1900,7 @@ comment on column bhrg.standard_distribution_fraction_smaller63um.fraction32to50
 comment on column bhrg.standard_distribution_fraction_smaller63um.fraction50to63um is '[%] Het aandeel van de korrels met een diameter van 50 tot 63 µm in de massa van het materiaal.';
 
 create table bhrg.minimal_distribution_fraction_smaller63um (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   particle_size_distribution_determination_index integer not null,
   fraction0to2um double precision not null,
@@ -1931,7 +1931,7 @@ comment on column bhrg.minimal_distribution_fraction_smaller63um.fraction32to50u
 comment on column bhrg.minimal_distribution_fraction_smaller63um.fraction50to63um is '[%] Het aandeel van de korrels met een diameter van 50 tot 63 µm in de massa van het materiaal.';
 
 create table bhrg.standard_distribution_fraction63um_to2mm (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   particle_size_distribution_determination_index integer not null,
   fraction63to75um double precision not null,
@@ -2007,7 +2007,7 @@ comment on column bhrg.standard_distribution_fraction63um_to2mm.fraction1400to17
 comment on column bhrg.standard_distribution_fraction63um_to2mm.fraction1700um_to2mm is '[%] Het aandeel van de korrels met een diameter van 1700 µm tot 2 mm in de massa van het materiaal.';
 
 create table bhrg.minimal_distribution_fraction63um_to2mm (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   particle_size_distribution_determination_index integer not null,
   fraction63to90um double precision not null,
@@ -2071,7 +2071,7 @@ comment on column bhrg.minimal_distribution_fraction63um_to2mm.fraction1000to140
 comment on column bhrg.minimal_distribution_fraction63um_to2mm.fraction1400um_to2mm is '[%] Het aandeel van de korrels met een diameter van 1400 µm tot 2 mm in de massa van het materiaal.';
 
 create table bhrg.limited_distribution_fraction63um_to2mm (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   particle_size_distribution_determination_index integer not null,
   fraction63to300um double precision not null,
@@ -2105,7 +2105,7 @@ comment on column bhrg.limited_distribution_fraction63um_to2mm.fraction1200to140
 comment on column bhrg.limited_distribution_fraction63um_to2mm.fraction1400um_to2mm is '[%] Het aandeel van de korrels met een diameter van 1400 µm tot 2 mm in de massa van het materiaal.';
 
 create table bhrg.standard_distribution_fraction_larger2mm (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   particle_size_distribution_determination_index integer not null,
   fraction2to5.6mm double precision not null,
@@ -2139,7 +2139,7 @@ comment on column bhrg.standard_distribution_fraction_larger2mm.fraction37.5to63
 comment on column bhrg.standard_distribution_fraction_larger2mm.fraction_larger63mm is '[%] Het aandeel van de korrels met een diameter groter dan 63 mm in de massa van het materiaal.';
 
 create table bhrg.carbonate_content_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -2189,7 +2189,7 @@ comment on column bhrg.carbonate_content_determination.mass1000_degrees_celsius 
 Dit geeft voor de expert extra informatie over dat er mogelijk nog kalk of andere stoffen bij deze temperatuur zijn verbrand.';
 
 create table bhrg.organic_matter_content_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -2254,7 +2254,7 @@ comment on column bhrg.organic_matter_content_determination.mass550_degrees_cels
 Dit geeft voor de expert extra informatie over de hoeveel organische stof die bij 550 °C is verbrand. Bij deze temperatuur zijn moeilijker te verbranden organische stoffen verbrand.';
 
 create table bhrg.organic_carbon_content_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -2289,7 +2289,7 @@ De detectielimiet wordt door de uitvoerder vastgesteld na uitvoering van de bepa
 comment on column bhrg.organic_carbon_content_determination.organic_carbon_content is '[%] Het aandeel organische koolstof in de massa van het droge materiaal.';
 
 create table bhrg.sulfur_content_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -2320,7 +2320,7 @@ De detectielimiet wordt door de uitvoerder vastgesteld na uitvoering van de bepa
 comment on column bhrg.sulfur_content_determination.sulfur_content is '[%] Het aandeel zwavel in de massa van het droge materiaal.';
 
 create table bhrg.saturated_permeability_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -2420,7 +2420,7 @@ comment on column bhrg.saturated_permeability_determination.saturated_permeabili
 De verzadigde waterdoorlatendheid is altijd bij de temperatuur de gemeten temperatuur weergegeven. Het symbool voor de verzadigde waterdoorlatendheid is k.';
 
 create table bhrg.water_content_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -2475,7 +2475,7 @@ comment on column bhrg.water_content_determination.water_content is '[%] De verh
 Het watergehalte (in het Engels water content) wordt aangeduid met het symbool w.';
 
 create table bhrg.volumetric_mass_density_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -2535,7 +2535,7 @@ comment on column bhrg.volumetric_mass_density_determination.volumetric_mass_den
 De volumieke massa van het geheel aan materialen en dat zijn de vaste delen, lucht en het poriënwater. De volumieke massa (in het Engels bulk density) wordt aangeduid met het symbool ρ.';
 
 create table bhrg.volumetric_mass_dry_density_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -2612,7 +2612,7 @@ comment on column bhrg.volumetric_mass_dry_density_determination.volumetric_mass
 In de bodemkunde wordt voor het begrip droge volumieke massa het begrip droge bulkdichtheid gebruikt. De twee termen zijn synoniem. De droge volumieke massa (in het Engels dry density) wordt aangeduid met het symbool ρd.';
 
 create table bhrg.volumetric_mass_density_solids_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -2658,4 +2658,4 @@ comment on column bhrg.volumetric_mass_density_solids_determination.volumetric_m
 
 De volumieke massa vaste delen (in het Engels density of solid particles) wordt aangeduid met het symbool ρs.';
 
-insert into bhrg.relational_schema (sha256, object_schema) values ('30f17a76ce1665434b931804679251fea17d5729eb73b541f82819d634bdd164', '{"registrationObjects": ["BHR_G_O", "BHR_G_O_DP"], "version": "3.2.0", "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd"}');
+insert into bhrg.relational_schema (sha256, object_schema) values ('a54d32718780e90e494dcf681f08df1c8a6bdfcbd3b2f5783b0d132f244a3e80', '{"registrationObjects": ["BHR_G_O", "BHR_G_O_DP"], "version": "3.2.0", "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd"}');

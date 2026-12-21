@@ -1,6 +1,8 @@
 {
   "type": "frd",
   "postgres_schema": "frd",
+  "object_hash_type": "char(64)",
+  "index_type": "integer",
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd",

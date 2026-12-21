@@ -2,9 +2,9 @@
 -- and bro-xml/tables/input/choices/gmn.json. Do not edit.
 
 create table if not exists public.source_file (
-  file_hash text primary key,
+  file_hash char(64) primary key,
   type text not null,
-  object_hash text,
+  object_hash char(64),
   file_name text not null,
   content bytea not null,
   warnings text[] not null,
@@ -29,7 +29,7 @@ create table if not exists gmn.relational_schema (
 comment on table gmn.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
 
 create table gmn.groundwater_monitoring_net (
-  object_hash text not null,
+  object_hash char(64) not null,
   registration_object text not null,
   bro_id text not null,
   delivery_accountable_party text,
@@ -88,7 +88,7 @@ De bronhouder geeft de einddatum op wanneer het monitoren in het kader van het m
 comment on column gmn.groundwater_monitoring_net.registration_status is '[urn:bro:RegistrationStatus]';
 
 create table gmn.intermediate_event (
-  object_hash text not null,
+  object_hash char(64) not null,
   intermediate_event_index integer not null,
   event_name text not null,
   event_date text,
@@ -110,7 +110,7 @@ comment on column gmn.intermediate_event.event_date is 'De datum waarop de tusse
 comment on column gmn.intermediate_event.measuring_point_code is 'Het door de bronhouder aangeleverde identificerend gegeven van het meetpunt.';
 
 create table gmn.measuring_point (
-  object_hash text not null,
+  object_hash char(64) not null,
   measuring_point_index integer not null,
   measuring_point_code text not null,
   start_date text,
@@ -134,7 +134,7 @@ comment on column gmn.measuring_point.end_date is 'De datum waarop het meetpunt 
 Wanneer het grondwatermonitoringnet wordt beëindigd, blijft de einddatum van alle nog actieve meetpunten afwezig. Wanneer het meetpunt voor de beëindiging van het meetnet wordt beëindigd, wordt de einddatum van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis meetpuntBeeindigen.';
 
 create table gmn.monitoring_tube (
-  object_hash text not null,
+  object_hash char(64) not null,
   measuring_point_index integer not null,
   monitoring_tube_index integer not null,
   bro_id text not null,
@@ -161,4 +161,4 @@ comment on column gmn.monitoring_tube.end_date is 'De datum waarop de monitoring
 
 Wanneer het grondwatermonitoringnet wordt beëindigd, blijft de einddatum buisverwijzing afwezig van alle, nog aan actieve meetpunten gekoppelde, monitoringbuizen. Wanneer het meetpunt voor de beëindiging van het meetnet wordt beëindigd, blijft de einddatum buisverwijzing afwezig van de, aan het meetpunt gekoppelde monitoringbuis. Wanneer de verwijzing naar de monitoringbuis (en put) van een actief meetpunt tussentijds wijzigt, wordt de einddatum van de buisverwijzing van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis monitoringbuisVervangen.';
 
-insert into gmn.relational_schema (sha256, object_schema) values ('eff4b018914e94e92f4e548cf9d8739e201e27d4a92fd7d51b508b9ee0aaf94f', '{"registrationObjects": ["GMN_PO", "GMN_PO_DP", "GMN_PPO", "GMN_PPO_DP"], "version": "1.0.3", "xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd"}');
+insert into gmn.relational_schema (sha256, object_schema) values ('a5fcad7e4d36ac20c54fb73777d4a4d171cab6219e2b6a0cb7736ae226178fef', '{"registrationObjects": ["GMN_PO", "GMN_PO_DP", "GMN_PPO", "GMN_PPO_DP"], "version": "1.0.3", "xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd"}');

@@ -2,9 +2,9 @@
 -- and bro-xml/tables/input/choices/cpt.json. Do not edit.
 
 create table if not exists public.source_file (
-  file_hash text primary key,
+  file_hash char(64) primary key,
   type text not null,
-  object_hash text,
+  object_hash char(64),
   file_name text not null,
   content bytea not null,
   warnings text[] not null,
@@ -29,7 +29,7 @@ create table if not exists cpt.relational_schema (
 comment on table cpt.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
 
 create table cpt.geotechnical_cpt_survey (
-  object_hash text not null,
+  object_hash char(64) not null,
   registration_object text not null,
   bro_id text not null,
   delivery_accountable_party text,
@@ -152,7 +152,7 @@ create index on cpt.geotechnical_cpt_survey using gist (standardized_location);
 create index on cpt.geotechnical_cpt_survey using gist (delivered_location);
 
 create table cpt.additional_investigation (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigation_date text,
   investigation_date_void_reason text,
   conditions text,
@@ -166,7 +166,7 @@ create table cpt.additional_investigation (
 comment on column cpt.additional_investigation.groundwater_level is '[m]';
 
 create table cpt.removed_layer (
-  object_hash text not null,
+  object_hash char(64) not null,
   removed_layer_index integer not null,
   sequence_number integer not null,
   upper_boundary double precision not null,
@@ -181,7 +181,7 @@ comment on column cpt.removed_layer.upper_boundary is '[m]';
 comment on column cpt.removed_layer.lower_boundary is '[m]';
 
 create table cpt.zero_load_measurement (
-  object_hash text not null,
+  object_hash char(64) not null,
   cone_resistance_before double precision not null,
   cone_resistance_after double precision not null,
   electrical_conductivity_before double precision,
@@ -241,7 +241,7 @@ comment on column cpt.zero_load_measurement.pore_pressure_u3_before is '[MPa]';
 comment on column cpt.zero_load_measurement.pore_pressure_u3_after is '[MPa]';
 
 create table cpt.cone_penetration_test_result (
-  object_hash text not null,
+  object_hash char(64) not null,
   cone_penetration_test_result_index integer not null,
   penetration_length double precision,
   depth double precision,
@@ -323,7 +323,7 @@ comment on column cpt.cone_penetration_test_result.pore_pressure_u3 is '[MPa]';
 comment on column cpt.cone_penetration_test_result.friction_ratio is '[%]';
 
 create table cpt.dissipation_test (
-  object_hash text not null,
+  object_hash char(64) not null,
   dissipation_test_index integer not null,
   phenomenon_time text not null,
   result_time text not null,
@@ -335,7 +335,7 @@ create table cpt.dissipation_test (
 comment on column cpt.dissipation_test.penetration_length is '[m]';
 
 create table cpt.dissipation_test_result (
-  object_hash text not null,
+  object_hash char(64) not null,
   dissipation_test_index integer not null,
   dissipation_test_result_index integer not null,
   elapsed_time double precision,
@@ -358,7 +358,7 @@ comment on column cpt.dissipation_test_result.pore_pressure_u2 is '[MPa]';
 comment on column cpt.dissipation_test_result.pore_pressure_u3 is '[MPa]';
 
 create table cpt.parameters (
-  object_hash text not null,
+  object_hash char(64) not null,
   penetration_length boolean not null,
   depth boolean not null,
   elapsed_time boolean not null,
@@ -388,4 +388,4 @@ create table cpt.parameters (
   foreign key (object_hash) references cpt.geotechnical_cpt_survey (object_hash) on delete cascade
 );
 
-insert into cpt.relational_schema (sha256, object_schema) values ('6778341e9137e84f0d6b589ce32ace632fc772d813dedd15cf5d10bae6e942e2', '{"registrationObjects": ["CPT_O", "CPT_O_DP"], "version": "1.1.1", "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"}');
+insert into cpt.relational_schema (sha256, object_schema) values ('4d61e391451438df38d8635289138e3d66b3e08da9a1a6640eab4b367de76215', '{"registrationObjects": ["CPT_O", "CPT_O_DP"], "version": "1.1.1", "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"}');

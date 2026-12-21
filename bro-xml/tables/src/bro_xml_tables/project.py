@@ -26,8 +26,13 @@ ARROW = {
 }
 
 
+def arrow_of(kind: str) -> pa.DataType:
+    """A type of the relational schema in Arrow: `char(64)` is a string."""
+    return pa.string() if kind.startswith("char(") else ARROW[kind]
+
+
 def arrow_type(column: Column) -> pa.DataType:
-    item = ARROW[column.item_type]
+    item = arrow_of(column.item_type)
     return pa.list_(item) if column.is_list else item
 
 
@@ -143,10 +148,15 @@ def project(
 
 
 def arrow_schema(relational_schema: RelationalSchema, table: Table) -> pa.Schema:
-    fields = [pa.field(OBJECT_HASH, pa.string(), nullable=False)]
-    fields += [pa.field(name, pa.int32(), nullable=False) for name in table.key[1:]]
+    index = arrow_of(relational_schema.index_type)
+    fields = [
+        pa.field(
+            OBJECT_HASH, arrow_of(relational_schema.object_hash_type), nullable=False
+        )
+    ]
+    fields += [pa.field(name, index, nullable=False) for name in table.key[1:]]
     # a shared table's row points to one of its parents
-    fields += [pa.field(name, pa.int32()) for name in table.parent_columns]
+    fields += [pa.field(name, index) for name in table.parent_columns]
     fields += [
         pa.field(c.name, arrow_type(c), nullable=c.nullable) for c in table.columns
     ]

@@ -33,6 +33,8 @@
   times are `text` (so `onbekend` and `2004` keep their meaning), numbers are
   `float` or `integer`, locations are `point`, and a list of values is
   `list<text>` and so on. The types are no database's: `postgres/ddl.py` maps them.
+  The key's types are stated too: `object_hash` is `char(64)`, a fixed length
+  that every database can key on, and each index is an `integer`.
 - A choice (`bro:choice`: GMW's survey is a CPT or a borehole research) holds one
   value with alternatives: exactly one of its columns is set, or at most one when
   it can be absent. So a choice that can be absent is part of its table (an
@@ -60,6 +62,10 @@ from .paths import CHOICES, object_schema
 
 OBJECT_HASH = "object_hash"
 """The first column of every key."""
+OBJECT_HASH_TYPE = "char(64)"
+"""SHA-256 as 64 hexadecimal digits. A fixed length, because some databases
+(MySQL, Oracle) cannot key on text of any length."""
+INDEX_TYPE = "integer"
 LEAF_DEFS = {"Coded", "Location", "VoidReason", "Measure"}
 TYPES = {
     "text": "text",
@@ -166,6 +172,10 @@ class Table:
 class RelationalSchema:
     type: str
     postgres_schema: str
+    object_hash_type: str
+    """The type of `object_hash`, the first column of every key."""
+    index_type: str
+    """The type of every index in a key, and of a shared table's pointers."""
     source: dict
     tables: list[Table]
     omitted: dict[str, str]
@@ -882,6 +892,8 @@ def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSc
     return RelationalSchema(
         type=name,
         postgres_schema=choices.get("postgres_schema", name),
+        object_hash_type=OBJECT_HASH_TYPE,
+        index_type=INDEX_TYPE,
         source={"objectSchema": schema.get("bro:source", {})},
         tables=walk.tables,
         omitted=walk.omitted,

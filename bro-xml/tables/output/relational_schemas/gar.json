@@ -1,6 +1,8 @@
 {
   "type": "gar",
   "postgres_schema": "gar",
+  "object_hash_type": "char(64)",
+  "index_type": "integer",
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd",

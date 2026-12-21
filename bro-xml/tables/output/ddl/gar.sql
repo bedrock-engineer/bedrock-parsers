@@ -2,9 +2,9 @@
 -- and bro-xml/tables/input/choices/gar.json. Do not edit.
 
 create table if not exists public.source_file (
-  file_hash text primary key,
+  file_hash char(64) primary key,
   type text not null,
-  object_hash text,
+  object_hash char(64),
   file_name text not null,
   content bytea not null,
   warnings text[] not null,
@@ -29,7 +29,7 @@ create table if not exists gar.relational_schema (
 comment on table gar.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
 
 create table gar.groundwater_analysis_report (
-  object_hash text not null,
+  object_hash char(64) not null,
   registration_object text not null,
   bro_id text not null,
   delivery_accountable_party text,
@@ -129,7 +129,7 @@ comment on column gar.groundwater_analysis_report.temperature_difficult_to_measu
 Dit kan voorkomen bij een temperatuurmeting in de doorstroomcel, bijvoorbeeld door extreem warm weer in combinatie met een slechtlopende peilbuis. De gemeten temperatuur wijkt dan af van de temperatuur van het grondwater in de put.';
 
 create table gar.groundwater_monitoring_net (
-  object_hash text not null,
+  object_hash char(64) not null,
   groundwater_monitoring_net_index integer not null,
   bro_id text not null,
   primary key (object_hash, groundwater_monitoring_net_index),
@@ -139,7 +139,7 @@ create table gar.groundwater_monitoring_net (
 comment on column gar.groundwater_monitoring_net.bro_id is 'De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond.';
 
 create table gar.field_measurement (
-  object_hash text not null,
+  object_hash char(64) not null,
   field_measurement_index integer not null,
   parameter integer not null,
   field_measurement_value double precision not null,
@@ -162,7 +162,7 @@ comment on column gar.field_measurement.quality_control_status is '[urn:bro:gar:
 Bij gegevens met het IMBRO/A kwaliteitsregime kan het voorkomen dat de beoordelingsprocedure onbekend is of dat het niet mogelijk is de volledige procedure uit te voeren omdat daarvoor gegevens ontbreken.';
 
 create table gar.laboratory_analysis (
-  object_hash text not null,
+  object_hash char(64) not null,
   laboratory_analysis_index integer not null,
   responsible_laboratory_chamber_of_commerce_number text,
   responsible_laboratory_european_company_registration_number text,
@@ -172,7 +172,7 @@ create table gar.laboratory_analysis (
 );
 
 create table gar.analysis_process (
-  object_hash text not null,
+  object_hash char(64) not null,
   laboratory_analysis_index integer not null,
   analysis_process_index integer not null,
   analysis_date text,
@@ -193,7 +193,7 @@ comment on column gar.analysis_process.analytical_technique is '[urn:bro:gar:Ana
 comment on column gar.analysis_process.valuation_method is '[urn:bro:gar:ValuationMethod] De norm of het voorschrift dat beschrijft hoe het onderzoek is uitgevoerd.';
 
 create table gar.analysis (
-  object_hash text not null,
+  object_hash char(64) not null,
   laboratory_analysis_index integer not null,
   analysis_process_index integer not null,
   analysis_index integer not null,
@@ -228,4 +228,4 @@ comment on column gar.analysis.quality_control_status is '[urn:bro:gar:QualityCo
 
 Bij gegevens met het IMBRO/A kwaliteitsregime kan het voorkomen dat de beoordelingsprocedure onbekend is of dat het niet mogelijk is de volledige procedure uit te voeren omdat daarvoor gegevens ontbreken.';
 
-insert into gar.relational_schema (sha256, object_schema) values ('d088fbb766a1e442feff004c2d75182976226a0cf5ed4055e603da92d91463b8', '{"registrationObjects": ["GAR_O", "GAR_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd"}');
+insert into gar.relational_schema (sha256, object_schema) values ('a74e5e391ba2d9114cac14245f52397c2faaf6f35269687006043d21896eb001', '{"registrationObjects": ["GAR_O", "GAR_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd"}');

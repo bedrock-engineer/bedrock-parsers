@@ -1,6 +1,8 @@
 {
   "type": "gmw",
   "postgres_schema": "gmw",
+  "object_hash_type": "char(64)",
+  "index_type": "integer",
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd",

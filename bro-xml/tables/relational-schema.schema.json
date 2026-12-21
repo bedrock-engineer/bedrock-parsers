@@ -4,7 +4,7 @@
   "title": "Relational schema",
   "description": "The tables of one BRO type, generated from its object schema and our choices for that type. A loader reads a document's object into these tables; the DDL of a database follows from them. What JSON Schema cannot check (a key or parent that names a column or table of this file) the generator checks.",
   "type": "object",
-  "required": ["type", "postgres_schema", "source", "tables", "omitted"],
+  "required": ["type", "postgres_schema", "object_hash_type", "index_type", "source", "tables", "omitted"],
   "additionalProperties": false,
   "properties": {
     "type": {
@@ -15,6 +15,14 @@
     "postgres_schema": {
       "description": "The database schema the tables go in.",
       "$ref": "#/$defs/name"
+    },
+    "object_hash_type": {
+      "description": "The type of object_hash, the first column of every key: SHA-256 as 64 hexadecimal digits, with a fixed length so that every database can key on it.",
+      "const": "char(64)"
+    },
+    "index_type": {
+      "description": "The type of every index in a key, and of a shared table's pointers to its parents.",
+      "const": "integer"
     },
     "source": {
       "description": "What the tables were generated from.",

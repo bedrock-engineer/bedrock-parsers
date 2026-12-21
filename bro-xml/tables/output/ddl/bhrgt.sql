@@ -2,9 +2,9 @@
 -- and bro-xml/tables/input/choices/bhrgt.json. Do not edit.
 
 create table if not exists public.source_file (
-  file_hash text primary key,
+  file_hash char(64) primary key,
   type text not null,
-  object_hash text,
+  object_hash char(64),
   file_name text not null,
   content bytea not null,
   warnings text[] not null,
@@ -29,7 +29,7 @@ create table if not exists bhrgt.relational_schema (
 comment on table bhrgt.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
 
 create table bhrgt.borehole_research (
-  object_hash text not null,
+  object_hash char(64) not null,
   registration_object text not null,
   bro_id text not null,
   delivery_accountable_party text,
@@ -172,7 +172,7 @@ create index on bhrgt.borehole_research using gist (delivered_location);
 create index on bhrgt.borehole_research using gist (standardized_location);
 
 create table bhrgt.intermediate_event (
-  object_hash text not null,
+  object_hash char(64) not null,
   intermediate_event_index integer not null,
   event_name text not null,
   event_date text,
@@ -185,7 +185,7 @@ create table bhrgt.intermediate_event (
 comment on column bhrgt.intermediate_event.event_name is '[urn:bro:bhrgt:EventName]';
 
 create table bhrgt.excavated_layer (
-  object_hash text not null,
+  object_hash char(64) not null,
   excavated_layer_index integer not null,
   upper_boundary double precision not null,
   lower_boundary double precision not null,
@@ -201,7 +201,7 @@ comment on column bhrgt.excavated_layer.lower_boundary is '[m]';
 comment on column bhrgt.excavated_layer.excavated_material is '[urn:bro:bhrgt:ExcavatedMaterial]';
 
 create table bhrgt.bored_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   bored_interval_index integer not null,
   begin_depth double precision not null,
   end_depth double precision not null,
@@ -220,7 +220,7 @@ comment on column bhrgt.bored_interval.boring_technique is '[urn:bro:bhrgt:Borin
 comment on column bhrgt.bored_interval.bored_diameter is '[mm]';
 
 create table bhrgt.boring_velocity (
-  object_hash text not null,
+  object_hash char(64) not null,
   boring_velocity_index integer not null,
   elapsed_time double precision not null,
   depth double precision not null,
@@ -233,7 +233,7 @@ comment on column bhrgt.boring_velocity.elapsed_time is '[s]';
 comment on column bhrgt.boring_velocity.depth is '[m]';
 
 create table bhrgt.sampled_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   sampled_interval_index integer not null,
   begin_depth double precision not null,
   end_depth double precision not null,
@@ -264,7 +264,7 @@ comment on column bhrgt.sampled_interval.orientated_sampled is 'De aanduiding di
 Voor bepaalde vormen van boormonsteranalyse is het nodig de bemonstering zo uit te voeren dat de oriëntatie van de structuur van de ondergrond behouden blijft. Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven zelden vastgelegd.';
 
 create table bhrgt.sampler (
-  object_hash text not null,
+  object_hash char(64) not null,
   sampled_interval_index integer not null,
   sampler_type text not null,
   sample_container_diameter double precision,
@@ -310,7 +310,7 @@ comment on column bhrgt.sampler.piston_present is 'De aanduiding die aangeeft of
 Een zuiger dient om de bemonstering te vergemakkelijken en helpt het monster in het apparaat te houden en beperkt het risico op verstoring. De zuiger staat tijdens monstername op een vaste positie.';
 
 create table bhrgt.core_recovery (
-  object_hash text not null,
+  object_hash char(64) not null,
   sampled_interval_index integer not null,
   total_core_recovery double precision not null,
   solid_core_recovery double precision not null,
@@ -329,7 +329,7 @@ comment on column bhrgt.core_recovery.solid_core_recovery is '[%]';
 comment on column bhrgt.core_recovery.rock_quality_designation is '[%]';
 
 create table bhrgt.contaminated_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   contaminated_interval_index integer not null,
   begin_depth double precision not null,
   end_depth double precision not null,
@@ -342,7 +342,7 @@ comment on column bhrgt.contaminated_interval.begin_depth is '[m]';
 comment on column bhrgt.contaminated_interval.end_depth is '[m]';
 
 create table bhrgt.completed_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   completed_interval_index integer not null,
   begin_depth double precision not null,
   end_depth double precision not null,
@@ -367,7 +367,7 @@ comment on column bhrgt.completed_interval.material_permanent_casing is '[urn:br
 comment on column bhrgt.completed_interval.backfill_material is '[urn:bro:bhrgt:BackfillMaterial]';
 
 create table bhrgt.site_characteristic (
-  object_hash text not null,
+  object_hash char(64) not null,
   soil_use text,
   position_on_ground_body text,
   temporary_change text,
@@ -388,7 +388,7 @@ comment on column bhrgt.site_characteristic.temporary_change is '[urn:bro:bhrgt:
 Het is goede praktijk dat de uitvoerder van het booronderzoek bijzonderheden over de toestand van het terrein zoals hij die aantreft vastlegt. Omdat niet alle veranderingen voor hem zichtbaar zullen zijn, wordt ervan uitgegaan dat de opdrachtgever de uitvoerder informeert over de omstandigheden die voor het onderzoek van belang zijn.';
 
 create table bhrgt.fluid_mud_layer (
-  object_hash text not null,
+  object_hash char(64) not null,
   thickness double precision not null,
   colour text,
   upper_boundary_positioning_method text,
@@ -406,7 +406,7 @@ comment on column bhrgt.fluid_mud_layer.upper_boundary_positioning_method is '[u
 comment on column bhrgt.fluid_mud_layer.lower_boundary_positioning_method is '[urn:bro:bhrgt:FluidMudLayerPositioningMethod]';
 
 create table bhrgt.borehole_sample_description (
-  object_hash text not null,
+  object_hash char(64) not null,
   description_report_date text,
   description_report_date_void_reason text,
   description_procedure text[] not null,
@@ -421,7 +421,7 @@ create table bhrgt.borehole_sample_description (
 comment on column bhrgt.borehole_sample_description.description_procedure is '[urn:bro:bhrgt:DescriptionProcedure]';
 
 create table bhrgt.descriptive_borehole_log (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   description_quality text not null,
   continuously_sampled text not null,
@@ -448,7 +448,7 @@ comment on column bhrgt.descriptive_borehole_log.mean_highest_groundwater_level 
 comment on column bhrgt.descriptive_borehole_log.mean_lowest_groundwater_level is '[m]';
 
 create table bhrgt.layer (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   layer_index integer not null,
   upper_boundary double precision not null,
@@ -482,7 +482,7 @@ comment on column bhrgt.layer.special_material is '[urn:bro:bhrgt:SpecialMateria
 comment on column bhrgt.layer.bedding is '[urn:bro:bhrgt:Bedding]';
 
 create table bhrgt.soil (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   layer_index integer not null,
   geotechnical_soil_name text,
@@ -620,7 +620,7 @@ comment on column bhrgt.soil.depositional_age is '[urn:bro:bhrgt:DepositionalAge
 Wanneer het boorprofiel aan de eisen van klasse 2 van de beschrijfprocedure voldoet, hangt het van de aard van de opdracht en de keuzen die de uitvoerder heeft gemaakt af of het gegeven is vastgelegd. Het gegeven kan ervaren gebruikers direct inzicht geven in eigenschappen die in geotechnisch opzicht relevant zijn. Het gegeven heeft eerder een interpretatief dan een beschrijvend karakter, maar het niveau van interpretatie is zo globaal dat een beschrijver in het vakgebied over de noodzakelijke kennis kan beschikken.';
 
 create table bhrgt.grainshape (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   layer_index integer not null,
   size_fraction text not null,
@@ -642,7 +642,7 @@ comment on column bhrgt.grainshape.sphericity is '[urn:bro:bhrgt:Sphericity]';
 comment on column bhrgt.grainshape.roughness is '[urn:bro:bhrgt:Roughness]';
 
 create table bhrgt.rock (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   layer_index integer not null,
   rock_type text not null,
@@ -710,7 +710,7 @@ comment on column bhrgt.rock.strength_class is '[urn:bro:bhrgt:StrengthClass] De
 comment on column bhrgt.rock.weathered is 'De aanduiding of het gesteente verweerd is.';
 
 create table bhrgt.weathering_degree (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   layer_index integer not null,
   discolouration text not null,
@@ -729,7 +729,7 @@ comment on column bhrgt.weathering_degree.disintegration is '[urn:bro:bhrgt:Disi
 comment on column bhrgt.weathering_degree.decomposition is '[urn:bro:bhrgt:Decomposition]';
 
 create table bhrgt.not_described_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   not_described_interval_index integer not null,
   begin_depth double precision not null,
@@ -746,7 +746,7 @@ comment on column bhrgt.not_described_interval.end_depth is '[m]';
 comment on column bhrgt.not_described_interval.no_description_reason is '[urn:bro:bhrgt:NoDescriptionReason]';
 
 create table bhrgt.post_sedimentary_discontinuity (
-  object_hash text not null,
+  object_hash char(64) not null,
   descriptive_borehole_log_index integer not null,
   post_sedimentary_discontinuity_index integer not null,
   begin_depth double precision not null,
@@ -785,7 +785,7 @@ comment on column bhrgt.post_sedimentary_discontinuity.aperture_class is '[urn:b
 comment on column bhrgt.post_sedimentary_discontinuity.infill_material is '[urn:bro:bhrgt:InfillMaterial] Het materiaal waarmee de ruimte is opgevuld die een discontinuïteit die zich toont als een dun lichaam inneemt.';
 
 create table bhrgt.borehole_sample_analysis (
-  object_hash text not null,
+  object_hash char(64) not null,
   analysis_report_date text not null,
   analysis_procedure text not null,
   analysis_operator_chamber_of_commerce_number text,
@@ -798,7 +798,7 @@ create table bhrgt.borehole_sample_analysis (
 comment on column bhrgt.borehole_sample_analysis.analysis_procedure is '[urn:bro:bhrgt:AnalysisProcedure]';
 
 create table bhrgt.investigated_interval (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   begin_depth double precision not null,
   end_depth double precision not null,
@@ -827,7 +827,7 @@ comment on column bhrgt.investigated_interval.water_content_determined is 'De aa
 Het watergehalte is een basisparameter die altijd samen met andere gegevens gebruikt wordt in berekeningen.';
 
 create table bhrgt.investigated_material (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   special_material text,
   geotechnical_soil_name text,
@@ -858,7 +858,7 @@ comment on column bhrgt.investigated_material.gravel_median_class is '[urn:bro:b
 comment on column bhrgt.investigated_material.sand_median_class is '[urn:bro:bhrgt:SandMedianClass]';
 
 create table bhrgt.settlement_characteristics_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -923,7 +923,7 @@ comment on column bhrgt.settlement_characteristics_determination.material_irregu
 Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 
 create table bhrgt.saturation_stage_at_compression (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   porous_disc_wet boolean not null,
   used_medium text not null,
@@ -972,7 +972,7 @@ comment on column bhrgt.saturation_stage_at_compression.maximum_strain is '[%] H
 Wanneer het proefstuk tijdens het verzadigen onder constante druk wordt gehouden, kan het materiaal gaan zwellen of worden samengedrukt. De maximale hoogtetoename is een indicatie van de mate waarin de grond is gezwollen tijdens de verzadiging (negatieve waarde). De maximale hoogteafname is een indicatie van de mate waarin de grond is samengedrukt tijdens de verzadiging (positieve waarde). Dat laatste gebeurt wanneer de grond te snel wordt verzadigd.';
 
 create table bhrgt.determination_step (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_step_index integer not null,
   step_number integer not null,
@@ -997,7 +997,7 @@ comment on column bhrgt.determination_step.vertical_stress is '[kPa]';
 comment on column bhrgt.determination_step.deformation_rate is '[mm/h]';
 
 create table bhrgt.height_change_during_settlement (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_step_index integer not null,
   height_change_during_settlement_index integer not null,
@@ -1012,7 +1012,7 @@ comment on column bhrgt.height_change_during_settlement.elapsed_time is '[s]';
 comment on column bhrgt.height_change_during_settlement.vertical_strain is '[%]';
 
 create table bhrgt.stress_change_during_settlement (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_step_index integer not null,
   stress_change_during_settlement_index integer not null,
@@ -1036,7 +1036,7 @@ comment on column bhrgt.stress_change_during_settlement.vertical_effective_stres
 comment on column bhrgt.stress_change_during_settlement.horizontal_effective_stress is '[kPa]';
 
 create table bhrgt.maximum_undrained_shear_strength_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -1065,7 +1065,7 @@ comment on column bhrgt.maximum_undrained_shear_strength_determination.lowest_ma
 comment on column bhrgt.maximum_undrained_shear_strength_determination.highest_maximum_undrained_shear_strength is '[kPa]';
 
 create table bhrgt.particle_size_distribution_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -1118,7 +1118,7 @@ comment on column bhrgt.particle_size_distribution_determination.fraction_smalle
 comment on column bhrgt.particle_size_distribution_determination.fraction_larger63um is '[%]';
 
 create table bhrgt.standard_distribution_fraction_smaller63um (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   fraction0to2um double precision not null,
   fraction2to32um double precision not null,
@@ -1137,7 +1137,7 @@ comment on column bhrgt.standard_distribution_fraction_smaller63um.fraction32to5
 comment on column bhrgt.standard_distribution_fraction_smaller63um.fraction50to63um is '[%] Het aandeel van de korrels met een diameter van 50 tot 63 µm in de massa van het materiaal.';
 
 create table bhrgt.detailed_distribution_fraction_smaller63um (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   fraction0to2um double precision not null,
   fraction2to4um double precision not null,
@@ -1165,7 +1165,7 @@ comment on column bhrgt.detailed_distribution_fraction_smaller63um.fraction32to5
 comment on column bhrgt.detailed_distribution_fraction_smaller63um.fraction50to63um is '[%]';
 
 create table bhrgt.standard_distribution_fraction_larger63um (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   fraction63to90um double precision,
   fraction90to125um double precision,
@@ -1220,7 +1220,7 @@ comment on column bhrgt.standard_distribution_fraction_larger63um.fraction31_5to
 comment on column bhrgt.standard_distribution_fraction_larger63um.fraction_larger63mm is '[%] Het aandeel van de korrels met een diameter van 63 mm en groter in de massa van het materiaal.';
 
 create table bhrgt.detailed_distribution_fraction_larger63um (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   fraction63to90um double precision,
   fraction63to75um double precision,
@@ -1317,7 +1317,7 @@ comment on column bhrgt.detailed_distribution_fraction_larger63um.fraction31_5to
 comment on column bhrgt.detailed_distribution_fraction_larger63um.fraction_larger63mm is '[%] Het aandeel van de korrels met een diameter van 63 mm en groter in de massa van het materiaal.';
 
 create table bhrgt.water_content_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -1345,7 +1345,7 @@ De afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materia
 comment on column bhrgt.water_content_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
 
 create table bhrgt.determination_result (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_result_index integer not null,
   water_content double precision not null,
@@ -1367,7 +1367,7 @@ comment on column bhrgt.determination_result.drying_period is '[urn:bro:bhrgt:Dr
 comment on column bhrgt.determination_result.salt_correction_method is '[urn:bro:bhrgt:SaltCorrectionMethod]';
 
 create table bhrgt.organic_matter_content_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -1390,7 +1390,7 @@ comment on column bhrgt.organic_matter_content_determination.performance_irregul
 comment on column bhrgt.organic_matter_content_determination.organic_matter_content is '[%]';
 
 create table bhrgt.carbonate_content_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -1412,7 +1412,7 @@ comment on column bhrgt.carbonate_content_determination.carbonate_content is '[%
 comment on column bhrgt.carbonate_content_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
 
 create table bhrgt.volumetric_mass_density_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -1442,7 +1442,7 @@ comment on column bhrgt.volumetric_mass_density_determination.volumetric_mass_de
 De volumieke massa van het geheel aan materialen en dat zijn de vaste delen, lucht en het poriënwater.';
 
 create table bhrgt.volumetric_mass_density_solids_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -1482,7 +1482,7 @@ Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerd
 comment on column bhrgt.volumetric_mass_density_solids_determination.volumetric_mass_density_solids is '[g/cm3] De massa van de vaste delen van het materiaal per eenheid volume.';
 
 create table bhrgt.shear_stress_change_during_loading_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   shear_stress_change_during_loading_determination_index integer not null,
   determination_procedure text not null,
@@ -1583,7 +1583,7 @@ comment on column bhrgt.shear_stress_change_during_loading_determination.deforma
 comment on column bhrgt.shear_stress_change_during_loading_determination.specimen_shape is '[urn:bro:bhrgt:SpecimenShape]';
 
 create table bhrgt.drainage_strip_correction (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   shear_stress_change_during_loading_determination_index integer not null,
   correction_method text not null,
@@ -1602,7 +1602,7 @@ comment on column bhrgt.drainage_strip_correction.orientation is '[urn:bro:bhrgt
 comment on column bhrgt.drainage_strip_correction.coverage is '[urn:bro:bhrgt:DrainageStripCoverage]';
 
 create table bhrgt.made_specimen_for_loading (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   shear_stress_change_during_loading_determination_index integer not null,
   making_method text not null,
@@ -1624,7 +1624,7 @@ comment on column bhrgt.made_specimen_for_loading.volumetric_mass_density is '[g
 comment on column bhrgt.made_specimen_for_loading.dry_volumetric_mass_density is '[g/cm3]';
 
 create table bhrgt.saturation_stage_at_loading (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   shear_stress_change_during_loading_determination_index integer not null,
   porous_disc_wet boolean not null,
@@ -1687,7 +1687,7 @@ comment on column bhrgt.saturation_stage_at_loading.stress_difference is '[kPa] 
 De verticale spanning is het gevolg van de druk die nodig is om het proefstuk op constante hoogte te houden en wordt aangeduid met het symbool σv. Wanneer het proefstuk tijdens het verzadigen op constante hoogte wordt gehouden, kan het materiaal niet gaan zwellen of worden samengedrukt. Bij zwelgevoelig materiaal zal de spanning in het proefstuk toenemen (positieve waarde). Wanneer de grond te snel wordt verzadigd zal de spanning afnemen (negatieve waarde). Correcties zijn tijdens de verzadigingsfase niet relevant en worden niet toegepast.';
 
 create table bhrgt.consolidation_stage_at_loading (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   shear_stress_change_during_loading_determination_index integer not null,
   drainage_two_sided boolean not null,
@@ -1713,7 +1713,7 @@ comment on column bhrgt.consolidation_stage_at_loading.vertical_strain is '[%]';
 comment on column bhrgt.consolidation_stage_at_loading.lateral_earth_pressure_coefficient is '[1]';
 
 create table bhrgt.volume_change_during_consolidation (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   shear_stress_change_during_loading_determination_index integer not null,
   volume_change_during_consolidation_index integer not null,
@@ -1734,7 +1734,7 @@ comment on column bhrgt.volume_change_during_consolidation.vertical_stress is '[
 comment on column bhrgt.volume_change_during_consolidation.horizontal_stress is '[kPa]';
 
 create table bhrgt.shear_stress_change_during_loading (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   shear_stress_change_during_loading_determination_index integer not null,
   shear_stress_change_during_loading_index integer not null,
@@ -1761,7 +1761,7 @@ comment on column bhrgt.shear_stress_change_during_loading.volumetric_change is 
 comment on column bhrgt.shear_stress_change_during_loading.pore_water_pressure_difference is '[kPa]';
 
 create table bhrgt.shear_stress_change_during_horizontal_deformation_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -1855,7 +1855,7 @@ comment on column bhrgt.shear_stress_change_during_horizontal_deformation_determ
 Tijdens de schuiffase wordt het proefstuk onder constante hoogte gehouden. Dit gebeurt door middel van actieve of passieve hoogtesturing. Bij passieve sturing kan de hoogte van het proefstuk iets variëren door apparaatrek.';
 
 create table bhrgt.made_specimen_for_horizontal_deformation (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   making_method text not null,
   water_content double precision not null,
@@ -1873,7 +1873,7 @@ comment on column bhrgt.made_specimen_for_horizontal_deformation.water_content i
 comment on column bhrgt.made_specimen_for_horizontal_deformation.volumetric_mass_density is '[g/cm3]';
 
 create table bhrgt.consolidation_step (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   consolidation_step_index integer not null,
   step_number integer not null,
@@ -1885,7 +1885,7 @@ create table bhrgt.consolidation_step (
 comment on column bhrgt.consolidation_step.vertical_stress is '[kPa]';
 
 create table bhrgt.height_change_during_consolidation (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   consolidation_step_index integer not null,
   height_change_during_consolidation_index integer not null,
@@ -1900,7 +1900,7 @@ comment on column bhrgt.height_change_during_consolidation.elapsed_time is '[s]'
 comment on column bhrgt.height_change_during_consolidation.vertical_strain is '[%]';
 
 create table bhrgt.shear_stress_change_during_horizontal_deformation (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   shear_stress_change_during_horizontal_deformation_index integer not null,
   elapsed_time double precision not null,
@@ -1922,7 +1922,7 @@ comment on column bhrgt.shear_stress_change_during_horizontal_deformation.shear_
 comment on column bhrgt.shear_stress_change_during_horizontal_deformation.vertical_stress is '[kPa]';
 
 create table bhrgt.consistency_limits_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -1956,7 +1956,7 @@ comment on column bhrgt.consistency_limits_determination.plastic_limit is '[%]';
 comment on column bhrgt.consistency_limits_determination.plasticity_index is '[%]';
 
 create table bhrgt.plasticity_at_specific_water_content (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   plasticity_at_specific_water_content_index integer not null,
   water_content double precision not null,
@@ -1975,7 +1975,7 @@ De indringingsdiepte wordt minimaal 2 keer bepaald tot er 2 metingen zijn die ie
 comment on column bhrgt.plasticity_at_specific_water_content.number_of_falls is 'Het aantal keer dat het bakje met het proefstuk is gevallen tot de groef over een lengte van 10 mm is dicht gevloeid.';
 
 create table bhrgt.saturated_permeability_determination (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
@@ -2065,7 +2065,7 @@ comment on column bhrgt.saturated_permeability_determination.water_content_after
 Bij de falling head methode wordt het watergehalte na uitvoering van de proef bepaald om vast te kunnen stellen of het proefstuk verzadigd was met water. Wanneer de volumieke massa vaste delen van het onderzochte interval bepaald is, kan worden vastgesteld in hoeverre dat het geval was. Wanneer dat niet bepaald is, moeten aannames worden gedaan over de mate van verzadiging. Het watergehalte is bepaald volgens de daarvoor geldende procedure door droging van het materiaal op 105 of 110 graden Celsius met een droogtijd van 16 tot 24 uur.';
 
 create table bhrgt.saturated_permeability_at_specific_density (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   saturated_permeability_at_specific_density_index integer not null,
   dry_volumetric_mass_density double precision not null,
@@ -2085,7 +2085,7 @@ comment on column bhrgt.saturated_permeability_at_specific_density.saturated_per
 Het symbool voor de verzadigde waterdoorlatendheid is k. Vanwege de grote variatie in het bereik van de verzadigde waterdoorlatendheid, wordt de waarde vast gelegd in machten van tien.';
 
 create table bhrgt.saturated_permeability_at_specific_load (
-  object_hash text not null,
+  object_hash char(64) not null,
   investigated_interval_index integer not null,
   load double precision not null,
   saturated_permeability double precision not null,
@@ -2103,4 +2103,4 @@ comment on column bhrgt.saturated_permeability_at_specific_load.saturated_permea
 
 Het gemiddelde van minimaal 4 metingen wordt vastgelegd. Het symbool voor de verzadigde waterdoorlatendheid is k. Vanwege de grote variatie in het bereik van de verzadigde waterdoorlatendheid, wordt de waarde in machten van tien vastgelegd.';
 
-insert into bhrgt.relational_schema (sha256, object_schema) values ('779bf4487b7c2cf2dd0357646e7562879129af4cf9f3a7c20f9c074c2781a177', '{"registrationObjects": ["BHR_GT_O", "BHR_GT_O_DP"], "version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');
+insert into bhrgt.relational_schema (sha256, object_schema) values ('6f66bab5723542189a0116821557075b9c7df4b676d8595881f1323d1d2417b7', '{"registrationObjects": ["BHR_GT_O", "BHR_GT_O_DP"], "version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');

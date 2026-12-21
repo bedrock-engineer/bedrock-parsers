@@ -1,6 +1,8 @@
 {
   "type": "gld",
   "postgres_schema": "gld",
+  "object_hash_type": "char(64)",
+  "index_type": "integer",
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd",

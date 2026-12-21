@@ -35,11 +35,13 @@ would add a join for very little.
 
 **The primary key** of every table starts with `object_hash`: a hash of the object that the row
 comes from (see [The object hash](#the-object-hash)). The same data always gets the same hash, so
-loading it twice changes nothing. An ID in the data, such as a BRO-ID, is an ordinary column. It
+loading it twice changes nothing. It is always 64 characters, so its type is `char(64)`: a fixed
+length, which every database can use in a key. Some, such as MySQL and Oracle, cannot use text of
+any length. An ID in the data, such as a BRO-ID, is an ordinary column. It
 may be missing, and objects with different data may have the same one.
 
-A row that comes from a list also has its position in that list. Positions start at 1 and are
-named after their table. A row of `cpt_result`, one measurement of a CPT, has the key `object_hash`,
+A row that comes from a list also has its position in that list. Positions are integers, start
+at 1 and are named after their table. A row of `cpt_result`, one measurement of a CPT, has the key `object_hash`,
 `cpt_result_index`.
 
 When a list sits inside another list, the key has a position for each of them. A BHR-GT, for
@@ -80,7 +82,7 @@ parser improves, every file can be parsed again.
 
 | Column | What it is |
 |---|---|
-| `file_hash` | The SHA-256 hash of the file. The primary key |
+| `file_hash` | The SHA-256 hash of the file, `char(64)` like `object_hash`. The primary key |
 | `type` | The type the file was loaded as, such as `cpt` |
 | `object_hash` | The object the parser made from the file. Empty when it could not make one |
 | `file_name` | The name of the file |
