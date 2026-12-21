@@ -34,14 +34,7 @@ from bro_xml_schemagen.relational.model import OBJECT_HASH, RelationalSchema
 from ..arrow import arrow
 from ..paths import object_schema
 from ..rows import project
-from .ddl import (
-    SOURCE_FILE,
-    drop_tables_ddl,
-    relational_schema_hash,
-    schema_ddl,
-    source_file_ddl,
-    tables_ddl,
-)
+from .ddl import SOURCE_FILE, bookkeeping, dropped, relational_schema_hash, tables
 
 BATCH = 200
 
@@ -64,33 +57,26 @@ def files(paths: Iterable[str | Path]) -> Iterator[tuple[str, bytes]]:
             yield str(given), given.read_bytes()
 
 
-def execute(connection, sql: str) -> None:
+def execute(connection, statements: list[str]) -> None:
     with connection.cursor() as cursor:
-        for statement in [s for s in sql.split(";\n") if s.strip()]:
+        for statement in statements:
             cursor.execute(statement)
 
 
 def prepare(connection, relational_schema: RelationalSchema, parser: Parser) -> None:
-    """Create the schema, or rebuild its tables when the relational schema changed."""
+    """Create the schema, or build it anew when the relational schema changed."""
     postgres_schema = relational_schema.type
-    execute(connection, source_file_ddl() + schema_ddl(postgres_schema))
+    execute(connection, bookkeeping(postgres_schema))
     with connection.cursor() as cursor:
         cursor.execute(f"select sha256 from {postgres_schema}.relational_schema")
         current = cursor.fetchone()
     if current and current[0] == relational_schema_hash(relational_schema):
         return
-    with connection.cursor() as cursor:
-        cursor.execute(
-            "select table_name from information_schema.tables where table_schema = $1 "
-            "and table_type = 'BASE TABLE' and table_name <> 'relational_schema'",
-            parameters=(postgres_schema,),
-        )
-        existing = [row[0] for row in cursor.fetchall()]
-    execute(connection, drop_tables_ddl(existing, postgres_schema))
     execute(
         connection,
-        f"delete from {postgres_schema}.relational_schema;\n"
-        + tables_ddl(relational_schema),
+        dropped(postgres_schema)
+        + bookkeeping(postgres_schema)
+        + tables(relational_schema),
     )
     rebuild(connection, relational_schema, parser)
 

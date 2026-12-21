@@ -105,14 +105,11 @@ class Table:
             )
         )
 
-    def place_condition(self, place: Place) -> str:
-        """SQL that holds when a row of a shared table lies in `place`: its own
-        pointer columns are set and the others are null."""
+    def pointers(self, place: Place) -> tuple[list[str], list[str]]:
+        """The pointer columns of a shared table that are set when a row lies in
+        `place`, and those that are null then."""
         own = [n for n in place.parent_key if n not in self.key]
-        others = [n for n in self.parent_columns if n not in own]
-        return " and ".join(
-            [f"{n} is not null" for n in own] + [f"{n} is null" for n in others]
-        )
+        return own, [n for n in self.parent_columns if n not in own]
 
 
 @dataclass

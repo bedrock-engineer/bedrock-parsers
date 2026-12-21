@@ -9,6 +9,7 @@ dependencies = [
     "bro-xml-schemagen",
     "lxml>=5",
     "pyarrow>=21",
+    "sqlalchemy>=2.0",
     "zstandard>=0.25",
 ]
 

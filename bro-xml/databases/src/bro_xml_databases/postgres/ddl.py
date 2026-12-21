@@ -1,4 +1,5 @@
-"""Postgres/PostGIS DDL for a relational schema.
+"""Postgres/PostGIS DDL for a relational schema: its tables (`tables.metadata`) in
+the Postgres dialect, with what only Postgres has.
 
 `public.source_file` keeps every loaded file itself, for every type: the tables are
 read from it, so they can always be rebuilt from it. That is how a new relational
@@ -6,11 +7,10 @@ schema is migrated (see `load.py`). Each BRO type gets its own Postgres schema,
 named after the type (`cpt`), holding:
 
 - `relational_schema`: which relational schema its tables follow.
-- one table per table of the relational schema, keyed by `object_hash` and its
-  indexes, referring to its parent `on delete cascade`. The main table has no
-  foreign key to `source_file`: files with the same data have the same object.
-  Each point of a table (`_x`, `_y`, `_epsg`) is also a PostGIS geometry that
-  Postgres makes from those columns, with a spatial index.
+- the tables of the relational schema. The main table has no foreign key to
+  `source_file`: files with the same data have the same object. Each point of a
+  table (`_x`, `_y`, `_epsg`) is also a PostGIS geometry that Postgres makes from
+  those columns, with a spatial index.
 """
 
 from __future__ import annotations
@@ -18,53 +18,50 @@ from __future__ import annotations
 import hashlib
 import json
 
-from bro_xml_schemagen.relational.model import (
-    OBJECT_HASH,
-    OBJECT_HASH_TYPE,
+from bro_xml_schemagen.relational.model import OBJECT_HASH_TYPE, RelationalSchema
+from sqlalchemy import (
+    TIMESTAMP,
     Column,
-    Point,
-    RelationalSchema,
+    Computed,
+    Index,
+    Integer,
+    MetaData,
     Table,
+    Text,
+    cast,
+    func,
+    insert,
 )
+from sqlalchemy.dialects import postgresql
+from sqlalchemy.schema import (
+    CreateIndex,
+    CreateSchema,
+    CreateTable,
+    DropSchema,
+    SetColumnComment,
+    SetTableComment,
+)
+from sqlalchemy.types import UserDefinedType
+
+from ..tables import metadata, sql_type
+
+DIALECT = postgresql.dialect()
 
 
-def sql_text(value: str) -> str:
-    return "'" + value.replace("'", "''") + "'"
+class Point(UserDefinedType):
+    """A PostGIS point. No fixed SRID: each keeps the CRS its document gives
+    (`EPSG:28992` is SRID 28992)."""
+
+    cache_ok = True
+
+    def get_col_spec(self, **kw) -> str:
+        return "geometry(Point)"
 
 
-POSTGRES_TYPES = {
-    "text": "text",
-    "boolean": "boolean",
-    "float": "double precision",
-    "integer": "integer",
-}
-
-
-def postgres_type(kind: str) -> str:
-    """A type of the relational schema in Postgres: `char(64)` is the same in both."""
-    return kind if kind.startswith("char(") else POSTGRES_TYPES[kind]
-
-
-def column_sql(column: Column) -> str:
-    kind = postgres_type(column.type)
-    return f"{column.name} {kind}{'' if column.nullable else ' not null'}"
-
-
-def point_sql(point: Point) -> str:
-    """The geometry of a point, made from its columns. No fixed SRID: each keeps
-    the CRS its document gives (`EPSG:28992` is SRID 28992)."""
-    srid = f"split_part({point.epsg}, ':', -1)::integer"
-    return (
-        f"{point.name} geometry(Point) generated always as "
-        f"(ST_SetSRID(ST_MakePoint({point.x}, {point.y}), {srid})) stored"
-    )
-
-
-def comment(column: Column) -> str:
-    """The schema's description of the field, with its unit or code list."""
-    unit = f"[{column.unit}]" if column.unit else ""
-    code_list = f"[{column.code_list}]" if column.code_list else ""
-    return " ".join(p for p in (unit, code_list, column.description) if p)
+def sql(element) -> str:
+    """One statement in the Postgres dialect, values written out."""
+    text = str(element.compile(dialect=DIALECT, compile_kwargs={"literal_binds": True}))
+    return "\n".join(line.rstrip() for line in text.strip().splitlines())
 
 
 def relational_schema_hash(relational_schema: RelationalSchema) -> str:
@@ -73,129 +70,113 @@ def relational_schema_hash(relational_schema: RelationalSchema) -> str:
     ).hexdigest()
 
 
-def key_columns(relational_schema: RelationalSchema, table: Table) -> list[str]:
-    """The columns a table has before its own: its key and, for a shared table,
-    the columns that point to its parents, which may be null."""
-    index = postgres_type(relational_schema.index_type)
-    columns = [
-        f"{OBJECT_HASH} {postgres_type(relational_schema.object_hash_type)} not null"
+SOURCE_FILE_TABLE = Table(
+    "source_file",
+    MetaData(schema="public"),
+    Column("file_hash", sql_type(OBJECT_HASH_TYPE), primary_key=True, comment="SHA-256 of the file; loading a file whose hash is here already does nothing."),
+    Column("type", Text, nullable=False, comment="The type the file was loaded as, such as cpt: the Postgres schema of its tables."),
+    Column("object_hash", sql_type(OBJECT_HASH_TYPE), comment="The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO)."),
+    Column("file_name", Text, nullable=False),
+    Column("content", postgresql.BYTEA, nullable=False, comment="The file itself, byte for byte."),
+    Column("warnings", postgresql.ARRAY(Text), nullable=False, comment="What the parser could not read in the file."),
+    Column("loaded_at", TIMESTAMP(timezone=True), nullable=False, server_default=func.now()),
+    Index("source_file_type", "type"),
+    Index("source_file_object_hash", "object_hash"),
+    comment="Every loaded file itself, for every type, also the ones the parser refused. The tables are read from it and can be rebuilt from it. Leave it out to share the tables without the files.",
+)  # fmt: skip
+SOURCE_FILE = SOURCE_FILE_TABLE.fullname
+
+
+def relational_schema_table(postgres_schema: str) -> Table:
+    return Table(
+        "relational_schema",
+        MetaData(schema=postgres_schema),
+        Column("sha256", Text, nullable=False),
+        Column("object_schema", Text, nullable=False),
+        Column(
+            "created_at",
+            TIMESTAMP(timezone=True),
+            nullable=False,
+            server_default=func.now(),
+        ),
+        comment="The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.",
+    )
+
+
+def created(table: Table, *, if_not_exists: bool = False) -> list[str]:
+    """A table, its comments and its indexes."""
+    statements = [sql(CreateTable(table, if_not_exists=if_not_exists))]
+    if table.comment:
+        statements.append(sql(SetTableComment(table)))
+    statements += [sql(SetColumnComment(c)) for c in table.columns if c.comment]
+    statements += [
+        sql(CreateIndex(index, if_not_exists=if_not_exists))
+        for index in sorted(table.indexes, key=lambda i: i.name)
     ]
-    columns += [f"{name} {index} not null" for name in table.key[1:]]
-    columns += [f"{name} {index}" for name in table.parent_columns]
-    return columns
+    return statements
 
 
-SOURCE_FILE = "public.source_file"
+def bookkeeping(postgres_schema: str) -> list[str]:
+    """`source_file`, and the Postgres schema of a type with its `relational_schema`,
+    when they are not there yet."""
+    return [
+        *created(SOURCE_FILE_TABLE, if_not_exists=True),
+        sql(CreateSchema(postgres_schema, if_not_exists=True)),
+        *created(relational_schema_table(postgres_schema), if_not_exists=True),
+    ]
 
 
-def source_file_ddl() -> str:
-    sha256 = postgres_type(OBJECT_HASH_TYPE)
-    return f"""create table if not exists {SOURCE_FILE} (
-  file_hash {sha256} primary key,
-  type text not null,
-  object_hash {sha256},
-  file_name text not null,
-  content bytea not null,
-  warnings text[] not null,
-  loaded_at timestamptz not null default now()
-);
-create index if not exists source_file_type on {SOURCE_FILE} (type);
-create index if not exists source_file_object_hash on {SOURCE_FILE} (object_hash);
-comment on table {SOURCE_FILE} is 'Every loaded file itself, for every type, also the ones the parser refused. The tables are read from it and can be rebuilt from it. Leave it out to share the tables without the files.';
-comment on column {SOURCE_FILE}.file_hash is 'SHA-256 of the file; loading a file whose hash is here already does nothing.';
-comment on column {SOURCE_FILE}.type is 'The type the file was loaded as, such as cpt: the Postgres schema of its tables.';
-comment on column {SOURCE_FILE}.object_hash is 'The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO).';
-comment on column {SOURCE_FILE}.content is 'The file itself, byte for byte.';
-comment on column {SOURCE_FILE}.warnings is 'What the parser could not read in the file.';
-"""
-
-
-def schema_ddl(postgres_schema: str) -> str:
-    return f"""create schema if not exists {postgres_schema};
-
-create table if not exists {postgres_schema}.relational_schema (
-  sha256 text not null,
-  object_schema text not null,
-  created_at timestamptz not null default now()
-);
-comment on table {postgres_schema}.relational_schema is 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
-"""
-
-
-def tables_ddl(relational_schema: RelationalSchema) -> str:
-    postgres_schema = relational_schema.type
-    statements = []
+def with_points(relational_schema: RelationalSchema) -> MetaData:
+    """The tables in their Postgres schema, each point also a geometry."""
+    meta = metadata(relational_schema, schema=relational_schema.type)
     for table in relational_schema.tables:
-        name = f"{postgres_schema}.{table.name}"
-        lines = key_columns(relational_schema, table) + [
-            column_sql(c) for c in table.columns
-        ]
-        lines += [point_sql(p) for p in table.points]
-        lines.append(f"primary key ({', '.join(table.key)})")
-        for place in table.places:
-            if place.parent is None:
-                continue
-            parent = relational_schema.table(place.parent)
-            lines.append(
-                f"foreign key ({', '.join(place.parent_key)}) references "
-                f"{postgres_schema}.{parent.name} ({', '.join(parent.key)}) on delete cascade"
-            )
-        for one_of in table.one_of:
-            lines.append(
-                f"check (num_nonnulls({', '.join(one_of.columns)}) "
-                f"{'=' if one_of.required else '<='} 1)"
-            )
-        if table.shared:
-            # a row lies in exactly one of its places
-            lies_in = " + ".join(
-                f"({table.place_condition(place)})::int" for place in table.places
-            )
-            lines.append(f"check ({lies_in} = 1)")
-        body = ",\n  ".join(lines)
-        statements.append(f"create table {name} (\n  {body}\n);")
-        if table.description:
-            statements.append(
-                f"comment on table {name} is {sql_text(table.description)};"
-            )
-        for column in table.columns:
-            if text := comment(column):
-                statements.append(
-                    f"comment on column {name}.{column.name} is {sql_text(text)};"
-                )
+        sql_table = meta.tables[f"{relational_schema.type}.{table.name}"]
         for point in table.points:
-            text = f"The point {point.x}, {point.y} in the CRS {point.epsg}, made by Postgres from those columns."
-            statements.append(
-                f"comment on column {name}.{point.name} is {sql_text(text)};"
+            c = sql_table.c
+            geometry = Column(
+                point.name,
+                Point(),
+                Computed(
+                    func.ST_SetSRID(
+                        func.ST_MakePoint(c[point.x], c[point.y]),
+                        cast(func.split_part(c[point.epsg], ":", -1), Integer),
+                    ),
+                    persisted=True,
+                ),
+                comment=f"The point {point.x}, {point.y} in the CRS {point.epsg}, made by Postgres from those columns.",
             )
-        for place in table.places:
-            if place.parent_key != table.key[: len(place.parent_key)]:
-                statements.append(
-                    f"create index on {name} ({', '.join(place.parent_key)});"
-                )
-        for point in table.points:
-            statements.append(f"create index on {name} using gist ({point.name});")
+            sql_table.append_column(geometry)
+            Index(None, geometry, postgresql_using="gist")
+    return meta
+
+
+def tables(relational_schema: RelationalSchema) -> list[str]:
+    """The tables of a relational schema, and the row that says which it is."""
+    meta = with_points(relational_schema)
+    statements = [
+        s
+        for table in relational_schema.tables
+        for s in created(meta.tables[f"{relational_schema.type}.{table.name}"])
+    ]
     statements.append(
-        f"insert into {postgres_schema}.relational_schema (sha256, object_schema) values "
-        f"({sql_text(relational_schema_hash(relational_schema))}, "
-        f"{sql_text(json.dumps(relational_schema.source['objectSchema'], sort_keys=True))});"
+        sql(
+            insert(relational_schema_table(relational_schema.type)).values(
+                sha256=relational_schema_hash(relational_schema),
+                object_schema=json.dumps(
+                    relational_schema.source["objectSchema"], sort_keys=True
+                ),
+            )
+        )
     )
-    return "\n\n".join(statements) + "\n"
+    return statements
 
 
-def drop_tables_ddl(table_names: list[str], postgres_schema: str) -> str:
-    return "".join(
-        f"drop table if exists {postgres_schema}.{t} cascade;\n"
-        for t in reversed(table_names)
-    )
+def dropped(postgres_schema: str) -> list[str]:
+    """The Postgres schema of a type, gone with all its tables."""
+    return [sql(DropSchema(postgres_schema, cascade=True, if_exists=True))]
 
 
 def ddl(relational_schema: RelationalSchema) -> str:
     header = f"-- GENERATED by bro_xml_databases from bro-xml/schemagen/output/relational_schemas/{relational_schema.type}-relational-schema.json. Do not edit.\n\n"
-    return (
-        header
-        + source_file_ddl()
-        + "\n"
-        + schema_ddl(relational_schema.type)
-        + "\n"
-        + tables_ddl(relational_schema)
-    )
+    statements = bookkeeping(relational_schema.type) + tables(relational_schema)
+    return header + "".join(f"{s};\n\n" for s in statements).rstrip("\n") + "\n"

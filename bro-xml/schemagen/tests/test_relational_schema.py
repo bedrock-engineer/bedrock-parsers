@@ -260,9 +260,7 @@ def test_the_same_object_in_several_places_is_one_table_pointing_to_one_of_them(
     assert soil.key == ["object_hash", "soil_index"]
     assert soil.parent_columns == ["layer_index", "component_index"]
     # a row lies in a layer when only the layer's key is set
-    assert soil.place_condition(soil.places[0]) == (
-        "layer_index is not null and component_index is null"
-    )
+    assert soil.pointers(soil.places[0]) == (["layer_index"], ["component_index"])
 
 
 def test_an_object_kept_apart_follows_the_rule_in_each_place():
