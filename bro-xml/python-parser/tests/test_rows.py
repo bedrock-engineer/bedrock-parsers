@@ -68,30 +68,37 @@ def test_rows_are_numbered_in_document_order_within_their_parent():
     assert rows["additional_investigation"] == []
 
 
-def test_a_list_of_values_is_a_row_per_value_in_document_order():
+def test_a_list_of_values_is_one_cell_in_document_order():
     code = {"$ref": "#/$defs/Coded", "bedrock:decode": "code"}
+    optional = {
+        "type": ["object", "null"],
+        "properties": {
+            "note": {"type": "array", "items": {"type": "string"}},
+            "name": {"type": "string"},
+        },
+    }
     schema = {
         "properties": {
-            "broId": {"type": "string"},
             "method": {"type": "array", "items": code, "minItems": 1},
-            "note": {"type": "array", "items": {"type": "string"}},
+            "remark": {"type": "array", "items": {"type": "string"}},
+            "report": optional,
         }
     }
-    relational_schema = relational_schema_of("x", schema, {"root": "x"})
+    relational_schema = relational_schema_of(
+        "x", schema, {"root": "x", "inline": {"report": "why"}}
+    )
     parsed = {
-        "broId": "X1",
         "method": [
-            {"code": "b", "codeSpace": "urn:x"},
-            {"code": "a", "codeSpace": "urn:x"},
+            {"code": "b", "codeSpace": "urn:1"},
+            {"code": "a", "codeSpace": "urn:2"},
         ],
-        "note": ["first", "second"],
+        "remark": [],
+        "report": None,
     }
-    rows = project(relational_schema.to_json(), parsed, "X1")
-    assert [(r["method_index"], r["method"]) for r in rows["method"]] == [
-        (1, "b"),
-        (2, "a"),
-    ]
-    assert [r["note"] for r in rows["note"]] == ["first", "second"]
+    (row,) = project(relational_schema.to_json(), parsed, "X1")["x"]
+    assert (row["method"], row["method_code_space"]) == (["b", "a"], ["urn:1", "urn:2"])
+    # no values is an empty list; no object that has the list is null
+    assert (row["remark"], row["note"]) == ([], None)
 
 
 def test_a_shared_table_numbers_its_rows_in_the_document_and_points_to_one_parent():

@@ -65,6 +65,7 @@
         {"name": "trajectory_excavated", "type": "bool", "nullable": false, "objectPath": "/boring/trajectoryExcavated", "description": "De aanduiding die aangeeft of het bovenste deel van de ondergrond voorafgaand aan, eventueel na onderbreking van, het boren is weggegraven.\n\nWanneer het bovenste deel van de ondergrond wordt weggegraven hangt het van de aard van de opdracht en de situatie ter plaatse af wat er in het onderzoek met de weggegraven ondergrond gebeurt. Het kan zijn dat de grond zonder verder te beschrijven wordt verwijderd, het kan zijn dat de grond ter plekke informeel wordt beschreven en het kan zijn dat de grond ter plekke formeel wordt beschreven. In het laatste geval wordt het beschrijven beschouwd als onderdeel van het deelonderzoek boormonsterbeschrijving en wordt de informatie vastgelegd als ware het traject geboord. In het tweede geval wordt het beschrijven als een op zichzelf staande activiteit beschouwd waarvan het resultaat summier wordt vastgelegd als weggegraven lagen. In het eerste geval wordt er geen informatie vastgelegd. Wanneer de grond wordt beschreven voor geologisch booronderzoek wordt deze vrijwel altijd formeel beschreven. In het geval het bovenste deel van de ondergrond uit asfalt bestaat en deze laag niet kan worden weggegraven, maar door middel van kernen wordt verwijderd, wordt het verwijderen van het asfalt beschouwd als weggraven. Het verwijderde materiaal wordt als weggegraven laag vastgelegd, of verder niet beschreven."},
         {"name": "final_depth_excavation", "type": "float64", "unit": "m", "objectPath": "/boring/finalDepthExcavation", "description": "De diepte tot waar het materiaal uit de ondergrond is weggegraven."},
         {"name": "rock_reached", "type": "bool", "nullable": false, "objectPath": "/boring/rockReached", "description": "De aanduiding die aangeeft of het gesteente is aangeboord en is bemonsterd.\n\nWanneer de ondergrond niet uit grond maar uit gesteente bestaat, worden in het onderzoek andere gegevens vastgelegd dan gewoonlijk het geval is. In deze versie van de catalogus is het beschrijven van gesteente niet opgenomen."},
+        {"name": "boring_procedure", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:BoringProcedure", "objectPath": "/boring/boringProcedure", "description": "De procedure die aangeeft onder welke afspraken het boren is uitgevoerd.\n\nDe procedure beschrijft de manier van werken, de passende hulpmiddelen en de eisen waaraan de uitvoering moet voldoen. Procedures zijn in het algemeen vastgelegd in een norm, protocol of richtlijn. Dat kan overigens een richtlijn zijn die de uitvoerder voor zichzelf gebruikt. Het gegeven is opgenomen omdat het inzicht biedt in de kwaliteit van het werk. Het gebruik van procedures varieert van vakgebied tot vakgebied. Voor handboren en mechanisch boren bestaan aparte procedures, die allebei worden vastgelegd."},
         {"name": "final_depth_boring", "type": "float64", "unit": "m", "objectPath": "/boring/finalDepthBoring", "description": "De diepte waarop het boren is geëindigd.\n\nIMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is de einddiepte in bijna alle gevallen afgeleid uit de boormonsterbeschrijving."},
         {"name": "stop_criterion", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:StopCriterionField", "objectPath": "/boring/stopCriterion", "description": "De reden waarom de uitvoerder van de boring met boren is opgehouden.\n\nHet gegeven geeft aan of het beoogde einddoel is gehaald of dat het boren is gestopt omdat er bepaalde problemen waren. De aard van het eventuele probleem kan informatie geven over de opbouw van de ondergrond."},
         {"name": "temporary_casing_used", "type": "bool", "objectPath": "/boring/temporaryCasingUsed", "description": "De aanduiding die aangeeft of tijdens het boren verbuizing in het boorgat is aangebracht.\n\nBij bepaalde boortechnieken, de zgn. onverbuisde technieken, is tijdens het boren sprake van een geheel of gedeeltelijk open gat. Het kan nodig zijn het boren te onderbreken en tijdelijk verbuizing aan te brengen om het geboorde gat in stand te houden zodat men verder kan boren. De verbuizing kan van invloed zijn op de bemonstering en het tijdens het boren doen van metingen. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven zelden vastgelegd."},
@@ -129,20 +130,6 @@
         {"name": "temporary_change", "type": "string", "codeList": "urn:bro:bhrg:TemporaryChange", "objectPath": "/temporaryChange", "description": "Een tijdelijke verandering in de gegeven toestand van het terrein.\n\nHet is goede praktijk dat de uitvoerder van het booronderzoek bijzonderheden over de toestand van het terrein zoals hij die aantreft vastlegt. Omdat niet alle veranderingen voor hem zichtbaar zullen zijn, wordt ervan uitgegaan dat de opdrachtgever de uitvoerder informeert over de omstandigheden die voor het onderzoek van belang zijn."}
       ],
       "primaryKey": ["object_hash"],
-      "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
-      ]
-    },
-    {
-      "name": "boring_procedure",
-      "objectPath": "/boring/boringProcedure",
-      "description": "De procedure die aangeeft onder welke afspraken het boren is uitgevoerd.\n\nDe procedure beschrijft de manier van werken, de passende hulpmiddelen en de eisen waaraan de uitvoering moet voldoen. Procedures zijn in het algemeen vastgelegd in een norm, protocol of richtlijn. Dat kan overigens een richtlijn zijn die de uitvoerder voor zichzelf gebruikt. Het gegeven is opgenomen omdat het inzicht biedt in de kwaliteit van het werk. Het gebruik van procedures varieert van vakgebied tot vakgebied. Voor handboren en mechanisch boren bestaan aparte procedures, die allebei worden vastgelegd.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "boring_procedure_index", "type": "int32", "nullable": false},
-        {"name": "boring_procedure", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:BoringProcedure", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "boring_procedure_index"],
       "foreignKeys": [
         {"columns": ["object_hash"], "references": {"table": "borehole_research", "columns": ["object_hash"]}}
       ]
@@ -331,43 +318,13 @@
         {"name": "geological_origin", "type": "string", "codeList": "urn:bro:bhrg:GeologicalOrigin", "objectPath": "/geologicalOrigin", "description": "De typering van de eenheid naar wording, voor zover dat voor een goed begrip relevant is.\n\nHet gegeven wordt alleen vastgelegd wanneer een laag onder bepaalde omstandigheden is gevormd. Het kan gebruikers direct inzicht geven in de plaats van de eenheid in een geologisch model. Het gegeven heeft eerder een interpretatief dan een beschrijvend karakter, maar het niveau van interpretatie is zo globaal dat iedere beschrijver in het vakgebied geacht wordt over de noodzakelijke kennis te beschikken. Ook zijn deze gegevens het beste direct bij de beschrijving van boormonsters vast te leggen in plaats van achteraf op basis van alleen de boormonsterbeschrijving. Bij de standaard beschrijving wordt een kortere lijst gebruikt dan bij de uitgebreide beschrijving. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is het gegeven niet altijd vastgelegd."},
         {"name": "internal_structure_intact", "type": "bool", "objectPath": "/internalStructureIntact", "description": "De aanduiding die aangeeft of de interne opbouw van de laag intact is.\n\nHet gegeven heeft alleen betekenis als het om natuurlijke lagen gaat. Het al dan niet intact zijn bepaalt of gegevens over de interne opbouw van een laag voorhanden zijn en dat soort gegevens geeft nadere informatie over het ontstaan van de laag. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven niet vastgelegd."},
         {"name": "bioturbated", "type": "bool", "objectPath": "/bioturbated", "description": "De aanduiding die aangeeft of de laag vergraven is door organismen die in het milieu van afzetting leefden.\n\nHet gegeven kan gebruikers inzicht geven in de omstandigheden waaronder de laag is gevormd."},
-        {"name": "slant", "type": "bool", "objectPath": "/slant", "description": "De aanduiding die aangeeft of de laag scheef staat, terwijl die oorspronkelijk wel (sub-)horizontaal is afgezet.\n\nLagen in de ondergrond liggen niet altijd horizontaal. Onder bepaalde omstandigheden worden lagen onder een hoek afgezet en na afzetting kunnen lagen zijn scheefgesteld doordat ze onder druk zijn komen te staan. Het gegeven moet in die context worden begrepen. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven niet vastgelegd."}
+        {"name": "slant", "type": "bool", "objectPath": "/slant", "description": "De aanduiding die aangeeft of de laag scheef staat, terwijl die oorspronkelijk wel (sub-)horizontaal is afgezet.\n\nLagen in de ondergrond liggen niet altijd horizontaal. Onder bepaalde omstandigheden worden lagen onder een hoek afgezet en na afzetting kunnen lagen zijn scheefgesteld doordat ze onder druk zijn komen te staan. Het gegeven moet in die context worden begrepen. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven niet vastgelegd."},
+        {"name": "structure", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:Structure", "objectPath": "/structure", "description": "De interne opbouw van een laag.\n\nHet gegeven geeft inzicht in de omstandigheden waaronder de laag is gevormd. In het geval van sedimentaire lagen wordt de interne opbouw bepaald door de processen die tot afzetting hebben geleid. In het geval van post-sedimentaire lagen zijn processen die vanaf het aardoppervlak op de grond inwerken bepalend."},
+        {"name": "vertical_trend", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:VerticalTrend", "objectPath": "/verticalTrend", "description": "Een in de laag waarneembare geleidelijke verticale verandering in de grootte van de korrels en daarmee vergelijkbare elementen of de samenstelling van het materiaal.\n\nHet gegeven geeft inzicht in de omstandigheden waaronder de laag is gevormd. IMBRO/A Bij archiefgegevens is naast de geleidelijke verticale verandering ook een afwijking aan de bovenkant of onderkant van de laag in de grootte van de korrels en daarmee vergelijkbare elementen of de samenstelling van het materiaal als verticale trend vastgelegd."}
       ],
       "primaryKey": ["object_hash", "descriptive_borehole_log_index", "layer_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "descriptive_borehole_log_index"], "references": {"table": "descriptive_borehole_log", "columns": ["object_hash", "descriptive_borehole_log_index"]}}
-      ]
-    },
-    {
-      "name": "structure",
-      "objectPath": "/structure",
-      "description": "De interne opbouw van een laag.\n\nHet gegeven geeft inzicht in de omstandigheden waaronder de laag is gevormd. In het geval van sedimentaire lagen wordt de interne opbouw bepaald door de processen die tot afzetting hebben geleid. In het geval van post-sedimentaire lagen zijn processen die vanaf het aardoppervlak op de grond inwerken bepalend.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "descriptive_borehole_log_index", "type": "int32", "nullable": false},
-        {"name": "layer_index", "type": "int32", "nullable": false},
-        {"name": "structure_index", "type": "int32", "nullable": false},
-        {"name": "structure", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:Structure", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "descriptive_borehole_log_index", "layer_index", "structure_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"], "references": {"table": "layer", "columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"]}}
-      ]
-    },
-    {
-      "name": "vertical_trend",
-      "objectPath": "/verticalTrend",
-      "description": "Een in de laag waarneembare geleidelijke verticale verandering in de grootte van de korrels en daarmee vergelijkbare elementen of de samenstelling van het materiaal.\n\nHet gegeven geeft inzicht in de omstandigheden waaronder de laag is gevormd. IMBRO/A Bij archiefgegevens is naast de geleidelijke verticale verandering ook een afwijking aan de bovenkant of onderkant van de laag in de grootte van de korrels en daarmee vergelijkbare elementen of de samenstelling van het materiaal als verticale trend vastgelegd.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "descriptive_borehole_log_index", "type": "int32", "nullable": false},
-        {"name": "layer_index", "type": "int32", "nullable": false},
-        {"name": "vertical_trend_index", "type": "int32", "nullable": false},
-        {"name": "vertical_trend", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:VerticalTrend", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "descriptive_borehole_log_index", "layer_index", "vertical_trend_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"], "references": {"table": "layer", "columns": ["object_hash", "descriptive_borehole_log_index", "layer_index"]}}
       ]
     },
     {
@@ -447,6 +404,8 @@
         {"name": "organic_matter_content_class_nen5104", "type": "string", "codeList": "urn:bro:bhrg:OrganicMatterContentClassNEN5104", "objectPath": "/organicMatterContentClassNEN5104", "description": "Het gehalte aan organisch materiaal volgens NEN 5104 uitgedrukt in een klasse.\n\nIn de NEN 5104 classificatie wordt het begrip organische stof gebruikt, maar opgemerkt wordt dat de term is gedefinieerd als organisch materiaal. Het gehalte aan organisch materiaal wordt altijd geschat. Het gegeven wordt apart vastgelegd wanneer het gehalte onder een bepaald percentage ligt. Daarboven bepaalt het gehalte de naam van de grondsoort. De NEN 5104 classificatie wordt ook toegepast in de Standaard Boor Beschrijvingsmethode (SBB, beschrijfkwaliteit geologischStandaardGeroerd, geologischStandaardOngeroerd, geologischUitgebreidGeroerd, geologischUitgebreidOngeroerd, geologischStandaardArchief en geologischUitgebreidArchief), de Archeologische Standaard Boorbeschrijvingsmethode (ASB, beschrijfkwaliteit archeologischStandaardArchief) en de beschrijfprocedure Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief)."},
         {"name": "shell_matter_content_class", "type": "string", "codeList": "urn:bro:bhrg:VolumePercentageClass", "objectPath": "/shellMatterContentClass", "description": "Het aandeel schelpmateriaal in het volume van de grond, uitgedrukt in een percentageklasse.\n\nSchelpmateriaal bestaat uit gruis, fragmenten en hele schelpen. Het gegeven wordt niet vastgelegd wanneer de naam van de grondsoort al duidelijk maakt dat de grond schelpmateriaal bevat. IMBRO/A Het beschrijven van schelpen maakt geen onderdeel uit van de beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 of Berendsen en Stouthamer tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de schelpmateriaalgehalteklasse archief in plaats van de schelpmateriaalgehalteklasse vastgelegd."},
         {"name": "shell_matter_content_class_archive", "type": "string", "codeList": "urn:bro:bhrg:ArchiveClass", "objectPath": "/shellMatterContentClassArchive", "description": "Het aandeel schelpmateriaal in de grond, uitgedrukt in een klasse.\n\nIMBRO/A Het is niet bekend of het schelpmateriaal inclusief of exclusief schelpgruis betreft. Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van schelpen maakt geen onderdeel uit van de beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 of Berendsen en Stouthamer tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de schelpmateriaalgehalteklasse archief in plaats van de schelpmateriaalgehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief."},
+        {"name": "very_coarse_fraction_content_class", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:VeryCoarseFractionContentClass", "objectPath": "/veryCoarseFractionContentClass", "description": "Het aandeel korrels die groter zijn dan 63 millimeter in de massa van de grond, uitgedrukt in een percentageklasse.\n\nBij zeer grove gronden maakt de naam van de grondsoort al duidelijk dat de grond zeer grof materiaal bevat en wordt alleen de tweede fractie vastgelegd. In het geval er geen zeer grof materiaal in de opgeboorde grond aanwezig is wordt de waarde geenZeerGroveFractie vastgelegd. IMBRO/A Het beschrijven van de zeer grove fractie maakt geen onderdeel uit van beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de zeer grove fractie gehalteklasse archief in plaats van de zeer grove fractie gehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief."},
+        {"name": "very_coarse_fraction_content_class_archive", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:VeryCoarseFractionContentClassArchive", "objectPath": "/veryCoarseFractionContentClassArchive", "description": "Het aandeel korrels die groter zijn dan 63 millimeter in de grond, uitgedrukt in een klasse.\n\nIMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van zeer grof materiaal maakt geen onderdeel uit van de procedure NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de zeer grove fractie gehalteklasse archief in plaats van de zeer grove fractie gehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief."},
         {"name": "glauconite_content_class", "type": "string", "codeList": "urn:bro:bhrg:VolumePercentageClass", "objectPath": "/glauconiteContentClass", "description": "Het deel van het volume van de grond dat uit glauconiet bestaat, uitgedrukt in een percentageklasse.\n\nIMBRO/A Het beschrijven van glauconiet maakt geen onderdeel uit van de Archeologische Standaard Boorbeschrijvingsmethode (ASB, beschrijfkwaliteit archeologischStandaardArchief) en niet van de beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de glaucietgehalteklasse archief in plaats van de glaucietgehalteklasse vastgelegd."},
         {"name": "glauconite_content_class_archive", "type": "string", "codeList": "urn:bro:bhrg:ArchiveClass", "objectPath": "/glauconiteContentClassArchive", "description": "Het deel van de grond dat uit glauconiet bestaat, uitgedrukt in een klasse.\n\nIMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van glauconiet maakt geen onderdeel uit van de beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de glaucietgehalteklasse archief in plaats van de glaucietgehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief."},
         {"name": "carbonate_content_class", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:CarbonateContentClass", "objectPath": "/carbonateContentClass", "description": "Het gehalte aan koolzure kalk uitgedrukt in een klasse.\n\nHet kalkgehalte wordt geschat naar de mate van opbruisen met verdund zoutzuur (10 % HCl). Het gegeven wordt altijd vastgelegd, ook wanneer de grond uit schelpmateriaal of kalk bestaat. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht onder IMBRO/A is een andere indeling gehanteerd."},
@@ -465,48 +424,18 @@
       ]
     },
     {
-      "name": "very_coarse_fraction_content_class",
-      "objectPath": "/veryCoarseFractionContentClass",
-      "description": "Het aandeel korrels die groter zijn dan 63 millimeter in de massa van de grond, uitgedrukt in een percentageklasse.\n\nBij zeer grove gronden maakt de naam van de grondsoort al duidelijk dat de grond zeer grof materiaal bevat en wordt alleen de tweede fractie vastgelegd. In het geval er geen zeer grof materiaal in de opgeboorde grond aanwezig is wordt de waarde geenZeerGroveFractie vastgelegd. IMBRO/A Het beschrijven van de zeer grove fractie maakt geen onderdeel uit van beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de zeer grove fractie gehalteklasse archief in plaats van de zeer grove fractie gehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "soil_index", "type": "int32", "nullable": false},
-        {"name": "very_coarse_fraction_content_class_index", "type": "int32", "nullable": false},
-        {"name": "very_coarse_fraction_content_class", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:VeryCoarseFractionContentClass", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "soil_index", "very_coarse_fraction_content_class_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "soil_index"], "references": {"table": "soil", "columns": ["object_hash", "soil_index"]}}
-      ]
-    },
-    {
-      "name": "very_coarse_fraction_content_class_archive",
-      "objectPath": "/veryCoarseFractionContentClassArchive",
-      "description": "Het aandeel korrels die groter zijn dan 63 millimeter in de grond, uitgedrukt in een klasse.\n\nIMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van zeer grof materiaal maakt geen onderdeel uit van de procedure NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de zeer grove fractie gehalteklasse archief in plaats van de zeer grove fractie gehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "soil_index", "type": "int32", "nullable": false},
-        {"name": "very_coarse_fraction_content_class_archive_index", "type": "int32", "nullable": false},
-        {"name": "very_coarse_fraction_content_class_archive", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:VeryCoarseFractionContentClassArchive", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "soil_index", "very_coarse_fraction_content_class_archive_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "soil_index"], "references": {"table": "soil", "columns": ["object_hash", "soil_index"]}}
-      ]
-    },
-    {
-      "name": "soil_particular_constituent",
+      "name": "particular_constituent",
       "objectPath": "/particularConstituent",
       "description": "De gegevens over het bestanddeel van de grond dat uit materiaal bestaat dat van nature niet of niet algemeen voorkomt, of dat een verbijzondering is van een algemeen voorkomend bestanddeel van grond.",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "soil_index", "type": "int32", "nullable": false},
-        {"name": "soil_particular_constituent_index", "type": "int32", "nullable": false},
+        {"name": "particular_constituent_index", "type": "int32", "nullable": false},
         {"name": "constituent_type", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:ParticularConstituentType", "objectPath": "/constituentType", "description": "De naam van het bijzondere bestanddeel.\n\nBij de standaard beschrijving wordt een kortere lijst gebruikt dan bij de uitgebreide beschrijving."},
         {"name": "percentage_class", "type": "string", "codeList": "urn:bro:bhrg:VolumePercentageClass", "objectPath": "/percentageClass", "description": "Het procentuele aandeel in het volume van de grond, uitgedrukt in een klasse.\n\nIMBRO/A Wanneer bijzondere bestanddelen zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen (beschrijfkwaliteit geologischNEN5104Archief) of bij een beschrijving die onder Berendsen en Stouthamer tot stand is gekomen (beschrijfkwaliteit fysischGeografischStandaardArchief), is niet bekend hoe het aandeel is bepaald. In dat geval wordt de archiefklasse in plaats van de percentageklasse vastgelegd."},
         {"name": "archive_class", "type": "string", "codeList": "urn:bro:bhrg:ArchiveClass", "objectPath": "/archiveClass", "description": "Het aandeel in het volume van de grond, uitgedrukt in een klasse.\n\nIMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Wanneer bijzondere bestanddelen zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 of onder Berendsen en Stouthamer tot stand is gekomen (beschrijfkwaliteit geologischNEN5104Archief en fysischGeografischStandaardArchief), is niet bekend hoe het aandeel is bepaald. In dat geval wordt de archiefklasse in plaats van de percentageklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief."}
       ],
-      "primaryKey": ["object_hash", "soil_index", "soil_particular_constituent_index"],
+      "primaryKey": ["object_hash", "soil_index", "particular_constituent_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "soil_index"], "references": {"table": "soil", "columns": ["object_hash", "soil_index"]}}
       ]
@@ -1003,6 +932,7 @@
         {"name": "organic_matter_content_class_nen5104", "type": "string", "codeList": "urn:bro:bhrg:OrganicMatterContentClassNEN5104", "objectPath": "/organicMatterContentClassNEN5104", "description": "Het gehalte aan organische stof volgens NEN 5104 uitgedrukt in een klasse.\n\nIn de NEN 5104 classificatie wordt het gehalte aan organische stof altijd geschat. Het gegeven wordt apart vastgelegd wanneer het gehalte onder een bepaald percentage ligt. Daarboven bepaalt het gehalte de naam van de grondsoort."},
         {"name": "shell_matter_content_class", "type": "string", "codeList": "urn:bro:bhrg:VolumePercentageClass", "objectPath": "/shellMatterContentClass", "description": "Het deel van het volume van de grond dat uit schelpmateriaal bestaat, uitgedrukt in een percentageklasse.\n\nHet gegeven wordt niet vastgelegd wanneer de grond een schelprijke grond is."},
         {"name": "carbonate_content_class", "type": "string", "codeList": "urn:bro:bhrg:CarbonateContentClass", "objectPath": "/carbonateContentClass", "description": "Het gehalte aan koolzure kalk uitgedrukt in een klasse.\n\nHet kalkgehalte wordt geschat naar de mate van opbruisen met verdund zoutzuur (10 % HCl). Het gegeven wordt altijd vastgelegd, ook wanneer de grond uit schelpmateriaal of kalk bestaat."},
+        {"name": "particular_constituent", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:ParticularConstituentType", "objectPath": "/particularConstituent", "description": "Een bestanddeel dat uit materiaal bestaat dat van nature niet of niet algemeen voorkomt, of dat een verbijzondering is van een algemeen voorkomend bestanddeel van grond.\n\nBijzondere bestanddelen hebben een natuurlijke of een antropogene herkomst. Bij de beschrijving van het onderzocht materiaal wordt de kortere lijst van de standaard beschrijving gebruikt."},
         {"name": "sand_median_class", "type": "string", "codeList": "urn:bro:bhrg:SandMedianClass", "objectPath": "/sandMedianClass", "description": "De mediane korrelgrootte van de zandfractie uitgedrukt in een klasse."},
         {"name": "shell_grit_content_class", "type": "string", "codeList": "urn:bro:bhrg:VolumePercentageClass", "objectPath": "/shellGritContentClass", "description": "Het deel van het volume van het schelpmateriaal dat uit gruis bestaat.\n\nGruis zijn stukjes schelp die kleiner zijn dan 2 millimeter."},
         {"name": "shell_fragment_content_class", "type": "string", "codeList": "urn:bro:bhrg:VolumePercentageClass", "objectPath": "/shellFragmentContentClass", "description": "Het deel van het volume van het schelpmateriaal dat uit fragmenten bestaat.\n\nFragmenten zijn stukjes schelp die groter zijn dan 2 millimeter."},
@@ -1011,21 +941,6 @@
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "investigated_material_particular_constituent",
-      "objectPath": "/particularConstituent",
-      "description": "Een bestanddeel dat uit materiaal bestaat dat van nature niet of niet algemeen voorkomt, of dat een verbijzondering is van een algemeen voorkomend bestanddeel van grond.\n\nBijzondere bestanddelen hebben een natuurlijke of een antropogene herkomst. Bij de beschrijving van het onderzocht materiaal wordt de kortere lijst van de standaard beschrijving gebruikt.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "particular_constituent_index", "type": "int32", "nullable": false},
-        {"name": "particular_constituent", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:ParticularConstituentType", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "particular_constituent_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_material", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
@@ -1058,11 +973,14 @@
         {"name": "fraction_distribution", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:FractionDistributionLab", "objectPath": "/fractionDistribution", "description": "De fractieverdeling die is gebruikt.\n\nEr wordt altijd een verdeling in drie klassen bepaald: het aandeel van de korrels kleiner dan 63 µm, het aandeel van de korrels tussen de 63 µm en 2 mm en het aandeel van de korrels groter dan 2 mm. Dit is de basis korrelgrootteverdeling. Bij de standaardverdeling worden de fractie kleiner dan 63 µm en de fractie tussen de 63 µm en 2 mm op een standaard manier onderverdeeld (standaardStandaardBasis). Wanneer grind of grover materiaal wordt gezeefd wordt de fractie 63 µm tot 2 mm op een beperkte manier en de fractie groter dan 2 mm op een standaard manier onderverdeeld (basisBeperktStandaard). In een uitzonderlijk geval worden de fractie kleiner dan 63 µm en de fractie tussen de 63 µm en 2 mm op de minimale manier onderverdeeld (minimaalMinimaalBasis)."},
         {"name": "removal_method_organic_matter", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:RemovalMethodOrganicMatter", "objectPath": "/removalMethodOrganicMatter", "description": "De manier waarop het organische stof voorafgaand aan de bepaling uit het te onderzoeken materiaal is verwijderd.\n\nStandaard wordt voorafgaand aan de bepaling van de korrelgrootteverdeling het organische stof verwijderd met H2O2 (15 %). Het kan voorkomen dat de behandeling een paar keer uitgevoerd moet worden. Wanneer het materiaal van het onderzocht interval uit grind of grover materiaal bestaat en het materiaal groter dan 2 mm wordt onderverdeeld, wordt het organische stof handmatig verwijderd. Standaard wordt het gehalte organische stof bepaald middels de Bepaling organischestofgehalte."},
         {"name": "removal_method_carbonate", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:RemovalMethodCarbonate", "objectPath": "/removalMethodCarbonate", "description": "De manier waarop koolzure kalk voorafgaand aan de bepaling uit het te onderzoeken materiaal is verwijderd.\n\nNormaliter wordt voorafgaand aan de bepaling van de korrelgrootteverdeling de koolzure kalk verwijderd met HCl (0,5 M). Het kan voorkomen dat de behandeling een paar keer uitgevoerd moet worden. Wanneer het materiaal van het onderzocht interval uit grind of grover materiaal bestaat en het materiaal groter dan 2 mm wordt onderverdeeld, wordt de kalk handmatig verwijderd. Standaard wordt het kalkgehalte bepaald middels de Bepaling kalkgehalte."},
+        {"name": "removed_material", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:RemovedMaterial", "objectPath": "/removedMaterial", "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nIn geologisch booronderzoek worden standaard geen bestanddelen verwijderd (de waarde geen)."},
         {"name": "mass_dry_material", "type": "float64", "unit": "g", "objectPath": "/massDryMaterial", "description": "De massa van het droge materiaal waarvan de korrelgrootteverdeling is bepaald.\n\nDe massa van het droge materiaal, na droging op 105/110 °C en na verwijdering van organische stof en koolzure kalk. Wanneer de massa van het onderzochte materiaal kleiner is dan de procedure voorschrijft, en dat is afhankelijk van de samenstelling van het materiaal wordt dat vastgelegd als bijzonderheid uitvoering (waarde massaProefstuk). In dat geval is het resultaat minder betrouwbaar en wordt ook de massa van het onderzochte materiaal vastgelegd."},
         {"name": "calculation_value_particle_density", "type": "float64", "unit": "g/cm3", "objectPath": "/calculationValueParticleDensity", "description": "De volumieke massa van de korrels van de fijne fractie die is gebruikt om de diameter van de korrels uit de bezinksnelheid te berekenen."},
         {"name": "dispersion_method", "type": "string", "codeList": "urn:bro:bhrg:DispersionMethod", "objectPath": "/dispersionMethod", "description": "De manier waarop samengeklonterde korrels van elkaar zijn losgemaakt."},
         {"name": "calculation_value_origin", "type": "string", "codeList": "urn:bro:bhrg:CalculationValueOrigin", "objectPath": "/calculationValueOrigin", "description": "De manier waarop de volumieke massa van de korrels van de fijne fractie is bepaald.\n\nVoor het juiste gebruik van het resultaat is het van belang te weten of de waarde van de volumieke massa die is gebruikt om de diameter van de korrels te bepalen is gebaseerd op een aanname, afleiding of op basis van een gemeten waarde."},
         {"name": "applied_optical_model", "type": "string", "codeList": "urn:bro:bhrg:AppliedOpticalModel", "objectPath": "/appliedOpticalModel", "description": "De manier waarop de meetresultaten van laserdiffractie zijn vertaald naar de korrelgrootteverdeling.\n\nLaserdiffractie is een optische meetmethode waarbij het lichtpatroon dat ontstaat door de verstrooiing en buiging van het licht door de deeltjes in het materiaal (0 tot 2 mm) wordt gemeten. Met behulp van een optisch model wordt het gemeten patroon omgerekend naar de korrelgrootteverdeling."},
+        {"name": "performance_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": "/performanceIrregularity", "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald waardoor materiaal verloren is gegaan of dat er tijdens het zeven materiaal verloren is gegaan. De bepaling is hierdoor minder nauwkeurig. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast."},
+        {"name": "material_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": "/materialIrregularity", "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen en dat kan wijzen op een bijzondere samenstelling. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast."},
         {"name": "fraction_smaller63um", "type": "float64", "nullable": false, "unit": "%", "objectPath": "/basicParticleSizeDistribution/fractionSmaller63um", "description": "Het aandeel van de korrels met een diameter kleiner dan 63 µm in de massa van het droge materiaal."},
         {"name": "fraction63um_to2mm", "type": "float64", "nullable": false, "unit": "%", "objectPath": "/basicParticleSizeDistribution/fraction63umTo2mm", "description": "Het aandeel van de korrels met een diameter van 63 µm tot 2 mm in de massa van het droge materiaal."},
         {"name": "fraction_larger2mm", "type": "float64", "nullable": false, "unit": "%", "objectPath": "/basicParticleSizeDistribution/fractionLarger2mm", "description": "Het aandeel van de korrels met een diameter van 2 mm en groter in de massa van het droge materiaal."}
@@ -1070,54 +988,6 @@
       "primaryKey": ["object_hash", "investigated_interval_index", "particle_size_distribution_determination_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "particle_size_distribution_determination_removed_material",
-      "objectPath": "/removedMaterial",
-      "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nIn geologisch booronderzoek worden standaard geen bestanddelen verwijderd (de waarde geen).",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "particle_size_distribution_determination_index", "type": "int32", "nullable": false},
-        {"name": "removed_material_index", "type": "int32", "nullable": false},
-        {"name": "removed_material", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:RemovedMaterial", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "particle_size_distribution_determination_index", "removed_material_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "particle_size_distribution_determination_index"], "references": {"table": "particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index", "particle_size_distribution_determination_index"]}}
-      ]
-    },
-    {
-      "name": "particle_size_distribution_performance_irregularity",
-      "objectPath": "/performanceIrregularity",
-      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald waardoor materiaal verloren is gegaan of dat er tijdens het zeven materiaal verloren is gegaan. De bepaling is hierdoor minder nauwkeurig. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "particle_size_distribution_determination_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "particle_size_distribution_determination_index", "performance_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "particle_size_distribution_determination_index"], "references": {"table": "particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index", "particle_size_distribution_determination_index"]}}
-      ]
-    },
-    {
-      "name": "particle_size_distribution_determination_material_irregularity",
-      "objectPath": "/materialIrregularity",
-      "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen en dat kan wijzen op een bijzondere samenstelling. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "particle_size_distribution_determination_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "particle_size_distribution_determination_index", "material_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index", "particle_size_distribution_determination_index"], "references": {"table": "particle_size_distribution_determination", "columns": ["object_hash", "investigated_interval_index", "particle_size_distribution_determination_index"]}}
       ]
     },
     {
@@ -1287,6 +1157,8 @@
         {"name": "determination_procedure", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DeterminationProcedure", "objectPath": "/determinationProcedure", "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.\n\nDe bepaling van het kalkgehalte wordt uitgevoerd conform NEN-EN-ISO 14688-2 en is op onderdelen wat specifieker. Dat is opgenomen in de GDN praktijkrichtlijn voor geologisch boormonsteranalyse (analyseprocedure). Bij de Geologische Dienst Nederland wordt het kalkgehalte op 800 °C bepaald en vindt verhitting getrapt plaats."},
         {"name": "determination_method", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DeterminationMethod", "objectPath": "/determinationMethod", "description": "De manier waarop het kalkgehalte bepaald is.\n\nHet kalkgehalte wordt berekend uit het massaverlies dat het gevolg is van de omzetting van koolzure kalk in calciumoxide bij verhitting van gedroogd materiaal op 800 °C. Binnen geologisch booronderzoek wordt er na het verhitten op 800 °C ook nog op 1000 °C verhit."},
         {"name": "drying_period", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DryingPeriod", "objectPath": "/dryingPeriod", "description": "De lengte van de periode gedurende welke het materiaal is gedroogd.\n\nStandaard wordt het materiaal op een bepaalde temperatuur gedroogd tot de massa van het materiaal niet meer afneemt na 5 minuten drogen (stabieleMassa5minuten)."},
+        {"name": "performance_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": "/performanceIrregularity", "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Ook kan het voorkomen dat het proefstuk na droging op 60 °C meer dan 3 % water bevat, bijvoorbeeld bij extreem vochtige of organische gronden. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast."},
+        {"name": "material_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": "/materialIrregularity", "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast."},
         {"name": "carbonate_content", "type": "float64", "nullable": false, "unit": "%", "objectPath": "/carbonateContent", "description": "Het aandeel koolzure kalk in de massa van het droge materiaal."},
         {"name": "mass105_degrees_celsius", "type": "float64", "nullable": false, "unit": "g", "objectPath": "/massLossCarbonateContent/mass105DegreesCelsius", "description": "De massa van het materiaal bij 105 graden Celsius.\n\nDe massa van het materiaal bij 105 °C wordt het droge materiaal genoemd."},
         {"name": "mass800_degrees_celsius", "type": "float64", "nullable": false, "unit": "g", "objectPath": "/massLossCarbonateContent/mass800DegreesCelsius", "description": "De massa van het materiaal bij 800 graden Celsius.\n\nDit geeft voor de expert extra informatie over hoeveel kalk bij deze temperatuur is verbrand. Standaard wordt er vanuit gegaan dat al het kalk is verbrand."},
@@ -1295,36 +1167,6 @@
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "carbonate_content_determination_performance_irregularity",
-      "objectPath": "/performanceIrregularity",
-      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Ook kan het voorkomen dat het proefstuk na droging op 60 °C meer dan 3 % water bevat, bijvoorbeeld bij extreem vochtige of organische gronden. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "performance_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "carbonate_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "carbonate_content_determination_material_irregularity",
-      "objectPath": "/materialIrregularity",
-      "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "material_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "carbonate_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
@@ -1339,6 +1181,8 @@
         {"name": "lutum_correction_applied", "type": "bool", "nullable": false, "objectPath": "/lutumCorrectionApplied", "description": "De aanduiding die aangeeft of de meetresultaten zijn gecorrigeerd voor het verlies van water dat aan korrels kleiner dan 2 µm gebonden is.\n\nDe meetresultaten kunnen zijn gecorrigeerd voor het verlies van water dat door kleideeltjes wordt vastgehouden. De correctie is gebaseerd op het aandeel van de fractie 0-8 µm zoals bepaald in de korrelgrootteverdeling met laserdiffractie. Deze fractie wordt representatief geacht voor de lutumfractie (0-2 µm). Er wordt nooit gecorrigeerd met een lutumfractie die volgens een andere methode is bepaald. In de huidige praktijk wordt de lutumcorrectie bepaald door te corrigeren het percentage lutum volgens een bepaalde methode. Lutumcorrectie wordt standaard toegepast binnen het geologische booronderzoek. Wanneer het materiaal meer dan 95 % organische stof bevat wordt de correctie meestal niet toegepast."},
         {"name": "free_iron_correction_applied", "type": "bool", "nullable": false, "objectPath": "/freeIronCorrectionApplied", "description": "De aanduiding die aangeeft of het meetresultaat is gecorrigeerd voor het verlies aan water dat aan vrij ijzer is gebonden.\n\nHet organischestofgehalte kan gecorrigeerd zijn voor de hoeveelheid water die in de vorm van ijzeroxiden in de grond voorkomt. Dat is zelden nodig en kan gekozen worden wanneer vermoed wordt dat de grond meer dan 3 % vrij ijzer bevat. Het voorkomen van veel vrij ijzer betekent dat het uitgangsmateriaal een niet te verwaarlozen hoeveelheid water bevat die pas tijdens het verhitten verdampt."},
         {"name": "free_iron_content", "type": "float64", "unit": "%", "objectPath": "/freeIronContent", "description": "Het aandeel vrij ijzer in de massa van het materiaal.\n\nDe bepaling van het gehalte aan vrij ijzer is uitgevoerd conform de NEN-EN-ISO 12782-2 uit 2012"},
+        {"name": "performance_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": "/performanceIrregularity", "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Ook kan het voorkomen dat het proefstuk na droging op 60 °C meer dan 3 % water bevat, bijvoorbeeld bij extreem vochtige of organische gronden. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast."},
+        {"name": "material_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": "/materialIrregularity", "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast."},
         {"name": "organic_matter_content", "type": "float64", "nullable": false, "unit": "%", "objectPath": "/organicMatterContent", "description": "Het aandeel organische stof in de massa van het droge materiaal."},
         {"name": "mass105_degrees_celsius", "type": "float64", "nullable": false, "unit": "g", "objectPath": "/massLossOrganicMatterContent/mass105DegreesCelsius", "description": "De massa van het materiaal bij 105 graden Celsius.\n\nDe massa van het materiaal bij 105 °C wordt het droge materiaal genoemd."},
         {"name": "mass450_degrees_celsius", "type": "float64", "nullable": false, "unit": "g", "objectPath": "/massLossOrganicMatterContent/mass450DegreesCelsius", "description": "De massa van het materiaal bij 450 graden Celsius.\n\nDit geeft voor de expert extra informatie over hoeveel organische stof bij 450 °C is verbrand. Bij deze temperatuur zijn de gemakkelijk te verbranden delen organisch materiaal reeds verbrand."},
@@ -1350,36 +1194,6 @@
       ]
     },
     {
-      "name": "organic_matter_content_determination_performance_irregularity",
-      "objectPath": "/performanceIrregularity",
-      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Ook kan het voorkomen dat het proefstuk na droging op 60 °C meer dan 3 % water bevat, bijvoorbeeld bij extreem vochtige of organische gronden. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "performance_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "organic_matter_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "organic_matter_content_determination_material_irregularity",
-      "objectPath": "/materialIrregularity",
-      "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "material_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "organic_matter_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
       "name": "organic_carbon_content_determination",
       "objectPath": "/organicCarbonContentDetermination",
       "columns": [
@@ -1387,42 +1201,14 @@
         {"name": "investigated_interval_index", "type": "int32", "nullable": false},
         {"name": "determination_procedure", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DeterminationProcedure", "objectPath": "/determinationProcedure", "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.\n\nHet organisch koolstofgehalte wordt op een indirecte manier bepaald, methode A in de NEN-EN-15936. In afwijking van de procedure wordt het organische materiaal omgezet door te verhitten op 500 °C in plaats door te verwijderen met zuur."},
         {"name": "determination_method", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DeterminationMethod", "objectPath": "/determinationMethod", "description": "De manier waarop het organische koolstofgehalte is bepaald.\n\nHet organische koolstofgehalte wordt altijd indirect berekend door het verschil tussen het gehalte aan anorganische koolstof en het gehalte aan koolstof te bepalen."},
+        {"name": "performance_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": "/performanceIrregularity", "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast."},
+        {"name": "material_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": "/materialIrregularity", "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast."},
         {"name": "detection_limit", "type": "float64", "nullable": false, "unit": "%", "objectPath": "/detectionLimit", "description": "De laagste waarde waarbij het organische koolstofgehalte bepaald kan worden.\n\nDe detectielimiet wordt door de uitvoerder vastgesteld na uitvoering van de bepaling. Hoe dichter de waarde van het organisch koolstofgehalte bij de detectielimiet is hoe groter de meetonnauwkeurigheid. Het komt sporadisch voor dat het organisch koolstofgehalte onder de detectielimiet zit."},
         {"name": "organic_carbon_content", "type": "float64", "nullable": false, "unit": "%", "objectPath": "/organicCarbonContent", "description": "Het aandeel organische koolstof in de massa van het droge materiaal."}
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "organic_carbon_content_determination_performance_irregularity",
-      "objectPath": "/performanceIrregularity",
-      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "performance_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "organic_carbon_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "organic_carbon_content_determination_material_irregularity",
-      "objectPath": "/materialIrregularity",
-      "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "material_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "organic_carbon_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
@@ -1433,42 +1219,14 @@
         {"name": "investigated_interval_index", "type": "int32", "nullable": false},
         {"name": "determination_procedure", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DeterminationProcedure", "objectPath": "/determinationProcedure", "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd."},
         {"name": "determination_method", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DeterminationMethod", "objectPath": "/determinationMethod", "description": "De manier waarop het zwavelgehalte is bepaald."},
+        {"name": "performance_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": "/performanceIrregularity", "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast."},
+        {"name": "material_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": "/materialIrregularity", "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast."},
         {"name": "detection_limit", "type": "float64", "nullable": false, "unit": "%", "objectPath": "/detectionLimit", "description": "De laagste waarde waarbij het zwavelgehalte bepaald kan worden.\n\nDe detectielimiet wordt door de uitvoerder vastgesteld na uitvoering van de bepaling. Hoe dichter de waarde van het zwavelgehalte bij de detectielimiet is hoe groter de meetonnauwkeurigheid. Het komt sporadisch voor dat het organisch koolstofgehalte onder de detectielimiet zit."},
         {"name": "sulfur_content", "type": "float64", "nullable": false, "unit": "%", "objectPath": "/sulfurContent", "description": "Het aandeel zwavel in de massa van het droge materiaal."}
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "sulfur_content_determination_performance_irregularity",
-      "objectPath": "/performanceIrregularity",
-      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "performance_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "sulfur_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "sulfur_content_determination_material_irregularity",
-      "objectPath": "/materialIrregularity",
-      "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "material_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "sulfur_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
@@ -1490,6 +1248,8 @@
         {"name": "ring_water_repellent", "type": "bool", "objectPath": "/ringWaterRepellent", "description": "De aanduiding die aangeeft of er in de steekring een waterafstotende laag is aangebracht.\n\nBij toepassing van de falling head methode kan er aan de binnenkant van de steekring een waterafstotende laag worden aangebracht om lekkage van water tussen de randen van het monster en de steekring te voorkomen. De laag vermindert ook de wrijving bij het uitsteken. Veel gebruikte waterafstotende media zijn naaimachine-olie en vaseline. Dit is niet nodig bij de fallinghead methode voor onvoldoende cohesief materiaal, omdat daarbij het uitsteken gebeurd met een door de Geologische Dienst Nederland ontworpen apparaat."},
         {"name": "current_downwards", "type": "bool", "nullable": false, "objectPath": "/currentDownwards", "description": "De aanduiding die aangeeft of de stroming van boven naar onder is gericht.\n\nIn geologisch booronderzoek is de stroming standaard opwaarts. In de bodemkunde is de stroming standaard neerwaarts."},
         {"name": "temperature", "type": "float64", "nullable": false, "unit": "Cel", "objectPath": "/temperature", "description": "De temperatuur waaronder de bepaling is uitgevoerd.\n\nDe waterdoorlatendheid varieert met de viscositeit van het water en die is weer afhankelijk van de temperatuur. De resultaten worden nooit omgerekend naar een andere temperatuur."},
+        {"name": "performance_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": "/performanceIrregularity", "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich bijzonderheden voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de poreuze steen tijdens de uitvoering is gebroken. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast."},
+        {"name": "material_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": "/materialIrregularity", "description": "Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitsels, wormgaten of wortelgangen voorkomen, het materiaal kan gescheurd, gelaagd of geaggregeerd zijn. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast."},
         {"name": "maximum_gradient", "type": "float64", "nullable": false, "unit": "cm/cm", "objectPath": "/maximumGradient", "description": "De maximale hydraulische gradiënt tijdens de bepaling.\n\nTijdens de bepaling moeten laminaire stromingscondities heersen om te voorkomen dat er deeltjes in het proefstuk worden getransporteerd. Hoe groter de doorlatendheid van de grond, des te makkelijk worden deeltjes getransporteerd en des te lager de maximaal toegestane gradiënt. De uitvoerder bepaalt van te voren de maximale gradiënt en die is afhankelijk van het te onderzoeken materiaal."},
         {"name": "water_content_afterwards", "type": "float64", "unit": "%", "objectPath": "/waterContentAfterwards", "description": "De verhouding tussen de hoeveelheid water en de hoeveelheid droge stof uitgedrukt in massaprocenten na afloop van de bepaling.\n\nBij de falling head methode wordt het watergehalte na afloop van de bepaling bepaald. Wanneer de volumieke massa vaste delen van het onderzochte interval bepaald is, kan worden vastgesteld in welke mate het proefstuk verzadigd was. Wanneer dat niet bepaald is, moeten aannames worden gedaan over de mate van verzadiging. Het watergehalte is bepaald volgens de daarvoor geldende procedure door droging van het materiaal op 105 of 110 °C met een droogtijd van 16 tot 24 uur."},
         {"name": "saturated_permeability_at_specific_load", "type": "float64", "nullable": false, "unit": "kPa", "objectPath": "/saturatedPermeabilityAtSpecificLoad/load", "description": "De hoeveelheid druk die op het proefstuk is aangebracht.\n\nDe druk die wordt opgelegd volgt uit de opdracht. In het geologisch booronderzoek wil men een druk die overeenkomt met de druk op de in-situ diepte. Bij het bepalen van de verzadigde waterdoorlatendheid bij onvoldoende cohesief materiaal, is de aanname dat de in situ situatie voldoende wordt nagebootst door een druk van 0 kilopascal te nemen. Het symbool voor de verzadigde waterdoorlatendheid is p."},
@@ -1501,36 +1261,6 @@
       ]
     },
     {
-      "name": "saturated_permeability_determination_performance_irregularity",
-      "objectPath": "/performanceIrregularity",
-      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich bijzonderheden voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de poreuze steen tijdens de uitvoering is gebroken. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "performance_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "saturated_permeability_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "saturated_permeability_determination_material_irregularity",
-      "objectPath": "/materialIrregularity",
-      "description": "Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitsels, wormgaten of wortelgangen voorkomen, het materiaal kan gescheurd, gelaagd of geaggregeerd zijn. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "material_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "saturated_permeability_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
       "name": "water_content_determination",
       "objectPath": "/waterContentDetermination",
       "columns": [
@@ -1539,59 +1269,17 @@
         {"name": "determination_procedure", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DeterminationProcedure", "objectPath": "/determinationProcedure", "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd."},
         {"name": "determination_method", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DeterminationMethod", "objectPath": "/determinationMethod", "description": "De manier waarop het watergehalte is bepaald.\n\nBinnen geologisch booronderzoek wordt het materiaal altijd in de oven gedroogd."},
         {"name": "sample_moistness", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:SampleMoistness", "objectPath": "/sampleMoistness", "description": "De vochtigheidstoestand van het materiaal voorafgaand aan de bepaling.\n\nDe vochtigheidstoestand is de toestand van het materiaal bij opening van de monstercontainer. Volledig uitgedroogd materiaal wordt niet gebruikt voor de bepaling."},
+        {"name": "removed_material", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:RemovedMaterial", "objectPath": "/removedMaterial", "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nAfhankelijk van de opdracht kunnen bepaalde bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. In het geval er geen bestanddelen worden verwijderd wordt de waarde geen vastgelegd."},
         {"name": "drying_temperature", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DryingTemperature", "objectPath": "/dryingTemperature", "description": "De temperatuur waarop het materiaal is gedroogd.\n\nDe droogtemperatuur is in deze bepaling de temperatuur van de oven. In de huidige praktijk wordt het materiaal standaard gedroogd bij 105 °C. Om er zeker van te zijn dat het overal in de oven 105 °C is wordt de oven ook wel op 110 °C ingesteld."},
         {"name": "drying_period", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DryingPeriod", "objectPath": "/dryingPeriod", "description": "De lengte van de periode gedurende welke het materiaal is gedroogd.\n\nMeestal wordt het materiaal gedurende een bepaalde tijd gedroogd en neemt men aan dat al het water dan is verdampt. In sommige gevallen wordt het materiaal gedroogd tot de massa van het materiaal na een uur drogen niet meer verandert (stabieleMassa1uur). In dat geval weet men zeker dat al het water is verdampt."},
         {"name": "salt_correction_method", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:SaltCorrectionMethod", "objectPath": "/saltCorrectionMethod", "description": "De manier waarop het watergehalte is gecorrigeerd voor het gehalte aan opgeloste zouten.\n\nPoriënwater kan zouten bevatten. Bij het bepalen van het watergehalte wordt het water verdampt en gaan de opgeloste zouten deel uitmaken van de massa van de droge stof. Voor het juiste gebruik van het gegeven is het van belang te weten of het watergehalte is gecorrigeerd voor het gehalte aan opgeloste zouten en of dat is gebeurd op basis van een aanname of op basis van een gemeten zoutgehalte."},
+        {"name": "performance_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": "/performanceIrregularity", "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast."},
+        {"name": "material_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": "/materialIrregularity", "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast."},
         {"name": "water_content", "type": "float64", "nullable": false, "unit": "%", "objectPath": "/waterContent", "description": "De verhouding tussen de hoeveelheid water en de hoeveelheid droge stof uitgedrukt in massaprocenten.\n\nHet watergehalte (in het Engels water content) wordt aangeduid met het symbool w."}
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "water_content_determination_removed_material",
-      "objectPath": "/removedMaterial",
-      "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nAfhankelijk van de opdracht kunnen bepaalde bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. In het geval er geen bestanddelen worden verwijderd wordt de waarde geen vastgelegd.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "removed_material_index", "type": "int32", "nullable": false},
-        {"name": "removed_material", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:RemovedMaterial", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "removed_material_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "water_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "water_content_determination_performance_irregularity",
-      "objectPath": "/performanceIrregularity",
-      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "performance_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "water_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "water_content_determination_material_irregularity",
-      "objectPath": "/materialIrregularity",
-      "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "material_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "water_content_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
@@ -1608,41 +1296,13 @@
         {"name": "vertical_strain", "type": "float64", "unit": "%", "objectPath": "/verticalStrain", "description": "Het quotiënt van het verschil tussen de beginhoogte van het proefstuk en de hoogte aan het eind van de consolidatie, en de beginhoogte.\n\nWanneer het proefstuk onder druk is gezet, verandert de hoogte van het proefstuk. De hoogteverandering wordt vastgelegd als verticale rek en dat wordt aangeduid met het symbool ɛv. De beginhoogte van het proefstuk is de hoogte van de ring. De verticale rek wordt uitgedrukt in procenten."},
         {"name": "saturated", "type": "bool", "nullable": false, "objectPath": "/saturated", "description": "De aanduiding die aangeeft of het proefstuk vooraf de gelegenheid heeft gekregen om water op te nemen.\n\nBinnen geologisch booronderzoek wordt het proefstuk altijd eerst waterverzadigd."},
         {"name": "swell_observed", "type": "bool", "objectPath": "/swellObserved", "description": "De aanduiding die aangeeft of tijdens de bepaling zwel is geconstateerd.\n\nDoor toevoeging van water kan het gebeuren dat het materiaal gaat zwellen. Dat is ongewenst. De kans is groot dat door zwel het volume van het proefstuk is gewijzigd. Normaliter gaat het proefstuk niet zwellen. Wanneer het wel gebeurt wordt dit vastgelegd."},
+        {"name": "performance_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": "/performanceIrregularity", "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat het volume van het proefstuk kleiner is dan de procedure voorschrijft of dat er tijdens het waterverzadigen water is weggelekt. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast."},
+        {"name": "material_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": "/materialIrregularity", "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitingen, wormgaten of wortelgangen voorkomen en het materiaal kan gescheurd zijn. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast."},
         {"name": "volumetric_mass_density", "type": "float64", "nullable": false, "unit": "g/cm3", "objectPath": "/volumetricMassDensity", "description": "De massa van het materiaal per eenheid van volume.\n\nDe volumieke massa van het geheel aan materialen en dat zijn de vaste delen, lucht en het poriënwater. De volumieke massa (in het Engels bulk density) wordt aangeduid met het symbool ρ."}
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "volumetric_mass_density_determination_performance_irregularity",
-      "objectPath": "/performanceIrregularity",
-      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat het volume van het proefstuk kleiner is dan de procedure voorschrijft of dat er tijdens het waterverzadigen water is weggelekt. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "performance_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "volumetric_mass_density_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "volumetric_mass_density_determination_material_irregularity",
-      "objectPath": "/materialIrregularity",
-      "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitingen, wormgaten of wortelgangen voorkomen en het materiaal kan gescheurd zijn. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "material_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "volumetric_mass_density_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
@@ -1662,41 +1322,13 @@
         {"name": "drying_temperature", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DryingTemperature", "objectPath": "/dryingTemperature", "description": "De temperatuur waarop het materiaal is gedroogd.\n\nDe droogtemperatuur is in deze bepaling de temperatuur van de oven. In de huidige praktijk wordt het materiaal standaard gedroogd bij 105 °C. Om er zeker van te zijn dat het overal in de oven 105 °C is wordt de oven ook wel op 110 °C ingesteld."},
         {"name": "drying_period", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DryingPeriod", "objectPath": "/dryingPeriod", "description": "De lengte van de periode gedurende welke het materiaal is gedroogd.\n\nMeestal wordt het materiaal gedurende een bepaalde tijd gedroogd en neemt men aan dat al het water dan is verdampt. In sommige gevallen wordt het materiaal gedroogd tot de massa van het materiaal na een uur drogen niet meer verandert (stabieleMassa1uur). In dat geval weet men zeker dat al het water is verdampt."},
         {"name": "salt_correction_method", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:SaltCorrectionMethod", "objectPath": "/saltCorrectionMethod", "description": "De manier waarop de droge volumieke massa is gecorrigeerd voor het gehalte aan opgeloste zouten.\n\nIn geologisch booronderzoek wordt het proefstuk vooraf waterverzadigd. Het water kan zouten bevatten. Bij het drogen van het materiaal verdampt het water en gaan de opgeloste zouten deel uitmaken van de massa van de droge stof. Voor het juiste gebruik van het gegeven is het van belang te weten of de massa van het droge materiaal is gecorrigeerd voor het gehalte aan opgeloste zouten en of dat is gebeurd op basis van een aanname of op basis van een gemeten zoutgehalte."},
+        {"name": "performance_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": "/performanceIrregularity", "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat het volume van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast."},
+        {"name": "material_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": "/materialIrregularity", "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitingen, wormgaten of wortelgangen voorkomen, het materiaal kan geaggregeerd zijn en het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast."},
         {"name": "volumetric_mass_dry_density", "type": "float64", "nullable": false, "unit": "g/cm3", "objectPath": "/volumetricMassDryDensity", "description": "De massa van het droge materiaal per eenheid volume.\n\nIn de bodemkunde wordt voor het begrip droge volumieke massa het begrip droge bulkdichtheid gebruikt. De twee termen zijn synoniem. De droge volumieke massa (in het Engels dry density) wordt aangeduid met het symbool ρd."}
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "volumetric_mass_dry_density_performance_irregularity",
-      "objectPath": "/performanceIrregularity",
-      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat het volume van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "performance_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "volumetric_mass_dry_density_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "volumetric_mass_dry_density_determination_material_irregularity",
-      "objectPath": "/materialIrregularity",
-      "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitingen, wormgaten of wortelgangen voorkomen, het materiaal kan geaggregeerd zijn en het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "material_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "volumetric_mass_dry_density_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     },
     {
@@ -1707,58 +1339,16 @@
         {"name": "investigated_interval_index", "type": "int32", "nullable": false},
         {"name": "determination_procedure", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DeterminationProcedure", "objectPath": "/determinationProcedure", "description": "De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.\n\nDe metingen worden altijd uitgevoerd aan gedroogd materiaal conform 17892-3."},
         {"name": "determination_method", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:DeterminationMethod", "objectPath": "/determinationMethod", "description": "De manier waarop de volumieke massa van de vaste delen is bepaald.\n\nDe volumieke massa van de vaste delen wordt berekend uit metingen van het volume en de massa van de vaste delen van het materiaal. In geologisch booronderzoek worden de metingen altijd uitgevoerd met een vloeistof gevulde pyknometer conform ISO 17892-3. Afhankelijk van het gebruikte medium is de bepaling meer of minder nauwkeurig. Het materiaal wordt vooraf gehomogeniseerd en gedroogd, eventueel worden bepaalde bestanddelen verwijderd, wordt het materiaal losgemaakt en worden de grove delen (groter dan 4 mm) vergruisd. De meting wordt herhaald tot de voorgeschreven betrouwbaarheid is bereikt."},
+        {"name": "removed_material", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:RemovedMaterial", "objectPath": "/removedMaterial", "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nAfhankelijk van de opdracht kunnen bepaalde bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. In het geval er geen bestanddelen worden verwijderd wordt de waarde geen vastgelegd."},
         {"name": "used_medium", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:UsedMedium", "objectPath": "/usedMedium", "description": "De vloeistof die of het gas dat in de bepaling is gebruikt.\n\nHet gebruikt medium is in deze bepaling de vloeistof waarmee de pyknometer is gevuld. De nauwkeurigheid van de bepaling is afhankelijk van het gebruikt medium. Hoe kleiner de poriën zijn die de vloeistof kan bereiken, hoe nauwkeuriger het volume kan worden bepaald. Bij gebruik van de vloeistofpyknometer wordt voor niet organisch materiaal standaard gezuiverd water gebruikt. Water is niet geschikt voor organisch materiaal omdat organische stof gaat drijven op water. Voor organisch materiaal is butanol, hexaan of spiritus geschikt."},
         {"name": "sample_container_volume", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:SampleContainerVolume", "objectPath": "/sampleContainerVolume", "description": "De grootte van de ruimte in het apparaat waarin het materiaal is geplaatst.\n\nBij een vloeistofpyknometer wordt het materiaal in de pyknometer geplaatst en is de pyknometer de monsterhouder. Normaliter is de houder voor ten minste 75% gevuld met materiaal en volstaat een monsterhouder van 50 ml. Voor materiaal met een lage volumieke massa van de vaste delen, zoals veen is een houder van 100 ml nodig."},
+        {"name": "performance_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": "/performanceIrregularity", "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast."},
+        {"name": "material_irregularity", "type": "list<string>", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": "/materialIrregularity", "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast."},
         {"name": "volumetric_mass_density_solids", "type": "float64", "nullable": false, "unit": "g/cm3", "objectPath": "/volumetricMassDensitySolids", "description": "De massa van de vaste delen van het materiaal per eenheid volume.\n\nDe volumieke massa vaste delen (in het Engels density of solid particles) wordt aangeduid met het symbool ρs."}
       ],
       "primaryKey": ["object_hash", "investigated_interval_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "investigated_interval", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "volumetric_mass_density_solids_determination_removed_material",
-      "objectPath": "/removedMaterial",
-      "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nAfhankelijk van de opdracht kunnen bepaalde bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. In het geval er geen bestanddelen worden verwijderd wordt de waarde geen vastgelegd.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "removed_material_index", "type": "int32", "nullable": false},
-        {"name": "removed_material", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:RemovedMaterial", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "removed_material_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "volumetric_mass_density_solids_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "volumetric_mass_density_solids_performance_irregularity",
-      "objectPath": "/performanceIrregularity",
-      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "performance_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:PerformanceIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "performance_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "volumetric_mass_density_solids_determination", "columns": ["object_hash", "investigated_interval_index"]}}
-      ]
-    },
-    {
-      "name": "volumetric_mass_density_solids_material_irregularity",
-      "objectPath": "/materialIrregularity",
-      "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "investigated_interval_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity_index", "type": "int32", "nullable": false},
-        {"name": "material_irregularity", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:MaterialIrregularity", "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "investigated_interval_index", "material_irregularity_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "investigated_interval_index"], "references": {"table": "volumetric_mass_density_solids_determination", "columns": ["object_hash", "investigated_interval_index"]}}
       ]
     }
   ]

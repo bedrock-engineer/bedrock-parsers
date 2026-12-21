@@ -67,6 +67,7 @@ create table if not exists bhrgt.borehole_research (
   trajectory_excavated boolean not null,
   final_depth_excavation double precision,
   rock_reached boolean not null,
+  boring_procedure text[] not null,
   final_depth_boring double precision not null,
   stop_criterion text not null,
   temporary_casing_used boolean,
@@ -101,6 +102,7 @@ comment on column bhrgt.borehole_research.coordinate_transformation is '[urn:bro
 comment on column bhrgt.borehole_research.preparation is '[urn:bro:bhrgt:Preparation]';
 comment on column bhrgt.borehole_research.final_depth_preparation is '[m]';
 comment on column bhrgt.borehole_research.final_depth_excavation is '[m]';
+comment on column bhrgt.borehole_research.boring_procedure is '[urn:bro:bhrgt:BoringProcedure]';
 comment on column bhrgt.borehole_research.final_depth_boring is '[m]';
 comment on column bhrgt.borehole_research.stop_criterion is '[urn:bro:bhrgt:StopCriterion]';
 comment on column bhrgt.borehole_research.final_depth_temporary_casing is '[m]';
@@ -121,15 +123,6 @@ create table if not exists bhrgt.intermediate_event (
   foreign key (object_hash) references bhrgt.borehole_research (object_hash) on delete cascade
 );
 comment on column bhrgt.intermediate_event.event_name is '[urn:bro:bhrgt:EventName]';
-
-create table if not exists bhrgt.boring_procedure (
-  object_hash text not null,
-  boring_procedure_index integer not null,
-  boring_procedure text not null,
-  primary key (object_hash, boring_procedure_index),
-  foreign key (object_hash) references bhrgt.borehole_research (object_hash) on delete cascade
-);
-comment on column bhrgt.boring_procedure.boring_procedure is '[urn:bro:bhrgt:BoringProcedure]';
 
 create table if not exists bhrgt.excavated_layer (
   object_hash text not null,
@@ -311,20 +304,13 @@ create table if not exists bhrgt.borehole_sample_description (
   object_hash text not null,
   description_report_date text,
   description_report_date_void_reason text,
+  description_procedure text[] not null,
   description_operator_chamber_of_commerce_number text,
   description_operator_european_company_registration_number text,
   primary key (object_hash),
   foreign key (object_hash) references bhrgt.borehole_research (object_hash) on delete cascade
 );
-
-create table if not exists bhrgt.description_procedure (
-  object_hash text not null,
-  description_procedure_index integer not null,
-  description_procedure text not null,
-  primary key (object_hash, description_procedure_index),
-  foreign key (object_hash) references bhrgt.borehole_sample_description (object_hash) on delete cascade
-);
-comment on column bhrgt.description_procedure.description_procedure is '[urn:bro:bhrgt:DescriptionProcedure]';
+comment on column bhrgt.borehole_sample_description.description_procedure is '[urn:bro:bhrgt:DescriptionProcedure]';
 
 create table if not exists bhrgt.descriptive_borehole_log (
   object_hash text not null,
@@ -382,9 +368,11 @@ create table if not exists bhrgt.soil (
   soil_name_nen5104 text,
   gravel_content_class_nen5104 text,
   organic_matter_content_class_nen5104 text,
+  tertiary_constituent text[] not null,
   colour text,
   mottled boolean,
   interbedding text,
+  dispersed_inhomogeneity text[] not null,
   carbonate_content_class text,
   organic_matter_content_class text,
   cross_bedding boolean,
@@ -419,6 +407,9 @@ In de NEN 5104 classificatie wordt het gehalte aan grind altijd geschat. Het geg
 comment on column bhrgt.soil.organic_matter_content_class_nen5104 is '[urn:bro:bhrgt:OrganicMatterContentClassNEN5104] Het gehalte aan organische stof volgens NEN 5104 uitgedrukt in een klasse.
 
 In de NEN 5104 classificatie wordt het gehalte aan organische stof altijd geschat. Het gegeven wordt apart vastgelegd wanneer het gehalte onder een bepaald percentage ligt. Daarboven bepaalt het gehalte de naam van de grondsoort.';
+comment on column bhrgt.soil.tertiary_constituent is '[urn:bro:bhrgt:TertiaryConstituent] Een bestanddeel dat uit materiaal bestaat dat niet tot een grondsoort wordt gerekend en niet bepalend is voor de geotechnische eigenschappen van de grond met, wanneer relevant, aanduiding van de relatieve hoeveelheid ervan.
+
+Onder NEN-EN-ISO 14688 moeten bijzondere bestanddelen worden beschreven wanneer ze belangrijk zijn voor het herleiden van de oorsprong van de grond of wanneer ze de geotechnische eigenschappen van de grond kunnen beïnvloeden. Bijzondere bestanddelen hebben gewoonlijk of een natuurlijke of een antropogene herkomst maar in enkele gevallen is beide mogelijk. In het geval er geen bijzondere bestanddelen aanwezig zijn wordt de waarde geen vastgelegd. Onder de procedure NEN 5104 staat het vrij bijzondere bestanddelen te benoemen en er wordt dan geen relatie met de geotechnische eigenschappen van de grond verondersteld.';
 comment on column bhrgt.soil.colour is '[urn:bro:bhrgt:Colour] De kleur van de grond.
 
 Het bepalen van kleur kent een zekere mate van subjectiviteit als dat gebeurt zonder gebruik te maken van hulpmiddelen. Een kleurenkaart kan helpen de consistentie van de door verschillende personen en bij verschillende lichtsterkte uitgevoerde beschrijvingen te waarborgen. Om de namen van kleuren een meer objectieve basis te geven en het gebruik van een kleurenkaart te ondersteunen, is de vertaling naar de codes van de Munsell kleurenkaarten voor grond en gesteente opgenomen in de codelijst (Munsell Soil Color Chart en Munsell Rock Color Chart). De kleur die is vastgelegd onder NEN 5104 kan niet naar Munsellcodes worden vertaald.';
@@ -426,6 +417,9 @@ comment on column bhrgt.soil.mottled is 'De aanduiding die aangeeft of de grond 
 
 Het gegeven wordt alleen vastgelegd bij de beschrijving van ongeroerde monsters onder klasse 2 en alleen wanneer de waarde bepaald kan worden. De uitvoerder beoordeelt zelf wanneer dat het geval is. Het voorkomen van vlekken is een aanwijzing voor verandering van de chemische samenstelling van de grond na afzetting van het sediment. Het gegeven is onder NEN 5104 niet vastgelegd.';
 comment on column bhrgt.soil.interbedding is '[urn:bro:bhrgt:Interbedding] De afwijkende laagjes in een samengestelde laag getypeerd naar dikte en soort grond of gesteente.';
+comment on column bhrgt.soil.dispersed_inhomogeneity is '[urn:bro:bhrgt:DispersedInhomogeneity] De typering van willekeurig verspreid voorkomende concentraties van een afwijkende grondsoort of soort gesteente naar hoeveelheid en materiaal.
+
+Het gegeven wordt alleen vastgelegd onder klasse 2. Hoe het voorkomen van concentraties, brokjes en lensjes, van afwijkende grondsoort of soorten gesteente, moet worden geïnterpreteerd hangt af van de beschrijfkwaliteit. Wanneer het profiel als beschrijfkwaliteit de waarde klasse2ongeroerd heeft, mag men ervan uitgaan dat de inhomogeniteit een in-situ eigenschap is. In het geval de beschrijfkwaliteit een andere waarde heeft is dat niet altijd het geval en zal het voorkomen van afwijkende materialen veelal de expressie zijn van vermenging van lagen met een andere samenstelling. Lensjes worden alleen vastgelegd wanneer de kwaliteit van het monster dat rechtvaardigt en dat is wanneer de interne structuur intact is.';
 comment on column bhrgt.soil.carbonate_content_class is '[urn:bro:bhrgt:CarbonateContentClass] Het gehalte aan koolzure kalk uitgedrukt in een klasse.
 
 Het gegeven wordt alleen vastgelegd bij de beschrijving van ongeroerde monsters onder klasse 2. Het is goede praktijk om bij handboringen waarvan alle monsters in het veld zijn beschreven (klasse2ongedifferentieerd) dezelfde spelregels te volgen. Het kalkgehalte wordt geschat naar de mate van opbruisen met verdund zoutzuur (10 % HCl). Het kalkgehalte wordt niet bepaald als de grond is geclassificeerd als een zeer grove grond of als een organische grond. Beschrijvingen die zijn gemaakt onder NEN 5104 hanteren een andere indeling.';
@@ -476,34 +470,6 @@ comment on column bhrgt.soil.depositional_age is '[urn:bro:bhrgt:DepositionalAge
 
 Wanneer het boorprofiel aan de eisen van klasse 2 van de beschrijfprocedure voldoet, hangt het van de aard van de opdracht en de keuzen die de uitvoerder heeft gemaakt af of het gegeven is vastgelegd. Het gegeven kan ervaren gebruikers direct inzicht geven in eigenschappen die in geotechnisch opzicht relevant zijn. Het gegeven heeft eerder een interpretatief dan een beschrijvend karakter, maar het niveau van interpretatie is zo globaal dat een beschrijver in het vakgebied over de noodzakelijke kennis kan beschikken.';
 
-create table if not exists bhrgt.soil_tertiary_constituent (
-  object_hash text not null,
-  descriptive_borehole_log_index integer not null,
-  layer_index integer not null,
-  tertiary_constituent_index integer not null,
-  tertiary_constituent text not null,
-  primary key (object_hash, descriptive_borehole_log_index, layer_index, tertiary_constituent_index),
-  foreign key (object_hash, descriptive_borehole_log_index, layer_index) references bhrgt.soil (object_hash, descriptive_borehole_log_index, layer_index) on delete cascade
-);
-comment on table bhrgt.soil_tertiary_constituent is 'Een bestanddeel dat uit materiaal bestaat dat niet tot een grondsoort wordt gerekend en niet bepalend is voor de geotechnische eigenschappen van de grond met, wanneer relevant, aanduiding van de relatieve hoeveelheid ervan.
-
-Onder NEN-EN-ISO 14688 moeten bijzondere bestanddelen worden beschreven wanneer ze belangrijk zijn voor het herleiden van de oorsprong van de grond of wanneer ze de geotechnische eigenschappen van de grond kunnen beïnvloeden. Bijzondere bestanddelen hebben gewoonlijk of een natuurlijke of een antropogene herkomst maar in enkele gevallen is beide mogelijk. In het geval er geen bijzondere bestanddelen aanwezig zijn wordt de waarde geen vastgelegd. Onder de procedure NEN 5104 staat het vrij bijzondere bestanddelen te benoemen en er wordt dan geen relatie met de geotechnische eigenschappen van de grond verondersteld.';
-comment on column bhrgt.soil_tertiary_constituent.tertiary_constituent is '[urn:bro:bhrgt:TertiaryConstituent]';
-
-create table if not exists bhrgt.soil_dispersed_inhomogeneity (
-  object_hash text not null,
-  descriptive_borehole_log_index integer not null,
-  layer_index integer not null,
-  dispersed_inhomogeneity_index integer not null,
-  dispersed_inhomogeneity text not null,
-  primary key (object_hash, descriptive_borehole_log_index, layer_index, dispersed_inhomogeneity_index),
-  foreign key (object_hash, descriptive_borehole_log_index, layer_index) references bhrgt.soil (object_hash, descriptive_borehole_log_index, layer_index) on delete cascade
-);
-comment on table bhrgt.soil_dispersed_inhomogeneity is 'De typering van willekeurig verspreid voorkomende concentraties van een afwijkende grondsoort of soort gesteente naar hoeveelheid en materiaal.
-
-Het gegeven wordt alleen vastgelegd onder klasse 2. Hoe het voorkomen van concentraties, brokjes en lensjes, van afwijkende grondsoort of soorten gesteente, moet worden geïnterpreteerd hangt af van de beschrijfkwaliteit. Wanneer het profiel als beschrijfkwaliteit de waarde klasse2ongeroerd heeft, mag men ervan uitgaan dat de inhomogeniteit een in-situ eigenschap is. In het geval de beschrijfkwaliteit een andere waarde heeft is dat niet altijd het geval en zal het voorkomen van afwijkende materialen veelal de expressie zijn van vermenging van lagen met een andere samenstelling. Lensjes worden alleen vastgelegd wanneer de kwaliteit van het monster dat rechtvaardigt en dat is wanneer de interne structuur intact is.';
-comment on column bhrgt.soil_dispersed_inhomogeneity.dispersed_inhomogeneity is '[urn:bro:bhrgt:DispersedInhomogeneity]';
-
 create table if not exists bhrgt.grainshape (
   object_hash text not null,
   descriptive_borehole_log_index integer not null,
@@ -528,7 +494,9 @@ create table if not exists bhrgt.rock (
   rock_type text not null,
   cement_type text not null,
   colour text not null,
+  tertiary_rock_constituent text[] not null,
   interbedding text,
+  dispersed_inhomogeneity text[] not null,
   carbonate_content_class text not null,
   cross_bedding boolean,
   graded_bedding boolean,
@@ -549,7 +517,13 @@ Sedimentair gesteente bevat geen cement wanneer het om chemische precipitaten al
 comment on column bhrgt.rock.colour is '[urn:bro:bhrgt:Colour] De kleur van het gesteente.
 
 Het bepalen van kleur kent een zekere mate van subjectiviteit als dat gebeurt zonder gebruik te maken van hulpmiddelen. Een kleurenkaart kan helpen de consistentie van de door verschillende personen en bij verschillende lichtsterkte uitgevoerde beschrijvingen te waarborgen. Om de namen van kleuren een meer objectieve basis te geven en het gebruik van een kleurenkaart te ondersteunen, is de vertaling naar de codes van de Munsell kleurenkaarten voor grond en gesteente opgenomen in de codelijst.';
+comment on column bhrgt.rock.tertiary_rock_constituent is '[urn:bro:bhrgt:TertiaryRockConstituent] Een bestanddeel dat niet in de naam van het gesteente is opgenomen.
+
+Bijzondere bestanddelen worden beschreven wanneer ze belangrijk zijn voor het herleiden van de oorsprong van het gesteente. In het geval er geen bijzondere bestanddelen aanwezig zijn wordt de waarde geen vastgelegd.';
 comment on column bhrgt.rock.interbedding is '[urn:bro:bhrgt:Interbedding] De afwijkende laagjes in een samengestelde laag getypeerd naar dikte en soort grond of gesteente.';
+comment on column bhrgt.rock.dispersed_inhomogeneity is '[urn:bro:bhrgt:DispersedInhomogeneity] De typering van willekeurig verspreid voorkomende concentraties van een afwijkende grondsoort of soort gesteente naar hoeveelheid en materiaal.
+
+Hoe het voorkomen van concentraties, brokjes en lensjes, van afwijkende grondsoorten of soorten gesteente, moet worden geïnterpreteerd hangt af van de beschrijfkwaliteit. Wanneer het profiel als beschrijfkwaliteit de waarde klasse2ongeroerd heeft, mag men ervan uitgaan dat de inhomogeniteit een in-situ eigenschap is. In het geval de beschrijfkwaliteit een andere waarde heeft is dat niet altijd het geval en zal het voorkomen van afwijkende materialen veelal de expressie zijn van vermenging van lagen met een andere samenstelling.';
 comment on column bhrgt.rock.carbonate_content_class is '[urn:bro:bhrgt:CarbonateContentClass] Het gehalte aan koolzure kalk uitgedrukt in een klasse.
 
 Het kalkgehalte wordt geschat naar de mate van opbruisen met verdund zoutzuur (10 % HCl).';
@@ -566,34 +540,6 @@ comment on column bhrgt.rock.void_distribution is '[urn:bro:bhrgt:VoidDistributi
 comment on column bhrgt.rock.stability is '[urn:bro:bhrgt:Stability] De veranderlijkheid van het gesteente bij blootstelling aan water of lucht uitgedrukt in een klasse.';
 comment on column bhrgt.rock.strength_class is '[urn:bro:bhrgt:StrengthClass] De sterkte van het gesteente uitgedrukt in een klasse.';
 comment on column bhrgt.rock.weathered is 'De aanduiding of het gesteente verweerd is.';
-
-create table if not exists bhrgt.tertiary_rock_constituent (
-  object_hash text not null,
-  descriptive_borehole_log_index integer not null,
-  layer_index integer not null,
-  tertiary_rock_constituent_index integer not null,
-  tertiary_rock_constituent text not null,
-  primary key (object_hash, descriptive_borehole_log_index, layer_index, tertiary_rock_constituent_index),
-  foreign key (object_hash, descriptive_borehole_log_index, layer_index) references bhrgt.rock (object_hash, descriptive_borehole_log_index, layer_index) on delete cascade
-);
-comment on table bhrgt.tertiary_rock_constituent is 'Een bestanddeel dat niet in de naam van het gesteente is opgenomen.
-
-Bijzondere bestanddelen worden beschreven wanneer ze belangrijk zijn voor het herleiden van de oorsprong van het gesteente. In het geval er geen bijzondere bestanddelen aanwezig zijn wordt de waarde geen vastgelegd.';
-comment on column bhrgt.tertiary_rock_constituent.tertiary_rock_constituent is '[urn:bro:bhrgt:TertiaryRockConstituent]';
-
-create table if not exists bhrgt.rock_dispersed_inhomogeneity (
-  object_hash text not null,
-  descriptive_borehole_log_index integer not null,
-  layer_index integer not null,
-  dispersed_inhomogeneity_index integer not null,
-  dispersed_inhomogeneity text not null,
-  primary key (object_hash, descriptive_borehole_log_index, layer_index, dispersed_inhomogeneity_index),
-  foreign key (object_hash, descriptive_borehole_log_index, layer_index) references bhrgt.rock (object_hash, descriptive_borehole_log_index, layer_index) on delete cascade
-);
-comment on table bhrgt.rock_dispersed_inhomogeneity is 'De typering van willekeurig verspreid voorkomende concentraties van een afwijkende grondsoort of soort gesteente naar hoeveelheid en materiaal.
-
-Hoe het voorkomen van concentraties, brokjes en lensjes, van afwijkende grondsoorten of soorten gesteente, moet worden geïnterpreteerd hangt af van de beschrijfkwaliteit. Wanneer het profiel als beschrijfkwaliteit de waarde klasse2ongeroerd heeft, mag men ervan uitgaan dat de inhomogeniteit een in-situ eigenschap is. In het geval de beschrijfkwaliteit een andere waarde heeft is dat niet altijd het geval en zal het voorkomen van afwijkende materialen veelal de expressie zijn van vermenging van lagen met een andere samenstelling.';
-comment on column bhrgt.rock_dispersed_inhomogeneity.dispersed_inhomogeneity is '[urn:bro:bhrgt:DispersedInhomogeneity]';
 
 create table if not exists bhrgt.weathering_degree (
   object_hash text not null,
@@ -694,6 +640,7 @@ create table if not exists bhrgt.investigated_material (
   investigated_interval_index integer not null,
   special_material text,
   geotechnical_soil_name text,
+  tertiary_constituent text[] not null,
   colour text,
   carbonate_content_class text,
   organic_matter_content_class text,
@@ -704,21 +651,12 @@ create table if not exists bhrgt.investigated_material (
 );
 comment on column bhrgt.investigated_material.special_material is '[urn:bro:bhrgt:SpecialMaterial]';
 comment on column bhrgt.investigated_material.geotechnical_soil_name is '[urn:bro:bhrgt:GeotechnicalSoilName]';
+comment on column bhrgt.investigated_material.tertiary_constituent is '[urn:bro:bhrgt:TertiaryConstituent]';
 comment on column bhrgt.investigated_material.colour is '[urn:bro:bhrgt:Colour]';
 comment on column bhrgt.investigated_material.carbonate_content_class is '[urn:bro:bhrgt:CarbonateContentClass]';
 comment on column bhrgt.investigated_material.organic_matter_content_class is '[urn:bro:bhrgt:OrganicMatterContentClass]';
 comment on column bhrgt.investigated_material.gravel_median_class is '[urn:bro:bhrgt:GravelMedianClass]';
 comment on column bhrgt.investigated_material.sand_median_class is '[urn:bro:bhrgt:SandMedianClass]';
-
-create table if not exists bhrgt.investigated_material_tertiary_constituent (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  tertiary_constituent_index integer not null,
-  tertiary_constituent text not null,
-  primary key (object_hash, investigated_interval_index, tertiary_constituent_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.investigated_material (object_hash, investigated_interval_index) on delete cascade
-);
-comment on column bhrgt.investigated_material_tertiary_constituent.tertiary_constituent is '[urn:bro:bhrgt:TertiaryConstituent]';
 
 create table if not exists bhrgt.settlement_characteristics_determination (
   object_hash text not null,
@@ -732,7 +670,9 @@ create table if not exists bhrgt.settlement_characteristics_determination (
   wall_friction_correction_method text not null,
   apparatus_deformation_applied boolean not null,
   bearing_friction_correction_applied boolean,
+  performance_irregularity text[] not null,
   irregular_result boolean,
+  material_irregularity text[] not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrgt.investigated_interval (object_hash, investigated_interval_index) on delete cascade
 );
@@ -761,35 +701,15 @@ Correctie voor rek van het apparaat wordt toegepast bij meer dan 0,1 % apparaatr
 comment on column bhrgt.settlement_characteristics_determination.bearing_friction_correction_applied is 'De aanduiding die aangeeft of de verticale spanning is gecorrigeerd voor wrijving in de lagers.
 
 Bij het de bepaling van het zettingsverloop wordt de belasting traditioneel mechanisch via een hefboom overgebracht op het proefstuk. In het lager van de hefboom vindt wrijving plaats. De wrijving wordt gemeten of door middel van kalibratie bepaald en is afhankelijk van de belasting. Recent is er een ontwikkeling in gang gezet waarbij de bestaande apparaten worden vervangen door systemen waarbij de verticale spanning geautomatiseerd wordt gereguleerd. Bij dat type apparaten is lagerwrijving niet van toepassing.';
+comment on column bhrgt.settlement_characteristics_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
 comment on column bhrgt.settlement_characteristics_determination.irregular_result is 'De aanduiding die aangeeft of het verloop anders is dan verwacht.
 
 De uitvoerder van de bepaling kan constateren dat het resultaat een verloop toont dat om een verklaring vraagt die hij niet kan geven, terwijl hij geen reden ziet de resultaten af te keuren. In dat geval legt hij zijn bevinding vast.';
-
-create table if not exists bhrgt.settlement_characteristics_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.settlement_characteristics_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.settlement_characteristics_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrgt.settlement_characteristics_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
-
-create table if not exists bhrgt.settlement_characteristics_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.settlement_characteristics_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.settlement_characteristics_determination_material_irregularity is 'Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+comment on column bhrgt.settlement_characteristics_determination.material_irregularity is '[urn:bro:bhrgt:MaterialIrregularity] Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
 
 Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrgt.settlement_characteristics_determination_material_irregularity.material_irregularity is '[urn:bro:bhrgt:MaterialIrregularity]';
 
 create table if not exists bhrgt.saturation_stage_at_compression (
   object_hash text not null,
@@ -912,8 +832,11 @@ create table if not exists bhrgt.particle_size_distribution_determination (
   determination_method text not null,
   fraction_distribution text not null,
   dispersion_method text,
+  removed_material text[] not null,
   equivalent_mass_determination_method text,
   equivalent_mass double precision,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   used_optical_model text,
   fraction_smaller63um double precision not null,
   fraction_larger63um double precision not null,
@@ -924,54 +847,24 @@ comment on column bhrgt.particle_size_distribution_determination.determination_p
 comment on column bhrgt.particle_size_distribution_determination.determination_method is '[urn:bro:bhrgt:DeterminationMethod]';
 comment on column bhrgt.particle_size_distribution_determination.fraction_distribution is '[urn:bro:bhrgt:FractionDistribution]';
 comment on column bhrgt.particle_size_distribution_determination.dispersion_method is '[urn:bro:bhrgt:DispersionMethod]';
+comment on column bhrgt.particle_size_distribution_determination.removed_material is '[urn:bro:bhrgt:RemovedMaterial] De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
+
+De afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materiaal voorafgaand aan de bepaling worden verwijderd. Afhankelijk van de opdracht kunnen ook andere bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. Wanneer koolzure kalk of organische stof van te voren is verwijderd, is het gehalte ervan altijd bepaald. De afspraak wordt opgenomen in de Nationale Praktijkrichtlijn.';
 comment on column bhrgt.particle_size_distribution_determination.equivalent_mass_determination_method is '[urn:bro:bhrgt:EquivalentMassDeterminationMethod] De herkomst van de waarde die is gebruikt om de diameter van de korrels uit de bezinksnelheid te berekenen.
 
 Voor het juiste gebruik van het resultaat is het van belang te weten of de waarde van de volumieke massa die is gebruikt om de diameter van de korrels te bepalen is gebaseerd op een aanname, afleiding of op basis van een gemeten waarde.';
 comment on column bhrgt.particle_size_distribution_determination.equivalent_mass is '[g/cm3] De waarde van de volumieke massa die nodig is om de diameter van de korrels uit de bezinksnelheid te berekenen.';
+comment on column bhrgt.particle_size_distribution_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrgt.particle_size_distribution_determination.material_irregularity is '[urn:bro:bhrgt:MaterialIrregularity] Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrgt.particle_size_distribution_determination.used_optical_model is '[urn:bro:bhrgt:UsedOpticalModel] De manier waarop de meetresultaten van laserdiffractie zijn vertaald naar de korrelgrootteverdeling.
 
 Laserdiffractie is een optische meetmethode waarbij het lichtpatroon dat ontstaat door de verstrooiing en buiging van het licht door de deeltjes in het materiaal (0 tot 2 mm) wordt gemeten. Met behulp van een optisch model wordt het gemeten patroon omgerekend naar de korrelgrootteverdeling.';
 comment on column bhrgt.particle_size_distribution_determination.fraction_smaller63um is '[%]';
 comment on column bhrgt.particle_size_distribution_determination.fraction_larger63um is '[%]';
-
-create table if not exists bhrgt.particle_size_distribution_determination_removed_material (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  removed_material_index integer not null,
-  removed_material text not null,
-  primary key (object_hash, investigated_interval_index, removed_material_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.particle_size_distribution_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.particle_size_distribution_determination_removed_material is 'De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
-
-De afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materiaal voorafgaand aan de bepaling worden verwijderd. Afhankelijk van de opdracht kunnen ook andere bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. Wanneer koolzure kalk of organische stof van te voren is verwijderd, is het gehalte ervan altijd bepaald. De afspraak wordt opgenomen in de Nationale Praktijkrichtlijn.';
-comment on column bhrgt.particle_size_distribution_determination_removed_material.removed_material is '[urn:bro:bhrgt:RemovedMaterial]';
-
-create table if not exists bhrgt.particle_size_distribution_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.particle_size_distribution_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.particle_size_distribution_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrgt.particle_size_distribution_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
-
-create table if not exists bhrgt.particle_size_distribution_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.particle_size_distribution_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.particle_size_distribution_determination_material_irregularity is 'Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrgt.particle_size_distribution_determination_material_irregularity.material_irregularity is '[urn:bro:bhrgt:MaterialIrregularity]';
 
 create table if not exists bhrgt.standard_distribution_fraction_smaller63um (
   object_hash text not null,
@@ -1121,6 +1014,8 @@ create table if not exists bhrgt.water_content_determination (
   determination_procedure text not null,
   determination_method text not null,
   sample_moistness text,
+  removed_material text[] not null,
+  performance_irregularity text[] not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrgt.investigated_interval (object_hash, investigated_interval_index) on delete cascade
 );
@@ -1131,19 +1026,10 @@ Het materiaal wordt in de huidige praktijk altijd in de oven gedroogd. In het ui
 comment on column bhrgt.water_content_determination.sample_moistness is '[urn:bro:bhrgt:SampleMoistness] De vochtigheidstoestand van het materiaal op het moment van bepalen.
 
 Volledig uitgedroogd materiaal wordt niet gebruikt voor de bepaling.';
-
-create table if not exists bhrgt.water_content_determination_removed_material (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  removed_material_index integer not null,
-  removed_material text not null,
-  primary key (object_hash, investigated_interval_index, removed_material_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.water_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.water_content_determination_removed_material is 'De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
+comment on column bhrgt.water_content_determination.removed_material is '[urn:bro:bhrgt:RemovedMaterial] De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
 
 De afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materiaal voorafgaand aan de bepaling worden verwijderd. Afhankelijk van de opdracht kunnen ook andere bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. De afspraak wordt opgenomen in de Nationale Praktijkrichtlijn.';
-comment on column bhrgt.water_content_determination_removed_material.removed_material is '[urn:bro:bhrgt:RemovedMaterial]';
+comment on column bhrgt.water_content_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
 
 create table if not exists bhrgt.determination_result (
   object_hash text not null,
@@ -1162,82 +1048,40 @@ comment on column bhrgt.determination_result.drying_temperature is '[urn:bro:bhr
 comment on column bhrgt.determination_result.drying_period is '[urn:bro:bhrgt:DryingPeriod]';
 comment on column bhrgt.determination_result.salt_correction_method is '[urn:bro:bhrgt:SaltCorrectionMethod]';
 
-create table if not exists bhrgt.water_content_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.water_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on column bhrgt.water_content_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
-
 create table if not exists bhrgt.organic_matter_content_determination (
   object_hash text not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
+  removed_material text[] not null,
   lutum_correction_applied boolean,
+  performance_irregularity text[] not null,
   organic_matter_content double precision not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrgt.investigated_interval (object_hash, investigated_interval_index) on delete cascade
 );
 comment on column bhrgt.organic_matter_content_determination.determination_procedure is '[urn:bro:bhrgt:DeterminationProcedure]';
 comment on column bhrgt.organic_matter_content_determination.determination_method is '[urn:bro:bhrgt:DeterminationMethod]';
+comment on column bhrgt.organic_matter_content_determination.removed_material is '[urn:bro:bhrgt:RemovedMaterial]';
+comment on column bhrgt.organic_matter_content_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
 comment on column bhrgt.organic_matter_content_determination.organic_matter_content is '[%]';
-
-create table if not exists bhrgt.organic_matter_content_determination_removed_material (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  removed_material_index integer not null,
-  removed_material text not null,
-  primary key (object_hash, investigated_interval_index, removed_material_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.organic_matter_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on column bhrgt.organic_matter_content_determination_removed_material.removed_material is '[urn:bro:bhrgt:RemovedMaterial]';
-
-create table if not exists bhrgt.organic_matter_content_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.organic_matter_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on column bhrgt.organic_matter_content_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
 
 create table if not exists bhrgt.carbonate_content_determination (
   object_hash text not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
+  removed_material text[] not null,
   carbonate_content double precision not null,
+  performance_irregularity text[] not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrgt.investigated_interval (object_hash, investigated_interval_index) on delete cascade
 );
 comment on column bhrgt.carbonate_content_determination.determination_procedure is '[urn:bro:bhrgt:DeterminationProcedure]';
 comment on column bhrgt.carbonate_content_determination.determination_method is '[urn:bro:bhrgt:DeterminationMethod]';
+comment on column bhrgt.carbonate_content_determination.removed_material is '[urn:bro:bhrgt:RemovedMaterial]';
 comment on column bhrgt.carbonate_content_determination.carbonate_content is '[%]';
-
-create table if not exists bhrgt.carbonate_content_determination_removed_material (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  removed_material_index integer not null,
-  removed_material text not null,
-  primary key (object_hash, investigated_interval_index, removed_material_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.carbonate_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on column bhrgt.carbonate_content_determination_removed_material.removed_material is '[urn:bro:bhrgt:RemovedMaterial]';
-
-create table if not exists bhrgt.carbonate_content_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.carbonate_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on column bhrgt.carbonate_content_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
+comment on column bhrgt.carbonate_content_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
 
 create table if not exists bhrgt.volumetric_mass_density_determination (
   object_hash text not null,
@@ -1245,6 +1089,7 @@ create table if not exists bhrgt.volumetric_mass_density_determination (
   determination_procedure text not null,
   determination_method text not null,
   sample_moistness text not null,
+  performance_irregularity text[] not null,
   volumetric_mass_density double precision not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrgt.investigated_interval (object_hash, investigated_interval_index) on delete cascade
@@ -1256,22 +1101,12 @@ De volumieke massa wordt berekend uit metingen van het volume en de massa. De me
 comment on column bhrgt.volumetric_mass_density_determination.sample_moistness is '[urn:bro:bhrgt:SampleMoistness] De vochtigheidstoestand van het materiaal op het moment van bepalen.
 
 Volledig uitgedroogd materiaal wordt niet in behandeling genomen omdat de kans groot is dat door de verdamping van water het volume van het monster is gewijzigd.';
+comment on column bhrgt.volumetric_mass_density_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
 comment on column bhrgt.volumetric_mass_density_determination.volumetric_mass_density is '[g/cm3] De massa van het materiaal per eenheid van volume.
 
 De volumieke massa van het geheel aan materialen en dat zijn de vaste delen, lucht en het poriënwater.';
-
-create table if not exists bhrgt.volumetric_mass_density_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.volumetric_mass_density_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.volumetric_mass_density_determination_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrgt.volumetric_mass_density_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
 
 create table if not exists bhrgt.volumetric_mass_density_solids_determination (
   object_hash text not null,
@@ -1280,6 +1115,8 @@ create table if not exists bhrgt.volumetric_mass_density_solids_determination (
   determination_method text not null,
   used_medium text not null,
   sample_container_volume text not null,
+  removed_material text[] not null,
+  performance_irregularity text[] not null,
   volumetric_mass_density_solids double precision not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrgt.investigated_interval (object_hash, investigated_interval_index) on delete cascade
@@ -1296,33 +1133,13 @@ Het gebruikt medium is de vloeistof of het gas waarmee de pyknometer is gevuld. 
 comment on column bhrgt.volumetric_mass_density_solids_determination.sample_container_volume is '[urn:bro:bhrgt:SampleContainerVolume] De grootte van de ruimte in het apparaat waarin het materiaal is geplaatst.
 
 Bij een vloeistofpyknometer wordt het materiaal in de pyknometer geplaatst en is de pyknometer de monsterhouder. Bij de gaspyknometer wordt het materiaal in een houder in de gaspyknometer geplaatst. Normaliter is de houder voor ten minste 75% gevuld met materiaal en volstaat een monsterhouder van 50 ml. Voor materiaal met een lage volumieke massa van de vaste delen, zoals veen is een houder van 100 ml nodig.';
-comment on column bhrgt.volumetric_mass_density_solids_determination.volumetric_mass_density_solids is '[g/cm3] De massa van de vaste delen van het materiaal per eenheid volume.';
-
-create table if not exists bhrgt.volumetric_mass_density_solids_determination_removed_material (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  removed_material_index integer not null,
-  removed_material text not null,
-  primary key (object_hash, investigated_interval_index, removed_material_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.volumetric_mass_density_solids_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.volumetric_mass_density_solids_determination_removed_material is 'De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
+comment on column bhrgt.volumetric_mass_density_solids_determination.removed_material is '[urn:bro:bhrgt:RemovedMaterial] De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
 
 De afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materiaal voorafgaand aan de bepaling worden verwijderd. Afhankelijk van de opdracht kunnen ook andere bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. De afspraak wordt opgenomen in de Nationale Praktijkrichtlijn.';
-comment on column bhrgt.volumetric_mass_density_solids_determination_removed_material.removed_material is '[urn:bro:bhrgt:RemovedMaterial]';
-
-create table if not exists bhrgt.volumetric_mass_density_solids_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.volumetric_mass_density_solids_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.volumetric_mass_density_solids_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+comment on column bhrgt.volumetric_mass_density_solids_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
 
 Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrgt.volumetric_mass_density_solids_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
+comment on column bhrgt.volumetric_mass_density_solids_determination.volumetric_mass_density_solids is '[g/cm3] De massa van de vaste delen van het materiaal per eenheid volume.';
 
 create table if not exists bhrgt.shear_stress_change_during_loading_determination (
   object_hash text not null,
@@ -1342,6 +1159,8 @@ create table if not exists bhrgt.shear_stress_change_during_loading_determinatio
   apparatus_deformation_applied boolean not null,
   cell_deformation_applied boolean not null,
   stop_criterion text not null,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   correction_method text not null,
   thickness double precision not null,
   stiffness_class text not null,
@@ -1390,39 +1209,17 @@ Correctie voor rek van de drukcel wordt gewoonlijk toegepast. De rek wordt door 
 comment on column bhrgt.shear_stress_change_during_loading_determination.stop_criterion is '[urn:bro:bhrgt:StopCriterionDetermination] De reden waarom de uitvoerder met de bepaling is opgehouden.
 
 Normaliter stopt de bepaling wanneer het vooraf gestelde doel is bereikt (einddoel) en dat is vaak de beoogde verticale rek, het bereiken van de maximale schuifspanning of de beoogde verticale rek na de maximale schuifspanning. In enkele gevallen lukt het niet om het beoogde doel te halen en dan legt de uitvoerder de reden vast.';
+comment on column bhrgt.shear_stress_change_during_loading_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de bepaling niet helemaal op de ideale wijze is uitgevoerd. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrgt.shear_stress_change_during_loading_determination.material_irregularity is '[urn:bro:bhrgt:MaterialIrregularity] Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrgt.shear_stress_change_during_loading_determination.correction_method is '[urn:bro:bhrgt:CorrectionMethod]';
 comment on column bhrgt.shear_stress_change_during_loading_determination.thickness is '[mm]';
 comment on column bhrgt.shear_stress_change_during_loading_determination.stiffness_class is '[urn:bro:bhrgt:StiffnessClassMembrane]';
 comment on column bhrgt.shear_stress_change_during_loading_determination.deformation_rate is '[mm/h]';
 comment on column bhrgt.shear_stress_change_during_loading_determination.specimen_shape is '[urn:bro:bhrgt:SpecimenShape]';
-
-create table if not exists bhrgt.shear_stress_change_during_loading_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  shear_stress_change_during_loading_determination_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, shear_stress_change_during_loading_determination_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index, shear_stress_change_during_loading_determination_index) references bhrgt.shear_stress_change_during_loading_determination (object_hash, investigated_interval_index, shear_stress_change_during_loading_determination_index) on delete cascade
-);
-comment on table bhrgt.shear_stress_change_during_loading_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de bepaling niet helemaal op de ideale wijze is uitgevoerd. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrgt.shear_stress_change_during_loading_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
-
-create table if not exists bhrgt.shear_stress_change_during_loading_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  shear_stress_change_during_loading_determination_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, shear_stress_change_during_loading_determination_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index, shear_stress_change_during_loading_determination_index) references bhrgt.shear_stress_change_during_loading_determination (object_hash, investigated_interval_index, shear_stress_change_during_loading_determination_index) on delete cascade
-);
-comment on table bhrgt.shear_stress_change_during_loading_material_irregularity is 'Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrgt.shear_stress_change_during_loading_material_irregularity.material_irregularity is '[urn:bro:bhrgt:MaterialIrregularity]';
 
 create table if not exists bhrgt.drainage_strip_correction (
   object_hash text not null,
@@ -1579,6 +1376,8 @@ create table if not exists bhrgt.shear_stress_change_during_horizontal_deformati
   begin_diameter double precision not null,
   begin_height double precision not null,
   stop_criterion text not null,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   membrane_correction_applied boolean not null,
   apparatus_deformation_applied boolean not null,
   bearing_friction_correction_applied boolean,
@@ -1619,6 +1418,12 @@ De hoogte van het proefstuk wordt gemeten nadat het proefstuk is ingebouwd en de
 comment on column bhrgt.shear_stress_change_during_horizontal_deformation_determination.stop_criterion is '[urn:bro:bhrgt:StopCriterionDetermination] De reden waarom de uitvoerder met de bepaling is opgehouden.
 
 Normaliter stopt de bepaling wanneer het vooraf gestelde doel is bereikt (einddoel) en dat is vaak de beoogde schuifrek, het bereiken van de maximale schuifspanning of de beoogde schuifrek na de maximale schuifspanning. In enkele gevallen lukt het niet om het beoogde doel te halen en dan legt de uitvoerder de reden vast.';
+comment on column bhrgt.shear_stress_change_during_horizontal_deformation_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de bepaling niet helemaal op de ideale wijze is uitgevoerd. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrgt.shear_stress_change_during_horizontal_deformation_determination.material_irregularity is '[urn:bro:bhrgt:MaterialIrregularity] Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrgt.shear_stress_change_during_horizontal_deformation_determination.membrane_correction_applied is 'De aanduiding die aangeeft of de spanning in het proefstuk is gecorrigeerd voor de invloed van het membraan.
 
 De spanning in het proefstuk wordt beïnvloed door de stijfheid van het membraan. Correctie voor het membraan wordt bepaald door middel van kallibratie.';
@@ -1632,32 +1437,6 @@ comment on column bhrgt.shear_stress_change_during_horizontal_deformation_determ
 comment on column bhrgt.shear_stress_change_during_horizontal_deformation_determination.active_height_control is 'De aanduiding die aangeeft of de hoogte constant wordt gehouden door middel van actieve hoogtesturing.
 
 Tijdens de schuiffase wordt het proefstuk onder constante hoogte gehouden. Dit gebeurt door middel van actieve of passieve hoogtesturing. Bij passieve sturing kan de hoogte van het proefstuk iets variëren door apparaatrek.';
-
-create table if not exists bhrgt.horizontal_shear_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.shear_stress_change_during_horizontal_deformation_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.horizontal_shear_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de bepaling niet helemaal op de ideale wijze is uitgevoerd. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrgt.horizontal_shear_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
-
-create table if not exists bhrgt.horizontal_shear_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.shear_stress_change_during_horizontal_deformation_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.horizontal_shear_material_irregularity is 'Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrgt.horizontal_shear_material_irregularity.material_irregularity is '[urn:bro:bhrgt:MaterialIrregularity]';
 
 create table if not exists bhrgt.made_specimen_for_horizontal_deformation (
   object_hash text not null,
@@ -1722,6 +1501,7 @@ create table if not exists bhrgt.consistency_limits_determination (
   fraction_larger500um double precision,
   used_medium text not null,
   conus_type text,
+  performance_irregularity text[] not null,
   liquid_limit double precision,
   plastic_limit double precision not null,
   plasticity_index double precision,
@@ -1733,19 +1513,10 @@ comment on column bhrgt.consistency_limits_determination.determination_method is
 comment on column bhrgt.consistency_limits_determination.fraction_larger500um is '[%]';
 comment on column bhrgt.consistency_limits_determination.used_medium is '[urn:bro:bhrgt:UsedMedium]';
 comment on column bhrgt.consistency_limits_determination.conus_type is '[urn:bro:bhrgt:ConusType]';
+comment on column bhrgt.consistency_limits_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
 comment on column bhrgt.consistency_limits_determination.liquid_limit is '[%]';
 comment on column bhrgt.consistency_limits_determination.plastic_limit is '[%]';
 comment on column bhrgt.consistency_limits_determination.plasticity_index is '[%]';
-
-create table if not exists bhrgt.consistency_limits_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.consistency_limits_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on column bhrgt.consistency_limits_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
 
 create table if not exists bhrgt.plasticity_at_specific_water_content (
   object_hash text not null,
@@ -1779,6 +1550,8 @@ create table if not exists bhrgt.saturated_permeability_determination (
   water_degassed boolean not null,
   temperature double precision not null,
   swell_observed boolean,
+  material_irregularity text[] not null,
+  performance_irregularity text[] not null,
   maximum_gradient double precision not null,
   water_content_afterwards double precision,
   primary key (object_hash, investigated_interval_index),
@@ -1821,38 +1594,18 @@ De waterdoorlatendheid varieert met de viscositeit van het water en die is weer 
 comment on column bhrgt.saturated_permeability_determination.swell_observed is 'De indicatie die aangeeft of tijdens de proef zwel is geconstateerd.
 
 Normaliter vervormt het proefstuk tijdens de verzadiging niet. Wanneer het proefstuk tijdens de verzadiging gaat zwellen wordt dit vastgelegd.';
+comment on column bhrgt.saturated_permeability_determination.material_irregularity is '[urn:bro:bhrgt:MaterialIrregularity] Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
+comment on column bhrgt.saturated_permeability_determination.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Wanneer bij het uitsteken van het proefstuk voor de bepaling volgens de falling head methode wordt geconstateerd dat er als insluitsel een of meer relatief grote grindkorrels voorkomen, worden die vervangen door grindvrij materiaal uit de afsnijdsels van het proefstuk. Relatief groot is groot in verhouding tot de hoogte van het proefstuk. Voor de bepaling volgens de falling head methode moet grind groter dan 1/6 van de hoogte worden verwijderd. Een proefstukhoogte van 2 cm is gebruikelijk.';
 comment on column bhrgt.saturated_permeability_determination.maximum_gradient is '[cm/cm] De maximale hydraulische gradiënt tijdens de bepaling.
 
 Tijdens de bepaling moeten laminaire stromingscondities heersen om te voorkomen dat er deeltjes in het proefstuk worden getransporteerd. Hoe groter de doorlatendheid van de grond, des te makkelijk worden deeltjes getransporteerd en des te lager de maximaal toegestane gradiënt. De uitvoerder houdt bij het instellen van de gradiënt rekening met het te onderzoeken materiaal. Het gegeven wordt vastgelegd om het maken van aanvullende procedurele afspraken te vergemakkelijken.';
 comment on column bhrgt.saturated_permeability_determination.water_content_afterwards is '[%] De verhouding tussen de hoeveelheid water en de hoeveelheid droge stof uitgedrukt in massaprocenten na afloop van de bepaling.
 
 Bij de falling head methode wordt het watergehalte na uitvoering van de proef bepaald om vast te kunnen stellen of het proefstuk verzadigd was met water. Wanneer de volumieke massa vaste delen van het onderzochte interval bepaald is, kan worden vastgesteld in hoeverre dat het geval was. Wanneer dat niet bepaald is, moeten aannames worden gedaan over de mate van verzadiging. Het watergehalte is bepaald volgens de daarvoor geldende procedure door droging van het materiaal op 105 of 110 graden Celsius met een droogtijd van 16 tot 24 uur.';
-
-create table if not exists bhrgt.saturated_permeability_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.saturated_permeability_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.saturated_permeability_determination_material_irregularity is 'Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrgt.saturated_permeability_determination_material_irregularity.material_irregularity is '[urn:bro:bhrgt:MaterialIrregularity]';
-
-create table if not exists bhrgt.saturated_permeability_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrgt.saturated_permeability_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrgt.saturated_permeability_determination_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Wanneer bij het uitsteken van het proefstuk voor de bepaling volgens de falling head methode wordt geconstateerd dat er als insluitsel een of meer relatief grote grindkorrels voorkomen, worden die vervangen door grindvrij materiaal uit de afsnijdsels van het proefstuk. Relatief groot is groot in verhouding tot de hoogte van het proefstuk. Voor de bepaling volgens de falling head methode moet grind groter dan 1/6 van de hoogte worden verwijderd. Een proefstukhoogte van 2 cm is gebruikelijk.';
-comment on column bhrgt.saturated_permeability_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrgt:PerformanceIrregularity]';
 
 create table if not exists bhrgt.saturated_permeability_at_specific_density (
   object_hash text not null,

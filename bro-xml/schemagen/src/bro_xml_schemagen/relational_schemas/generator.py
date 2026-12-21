@@ -8,10 +8,8 @@
   can turn either way round, with the reason.
 - An object that only wraps one value (GML's `phenomenonTime/timePosition`) is
   that value: a column named after the object.
-- A list of values (BHR-GT's `boringProcedure`: codes) is a table too, with a row
-  per value, in document order: not every database has array columns. A code list
-  the schema fixes leaves only the codes. Its index is named after its column
-  (`removed_material_index`), not after the table, whose name can be long.
+- A list of values (BHR-GT's `boringProcedure`: codes) is one column with a list, in
+  document order. It is empty when the document has none.
 - A row is keyed by the `object_hash` of the object it comes from
   (`bro_xml_parser/object_hash.py`) and its position in each list it lies in, counting from 1
   within its parent's row: an electrode is (object_hash, monitoring_tube_index,
@@ -167,8 +165,6 @@ class Walk:
         self.locations: list[Column] = []
         # the CRS of a location, by the column's id, if the schema fixes it
         self.crs: dict[int, str] = {}
-        # the tables of a list of values, by id
-        self.values: set[int] = set()
 
     def resolve(self, node: dict) -> dict:
         while "$ref" in node:
@@ -364,10 +360,7 @@ class Walk:
                 continue
             if len(placements) == 1:
                 ((at, parent),) = placements
-                # a list of values: after its one column, as its table's name
-                # can be long (`water_content_determination_removed_material`)
-                own = table.columns[0].name if id(table) in self.values else table.name
-                index = [f"{own}_index"] if self.listed[id(table)] else []
+                index = [f"{table.name}_index"] if self.listed[id(table)] else []
                 table.primary_key = parent.primary_key + index
                 table.object_path = object_path(at)
                 table.foreign_keys = [foreign_key(parent.primary_key, parent)]
@@ -401,8 +394,9 @@ class Walk:
         leaf: dict,
         required: bool,
         inside: str | None = None,
+        listed: bool = False,
     ) -> None:
-        """The columns of one value. Most values are one column. A measure is its
+        """The columns of one value, or of a list of them (`listed`). Most values are one column. A measure is its
         number and `_uom`, a code whose code list the schema leaves open its code
         and `_code_space`, and a date that can be void its date and
         `_void_reason`: what the schema fixes is the column's metadata instead."""
@@ -431,6 +425,9 @@ class Walk:
             return
         decode = leaf.get("bedrock:decode", "text")
         description = leaf.get("description", "")
+        if listed and TYPES.get(decode) != "string":
+            raise ValueError(f"{self.name}: {path} is a list of {decode} values")
+        text = "list<string>" if listed else "string"
         if decode == "measure":
             add(
                 name,
@@ -445,7 +442,7 @@ class Walk:
             code_list = fixed(leaf, "codeSpace")
             add(
                 name,
-                "string",
+                text,
                 field_of,
                 not required,
                 code_list=code_list,
@@ -454,7 +451,7 @@ class Walk:
             if not code_list:
                 add(
                     f"{name}_code_space",
-                    "string",
+                    text,
                     join(field_of, "codeSpace"),
                     not required,
                 )
@@ -476,7 +473,7 @@ class Walk:
             return
         add(
             name,
-            TYPES[decode],
+            text if listed else TYPES[decode],
             field_of,
             not required,
             unit=leaf.get("bedrock:unit", ""),
@@ -552,6 +549,10 @@ class Walk:
                 raise ValueError(
                     f"{self.name}: the alternative {at} is {len(found)} columns, not one"
                 )
+            if found[0].type == "list<string>":
+                raise ValueError(
+                    f"{self.name}: the alternative {at} is a list, which is never null"
+                )
             columns += found
         self.chosen |= {id(c) for c in columns}
         if len(columns) > 1:
@@ -609,13 +610,17 @@ class Walk:
                     self.walk(resolved, path, items)
                     self.choose(resolved, path, items, start, True)
             elif kind == "values":
-                # a table of the values, one per row: its codes, or its values. A
-                # value that is not there is no item, so the column is not null.
-                if values := self.table_for(name, raw, path, table, True):
-                    self.values.add(id(values))
-                    self.column(
-                        values, path, snake(name), self.resolve(raw)["items"], True
-                    )
+                # a list without values is empty, not null
+                items = self.resolve(raw)["items"]
+                self.column(
+                    table,
+                    path,
+                    snake(name),
+                    {**items, "description": raw.get("description", "")},
+                    not optional,
+                    inside,
+                    listed=True,
+                )
             elif kind == "object" and (inner := self.wrapped(resolved)):
                 leaf_name, leaf = inner
                 self.column(

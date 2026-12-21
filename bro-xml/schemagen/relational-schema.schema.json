@@ -56,7 +56,7 @@
     "objectPath": {
       "description": "Where something is in the object: the names of the fields on the way to it, each after a /. A JSON Pointer, except that it says nothing about the items of a list.",
       "type": "string",
-      "pattern": "^(/[^/]+)*$"
+      "pattern": "^(/[^/]+)+$"
     },
     "table": {
       "type": "object",
@@ -145,7 +145,7 @@
           "const": "current_timestamp"
         },
         "objectPath": {
-          "description": "Where the value is inside the object of the table. Not in a column that is only part of a key. Empty in the table of a list of values: the value itself.",
+          "description": "Where the value is inside the object of the table. Not in a column that is only part of a key.",
           "$ref": "#/$defs/objectPath"
         },
         "description": {

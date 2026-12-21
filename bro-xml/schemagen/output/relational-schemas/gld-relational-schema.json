@@ -204,6 +204,7 @@
         {"name": "identifier", "type": "string", "objectPath": "/identifier"},
         {"name": "label", "type": "string", "objectPath": "/label"},
         {"name": "description", "type": "string", "objectPath": "/description"},
+        {"name": "quality", "type": "list<string>", "nullable": false, "objectPath": "/quality"},
         {"name": "code_space", "type": "string", "objectPath": "/codeSpace"},
         {"name": "value", "type": "string", "objectPath": "/value"}
       ],
@@ -213,49 +214,18 @@
       ]
     },
     {
-      "name": "quality",
-      "objectPath": "/quality",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "observation_index", "type": "int32", "nullable": false},
-        {"name": "point_index", "type": "int32", "nullable": false},
-        {"name": "qualifier_index", "type": "int32", "nullable": false},
-        {"name": "quality_index", "type": "int32", "nullable": false},
-        {"name": "quality", "type": "string", "nullable": false, "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index", "quality_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
-      ]
-    },
-    {
       "name": "nil_values",
       "objectPath": "/nilValues",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "observation_index", "type": "int32", "nullable": false},
         {"name": "point_index", "type": "int32", "nullable": false},
-        {"name": "qualifier_index", "type": "int32", "nullable": false}
+        {"name": "qualifier_index", "type": "int32", "nullable": false},
+        {"name": "nil_value", "type": "list<string>", "nullable": false, "objectPath": "/nilValue"}
       ],
       "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
-      ]
-    },
-    {
-      "name": "nil_value",
-      "objectPath": "/nilValue",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "observation_index", "type": "int32", "nullable": false},
-        {"name": "point_index", "type": "int32", "nullable": false},
-        {"name": "qualifier_index", "type": "int32", "nullable": false},
-        {"name": "nil_value_index", "type": "int32", "nullable": false},
-        {"name": "nil_value", "type": "string", "nullable": false, "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index", "nil_value_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "nil_values", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
       ]
     },
     {
@@ -266,27 +236,12 @@
         {"name": "observation_index", "type": "int32", "nullable": false},
         {"name": "point_index", "type": "int32", "nullable": false},
         {"name": "qualifier_index", "type": "int32", "nullable": false},
+        {"name": "value", "type": "list<string>", "nullable": false, "objectPath": "/value"},
         {"name": "pattern", "type": "string", "objectPath": "/pattern"}
       ],
       "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index"],
       "foreignKeys": [
         {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
-      ]
-    },
-    {
-      "name": "value",
-      "objectPath": "/value",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "observation_index", "type": "int32", "nullable": false},
-        {"name": "point_index", "type": "int32", "nullable": false},
-        {"name": "qualifier_index", "type": "int32", "nullable": false},
-        {"name": "value_index", "type": "int32", "nullable": false},
-        {"name": "value", "type": "string", "nullable": false, "objectPath": ""}
-      ],
-      "primaryKey": ["object_hash", "observation_index", "point_index", "qualifier_index", "value_index"],
-      "foreignKeys": [
-        {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier_constraint", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
       ]
     }
   ]

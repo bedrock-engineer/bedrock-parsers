@@ -286,26 +286,32 @@ def test_a_row_is_keyed_by_its_position_in_each_list_it_lies_in():
     assert foreign_key.columns == ["object_hash", "dissipation_test_index"]
 
 
-def test_a_list_of_values_is_a_table_with_a_row_per_value():
+def test_a_list_of_values_is_one_column():
     code = {"$ref": "#/$defs/Coded", "bedrock:decode": "code"}
+    fixed = {**code, "properties": {"codeSpace": {"const": "urn:colour"}}}
     schema = {
         "properties": {
-            "broId": {"type": "string"},
             "method": {"type": "array", "items": code, "minItems": 1},
+            "colour": {"type": "array", "items": fixed, "description": "Kleuren"},
             "note": {"type": "array", "items": {"type": "string"}},
         }
     }
-    relational_schema = relational_schema_of("x", schema, {"root": "x"})
-    assert [c.name for c in relational_schema.table("x").value_columns] == ["bro_id"]
-    method = relational_schema.table("method")
-    # its index is named after its one column, which reads the value itself
-    assert method.primary_key == ["object_hash", "method_index"]
+    (root,) = relational_schema_of("x", schema, {"root": "x"}).tables
     assert [
-        (c.name, c.type, c.object_path, c.nullable) for c in method.value_columns
+        (c.name, c.type, c.object_path, c.code_list, c.description, c.nullable)
+        for c in root.value_columns
     ] == [
-        ("method", "string", "", False),
-        ("method_code_space", "string", "/codeSpace", False),
+        ("method", "list<string>", "/method", "", "", False),
+        ("method_code_space", "list<string>", "/method/codeSpace", "", "", False),
+        ("colour", "list<string>", "/colour", "urn:colour", "Kleuren", False),
+        ("note", "list<string>", "/note", "", "", False),
     ]
+
+
+def test_a_list_of_numbers_is_refused():
+    depth = {"type": "array", "items": {"type": "number", "bedrock:decode": "number"}}
+    with pytest.raises(ValueError, match="depth is a list of number values"):
+        relational_schema_of("x", {"properties": {"depth": depth}}, {"root": "x"})
 
 
 def layers(choices: dict | None = None, types=("t:Soil", "t:Soil")):

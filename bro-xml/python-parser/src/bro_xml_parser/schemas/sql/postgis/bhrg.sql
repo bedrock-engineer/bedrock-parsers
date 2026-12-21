@@ -63,6 +63,7 @@ create table if not exists bhrg.borehole_research (
   trajectory_excavated boolean not null,
   final_depth_excavation double precision,
   rock_reached boolean not null,
+  boring_procedure text[] not null,
   final_depth_boring double precision,
   stop_criterion text not null,
   temporary_casing_used boolean,
@@ -142,6 +143,9 @@ comment on column bhrg.borehole_research.final_depth_excavation is '[m] De diept
 comment on column bhrg.borehole_research.rock_reached is 'De aanduiding die aangeeft of het gesteente is aangeboord en is bemonsterd.
 
 Wanneer de ondergrond niet uit grond maar uit gesteente bestaat, worden in het onderzoek andere gegevens vastgelegd dan gewoonlijk het geval is. In deze versie van de catalogus is het beschrijven van gesteente niet opgenomen.';
+comment on column bhrg.borehole_research.boring_procedure is '[urn:bro:bhrg:BoringProcedure] De procedure die aangeeft onder welke afspraken het boren is uitgevoerd.
+
+De procedure beschrijft de manier van werken, de passende hulpmiddelen en de eisen waaraan de uitvoering moet voldoen. Procedures zijn in het algemeen vastgelegd in een norm, protocol of richtlijn. Dat kan overigens een richtlijn zijn die de uitvoerder voor zichzelf gebruikt. Het gegeven is opgenomen omdat het inzicht biedt in de kwaliteit van het werk. Het gebruik van procedures varieert van vakgebied tot vakgebied. Voor handboren en mechanisch boren bestaan aparte procedures, die allebei worden vastgelegd.';
 comment on column bhrg.borehole_research.final_depth_boring is '[m] De diepte waarop het boren is geëindigd.
 
 IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is de einddiepte in bijna alle gevallen afgeleid uit de boormonsterbeschrijving.';
@@ -221,18 +225,6 @@ Er kunnen processen in het gebied spelen die het landschap, de positie van het m
 comment on column bhrg.site_characteristic.temporary_change is '[urn:bro:bhrg:TemporaryChange] Een tijdelijke verandering in de gegeven toestand van het terrein.
 
 Het is goede praktijk dat de uitvoerder van het booronderzoek bijzonderheden over de toestand van het terrein zoals hij die aantreft vastlegt. Omdat niet alle veranderingen voor hem zichtbaar zullen zijn, wordt ervan uitgegaan dat de opdrachtgever de uitvoerder informeert over de omstandigheden die voor het onderzoek van belang zijn.';
-
-create table if not exists bhrg.boring_procedure (
-  object_hash text not null,
-  boring_procedure_index integer not null,
-  boring_procedure text not null,
-  primary key (object_hash, boring_procedure_index),
-  foreign key (object_hash) references bhrg.borehole_research (object_hash) on delete cascade
-);
-comment on table bhrg.boring_procedure is 'De procedure die aangeeft onder welke afspraken het boren is uitgevoerd.
-
-De procedure beschrijft de manier van werken, de passende hulpmiddelen en de eisen waaraan de uitvoering moet voldoen. Procedures zijn in het algemeen vastgelegd in een norm, protocol of richtlijn. Dat kan overigens een richtlijn zijn die de uitvoerder voor zichzelf gebruikt. Het gegeven is opgenomen omdat het inzicht biedt in de kwaliteit van het werk. Het gebruik van procedures varieert van vakgebied tot vakgebied. Voor handboren en mechanisch boren bestaan aparte procedures, die allebei worden vastgelegd.';
-comment on column bhrg.boring_procedure.boring_procedure is '[urn:bro:bhrg:BoringProcedure]';
 
 create table if not exists bhrg.excavated_layer (
   object_hash text not null,
@@ -464,6 +456,8 @@ create table if not exists bhrg.layer (
   internal_structure_intact boolean,
   bioturbated boolean,
   slant boolean,
+  structure text[] not null,
+  vertical_trend text[] not null,
   primary key (object_hash, descriptive_borehole_log_index, layer_index),
   foreign key (object_hash, descriptive_borehole_log_index) references bhrg.descriptive_borehole_log (object_hash, descriptive_borehole_log_index) on delete cascade
 );
@@ -506,34 +500,12 @@ Het gegeven kan gebruikers inzicht geven in de omstandigheden waaronder de laag 
 comment on column bhrg.layer.slant is 'De aanduiding die aangeeft of de laag scheef staat, terwijl die oorspronkelijk wel (sub-)horizontaal is afgezet.
 
 Lagen in de ondergrond liggen niet altijd horizontaal. Onder bepaalde omstandigheden worden lagen onder een hoek afgezet en na afzetting kunnen lagen zijn scheefgesteld doordat ze onder druk zijn komen te staan. Het gegeven moet in die context worden begrepen. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven niet vastgelegd.';
-
-create table if not exists bhrg.structure (
-  object_hash text not null,
-  descriptive_borehole_log_index integer not null,
-  layer_index integer not null,
-  structure_index integer not null,
-  structure text not null,
-  primary key (object_hash, descriptive_borehole_log_index, layer_index, structure_index),
-  foreign key (object_hash, descriptive_borehole_log_index, layer_index) references bhrg.layer (object_hash, descriptive_borehole_log_index, layer_index) on delete cascade
-);
-comment on table bhrg.structure is 'De interne opbouw van een laag.
+comment on column bhrg.layer.structure is '[urn:bro:bhrg:Structure] De interne opbouw van een laag.
 
 Het gegeven geeft inzicht in de omstandigheden waaronder de laag is gevormd. In het geval van sedimentaire lagen wordt de interne opbouw bepaald door de processen die tot afzetting hebben geleid. In het geval van post-sedimentaire lagen zijn processen die vanaf het aardoppervlak op de grond inwerken bepalend.';
-comment on column bhrg.structure.structure is '[urn:bro:bhrg:Structure]';
-
-create table if not exists bhrg.vertical_trend (
-  object_hash text not null,
-  descriptive_borehole_log_index integer not null,
-  layer_index integer not null,
-  vertical_trend_index integer not null,
-  vertical_trend text not null,
-  primary key (object_hash, descriptive_borehole_log_index, layer_index, vertical_trend_index),
-  foreign key (object_hash, descriptive_borehole_log_index, layer_index) references bhrg.layer (object_hash, descriptive_borehole_log_index, layer_index) on delete cascade
-);
-comment on table bhrg.vertical_trend is 'Een in de laag waarneembare geleidelijke verticale verandering in de grootte van de korrels en daarmee vergelijkbare elementen of de samenstelling van het materiaal.
+comment on column bhrg.layer.vertical_trend is '[urn:bro:bhrg:VerticalTrend] Een in de laag waarneembare geleidelijke verticale verandering in de grootte van de korrels en daarmee vergelijkbare elementen of de samenstelling van het materiaal.
 
 Het gegeven geeft inzicht in de omstandigheden waaronder de laag is gevormd. IMBRO/A Bij archiefgegevens is naast de geleidelijke verticale verandering ook een afwijking aan de bovenkant of onderkant van de laag in de grootte van de korrels en daarmee vergelijkbare elementen of de samenstelling van het materiaal als verticale trend vastgelegd.';
-comment on column bhrg.vertical_trend.vertical_trend is '[urn:bro:bhrg:VerticalTrend]';
 
 create table if not exists bhrg.archeological_constituent (
   object_hash text not null,
@@ -619,6 +591,8 @@ create table if not exists bhrg.soil (
   organic_matter_content_class_nen5104 text,
   shell_matter_content_class text,
   shell_matter_content_class_archive text,
+  very_coarse_fraction_content_class text[] not null,
+  very_coarse_fraction_content_class_archive text[] not null,
   glauconite_content_class text,
   glauconite_content_class_archive text,
   carbonate_content_class text not null,
@@ -669,6 +643,12 @@ Schelpmateriaal bestaat uit gruis, fragmenten en hele schelpen. Het gegeven word
 comment on column bhrg.soil.shell_matter_content_class_archive is '[urn:bro:bhrg:ArchiveClass] Het aandeel schelpmateriaal in de grond, uitgedrukt in een klasse.
 
 IMBRO/A Het is niet bekend of het schelpmateriaal inclusief of exclusief schelpgruis betreft. Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van schelpen maakt geen onderdeel uit van de beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 of Berendsen en Stouthamer tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de schelpmateriaalgehalteklasse archief in plaats van de schelpmateriaalgehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
+comment on column bhrg.soil.very_coarse_fraction_content_class is '[urn:bro:bhrg:VeryCoarseFractionContentClass] Het aandeel korrels die groter zijn dan 63 millimeter in de massa van de grond, uitgedrukt in een percentageklasse.
+
+Bij zeer grove gronden maakt de naam van de grondsoort al duidelijk dat de grond zeer grof materiaal bevat en wordt alleen de tweede fractie vastgelegd. In het geval er geen zeer grof materiaal in de opgeboorde grond aanwezig is wordt de waarde geenZeerGroveFractie vastgelegd. IMBRO/A Het beschrijven van de zeer grove fractie maakt geen onderdeel uit van beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de zeer grove fractie gehalteklasse archief in plaats van de zeer grove fractie gehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
+comment on column bhrg.soil.very_coarse_fraction_content_class_archive is '[urn:bro:bhrg:VeryCoarseFractionContentClassArchive] Het aandeel korrels die groter zijn dan 63 millimeter in de grond, uitgedrukt in een klasse.
+
+IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van zeer grof materiaal maakt geen onderdeel uit van de procedure NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de zeer grove fractie gehalteklasse archief in plaats van de zeer grove fractie gehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
 comment on column bhrg.soil.glauconite_content_class is '[urn:bro:bhrg:VolumePercentageClass] Het deel van het volume van de grond dat uit glauconiet bestaat, uitgedrukt in een percentageklasse.
 
 IMBRO/A Het beschrijven van glauconiet maakt geen onderdeel uit van de Archeologische Standaard Boorbeschrijvingsmethode (ASB, beschrijfkwaliteit archeologischStandaardArchief) en niet van de beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de glaucietgehalteklasse archief in plaats van de glaucietgehalteklasse vastgelegd.';
@@ -700,50 +680,24 @@ create index if not exists soil_parent_1 on bhrg.soil (object_hash, descriptive_
 create index if not exists soil_parent_2 on bhrg.soil (object_hash, descriptive_borehole_log_index, layer_index, thin_stratum_index);
 create index if not exists soil_parent_3 on bhrg.soil (object_hash, descriptive_borehole_log_index, layer_index);
 
-create table if not exists bhrg.very_coarse_fraction_content_class (
+create table if not exists bhrg.particular_constituent (
   object_hash text not null,
   soil_index integer not null,
-  very_coarse_fraction_content_class_index integer not null,
-  very_coarse_fraction_content_class text not null,
-  primary key (object_hash, soil_index, very_coarse_fraction_content_class_index),
-  foreign key (object_hash, soil_index) references bhrg.soil (object_hash, soil_index) on delete cascade
-);
-comment on table bhrg.very_coarse_fraction_content_class is 'Het aandeel korrels die groter zijn dan 63 millimeter in de massa van de grond, uitgedrukt in een percentageklasse.
-
-Bij zeer grove gronden maakt de naam van de grondsoort al duidelijk dat de grond zeer grof materiaal bevat en wordt alleen de tweede fractie vastgelegd. In het geval er geen zeer grof materiaal in de opgeboorde grond aanwezig is wordt de waarde geenZeerGroveFractie vastgelegd. IMBRO/A Het beschrijven van de zeer grove fractie maakt geen onderdeel uit van beschrijfprocedures NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de zeer grove fractie gehalteklasse archief in plaats van de zeer grove fractie gehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
-comment on column bhrg.very_coarse_fraction_content_class.very_coarse_fraction_content_class is '[urn:bro:bhrg:VeryCoarseFractionContentClass]';
-
-create table if not exists bhrg.very_coarse_fraction_content_class_archive (
-  object_hash text not null,
-  soil_index integer not null,
-  very_coarse_fraction_content_class_archive_index integer not null,
-  very_coarse_fraction_content_class_archive text not null,
-  primary key (object_hash, soil_index, very_coarse_fraction_content_class_archive_index),
-  foreign key (object_hash, soil_index) references bhrg.soil (object_hash, soil_index) on delete cascade
-);
-comment on table bhrg.very_coarse_fraction_content_class_archive is 'Het aandeel korrels die groter zijn dan 63 millimeter in de grond, uitgedrukt in een klasse.
-
-IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van zeer grof materiaal maakt geen onderdeel uit van de procedure NEN 5104 (beschrijfkwaliteit geologischNEN5104Archief) en Berendsen en Stouthamer (beschrijfkwaliteit fysischGeografischStandaardArchief). Het gegeven kan eventueel als extra aspect zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen. In dat geval is niet bekend hoe (volgens welke procedure) het aandeel is bepaald en wordt de zeer grove fractie gehalteklasse archief in plaats van de zeer grove fractie gehalteklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
-comment on column bhrg.very_coarse_fraction_content_class_archive.very_coarse_fraction_content_class_archive is '[urn:bro:bhrg:VeryCoarseFractionContentClassArchive]';
-
-create table if not exists bhrg.soil_particular_constituent (
-  object_hash text not null,
-  soil_index integer not null,
-  soil_particular_constituent_index integer not null,
+  particular_constituent_index integer not null,
   constituent_type text not null,
   percentage_class text,
   archive_class text,
-  primary key (object_hash, soil_index, soil_particular_constituent_index),
+  primary key (object_hash, soil_index, particular_constituent_index),
   foreign key (object_hash, soil_index) references bhrg.soil (object_hash, soil_index) on delete cascade
 );
-comment on table bhrg.soil_particular_constituent is 'De gegevens over het bestanddeel van de grond dat uit materiaal bestaat dat van nature niet of niet algemeen voorkomt, of dat een verbijzondering is van een algemeen voorkomend bestanddeel van grond.';
-comment on column bhrg.soil_particular_constituent.constituent_type is '[urn:bro:bhrg:ParticularConstituentType] De naam van het bijzondere bestanddeel.
+comment on table bhrg.particular_constituent is 'De gegevens over het bestanddeel van de grond dat uit materiaal bestaat dat van nature niet of niet algemeen voorkomt, of dat een verbijzondering is van een algemeen voorkomend bestanddeel van grond.';
+comment on column bhrg.particular_constituent.constituent_type is '[urn:bro:bhrg:ParticularConstituentType] De naam van het bijzondere bestanddeel.
 
 Bij de standaard beschrijving wordt een kortere lijst gebruikt dan bij de uitgebreide beschrijving.';
-comment on column bhrg.soil_particular_constituent.percentage_class is '[urn:bro:bhrg:VolumePercentageClass] Het procentuele aandeel in het volume van de grond, uitgedrukt in een klasse.
+comment on column bhrg.particular_constituent.percentage_class is '[urn:bro:bhrg:VolumePercentageClass] Het procentuele aandeel in het volume van de grond, uitgedrukt in een klasse.
 
 IMBRO/A Wanneer bijzondere bestanddelen zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen (beschrijfkwaliteit geologischNEN5104Archief) of bij een beschrijving die onder Berendsen en Stouthamer tot stand is gekomen (beschrijfkwaliteit fysischGeografischStandaardArchief), is niet bekend hoe het aandeel is bepaald. In dat geval wordt de archiefklasse in plaats van de percentageklasse vastgelegd.';
-comment on column bhrg.soil_particular_constituent.archive_class is '[urn:bro:bhrg:ArchiveClass] Het aandeel in het volume van de grond, uitgedrukt in een klasse.
+comment on column bhrg.particular_constituent.archive_class is '[urn:bro:bhrg:ArchiveClass] Het aandeel in het volume van de grond, uitgedrukt in een klasse.
 
 IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Wanneer bijzondere bestanddelen zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 of onder Berendsen en Stouthamer tot stand is gekomen (beschrijfkwaliteit geologischNEN5104Archief en fysischGeografischStandaardArchief), is niet bekend hoe het aandeel is bepaald. In dat geval wordt de archiefklasse in plaats van de percentageklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief.';
 
@@ -1393,6 +1347,7 @@ create table if not exists bhrg.investigated_material (
   organic_matter_content_class_nen5104 text,
   shell_matter_content_class text,
   carbonate_content_class text,
+  particular_constituent text[] not null,
   sand_median_class text,
   shell_grit_content_class text,
   shell_fragment_content_class text,
@@ -1425,6 +1380,9 @@ Het gegeven wordt niet vastgelegd wanneer de grond een schelprijke grond is.';
 comment on column bhrg.investigated_material.carbonate_content_class is '[urn:bro:bhrg:CarbonateContentClass] Het gehalte aan koolzure kalk uitgedrukt in een klasse.
 
 Het kalkgehalte wordt geschat naar de mate van opbruisen met verdund zoutzuur (10 % HCl). Het gegeven wordt altijd vastgelegd, ook wanneer de grond uit schelpmateriaal of kalk bestaat.';
+comment on column bhrg.investigated_material.particular_constituent is '[urn:bro:bhrg:ParticularConstituentType] Een bestanddeel dat uit materiaal bestaat dat van nature niet of niet algemeen voorkomt, of dat een verbijzondering is van een algemeen voorkomend bestanddeel van grond.
+
+Bijzondere bestanddelen hebben een natuurlijke of een antropogene herkomst. Bij de beschrijving van het onderzocht materiaal wordt de kortere lijst van de standaard beschrijving gebruikt.';
 comment on column bhrg.investigated_material.sand_median_class is '[urn:bro:bhrg:SandMedianClass] De mediane korrelgrootte van de zandfractie uitgedrukt in een klasse.';
 comment on column bhrg.investigated_material.shell_grit_content_class is '[urn:bro:bhrg:VolumePercentageClass] Het deel van het volume van het schelpmateriaal dat uit gruis bestaat.
 
@@ -1433,19 +1391,6 @@ comment on column bhrg.investigated_material.shell_fragment_content_class is '[u
 
 Fragmenten zijn stukjes schelp die groter zijn dan 2 millimeter.';
 comment on column bhrg.investigated_material.whole_shell_content_class is '[urn:bro:bhrg:VolumePercentageClass] Het deel van het volume van het schelpmateriaal dat uit hele schelpen bestaat.';
-
-create table if not exists bhrg.investigated_material_particular_constituent (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  particular_constituent_index integer not null,
-  particular_constituent text not null,
-  primary key (object_hash, investigated_interval_index, particular_constituent_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.investigated_material (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.investigated_material_particular_constituent is 'Een bestanddeel dat uit materiaal bestaat dat van nature niet of niet algemeen voorkomt, of dat een verbijzondering is van een algemeen voorkomend bestanddeel van grond.
-
-Bijzondere bestanddelen hebben een natuurlijke of een antropogene herkomst. Bij de beschrijving van het onderzocht materiaal wordt de kortere lijst van de standaard beschrijving gebruikt.';
-comment on column bhrg.investigated_material_particular_constituent.particular_constituent is '[urn:bro:bhrg:ParticularConstituentType]';
 
 create table if not exists bhrg.anomalous_material (
   object_hash text not null,
@@ -1477,11 +1422,14 @@ create table if not exists bhrg.particle_size_distribution_determination (
   fraction_distribution text not null,
   removal_method_organic_matter text not null,
   removal_method_carbonate text not null,
+  removed_material text[] not null,
   mass_dry_material double precision,
   calculation_value_particle_density double precision,
   dispersion_method text,
   calculation_value_origin text,
   applied_optical_model text,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   fraction_smaller63um double precision not null,
   fraction63um_to2mm double precision not null,
   fraction_larger2mm double precision not null,
@@ -1503,6 +1451,9 @@ Standaard wordt voorafgaand aan de bepaling van de korrelgrootteverdeling het or
 comment on column bhrg.particle_size_distribution_determination.removal_method_carbonate is '[urn:bro:bhrg:RemovalMethodCarbonate] De manier waarop koolzure kalk voorafgaand aan de bepaling uit het te onderzoeken materiaal is verwijderd.
 
 Normaliter wordt voorafgaand aan de bepaling van de korrelgrootteverdeling de koolzure kalk verwijderd met HCl (0,5 M). Het kan voorkomen dat de behandeling een paar keer uitgevoerd moet worden. Wanneer het materiaal van het onderzocht interval uit grind of grover materiaal bestaat en het materiaal groter dan 2 mm wordt onderverdeeld, wordt de kalk handmatig verwijderd. Standaard wordt het kalkgehalte bepaald middels de Bepaling kalkgehalte.';
+comment on column bhrg.particle_size_distribution_determination.removed_material is '[urn:bro:bhrg:RemovedMaterial] De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
+
+In geologisch booronderzoek worden standaard geen bestanddelen verwijderd (de waarde geen).';
 comment on column bhrg.particle_size_distribution_determination.mass_dry_material is '[g] De massa van het droge materiaal waarvan de korrelgrootteverdeling is bepaald.
 
 De massa van het droge materiaal, na droging op 105/110 °C en na verwijdering van organische stof en koolzure kalk. Wanneer de massa van het onderzochte materiaal kleiner is dan de procedure voorschrijft, en dat is afhankelijk van de samenstelling van het materiaal wordt dat vastgelegd als bijzonderheid uitvoering (waarde massaProefstuk). In dat geval is het resultaat minder betrouwbaar en wordt ook de massa van het onderzochte materiaal vastgelegd.';
@@ -1514,51 +1465,15 @@ Voor het juiste gebruik van het resultaat is het van belang te weten of de waard
 comment on column bhrg.particle_size_distribution_determination.applied_optical_model is '[urn:bro:bhrg:AppliedOpticalModel] De manier waarop de meetresultaten van laserdiffractie zijn vertaald naar de korrelgrootteverdeling.
 
 Laserdiffractie is een optische meetmethode waarbij het lichtpatroon dat ontstaat door de verstrooiing en buiging van het licht door de deeltjes in het materiaal (0 tot 2 mm) wordt gemeten. Met behulp van een optisch model wordt het gemeten patroon omgerekend naar de korrelgrootteverdeling.';
+comment on column bhrg.particle_size_distribution_determination.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald waardoor materiaal verloren is gegaan of dat er tijdens het zeven materiaal verloren is gegaan. De bepaling is hierdoor minder nauwkeurig. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrg.particle_size_distribution_determination.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity] Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen en dat kan wijzen op een bijzondere samenstelling. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrg.particle_size_distribution_determination.fraction_smaller63um is '[%] Het aandeel van de korrels met een diameter kleiner dan 63 µm in de massa van het droge materiaal.';
 comment on column bhrg.particle_size_distribution_determination.fraction63um_to2mm is '[%] Het aandeel van de korrels met een diameter van 63 µm tot 2 mm in de massa van het droge materiaal.';
 comment on column bhrg.particle_size_distribution_determination.fraction_larger2mm is '[%] Het aandeel van de korrels met een diameter van 2 mm en groter in de massa van het droge materiaal.';
-
-create table if not exists bhrg.particle_size_distribution_determination_removed_material (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  particle_size_distribution_determination_index integer not null,
-  removed_material_index integer not null,
-  removed_material text not null,
-  primary key (object_hash, investigated_interval_index, particle_size_distribution_determination_index, removed_material_index),
-  foreign key (object_hash, investigated_interval_index, particle_size_distribution_determination_index) references bhrg.particle_size_distribution_determination (object_hash, investigated_interval_index, particle_size_distribution_determination_index) on delete cascade
-);
-comment on table bhrg.particle_size_distribution_determination_removed_material is 'De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
-
-In geologisch booronderzoek worden standaard geen bestanddelen verwijderd (de waarde geen).';
-comment on column bhrg.particle_size_distribution_determination_removed_material.removed_material is '[urn:bro:bhrg:RemovedMaterial]';
-
-create table if not exists bhrg.particle_size_distribution_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  particle_size_distribution_determination_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, particle_size_distribution_determination_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index, particle_size_distribution_determination_index) references bhrg.particle_size_distribution_determination (object_hash, investigated_interval_index, particle_size_distribution_determination_index) on delete cascade
-);
-comment on table bhrg.particle_size_distribution_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald waardoor materiaal verloren is gegaan of dat er tijdens het zeven materiaal verloren is gegaan. De bepaling is hierdoor minder nauwkeurig. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrg.particle_size_distribution_performance_irregularity.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity]';
-
-create table if not exists bhrg.particle_size_distribution_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  particle_size_distribution_determination_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, particle_size_distribution_determination_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index, particle_size_distribution_determination_index) references bhrg.particle_size_distribution_determination (object_hash, investigated_interval_index, particle_size_distribution_determination_index) on delete cascade
-);
-comment on table bhrg.particle_size_distribution_determination_material_irregularity is 'Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen en dat kan wijzen op een bijzondere samenstelling. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrg.particle_size_distribution_determination_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';
 
 create table if not exists bhrg.standard_distribution_fraction_smaller63um (
   object_hash text not null,
@@ -1768,6 +1683,8 @@ create table if not exists bhrg.carbonate_content_determination (
   determination_procedure text not null,
   determination_method text not null,
   drying_period text not null,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   carbonate_content double precision not null,
   mass105_degrees_celsius double precision not null,
   mass800_degrees_celsius double precision not null,
@@ -1784,6 +1701,12 @@ Het kalkgehalte wordt berekend uit het massaverlies dat het gevolg is van de omz
 comment on column bhrg.carbonate_content_determination.drying_period is '[urn:bro:bhrg:DryingPeriod] De lengte van de periode gedurende welke het materiaal is gedroogd.
 
 Standaard wordt het materiaal op een bepaalde temperatuur gedroogd tot de massa van het materiaal niet meer afneemt na 5 minuten drogen (stabieleMassa5minuten).';
+comment on column bhrg.carbonate_content_determination.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Ook kan het voorkomen dat het proefstuk na droging op 60 °C meer dan 3 % water bevat, bijvoorbeeld bij extreem vochtige of organische gronden. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrg.carbonate_content_determination.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity] Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrg.carbonate_content_determination.carbonate_content is '[%] Het aandeel koolzure kalk in de massa van het droge materiaal.';
 comment on column bhrg.carbonate_content_determination.mass105_degrees_celsius is '[g] De massa van het materiaal bij 105 graden Celsius.
 
@@ -1795,32 +1718,6 @@ comment on column bhrg.carbonate_content_determination.mass1000_degrees_celsius 
 
 Dit geeft voor de expert extra informatie over dat er mogelijk nog kalk of andere stoffen bij deze temperatuur zijn verbrand.';
 
-create table if not exists bhrg.carbonate_content_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.carbonate_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.carbonate_content_determination_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Ook kan het voorkomen dat het proefstuk na droging op 60 °C meer dan 3 % water bevat, bijvoorbeeld bij extreem vochtige of organische gronden. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrg.carbonate_content_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity]';
-
-create table if not exists bhrg.carbonate_content_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.carbonate_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.carbonate_content_determination_material_irregularity is 'Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrg.carbonate_content_determination_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';
-
 create table if not exists bhrg.organic_matter_content_determination (
   object_hash text not null,
   investigated_interval_index integer not null,
@@ -1830,6 +1727,8 @@ create table if not exists bhrg.organic_matter_content_determination (
   lutum_correction_applied boolean not null,
   free_iron_correction_applied boolean not null,
   free_iron_content double precision,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   organic_matter_content double precision not null,
   mass105_degrees_celsius double precision not null,
   mass450_degrees_celsius double precision not null,
@@ -1855,6 +1754,12 @@ Het organischestofgehalte kan gecorrigeerd zijn voor de hoeveelheid water die in
 comment on column bhrg.organic_matter_content_determination.free_iron_content is '[%] Het aandeel vrij ijzer in de massa van het materiaal.
 
 De bepaling van het gehalte aan vrij ijzer is uitgevoerd conform de NEN-EN-ISO 12782-2 uit 2012';
+comment on column bhrg.organic_matter_content_determination.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Ook kan het voorkomen dat het proefstuk na droging op 60 °C meer dan 3 % water bevat, bijvoorbeeld bij extreem vochtige of organische gronden. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrg.organic_matter_content_determination.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity] Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrg.organic_matter_content_determination.organic_matter_content is '[%] Het aandeel organische stof in de massa van het droge materiaal.';
 comment on column bhrg.organic_matter_content_determination.mass105_degrees_celsius is '[g] De massa van het materiaal bij 105 graden Celsius.
 
@@ -1866,37 +1771,13 @@ comment on column bhrg.organic_matter_content_determination.mass550_degrees_cels
 
 Dit geeft voor de expert extra informatie over de hoeveel organische stof die bij 550 °C is verbrand. Bij deze temperatuur zijn moeilijker te verbranden organische stoffen verbrand.';
 
-create table if not exists bhrg.organic_matter_content_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.organic_matter_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.organic_matter_content_determination_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Ook kan het voorkomen dat het proefstuk na droging op 60 °C meer dan 3 % water bevat, bijvoorbeeld bij extreem vochtige of organische gronden. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrg.organic_matter_content_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity]';
-
-create table if not exists bhrg.organic_matter_content_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.organic_matter_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.organic_matter_content_determination_material_irregularity is 'Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrg.organic_matter_content_determination_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';
-
 create table if not exists bhrg.organic_carbon_content_determination (
   object_hash text not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   detection_limit double precision not null,
   organic_carbon_content double precision not null,
   primary key (object_hash, investigated_interval_index),
@@ -1908,42 +1789,24 @@ Het organisch koolstofgehalte wordt op een indirecte manier bepaald, methode A i
 comment on column bhrg.organic_carbon_content_determination.determination_method is '[urn:bro:bhrg:DeterminationMethod] De manier waarop het organische koolstofgehalte is bepaald.
 
 Het organische koolstofgehalte wordt altijd indirect berekend door het verschil tussen het gehalte aan anorganische koolstof en het gehalte aan koolstof te bepalen.';
+comment on column bhrg.organic_carbon_content_determination.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrg.organic_carbon_content_determination.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity] Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrg.organic_carbon_content_determination.detection_limit is '[%] De laagste waarde waarbij het organische koolstofgehalte bepaald kan worden.
 
 De detectielimiet wordt door de uitvoerder vastgesteld na uitvoering van de bepaling. Hoe dichter de waarde van het organisch koolstofgehalte bij de detectielimiet is hoe groter de meetonnauwkeurigheid. Het komt sporadisch voor dat het organisch koolstofgehalte onder de detectielimiet zit.';
 comment on column bhrg.organic_carbon_content_determination.organic_carbon_content is '[%] Het aandeel organische koolstof in de massa van het droge materiaal.';
-
-create table if not exists bhrg.organic_carbon_content_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.organic_carbon_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.organic_carbon_content_determination_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrg.organic_carbon_content_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity]';
-
-create table if not exists bhrg.organic_carbon_content_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.organic_carbon_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.organic_carbon_content_determination_material_irregularity is 'Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrg.organic_carbon_content_determination_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';
 
 create table if not exists bhrg.sulfur_content_determination (
   object_hash text not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   detection_limit double precision not null,
   sulfur_content double precision not null,
   primary key (object_hash, investigated_interval_index),
@@ -1951,36 +1814,16 @@ create table if not exists bhrg.sulfur_content_determination (
 );
 comment on column bhrg.sulfur_content_determination.determination_procedure is '[urn:bro:bhrg:DeterminationProcedure] De procedure die aangeeft onder welke afspraken de bepaling is uitgevoerd.';
 comment on column bhrg.sulfur_content_determination.determination_method is '[urn:bro:bhrg:DeterminationMethod] De manier waarop het zwavelgehalte is bepaald.';
+comment on column bhrg.sulfur_content_determination.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrg.sulfur_content_determination.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity] Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrg.sulfur_content_determination.detection_limit is '[%] De laagste waarde waarbij het zwavelgehalte bepaald kan worden.
 
 De detectielimiet wordt door de uitvoerder vastgesteld na uitvoering van de bepaling. Hoe dichter de waarde van het zwavelgehalte bij de detectielimiet is hoe groter de meetonnauwkeurigheid. Het komt sporadisch voor dat het organisch koolstofgehalte onder de detectielimiet zit.';
 comment on column bhrg.sulfur_content_determination.sulfur_content is '[%] Het aandeel zwavel in de massa van het droge materiaal.';
-
-create table if not exists bhrg.sulfur_content_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.sulfur_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.sulfur_content_determination_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft of het kan voorkomen dat de bepaling is uitgevoerd op het materiaal waarvan eerst de hydrofysische eigenschappen zijn bepaald. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrg.sulfur_content_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity]';
-
-create table if not exists bhrg.sulfur_content_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.sulfur_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.sulfur_content_determination_material_irregularity is 'Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrg.sulfur_content_determination_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';
 
 create table if not exists bhrg.saturated_permeability_determination (
   object_hash text not null,
@@ -1998,6 +1841,8 @@ create table if not exists bhrg.saturated_permeability_determination (
   ring_water_repellent boolean,
   current_downwards boolean not null,
   temperature double precision not null,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   maximum_gradient double precision not null,
   water_content_afterwards double precision,
   saturated_permeability_at_specific_load double precision not null,
@@ -2042,6 +1887,12 @@ In geologisch booronderzoek is de stroming standaard opwaarts. In de bodemkunde 
 comment on column bhrg.saturated_permeability_determination.temperature is '[Cel] De temperatuur waaronder de bepaling is uitgevoerd.
 
 De waterdoorlatendheid varieert met de viscositeit van het water en die is weer afhankelijk van de temperatuur. De resultaten worden nooit omgerekend naar een andere temperatuur.';
+comment on column bhrg.saturated_permeability_determination.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich bijzonderheden voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de poreuze steen tijdens de uitvoering is gebroken. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrg.saturated_permeability_determination.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity] Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitsels, wormgaten of wortelgangen voorkomen, het materiaal kan gescheurd, gelaagd of geaggregeerd zijn. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrg.saturated_permeability_determination.maximum_gradient is '[cm/cm] De maximale hydraulische gradiënt tijdens de bepaling.
 
 Tijdens de bepaling moeten laminaire stromingscondities heersen om te voorkomen dat er deeltjes in het proefstuk worden getransporteerd. Hoe groter de doorlatendheid van de grond, des te makkelijk worden deeltjes getransporteerd en des te lager de maximaal toegestane gradiënt. De uitvoerder bepaalt van te voren de maximale gradiënt en die is afhankelijk van het te onderzoeken materiaal.';
@@ -2055,41 +1906,18 @@ comment on column bhrg.saturated_permeability_determination.saturated_permeabili
 
 De verzadigde waterdoorlatendheid is altijd bij de temperatuur de gemeten temperatuur weergegeven. Het symbool voor de verzadigde waterdoorlatendheid is k.';
 
-create table if not exists bhrg.saturated_permeability_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.saturated_permeability_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.saturated_permeability_determination_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich bijzonderheden voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de poreuze steen tijdens de uitvoering is gebroken. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrg.saturated_permeability_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity]';
-
-create table if not exists bhrg.saturated_permeability_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.saturated_permeability_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.saturated_permeability_determination_material_irregularity is 'Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitsels, wormgaten of wortelgangen voorkomen, het materiaal kan gescheurd, gelaagd of geaggregeerd zijn. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrg.saturated_permeability_determination_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';
-
 create table if not exists bhrg.water_content_determination (
   object_hash text not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
   sample_moistness text not null,
+  removed_material text[] not null,
   drying_temperature text not null,
   drying_period text not null,
   salt_correction_method text not null,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   water_content double precision not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrg.investigated_interval (object_hash, investigated_interval_index) on delete cascade
@@ -2101,6 +1929,9 @@ Binnen geologisch booronderzoek wordt het materiaal altijd in de oven gedroogd.'
 comment on column bhrg.water_content_determination.sample_moistness is '[urn:bro:bhrg:SampleMoistness] De vochtigheidstoestand van het materiaal voorafgaand aan de bepaling.
 
 De vochtigheidstoestand is de toestand van het materiaal bij opening van de monstercontainer. Volledig uitgedroogd materiaal wordt niet gebruikt voor de bepaling.';
+comment on column bhrg.water_content_determination.removed_material is '[urn:bro:bhrg:RemovedMaterial] De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
+
+Afhankelijk van de opdracht kunnen bepaalde bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. In het geval er geen bestanddelen worden verwijderd wordt de waarde geen vastgelegd.';
 comment on column bhrg.water_content_determination.drying_temperature is '[urn:bro:bhrg:DryingTemperature] De temperatuur waarop het materiaal is gedroogd.
 
 De droogtemperatuur is in deze bepaling de temperatuur van de oven. In de huidige praktijk wordt het materiaal standaard gedroogd bij 105 °C. Om er zeker van te zijn dat het overal in de oven 105 °C is wordt de oven ook wel op 110 °C ingesteld.';
@@ -2110,48 +1941,15 @@ Meestal wordt het materiaal gedurende een bepaalde tijd gedroogd en neemt men aa
 comment on column bhrg.water_content_determination.salt_correction_method is '[urn:bro:bhrg:SaltCorrectionMethod] De manier waarop het watergehalte is gecorrigeerd voor het gehalte aan opgeloste zouten.
 
 Poriënwater kan zouten bevatten. Bij het bepalen van het watergehalte wordt het water verdampt en gaan de opgeloste zouten deel uitmaken van de massa van de droge stof. Voor het juiste gebruik van het gegeven is het van belang te weten of het watergehalte is gecorrigeerd voor het gehalte aan opgeloste zouten en of dat is gebeurd op basis van een aanname of op basis van een gemeten zoutgehalte.';
+comment on column bhrg.water_content_determination.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrg.water_content_determination.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity] Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrg.water_content_determination.water_content is '[%] De verhouding tussen de hoeveelheid water en de hoeveelheid droge stof uitgedrukt in massaprocenten.
 
 Het watergehalte (in het Engels water content) wordt aangeduid met het symbool w.';
-
-create table if not exists bhrg.water_content_determination_removed_material (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  removed_material_index integer not null,
-  removed_material text not null,
-  primary key (object_hash, investigated_interval_index, removed_material_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.water_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.water_content_determination_removed_material is 'De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
-
-Afhankelijk van de opdracht kunnen bepaalde bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. In het geval er geen bestanddelen worden verwijderd wordt de waarde geen vastgelegd.';
-comment on column bhrg.water_content_determination_removed_material.removed_material is '[urn:bro:bhrg:RemovedMaterial]';
-
-create table if not exists bhrg.water_content_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.water_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.water_content_determination_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrg.water_content_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity]';
-
-create table if not exists bhrg.water_content_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.water_content_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.water_content_determination_material_irregularity is 'Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrg.water_content_determination_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';
 
 create table if not exists bhrg.volumetric_mass_density_determination (
   object_hash text not null,
@@ -2164,6 +1962,8 @@ create table if not exists bhrg.volumetric_mass_density_determination (
   vertical_strain double precision,
   saturated boolean not null,
   swell_observed boolean,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   volumetric_mass_density double precision not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrg.investigated_interval (object_hash, investigated_interval_index) on delete cascade
@@ -2190,35 +1990,15 @@ Binnen geologisch booronderzoek wordt het proefstuk altijd eerst waterverzadigd.
 comment on column bhrg.volumetric_mass_density_determination.swell_observed is 'De aanduiding die aangeeft of tijdens de bepaling zwel is geconstateerd.
 
 Door toevoeging van water kan het gebeuren dat het materiaal gaat zwellen. Dat is ongewenst. De kans is groot dat door zwel het volume van het proefstuk is gewijzigd. Normaliter gaat het proefstuk niet zwellen. Wanneer het wel gebeurt wordt dit vastgelegd.';
+comment on column bhrg.volumetric_mass_density_determination.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat het volume van het proefstuk kleiner is dan de procedure voorschrijft of dat er tijdens het waterverzadigen water is weggelekt. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrg.volumetric_mass_density_determination.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity] Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitingen, wormgaten of wortelgangen voorkomen en het materiaal kan gescheurd zijn. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrg.volumetric_mass_density_determination.volumetric_mass_density is '[g/cm3] De massa van het materiaal per eenheid van volume.
 
 De volumieke massa van het geheel aan materialen en dat zijn de vaste delen, lucht en het poriënwater. De volumieke massa (in het Engels bulk density) wordt aangeduid met het symbool ρ.';
-
-create table if not exists bhrg.volumetric_mass_density_determination_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.volumetric_mass_density_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.volumetric_mass_density_determination_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat het volume van het proefstuk kleiner is dan de procedure voorschrijft of dat er tijdens het waterverzadigen water is weggelekt. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrg.volumetric_mass_density_determination_performance_irregularity.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity]';
-
-create table if not exists bhrg.volumetric_mass_density_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.volumetric_mass_density_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.volumetric_mass_density_determination_material_irregularity is 'Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitingen, wormgaten of wortelgangen voorkomen en het materiaal kan gescheurd zijn. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrg.volumetric_mass_density_determination_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';
 
 create table if not exists bhrg.volumetric_mass_dry_density_determination (
   object_hash text not null,
@@ -2234,6 +2014,8 @@ create table if not exists bhrg.volumetric_mass_dry_density_determination (
   drying_temperature text not null,
   drying_period text not null,
   salt_correction_method text not null,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   volumetric_mass_dry_density double precision not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrg.investigated_interval (object_hash, investigated_interval_index) on delete cascade
@@ -2271,43 +2053,26 @@ Meestal wordt het materiaal gedurende een bepaalde tijd gedroogd en neemt men aa
 comment on column bhrg.volumetric_mass_dry_density_determination.salt_correction_method is '[urn:bro:bhrg:SaltCorrectionMethod] De manier waarop de droge volumieke massa is gecorrigeerd voor het gehalte aan opgeloste zouten.
 
 In geologisch booronderzoek wordt het proefstuk vooraf waterverzadigd. Het water kan zouten bevatten. Bij het drogen van het materiaal verdampt het water en gaan de opgeloste zouten deel uitmaken van de massa van de droge stof. Voor het juiste gebruik van het gegeven is het van belang te weten of de massa van het droge materiaal is gecorrigeerd voor het gehalte aan opgeloste zouten en of dat is gebeurd op basis van een aanname of op basis van een gemeten zoutgehalte.';
+comment on column bhrg.volumetric_mass_dry_density_determination.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat het volume van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrg.volumetric_mass_dry_density_determination.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity] Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitingen, wormgaten of wortelgangen voorkomen, het materiaal kan geaggregeerd zijn en het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrg.volumetric_mass_dry_density_determination.volumetric_mass_dry_density is '[g/cm3] De massa van het droge materiaal per eenheid volume.
 
 In de bodemkunde wordt voor het begrip droge volumieke massa het begrip droge bulkdichtheid gebruikt. De twee termen zijn synoniem. De droge volumieke massa (in het Engels dry density) wordt aangeduid met het symbool ρd.';
-
-create table if not exists bhrg.volumetric_mass_dry_density_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.volumetric_mass_dry_density_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.volumetric_mass_dry_density_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat het volume van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrg.volumetric_mass_dry_density_performance_irregularity.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity]';
-
-create table if not exists bhrg.volumetric_mass_dry_density_determination_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.volumetric_mass_dry_density_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.volumetric_mass_dry_density_determination_material_irregularity is 'Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In het proefstuk kunnen insluitingen, wormgaten of wortelgangen voorkomen, het materiaal kan geaggregeerd zijn en het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrg.volumetric_mass_dry_density_determination_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';
 
 create table if not exists bhrg.volumetric_mass_density_solids_determination (
   object_hash text not null,
   investigated_interval_index integer not null,
   determination_procedure text not null,
   determination_method text not null,
+  removed_material text[] not null,
   used_medium text not null,
   sample_container_volume text not null,
+  performance_irregularity text[] not null,
+  material_irregularity text[] not null,
   volumetric_mass_density_solids double precision not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrg.investigated_interval (object_hash, investigated_interval_index) on delete cascade
@@ -2318,51 +2083,21 @@ De metingen worden altijd uitgevoerd aan gedroogd materiaal conform 17892-3.';
 comment on column bhrg.volumetric_mass_density_solids_determination.determination_method is '[urn:bro:bhrg:DeterminationMethod] De manier waarop de volumieke massa van de vaste delen is bepaald.
 
 De volumieke massa van de vaste delen wordt berekend uit metingen van het volume en de massa van de vaste delen van het materiaal. In geologisch booronderzoek worden de metingen altijd uitgevoerd met een vloeistof gevulde pyknometer conform ISO 17892-3. Afhankelijk van het gebruikte medium is de bepaling meer of minder nauwkeurig. Het materiaal wordt vooraf gehomogeniseerd en gedroogd, eventueel worden bepaalde bestanddelen verwijderd, wordt het materiaal losgemaakt en worden de grove delen (groter dan 4 mm) vergruisd. De meting wordt herhaald tot de voorgeschreven betrouwbaarheid is bereikt.';
+comment on column bhrg.volumetric_mass_density_solids_determination.removed_material is '[urn:bro:bhrg:RemovedMaterial] De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
+
+Afhankelijk van de opdracht kunnen bepaalde bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. In het geval er geen bestanddelen worden verwijderd wordt de waarde geen vastgelegd.';
 comment on column bhrg.volumetric_mass_density_solids_determination.used_medium is '[urn:bro:bhrg:UsedMedium] De vloeistof die of het gas dat in de bepaling is gebruikt.
 
 Het gebruikt medium is in deze bepaling de vloeistof waarmee de pyknometer is gevuld. De nauwkeurigheid van de bepaling is afhankelijk van het gebruikt medium. Hoe kleiner de poriën zijn die de vloeistof kan bereiken, hoe nauwkeuriger het volume kan worden bepaald. Bij gebruik van de vloeistofpyknometer wordt voor niet organisch materiaal standaard gezuiverd water gebruikt. Water is niet geschikt voor organisch materiaal omdat organische stof gaat drijven op water. Voor organisch materiaal is butanol, hexaan of spiritus geschikt.';
 comment on column bhrg.volumetric_mass_density_solids_determination.sample_container_volume is '[urn:bro:bhrg:SampleContainerVolume] De grootte van de ruimte in het apparaat waarin het materiaal is geplaatst.
 
 Bij een vloeistofpyknometer wordt het materiaal in de pyknometer geplaatst en is de pyknometer de monsterhouder. Normaliter is de houder voor ten minste 75% gevuld met materiaal en volstaat een monsterhouder van 50 ml. Voor materiaal met een lage volumieke massa van de vaste delen, zoals veen is een houder van 100 ml nodig.';
+comment on column bhrg.volumetric_mass_density_solids_determination.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity] Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
+
+Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
+comment on column bhrg.volumetric_mass_density_solids_determination.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity] Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
+
+Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
 comment on column bhrg.volumetric_mass_density_solids_determination.volumetric_mass_density_solids is '[g/cm3] De massa van de vaste delen van het materiaal per eenheid volume.
 
 De volumieke massa vaste delen (in het Engels density of solid particles) wordt aangeduid met het symbool ρs.';
-
-create table if not exists bhrg.volumetric_mass_density_solids_determination_removed_material (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  removed_material_index integer not null,
-  removed_material text not null,
-  primary key (object_hash, investigated_interval_index, removed_material_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.volumetric_mass_density_solids_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.volumetric_mass_density_solids_determination_removed_material is 'De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.
-
-Afhankelijk van de opdracht kunnen bepaalde bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. In het geval er geen bestanddelen worden verwijderd wordt de waarde geen vastgelegd.';
-comment on column bhrg.volumetric_mass_density_solids_determination_removed_material.removed_material is '[urn:bro:bhrg:RemovedMaterial]';
-
-create table if not exists bhrg.volumetric_mass_density_solids_performance_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  performance_irregularity_index integer not null,
-  performance_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, performance_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.volumetric_mass_density_solids_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.volumetric_mass_density_solids_performance_irregularity is 'Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.
-
-Tijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Het kan voorkomen dat de massa van het proefstuk kleiner is dan de procedure voorschrijft. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.';
-comment on column bhrg.volumetric_mass_density_solids_performance_irregularity.performance_irregularity is '[urn:bro:bhrg:PerformanceIrregularity]';
-
-create table if not exists bhrg.volumetric_mass_density_solids_material_irregularity (
-  object_hash text not null,
-  investigated_interval_index integer not null,
-  material_irregularity_index integer not null,
-  material_irregularity text not null,
-  primary key (object_hash, investigated_interval_index, material_irregularity_index),
-  foreign key (object_hash, investigated_interval_index) references bhrg.volumetric_mass_density_solids_determination (object_hash, investigated_interval_index) on delete cascade
-);
-comment on table bhrg.volumetric_mass_density_solids_material_irregularity is 'Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.
-
-Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. Het materiaal kan door droging in de oven desintegreren of van kleur veranderen. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.';
-comment on column bhrg.volumetric_mass_density_solids_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';

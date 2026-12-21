@@ -4,8 +4,8 @@ The projection needs nothing but the relational schema: each table reads the ins
 object below each row of its parent, at its object path (one, or one per list
 item or CSV row), keys each by its parent's key and its position in the list it
 is (a shared table: in the document, pointing to the row it was found in), and
-reads each column from its object path. A code is read as its code. A table of a list of
-values has a row per value, whose column reads the value itself (object path "").
+reads each column from its object path. A code is read as its code. A list of values is
+one column with a list.
 """
 
 from __future__ import annotations
@@ -45,7 +45,25 @@ def document_order(node, order: dict[int, int] | None = None) -> dict[int, int]:
     return order
 
 
+def values(node, path: list[str]) -> list | None:
+    """What is at `path` in each item of the list on the way there. None when the object
+    that has the list is absent."""
+    if isinstance(node, list):
+        items = [item[path[0]] for item in node] if path else node
+        return items
+    if node is None:
+        return None
+    return values(node.get(path[0]), path[1:])
+
+
+def text(item) -> str:
+    return item["code"] if isinstance(item, dict) else str(item)
+
+
 def value(instance: dict, column: dict):
+    if column["type"].startswith("list<"):
+        found = values(instance, names(column["objectPath"]))
+        return None if found is None else [text(item) for item in found]
     node = instance
     for name in names(column["objectPath"]):
         if not isinstance(node, dict):
@@ -89,13 +107,7 @@ def project(
             path = names((foreign_key if shared else table)["objectPath"])
             for owner in found[foreign_key["references"]["table"]]:
                 objects += [(o, foreign_key, owner) for o in instances(owner, path)]
-        # a text in a list of values is no object: it takes its owner's place,
-        # and the stable sort keeps it in its list's order
-        objects.sort(
-            key=lambda found: order[
-                id(found[0] if isinstance(found[0], dict) else found[2])
-            ]
-        )
+        objects.sort(key=lambda found: order[id(found[0])])
         found[name] = [o for o, _, _ in objects]
         keys[name] = {}
         positions: dict[int, int] = {}  # per row of the parent: items so far

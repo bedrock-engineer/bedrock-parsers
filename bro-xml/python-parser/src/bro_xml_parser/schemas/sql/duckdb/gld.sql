@@ -164,6 +164,7 @@ create table if not exists gld.qualifier (
   identifier text,
   label text,
   description text,
+  quality text[] not null,
   code_space text,
   value text,
   primary key (object_hash, observation_index, point_index, qualifier_index),
@@ -171,35 +172,14 @@ create table if not exists gld.qualifier (
 );
 comment on table gld.qualifier is 'A general qualifier for the point to define influencing conditions, or other qualifying information. A broader, more flexible location for qualifiers.';
 
-create table if not exists gld.quality (
-  object_hash text not null,
-  observation_index integer not null,
-  point_index integer not null,
-  qualifier_index integer not null,
-  quality_index integer not null,
-  quality text not null,
-  primary key (object_hash, observation_index, point_index, qualifier_index, quality_index),
-  foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier (object_hash, observation_index, point_index, qualifier_index)
-);
-
 create table if not exists gld.nil_values (
   object_hash text not null,
   observation_index integer not null,
   point_index integer not null,
   qualifier_index integer not null,
+  nil_value text[] not null,
   primary key (object_hash, observation_index, point_index, qualifier_index),
   foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier (object_hash, observation_index, point_index, qualifier_index)
-);
-
-create table if not exists gld.nil_value (
-  object_hash text not null,
-  observation_index integer not null,
-  point_index integer not null,
-  qualifier_index integer not null,
-  nil_value_index integer not null,
-  nil_value text not null,
-  primary key (object_hash, observation_index, point_index, qualifier_index, nil_value_index),
-  foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.nil_values (object_hash, observation_index, point_index, qualifier_index)
 );
 
 create table if not exists gld.qualifier_constraint (
@@ -207,18 +187,8 @@ create table if not exists gld.qualifier_constraint (
   observation_index integer not null,
   point_index integer not null,
   qualifier_index integer not null,
+  value text[] not null,
   pattern text,
   primary key (object_hash, observation_index, point_index, qualifier_index),
   foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier (object_hash, observation_index, point_index, qualifier_index)
-);
-
-create table if not exists gld.value (
-  object_hash text not null,
-  observation_index integer not null,
-  point_index integer not null,
-  qualifier_index integer not null,
-  value_index integer not null,
-  value text not null,
-  primary key (object_hash, observation_index, point_index, qualifier_index, value_index),
-  foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier_constraint (object_hash, observation_index, point_index, qualifier_index)
 );

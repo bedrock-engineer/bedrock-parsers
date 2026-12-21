@@ -26,7 +26,7 @@ from bro_xml_schemagen.relational_schemas.model import RelationalSchema
 # indices collapsed), under the (table, column) that the relational schema says holds that
 # path, and every non-null cell under its (table, column). A location is its x, y
 # and epsg; a code is its code and its codeSpace, a measure its value and uom, a void
-# date its voidReason. A list of values is a row per value. The two counts must be
+# date its voidReason. A list of values is one cell, which counts once per value. The two counts must be
 # equal cell by cell, except a codeSpace the relational schema keeps as its column's
 # code list; a path the relational schema leaves out (`omitted`) must hold nothing.
 
@@ -54,13 +54,16 @@ def produced(parsed: dict) -> Counter:
 
 
 def stored(relational_schema: RelationalSchema, rows: dict[str, list[dict]]) -> Counter:
-    """Filled cells per (table, column), without the columns of the keys."""
+    """Values per (table, column), without the columns of the keys."""
     counts: Counter = Counter()
     for table in relational_schema.tables:
         for row in rows.get(table.name, []):
             for column in table.value_columns:
-                if row.get(column.name) is not None:
-                    counts[table.name, column.name] += 1
+                cell = row.get(column.name)
+                if cell is not None:
+                    counts[table.name, column.name] += (
+                        len(cell) if isinstance(cell, list) else 1
+                    )
     return counts
 
 
