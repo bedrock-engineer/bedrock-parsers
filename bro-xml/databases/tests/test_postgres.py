@@ -13,7 +13,8 @@ import pytest
 from bro_xml_databases.paths import object_schema
 from bro_xml_databases.postgres.ddl import SOURCE_FILE
 from bro_xml_databases.postgres.load import files, load
-from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash, project
+from bro_xml_databases.rows import project
+from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
 from bro_xml_schemagen.relational import read
 
 URI = os.environ.get("BRO_DATABASES_POSTGRES")

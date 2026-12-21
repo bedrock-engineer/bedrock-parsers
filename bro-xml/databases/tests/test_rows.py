@@ -1,7 +1,7 @@
 """What the rows of a parsed object look like, on small cases of the rules in
 bro-xml/schemagen/tests/test_relational_schema.py."""
 
-from bro_xml_parser import project
+from bro_xml_databases.rows import project
 from bro_xml_schemagen.relational import read
 from bro_xml_schemagen.relational.generator import relational_schema_of
 

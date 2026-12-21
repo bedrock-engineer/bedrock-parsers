@@ -10,7 +10,8 @@ from collections.abc import Iterator
 import pytest
 from bro_xml_databases.arrow import arrow
 from bro_xml_databases.paths import object_schema
-from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash, project
+from bro_xml_databases.rows import project
+from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
 from bro_xml_schemagen.paths import BRO_XML
 from bro_xml_schemagen.relational import read, types
 from bro_xml_schemagen.relational.model import RelationalSchema, join

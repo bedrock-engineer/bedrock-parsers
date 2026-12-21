@@ -27,12 +27,13 @@ from pathlib import Path
 
 import adbc_driver_postgresql.dbapi as adbc
 import pyarrow as pa
-from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash, project
+from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
 from bro_xml_schemagen.relational import read
 from bro_xml_schemagen.relational.model import OBJECT_HASH, RelationalSchema
 
 from ..arrow import arrow
 from ..paths import object_schema
+from ..rows import project
 from .ddl import (
     SOURCE_FILE,
     drop_tables_ddl,

@@ -1,4 +1,4 @@
-"""Rows of a relational schema's tables (`bro_xml_parser.project`) as Arrow tables,
+"""Rows of a relational schema's tables (`rows.project`) as Arrow tables,
 which ADBC loads into a database."""
 
 from __future__ import annotations
