@@ -1,5 +1,4 @@
 {
   "$comment": "Our choices for the GLD tables, which the object schema cannot make. Only the root table's name so far, after BRO's name for the registration object: Groundwater level dossier (GLD). Overrides and omits wait for a corpus of real documents to justify them.",
-  "postgres_schema": "gld",
   "root": "groundwater_level_dossier"
 }

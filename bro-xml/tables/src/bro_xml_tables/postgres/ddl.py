@@ -2,13 +2,15 @@
 
 `public.source_file` keeps every loaded file itself, for every type: the tables are
 read from it, so they can always be rebuilt from it. That is how a new relational
-schema is migrated (see `load.py`). Each BRO type gets its own Postgres schema
-(`cpt`), holding:
+schema is migrated (see `load.py`). Each BRO type gets its own Postgres schema,
+named after the type (`cpt`), holding:
 
 - `relational_schema`: which relational schema its tables follow.
 - one table per table of the relational schema, keyed by `object_hash` and its
   indexes, referring to its parent `on delete cascade`. The main table has no
   foreign key to `source_file`: files with the same data have the same object.
+  Each point of a table (`_x`, `_y`, `_epsg`) is also a PostGIS geometry that
+  Postgres makes from those columns, with a spatial index.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from ..relational_schema import (
     OBJECT_HASH,
     OBJECT_HASH_TYPE,
     Column,
+    Point,
     RelationalSchema,
     Table,
 )
@@ -29,13 +32,11 @@ def sql_text(value: str) -> str:
     return "'" + value.replace("'", "''") + "'"
 
 
-# No fixed SRID for a point: each keeps the CRS its document gives.
 POSTGRES_TYPES = {
     "text": "text",
     "boolean": "boolean",
     "float": "double precision",
     "integer": "integer",
-    "point": "geometry(Point)",
 }
 
 
@@ -45,8 +46,18 @@ def postgres_type(kind: str) -> str:
 
 
 def column_sql(column: Column) -> str:
-    kind = postgres_type(column.item_type) + ("[]" if column.is_list else "")
+    kind = postgres_type(column.type)
     return f"{column.name} {kind}{'' if column.nullable else ' not null'}"
+
+
+def point_sql(point: Point) -> str:
+    """The geometry of a point, made from its columns. No fixed SRID: each keeps
+    the CRS its document gives (`EPSG:28992` is SRID 28992)."""
+    srid = f"split_part({point.epsg}, ':', -1)::integer"
+    return (
+        f"{point.name} geometry(Point) generated always as "
+        f"(ST_SetSRID(ST_MakePoint({point.x}, {point.y}), {srid})) stored"
+    )
 
 
 def comment(column: Column) -> str:
@@ -112,13 +123,14 @@ comment on table {postgres_schema}.relational_schema is 'The relational schema t
 
 
 def tables_ddl(relational_schema: RelationalSchema) -> str:
-    postgres_schema = relational_schema.postgres_schema
+    postgres_schema = relational_schema.type
     statements = []
     for table in relational_schema.tables:
         name = f"{postgres_schema}.{table.name}"
         lines = key_columns(relational_schema, table) + [
             column_sql(c) for c in table.columns
         ]
+        lines += [point_sql(p) for p in table.points]
         lines.append(f"primary key ({', '.join(table.key)})")
         for place in table.places:
             if place.parent is None:
@@ -150,14 +162,18 @@ def tables_ddl(relational_schema: RelationalSchema) -> str:
                 statements.append(
                     f"comment on column {name}.{column.name} is {sql_text(text)};"
                 )
+        for point in table.points:
+            text = f"The point {point.x}, {point.y} in the CRS {point.epsg}, made by Postgres from those columns."
+            statements.append(
+                f"comment on column {name}.{point.name} is {sql_text(text)};"
+            )
         for place in table.places:
             if place.parent_key != table.key[: len(place.parent_key)]:
                 statements.append(
                     f"create index on {name} ({', '.join(place.parent_key)});"
                 )
-        for column in table.columns:
-            if column.type == "point":
-                statements.append(f"create index on {name} using gist ({column.name});")
+        for point in table.points:
+            statements.append(f"create index on {name} using gist ({point.name});")
     statements.append(
         f"insert into {postgres_schema}.relational_schema (sha256, object_schema) values "
         f"({sql_text(relational_schema_hash(relational_schema))}, "
@@ -182,7 +198,7 @@ def ddl(relational_schema: RelationalSchema) -> str:
         header
         + source_file_ddl()
         + "\n"
-        + schema_ddl(relational_schema.postgres_schema)
+        + schema_ddl(relational_schema.type)
         + "\n"
         + tables_ddl(relational_schema)
     )

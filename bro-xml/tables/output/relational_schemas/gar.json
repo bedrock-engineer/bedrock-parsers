@@ -1,6 +1,5 @@
 {
   "type": "gar",
-  "postgres_schema": "gar",
   "object_hash_type": "char(64)",
   "index_type": "integer",
   "source": {
@@ -86,7 +85,7 @@
         {
           "name": "object_registration_time",
           "type": "text",
-          "field": "registrationHistory.objectRegistrationTime",
+          "field": "registrationHistory/objectRegistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -95,7 +94,7 @@
         {
           "name": "registration_status",
           "type": "text",
-          "field": "registrationHistory.registrationStatus",
+          "field": "registrationHistory/registrationStatus",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:RegistrationStatus",
@@ -104,7 +103,7 @@
         {
           "name": "latest_addition_time",
           "type": "text",
-          "field": "registrationHistory.latestAdditionTime",
+          "field": "registrationHistory/latestAdditionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -113,7 +112,7 @@
         {
           "name": "registration_completion_time",
           "type": "text",
-          "field": "registrationHistory.registrationCompletionTime",
+          "field": "registrationHistory/registrationCompletionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -122,7 +121,7 @@
         {
           "name": "corrected",
           "type": "boolean",
-          "field": "registrationHistory.corrected",
+          "field": "registrationHistory/corrected",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -131,7 +130,7 @@
         {
           "name": "latest_correction_time",
           "type": "text",
-          "field": "registrationHistory.latestCorrectionTime",
+          "field": "registrationHistory/latestCorrectionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -140,7 +139,7 @@
         {
           "name": "under_review",
           "type": "boolean",
-          "field": "registrationHistory.underReview",
+          "field": "registrationHistory/underReview",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -149,7 +148,7 @@
         {
           "name": "under_review_time",
           "type": "text",
-          "field": "registrationHistory.underReviewTime",
+          "field": "registrationHistory/underReviewTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -158,7 +157,7 @@
         {
           "name": "deregistered",
           "type": "boolean",
-          "field": "registrationHistory.deregistered",
+          "field": "registrationHistory/deregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -167,7 +166,7 @@
         {
           "name": "deregistration_time",
           "type": "text",
-          "field": "registrationHistory.deregistrationTime",
+          "field": "registrationHistory/deregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -176,7 +175,7 @@
         {
           "name": "reregistered",
           "type": "boolean",
-          "field": "registrationHistory.reregistered",
+          "field": "registrationHistory/reregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -185,7 +184,7 @@
         {
           "name": "reregistration_time",
           "type": "text",
-          "field": "registrationHistory.reregistrationTime",
+          "field": "registrationHistory/reregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -203,7 +202,7 @@
         {
           "name": "monitoring_point_bro_id",
           "type": "text",
-          "field": "monitoringPoint.broId",
+          "field": "monitoringPoint/broId",
           "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
@@ -212,7 +211,7 @@
         {
           "name": "tube_number",
           "type": "integer",
-          "field": "monitoringPoint.tubeNumber",
+          "field": "monitoringPoint/tubeNumber",
           "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
@@ -221,7 +220,7 @@
         {
           "name": "sampling_date_time",
           "type": "text",
-          "field": "fieldResearch.samplingDateTime",
+          "field": "fieldResearch/samplingDateTime",
           "description": "De datum en het tijdstip waarop het veldonderzoek is uitgevoerd en het grondwatermonster is genomen.\n\nDeze datum met het tijdstip is voor gebruikers de belangrijkste datum, omdat dit de datum is waarop meetwaarden betrekking hebben. Ook voor het laboratoriumonderzoek is deze datum belangrijk omdat tussen de bemonsteringsdatum en laboratoriumanalyse slechts een beperkte periode mag liggen. Het tijdstip kan van belang zijn, bijvoorbeeld bij monitoringbuizen die onder invloed staan van eb en vloed of omdat een monitoringbuis soms meer keer per dag bemonsterd wordt.",
           "unit": "",
           "code_list": "",
@@ -230,7 +229,7 @@
         {
           "name": "sampling_operator_chamber_of_commerce_number",
           "type": "text",
-          "field": "fieldResearch.samplingOperator.chamberOfCommerceNumber",
+          "field": "fieldResearch/samplingOperator/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -239,7 +238,7 @@
         {
           "name": "sampling_operator_european_company_registration_number",
           "type": "text",
-          "field": "fieldResearch.samplingOperator.europeanCompanyRegistrationNumber",
+          "field": "fieldResearch/samplingOperator/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -248,7 +247,7 @@
         {
           "name": "sampling_standard",
           "type": "text",
-          "field": "fieldResearch.samplingStandard",
+          "field": "fieldResearch/samplingStandard",
           "description": "De procedure die aangeeft onder welke afspraken de bemonstering en de andere activiteiten binnen het veldonderzoek zijn uitgevoerd.\n\nDe procedure beschrijft de manier van werken, de passende hulpmiddelen en de eisen waaraan de uitvoering van de bemonstering moet voldoen. Procedures zijn in het algemeen vastgelegd in een norm, protocol of richtlijn. Dat kan overigens een richtlijn zijn die uitvoerder voor zichzelf gebruikt. Het gegeven is opgenomen omdat het inzicht biedt in de kwaliteit van het werk.",
           "unit": "",
           "code_list": "urn:bro:gar:SamplingStandard",
@@ -257,7 +256,7 @@
         {
           "name": "sampling_device",
           "type": "text",
-          "field": "fieldResearch.samplingDevice.pumpType",
+          "field": "fieldResearch/samplingDevice/pumpType",
           "description": "Het type pomp dat is gebruikt voor het bemonsteren van het grondwater.",
           "unit": "",
           "code_list": "urn:bro:gar:PumpType",
@@ -266,7 +265,7 @@
         {
           "name": "primary_colour",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.primaryColour",
+          "field": "fieldResearch/fieldObservation/primaryColour",
           "description": "De primaire kleur van het grondwater.",
           "unit": "",
           "code_list": "urn:bro:gar:Colour",
@@ -275,7 +274,7 @@
         {
           "name": "secondary_colour",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.secondaryColour",
+          "field": "fieldResearch/fieldObservation/secondaryColour",
           "description": "De secundaire ofwel bijkleur van het grondwater.",
           "unit": "",
           "code_list": "urn:bro:gar:Colour",
@@ -284,7 +283,7 @@
         {
           "name": "colour_strength",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.colourStrength",
+          "field": "fieldResearch/fieldObservation/colourStrength",
           "description": "De sterkte van de kleur van het grondwater.",
           "unit": "",
           "code_list": "urn:bro:gar:ColourStrength",
@@ -293,7 +292,7 @@
         {
           "name": "abnormality_in_cooling",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.abnormalityInCooling",
+          "field": "fieldResearch/fieldObservation/abnormalityInCooling",
           "description": "De aanduiding die aangeeft of de temperatuur van het monster tijdens het transport afwijkt van de eisen die in de gebruikte bemonsteringsnorm worden gesteld.",
           "unit": "",
           "code_list": "",
@@ -302,7 +301,7 @@
         {
           "name": "abnormality_in_device",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.abnormalityInDevice",
+          "field": "fieldResearch/fieldObservation/abnormalityInDevice",
           "description": "De aanduiding die aangeeft of de gebruikte meetapparatuur een te groot verloop had.\n\nDe meetapparatuur wordt dagelijks in ieder geval een keer gekalibreerd. In de loop van de dag kan de meetapparatuur een groeiende afwijking gaan vertonen.",
           "unit": "",
           "code_list": "",
@@ -311,7 +310,7 @@
         {
           "name": "polluted_by_engine",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.pollutedByEngine",
+          "field": "fieldResearch/fieldObservation/pollutedByEngine",
           "description": "De aanduiding die aangeeft of de genomen monsters mogelijk gecontamineerd zijn door vluchtige verbindingen, door aanwezige verbrandingsmotoren.\n\nDit kan gebeuren als een verbrandingsmotor wordt gebruikt tijdens het bemonsteren. Men wordt geacht bovenwinds te gaan staan van deze motor. Mocht het echter windstil zijn of de wind tijdens het bemonsteren gedraaid zijn, dan kan er toch contaminatie van het monster ontstaan.",
           "unit": "",
           "code_list": "",
@@ -320,7 +319,7 @@
         {
           "name": "filter_aerated",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.filterAerated",
+          "field": "fieldResearch/fieldObservation/filterAerated",
           "description": "De aanduiding die aangeeft of het filter is drooggevallen.\n\nDit kan zich voor doen wanneer de peilbuis tijdens de bemonstering slecht liep. Er is geen lucht in het monster terechtgekomen.",
           "unit": "",
           "code_list": "",
@@ -329,7 +328,7 @@
         {
           "name": "ground_water_level_dropped_too_much",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.groundWaterLevelDroppedTooMuch",
+          "field": "fieldResearch/fieldObservation/groundWaterLevelDroppedTooMuch",
           "description": "De aanduiding die aangeeft of de grondwaterstand tijdens en na het voorpompen met meer dan 50 centimeter verlaagd is.",
           "unit": "",
           "code_list": "",
@@ -338,7 +337,7 @@
         {
           "name": "abnormal_filter",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.abnormalFilter",
+          "field": "fieldResearch/fieldObservation/abnormalFilter",
           "description": "De aanduiding die aangeeft of tijdens monstername een type inline filter gebruikt is dat afwijkt van de eisen in de gebruikte bemonsteringsnorm.",
           "unit": "",
           "code_list": "",
@@ -347,7 +346,7 @@
         {
           "name": "sample_aerated",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.sampleAerated",
+          "field": "fieldResearch/fieldObservation/sampleAerated",
           "description": "De aanduiding die aangeeft of het monster is belucht.\n\nDit kan zich voor doen wanneer de peilbuis tijdens de bemonstering slecht liep.",
           "unit": "",
           "code_list": "",
@@ -356,7 +355,7 @@
         {
           "name": "hose_reused",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.hoseReused",
+          "field": "fieldResearch/fieldObservation/hoseReused",
           "description": "De aanduiding die aangeeft of de slang die gebruikt is voor het oppompen van het grondwater nieuw is dan wel al eerder is gebruikt.\n\nVolgens de eisen in de gebruikte bemonsteringsnorm is dit meestal niet toegestaan. In de praktijk zal een slang alleen worden hergebruikt als het geen gevolgen voor het monster heeft, dat wil zeggen, wanneer de vorige bemonsteringen plaats vonden in schoon grondwater.",
           "unit": "",
           "code_list": "",
@@ -365,7 +364,7 @@
         {
           "name": "temperature_difficult_to_measure",
           "type": "text",
-          "field": "fieldResearch.fieldObservation.temperatureDifficultToMeasure",
+          "field": "fieldResearch/fieldObservation/temperatureDifficultToMeasure",
           "description": "De aanduiding die aangeeft of de temperatuur van het grondwater tijdens de bemonstering moeilijk te bepalen was.\n\nDit kan voorkomen bij een temperatuurmeting in de doorstroomcel, bijvoorbeeld door extreem warm weer in combinatie met een slechtlopende peilbuis. De gemeten temperatuur wijkt dan af van de temperatuur van het grondwater in de put.",
           "unit": "",
           "code_list": "",
@@ -380,7 +379,8 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "groundwater_monitoring_net",
@@ -410,13 +410,14 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "field_measurement",
       "places": [
         {
-          "at": "fieldResearch.fieldMeasurement",
+          "at": "fieldResearch/fieldMeasurement",
           "parent": "groundwater_analysis_report",
           "parent_key": [
             "object_hash"
@@ -442,7 +443,7 @@
         {
           "name": "field_measurement_value",
           "type": "float",
-          "field": "fieldMeasurementValue.value",
+          "field": "fieldMeasurementValue/value",
           "description": "De in het veld gemeten waarde van de parameter.\n\nDe veldmeetwaarde wordt uitgedrukt in een meeteenheid. De meeteenheid is afhankelijk van de waarde van het attribuut parameter. De aan te leveren meeteenheid is vastgelegd in de referentietabel Parameterlijst. Alleen de prefix, het voorvoegsel van de eenheid in de parameterlijst mag afwijken. Staat er bijvoorbeeld ug/l in de parameterlijst, dan is mg/l ook toegestaan of als mS/m in de parameterlijst staat, is uS/cm ook toegestaan. Een dimensieloze waarde heeft een meeteenheid 1 (cijfer 1).",
           "unit": "",
           "code_list": "",
@@ -451,7 +452,7 @@
         {
           "name": "field_measurement_value_uom",
           "type": "text",
-          "field": "fieldMeasurementValue.uom",
+          "field": "fieldMeasurementValue/uom",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -467,7 +468,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "laboratory_analysis",
@@ -490,7 +492,7 @@
         {
           "name": "responsible_laboratory_chamber_of_commerce_number",
           "type": "text",
-          "field": "responsibleLaboratory.chamberOfCommerceNumber",
+          "field": "responsibleLaboratory/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -499,7 +501,7 @@
         {
           "name": "responsible_laboratory_european_company_registration_number",
           "type": "text",
-          "field": "responsibleLaboratory.europeanCompanyRegistrationNumber",
+          "field": "responsibleLaboratory/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -514,7 +516,8 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "analysis_process",
@@ -548,7 +551,7 @@
         {
           "name": "analysis_date_void_reason",
           "type": "text",
-          "field": "analysisDate.voidReason",
+          "field": "analysisDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -581,7 +584,8 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "analysis",
@@ -617,7 +621,7 @@
         {
           "name": "analysis_measurement_value",
           "type": "float",
-          "field": "analysisMeasurementValue.value",
+          "field": "analysisMeasurementValue/value",
           "description": "Het in het laboratorium gemeten gehalte of de waargenomen waarde van de parameter. Wanneer het limietsymbool aanwezig is, mag hier de rapportagegrens geregistreerd worden in plaats van de gemeten waarde.\n\nDe bronhouder mag bij een gemeten waarde die kleiner is dan de waarde van het attribuut rapportagegrens of bij een waarde die groter is dan de hoogste grenswaarde besluiten of hij de gemeten waarde aanlevert of niet. Wanneer de bronhouder de gemeten waarde niet aanlevert, wordt in dit attribuut de rapportagegrens geregistreerd. De analysemeetwaarde wordt uitgedrukt in een meeteenheid. De meeteenheid is afhankelijk van de waarde van het attribuut parameter. De aan te leveren meeteenheid is vastgelegd in de referentietabel Parameterlijst. Alleen de prefix, het voorvoegsel van de eenheid in de parameterlijst mag afwijken. Staat er bijvoorbeeld ug/l in de parameterlijst, dan is mg/l ook toegestaan of als mS/m in de parameterlijst staat, is uS/cm ook toegestaan. Een dimensieloze waarde heeft een meeteenheid 1 (cijfer 1). Voor IMBRO/A gegevens kan het voorkomen dat de waarde van het gegeven en de eenheid (de waarde van het attribuut uom) ontbreken. In dat geval is er wel een limietsymbool aanwezig dat aangeeft dat er gemeten is en dat de gemeten waarde lager (of hoger) is dan de grenswaarde.",
           "unit": "",
           "code_list": "",
@@ -626,7 +630,7 @@
         {
           "name": "analysis_measurement_value_uom",
           "type": "text",
-          "field": "analysisMeasurementValue.uom",
+          "field": "analysisMeasurementValue/uom",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -644,7 +648,7 @@
         {
           "name": "reporting_limit",
           "type": "float",
-          "field": "reportingLimit.value",
+          "field": "reportingLimit/value",
           "description": "De door het uitvoerende laboratorium met de opdrachtgever afgesproken kleinste waarde van het gemeten gehalte of de waargenomen waarde van de parameter in een monster, die wordt gerapporteerd aan de opdrachtgever.\n\nAls de rapportagegrens, samen met het limietsymbool, al bji het gegeven analysemeetwaarde is opgenomen, hoeft het hier niet te worden herhaald. Afhankelijk van de afspraak tussen de opdrachtnemer en de opdrachtgever kan de rapportagegrens gelijk zijn aan de detectiegrens. In andere gevallen is de rapportagegrens hoger dan de detectiegrens. Waarden boven de rapportagegrens worden gerapporteerd aan de opdrachtgever. Bij een gemeten gehalte onder deze grenswaarde wordt de grenswaarde gerapporteerd aan de opdrachtgever. De rapportagegrens wordt uitgedrukt in een meeteenheid. De meeteenheid is afhankelijk van de waarde van het attribuut parameter. De aan te leveren meeteenheid is vastgelegd in de referentietabel Parameterlijst. Alleen een veelvoud of een deel van de eenheid mag voorkomen. De prefix, het voorvoegsel van de eenheid in de parameterlijst mag dus afwijken. Staat er bijvoorbeeld ug/l in de parameterlijst, dan is mg/l ook toegestaan of als mS/m in de parameterlijst staat, is uS/cm ook toegestaan. Een dimensieloze waarde heeft een meeteenheid 1 (cijfer 1).",
           "unit": "",
           "code_list": "",
@@ -653,7 +657,7 @@
         {
           "name": "reporting_limit_uom",
           "type": "text",
-          "field": "reportingLimit.uom",
+          "field": "reportingLimit/uom",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -669,7 +673,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     }
   ],
   "omitted": {}

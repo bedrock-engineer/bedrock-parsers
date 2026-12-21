@@ -33,9 +33,7 @@ def loaded(corpus_type, documents):
     name = corpus_type
     relational_schema = build(name)
     with adbc.connect(URI) as connection, connection.cursor() as cursor:
-        cursor.execute(
-            f"drop schema if exists {relational_schema.postgres_schema} cascade"
-        )
+        cursor.execute(f"drop schema if exists {relational_schema.type} cascade")
         cursor.execute(f"drop table if exists {SOURCE_FILE}")
         connection.commit()
     with tempfile.TemporaryDirectory() as directory:
@@ -67,23 +65,13 @@ def test_the_database_holds_every_value_the_projection_made(loaded, documents):
         for table in relational_schema.tables:
             for row in rows[table.name]:
                 for column in table.columns:
-                    if (cell := row[column.name]) is not None:
+                    if row[column.name] is not None:
                         key = table.name, column.name
-                        # a list counts each of its values
-                        count = len(cell) if column.is_list else 1
-                        expected[key] = expected.get(key, 0) + count
+                        expected[key] = expected.get(key, 0) + 1
     found = {}
     for table in relational_schema.tables:
-        counts = ", ".join(
-            # a list counts each of its values, as above
-            f"coalesce(sum(cardinality({c.name})), 0)"
-            if c.is_list
-            else f"count({c.name})"
-            for c in table.columns
-        )
-        row = query(
-            f"select {counts} from {relational_schema.postgres_schema}.{table.name}"
-        )[0]
+        counts = ", ".join(f"count({c.name})" for c in table.columns)
+        row = query(f"select {counts} from {relational_schema.type}.{table.name}")[0]
         for column, count in zip(table.columns, row, strict=True):
             if count:
                 found[table.name, column.name] = count
@@ -117,17 +105,17 @@ def test_a_new_relational_schema_rebuilds_the_tables_from_the_stored_documents(l
     name, relational_schema, _, _ = loaded
     tables = [t.name for t in relational_schema.tables]
     before = [
-        query(f"select count(*) from {relational_schema.postgres_schema}.{t}")[0][0]
+        query(f"select count(*) from {relational_schema.type}.{t}")[0][0]
         for t in tables
     ]
     with adbc.connect(URI) as connection, connection.cursor() as cursor:
         cursor.execute(
-            f"update {relational_schema.postgres_schema}.relational_schema set sha256 = 'an older relational schema'"
+            f"update {relational_schema.type}.relational_schema set sha256 = 'an older relational schema'"
         )
         connection.commit()
     load(name, URI, [])
     after = [
-        query(f"select count(*) from {relational_schema.postgres_schema}.{t}")[0][0]
+        query(f"select count(*) from {relational_schema.type}.{t}")[0][0]
         for t in tables
     ]
     assert after == before

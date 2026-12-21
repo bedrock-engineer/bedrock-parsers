@@ -12,17 +12,17 @@ from bro_xml_parser import NotTheRegistrationObject, Parser
 from bro_xml_tables.object_hash import object_hash
 from bro_xml_tables.paths import BRO_XML, object_schema, types
 from bro_xml_tables.project import arrow, project
-from bro_xml_tables.relational_schema import RelationalSchema, build
+from bro_xml_tables.relational_schema import RelationalSchema, build, join
 
-# Does every value the reader produces land in exactly one cell?
+# Does every value the parser produces land in exactly one cell?
 #
 # For one parsed document, every non-null value is counted by its field path (list
 # indices collapsed), under the (table, column) that the relational schema says holds that
-# path, and every non-null cell under its (table, column). A location is one value;
-# a code is its code and its codeSpace, a measure its value and uom, a void date its
-# voidReason. A list of values is one cell holding each of its values. The two
-# counts must be equal cell by cell, except a codeSpace the relational schema keeps as its
-# column's code list; a path the relational schema leaves out (`omitted`) must hold nothing.
+# path, and every non-null cell under its (table, column). A location is its x, y
+# and epsg; a code is its code and its codeSpace, a measure its value and uom, a void
+# date its voidReason. A list of values is a row per value. The two counts must be
+# equal cell by cell, except a codeSpace the relational schema keeps as its column's
+# code list; a path the relational schema leaves out (`omitted`) must hold nothing.
 
 
 def leaves(node, path: str = "") -> Iterator[str]:
@@ -32,15 +32,13 @@ def leaves(node, path: str = "") -> Iterator[str]:
             yield from leaves(item, path)
     elif isinstance(node, dict):
         if set(node) == {"voidReason"}:
-            yield f"{path}.voidReason"
-        elif set(node) >= {"x", "y"} and "epsg" in node:
-            yield path
+            yield join(path, "voidReason")
         elif set(node) == {"code", "codeSpace"}:
             yield path
-            yield f"{path}.codeSpace"
+            yield join(path, "codeSpace")
         else:
             for key, value in node.items():
-                yield from leaves(value, f"{path}.{key}".strip("."))
+                yield from leaves(value, join(path, key))
     elif node is not None:
         yield path
 
@@ -50,15 +48,13 @@ def produced(parsed: dict) -> Counter:
 
 
 def stored(relational_schema: RelationalSchema, rows: dict[str, list[dict]]) -> Counter:
-    """Filled cells per (table, column); a list counts each of its values."""
+    """Filled cells per (table, column)."""
     counts: Counter = Counter()
     for table in relational_schema.tables:
         for row in rows.get(table.name, []):
             for column in table.columns:
-                cell = row.get(column.name)
-                if cell is not None:
-                    key = (table.name, column.name)
-                    counts[key] += len(cell) if isinstance(cell, list) else 1
+                if row.get(column.name) is not None:
+                    counts[table.name, column.name] += 1
     return counts
 
 
@@ -69,7 +65,7 @@ def differences(
     (table, column) that should hold a value, or by its path if none does."""
     cells = relational_schema.cells()
     code_lists = {
-        f"{path}.codeSpace"
+        join(path, "codeSpace")
         for path, (table, column) in cells.items()
         if next(
             c for c in relational_schema.table(table).columns if c.name == column
@@ -103,7 +99,7 @@ def corpus(corpus_type, documents):
     return name, build(name), parsed, warnings
 
 
-def test_every_value_the_reader_produces_lands_in_exactly_one_cell(corpus):
+def test_every_value_the_parser_produces_lands_in_exactly_one_cell(corpus):
     _, relational_schema, parsed, _ = corpus
     failures = {}
     for bro_id, document in parsed:
@@ -119,7 +115,7 @@ def test_what_the_relational_schema_leaves_out_holds_nothing(corpus):
         path
         for _, document in parsed
         for path in produced(document)
-        if any(path == o or path.startswith(o + ".") for o in relational_schema.omitted)
+        if any(path == o or path.startswith(o + "/") for o in relational_schema.omitted)
     }
     assert held == set()
 

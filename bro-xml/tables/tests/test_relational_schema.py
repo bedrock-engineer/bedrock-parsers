@@ -11,7 +11,7 @@ from bro_xml_tables.paths import (
     RELATIONAL_SCHEMAS,
 )
 from bro_xml_tables.postgres.ddl import ddl
-from bro_xml_tables.project import ewkb_point, project
+from bro_xml_tables.project import project
 from bro_xml_tables.relational_schema import (
     build,
     check_name,
@@ -30,17 +30,37 @@ def test_snake_case_splits_before_a_capital_never_before_a_digit():
     assert snake("broId") == "bro_id"
 
 
-def test_a_name_postgres_reserves_or_cannot_hold_is_refused():
+def test_snake_case_makes_any_other_character_an_underscore():
+    # BHR-G: an XML name can hold a dot
+    assert snake("fraction0to0.2um") == "fraction0to0_2um"
+
+
+def test_a_name_reserved_too_long_or_with_another_character_is_refused():
     with pytest.raises(ValueError, match="reserved"):
         check_name("offset", "cpt")
     with pytest.raises(ValueError, match="longer than"):
         check_name("x" * 64, "cpt")
+    with pytest.raises(ValueError, match="not a name"):
+        check_name("fraction0to0.2um", "bhrg")
 
 
-def test_a_point_is_ewkb_with_its_srid():
-    point = ewkb_point({"x": 1.0, "y": 2.0, "epsg": "EPSG:28992"})
-    # little-endian, point with the SRID flag, SRID 28992, x 1.0, y 2.0
-    assert point.hex() == "010100002040710000000000000000f03f0000000000000040"
+def test_a_field_with_a_dot_in_its_name_is_read_from_its_field():
+    fractions = {
+        "type": "array",
+        "items": {
+            "properties": {
+                "fraction0to0.2um": {"type": "number", "bro:decode": "number"}
+            }
+        },
+    }
+    schema = {"properties": {"broId": {"type": "string"}, "sieve": fractions}}
+    relational_schema = relational_schema_of("x", schema, {"root": "x"})
+    (column,) = relational_schema.table("sieve").columns
+    # paths join field names with /, which an XML name cannot hold
+    assert (column.name, column.field) == ("fraction0to0_2um", "fraction0to0.2um")
+    parsed = {"broId": "X1", "sieve": [{"fraction0to0.2um": 1.5}]}
+    (row,) = project(relational_schema, parsed, "X1")["sieve"]
+    assert row["fraction0to0_2um"] == 1.5
 
 
 @pytest.mark.parametrize("name", TYPES)
@@ -77,7 +97,7 @@ def test_an_object_held_once_is_part_of_its_table_and_one_that_can_be_absent_a_t
     assert "trajectory" not in names
     survey = relational_schema.table("geotechnical_cpt_survey")
     final_depth = next(c for c in survey.columns if c.name == "final_depth")
-    assert final_depth.field == "conePenetrometerSurvey.trajectory.finalDepth"
+    assert final_depth.field == "conePenetrometerSurvey/trajectory/finalDepth"
     # parameters is held once too, but the choices make it a table.
     assert "parameters" in names
 
@@ -87,7 +107,7 @@ def test_a_wrapped_value_is_a_column_named_after_its_wrapper():
     first = test.columns[0]
     assert (first.name, first.field) == (
         "phenomenon_time",
-        "phenomenonTime.timePosition",
+        "phenomenonTime/timePosition",
     )
 
 
@@ -117,11 +137,36 @@ def test_an_inlined_optional_object_gives_nullable_columns_named_after_it_on_a_c
     # not twice (`a_location`, not `a_location_location`).
     assert columns == {
         "bro_id": ("broId", False),
-        "a_location": ("a.location", True),
-        "a_note": ("a.note", True),
-        "b_location": ("b.location", True),
-        "b_note": ("b.note", True),
+        "a_location_x": ("a/location/x", True),
+        "a_location_y": ("a/location/y", True),
+        "a_location_epsg": ("a/location/epsg", True),
+        "a_note": ("a/note", True),
+        "b_location_x": ("b/location/x", True),
+        "b_location_y": ("b/location/y", True),
+        "b_location_epsg": ("b/location/epsg", True),
+        "b_note": ("b/note", True),
     }
+
+
+def test_a_location_is_three_columns_that_the_table_names_a_point():
+    (root,) = small_relational_schema({"inline": {"a": "why", "b": "why"}})
+    assert [(p.name, p.x, p.y, p.epsg) for p in root.points] == [
+        ("a_location", "a_location_x", "a_location_y", "a_location_epsg"),
+        ("b_location", "b_location_x", "b_location_y", "b_location_epsg"),
+    ]
+    relational_schema = relational_schema_of(
+        "x",
+        {"properties": {"location": {"type": "object", "bro:decode": "gmlLocation"}}},
+        {"root": "x"},
+    )
+    parsed = {"location": {"x": 4.9, "y": 52.4, "epsg": "EPSG:4258"}}
+    (row,) = project(relational_schema, parsed, "X1")["x"]
+    # each keeps the CRS its document gives
+    assert (row["location_x"], row["location_y"], row["location_epsg"]) == (
+        4.9,
+        52.4,
+        "EPSG:4258",
+    )
 
 
 def test_a_bro_id_is_an_ordinary_column_and_the_key_is_the_object_hash():
@@ -197,32 +242,39 @@ def test_rows_are_numbered_in_document_order_within_their_parent():
     assert rows["additional_investigation"] == []
 
 
-def test_a_list_of_codes_is_one_array_column_and_an_empty_list_null():
+def test_a_list_of_values_is_a_table_with_a_row_per_value():
     code = {"$ref": "#/$defs/Coded", "bro:decode": "code"}
     schema = {
         "properties": {
             "broId": {"type": "string"},
             "procedure": {"type": "array", "items": code, "minItems": 1},
-            "irregularity": {"type": "array", "items": code, "maxItems": 2},
+            "note": {"type": "array", "items": {"type": "string"}},
         }
     }
     relational_schema = relational_schema_of("x", schema, {"root": "x"})
-    (root,) = relational_schema.tables
-    columns = {c.name: (c.type, c.nullable) for c in root.columns}
-    # minItems 1: never empty, so not null
-    assert columns["procedure"] == ("list<text>", False)
-    assert columns["irregularity"] == ("list<text>", True)
+    assert [c.name for c in relational_schema.table("x").columns] == ["bro_id"]
+    procedure = relational_schema.table("procedure")
+    # its index is named after its one column, which reads the value itself
+    assert procedure.key == ["object_hash", "procedure_index"]
+    assert [(c.name, c.type, c.field, c.nullable) for c in procedure.columns] == [
+        ("procedure", "text", "", False),
+        ("procedure_code_space", "text", "codeSpace", False),
+    ]
     parsed = {
         "broId": "X1",
         "procedure": [
             {"code": "b", "codeSpace": "urn:x"},
             {"code": "a", "codeSpace": "urn:x"},
         ],
-        "irregularity": [],
+        "note": ["first", "second"],
     }
-    (row,) = project(relational_schema, parsed, "X1")["x"]
-    # the codes, in document order
-    assert (row["procedure"], row["irregularity"]) == (["b", "a"], None)
+    rows = project(relational_schema, parsed, "X1")
+    # the values, in document order
+    assert [(r["procedure_index"], r["procedure"]) for r in rows["procedure"]] == [
+        (1, "b"),
+        (2, "a"),
+    ]
+    assert [r["note"] for r in rows["note"]] == ["first", "second"]
 
 
 def layers(choices: dict | None = None, types=("t:Soil", "t:Soil")):
@@ -287,11 +339,11 @@ def test_the_same_object_in_several_places_is_one_table_pointing_to_one_of_them(
 
 
 def test_an_object_kept_apart_follows_the_rule_in_each_place():
-    relational_schema = layers({"separate": {"layer.component.soil": "why"}})
+    relational_schema = layers({"separate": {"layer/component/soil": "why"}})
     assert [p.parent for p in relational_schema.table("soil").places] == ["layer"]
     # held once in a component: its fields are columns there
     fields = [c.field for c in relational_schema.table("component").columns]
-    assert fields == ["soil.name", "soil.colour"]
+    assert fields == ["soil/name", "soil/colour"]
 
 
 def test_objects_with_the_same_fields_but_different_xsd_types_are_not_shared():
@@ -299,7 +351,7 @@ def test_objects_with_the_same_fields_but_different_xsd_types_are_not_shared():
     assert [p.parent for p in relational_schema.table("soil").places] == ["layer"]
     # held once in a component: its fields are columns there
     fields = [c.field for c in relational_schema.table("component").columns]
-    assert fields == ["soil.name", "soil.colour"]
+    assert fields == ["soil/name", "soil/colour"]
 
 
 def test_table_names_that_clash_or_are_reserved_grow_their_path_until_unique():

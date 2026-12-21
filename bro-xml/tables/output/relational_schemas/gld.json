@@ -1,6 +1,5 @@
 {
   "type": "gld",
-  "postgres_schema": "gld",
   "object_hash_type": "char(64)",
   "index_type": "integer",
   "source": {
@@ -86,7 +85,7 @@
         {
           "name": "object_registration_time",
           "type": "text",
-          "field": "registrationHistory.objectRegistrationTime",
+          "field": "registrationHistory/objectRegistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -95,7 +94,7 @@
         {
           "name": "registration_status",
           "type": "text",
-          "field": "registrationHistory.registrationStatus",
+          "field": "registrationHistory/registrationStatus",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:RegistrationStatus",
@@ -104,7 +103,7 @@
         {
           "name": "latest_addition_time",
           "type": "text",
-          "field": "registrationHistory.latestAdditionTime",
+          "field": "registrationHistory/latestAdditionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -113,7 +112,7 @@
         {
           "name": "registration_completion_time",
           "type": "text",
-          "field": "registrationHistory.registrationCompletionTime",
+          "field": "registrationHistory/registrationCompletionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -122,7 +121,7 @@
         {
           "name": "corrected",
           "type": "boolean",
-          "field": "registrationHistory.corrected",
+          "field": "registrationHistory/corrected",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -131,7 +130,7 @@
         {
           "name": "latest_correction_time",
           "type": "text",
-          "field": "registrationHistory.latestCorrectionTime",
+          "field": "registrationHistory/latestCorrectionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -140,7 +139,7 @@
         {
           "name": "under_review",
           "type": "boolean",
-          "field": "registrationHistory.underReview",
+          "field": "registrationHistory/underReview",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -149,7 +148,7 @@
         {
           "name": "under_review_time",
           "type": "text",
-          "field": "registrationHistory.underReviewTime",
+          "field": "registrationHistory/underReviewTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -158,7 +157,7 @@
         {
           "name": "deregistered",
           "type": "boolean",
-          "field": "registrationHistory.deregistered",
+          "field": "registrationHistory/deregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -167,7 +166,7 @@
         {
           "name": "deregistration_time",
           "type": "text",
-          "field": "registrationHistory.deregistrationTime",
+          "field": "registrationHistory/deregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -176,7 +175,7 @@
         {
           "name": "reregistered",
           "type": "boolean",
-          "field": "registrationHistory.reregistered",
+          "field": "registrationHistory/reregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -185,7 +184,7 @@
         {
           "name": "reregistration_time",
           "type": "text",
-          "field": "registrationHistory.reregistrationTime",
+          "field": "registrationHistory/reregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -212,7 +211,7 @@
         {
           "name": "monitoring_point_bro_id",
           "type": "text",
-          "field": "monitoringPoint.broId",
+          "field": "monitoringPoint/broId",
           "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
@@ -221,14 +220,15 @@
         {
           "name": "tube_number",
           "type": "integer",
-          "field": "monitoringPoint.tubeNumber",
+          "field": "monitoringPoint/tubeNumber",
           "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "groundwater_monitoring_net",
@@ -258,7 +258,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "observation",
@@ -299,7 +300,7 @@
         {
           "name": "begin_position",
           "type": "text",
-          "field": "phenomenonTime.beginPosition",
+          "field": "phenomenonTime/beginPosition",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -308,7 +309,7 @@
         {
           "name": "end_position",
           "type": "text",
-          "field": "phenomenonTime.endPosition",
+          "field": "phenomenonTime/endPosition",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -317,7 +318,7 @@
         {
           "name": "result_time",
           "type": "text",
-          "field": "resultTime.timePosition",
+          "field": "resultTime/timePosition",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -344,14 +345,15 @@
         {
           "name": "result_id",
           "type": "text",
-          "field": "result.id",
+          "field": "result/id",
           "description": "",
           "unit": "",
           "code_list": "",
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "observation_metadata",
@@ -375,7 +377,7 @@
         {
           "name": "date_stamp_date",
           "type": "text",
-          "field": "dateStamp.date",
+          "field": "dateStamp/date",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -384,7 +386,7 @@
         {
           "name": "date_stamp_date_time",
           "type": "text",
-          "field": "dateStamp.dateTime",
+          "field": "dateStamp/dateTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -408,7 +410,8 @@
           ],
           "required": true
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "contact",
@@ -449,7 +452,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "related_observation",
@@ -490,7 +494,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "valid_time",
@@ -530,7 +535,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "procedure",
@@ -579,7 +585,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "parameter",
@@ -637,20 +644,21 @@
         {
           "name": "value_code_space",
           "type": "text",
-          "field": "value.codeSpace",
+          "field": "value/codeSpace",
           "description": "",
           "unit": "",
           "code_list": "",
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "point",
       "places": [
         {
-          "at": "result.point",
+          "at": "result/point",
           "parent": "observation",
           "parent_key": [
             "object_hash",
@@ -678,7 +686,7 @@
         {
           "name": "value",
           "type": "float",
-          "field": "value.value",
+          "field": "value/value",
           "description": "The value of a measurement timeseries is a measure",
           "unit": "",
           "code_list": "",
@@ -687,14 +695,15 @@
         {
           "name": "value_uom",
           "type": "text",
-          "field": "value.uom",
+          "field": "value/uom",
           "description": "",
           "unit": "",
           "code_list": "",
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "point_metadata",
@@ -736,7 +745,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "qualifier",
@@ -788,15 +798,6 @@
           "nullable": true
         },
         {
-          "name": "quality",
-          "type": "list<text>",
-          "field": "quality",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
           "name": "code_space",
           "type": "text",
           "field": "codeSpace",
@@ -815,7 +816,45 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "quality",
+      "places": [
+        {
+          "at": "quality",
+          "parent": "qualifier",
+          "parent_key": [
+            "object_hash",
+            "observation_index",
+            "point_index",
+            "qualifier_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "observation_index",
+        "point_index",
+        "qualifier_index",
+        "quality_index"
+      ],
+      "index": "quality_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "quality",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "nil_values",
@@ -839,18 +878,46 @@
       ],
       "index": null,
       "description": "",
+      "columns": [],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "nil_value",
+      "places": [
+        {
+          "at": "nilValue",
+          "parent": "nil_values",
+          "parent_key": [
+            "object_hash",
+            "observation_index",
+            "point_index",
+            "qualifier_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "observation_index",
+        "point_index",
+        "qualifier_index",
+        "nil_value_index"
+      ],
+      "index": "nil_value_index",
+      "description": "",
       "columns": [
         {
           "name": "nil_value",
-          "type": "list<text>",
-          "field": "nilValue",
+          "type": "text",
+          "field": "",
           "description": "",
           "unit": "",
           "code_list": "",
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "qualifier_constraint",
@@ -876,15 +943,6 @@
       "description": "",
       "columns": [
         {
-          "name": "value",
-          "type": "list<text>",
-          "field": "value",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
           "name": "pattern",
           "type": "text",
           "field": "pattern",
@@ -894,7 +952,45 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "value",
+      "places": [
+        {
+          "at": "value",
+          "parent": "qualifier_constraint",
+          "parent_key": [
+            "object_hash",
+            "observation_index",
+            "point_index",
+            "qualifier_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "observation_index",
+        "point_index",
+        "qualifier_index",
+        "value_index"
+      ],
+      "index": "value_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "value",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     }
   ],
   "omitted": {}

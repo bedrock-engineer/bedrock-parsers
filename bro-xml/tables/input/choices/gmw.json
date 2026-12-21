@@ -1,5 +1,4 @@
 {
   "$comment": "Our choices for the GMW tables, which the object schema cannot make. Only the root table's name so far, after BRO's name for the registration object: Groundwater monitoring well (GMW). Overrides and omits wait for a corpus of real documents to justify them.",
-  "postgres_schema": "gmw",
   "root": "groundwater_monitoring_well"
 }

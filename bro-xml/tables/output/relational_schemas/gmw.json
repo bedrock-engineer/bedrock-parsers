@@ -1,6 +1,5 @@
 {
   "type": "gmw",
-  "postgres_schema": "gmw",
   "object_hash_type": "char(64)",
   "index_type": "integer",
   "source": {
@@ -205,7 +204,7 @@
         {
           "name": "object_registration_time",
           "type": "text",
-          "field": "registrationHistory.objectRegistrationTime",
+          "field": "registrationHistory/objectRegistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -214,7 +213,7 @@
         {
           "name": "registration_status",
           "type": "text",
-          "field": "registrationHistory.registrationStatus",
+          "field": "registrationHistory/registrationStatus",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:RegistrationStatus",
@@ -223,7 +222,7 @@
         {
           "name": "latest_addition_time",
           "type": "text",
-          "field": "registrationHistory.latestAdditionTime",
+          "field": "registrationHistory/latestAdditionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -232,7 +231,7 @@
         {
           "name": "registration_completion_time",
           "type": "text",
-          "field": "registrationHistory.registrationCompletionTime",
+          "field": "registrationHistory/registrationCompletionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -241,7 +240,7 @@
         {
           "name": "corrected",
           "type": "boolean",
-          "field": "registrationHistory.corrected",
+          "field": "registrationHistory/corrected",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -250,7 +249,7 @@
         {
           "name": "latest_correction_time",
           "type": "text",
-          "field": "registrationHistory.latestCorrectionTime",
+          "field": "registrationHistory/latestCorrectionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -259,7 +258,7 @@
         {
           "name": "under_review",
           "type": "boolean",
-          "field": "registrationHistory.underReview",
+          "field": "registrationHistory/underReview",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -268,7 +267,7 @@
         {
           "name": "under_review_time",
           "type": "text",
-          "field": "registrationHistory.underReviewTime",
+          "field": "registrationHistory/underReviewTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -277,7 +276,7 @@
         {
           "name": "deregistered",
           "type": "boolean",
-          "field": "registrationHistory.deregistered",
+          "field": "registrationHistory/deregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -286,7 +285,7 @@
         {
           "name": "deregistration_time",
           "type": "text",
-          "field": "registrationHistory.deregistrationTime",
+          "field": "registrationHistory/deregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -295,7 +294,7 @@
         {
           "name": "reregistered",
           "type": "boolean",
-          "field": "registrationHistory.reregistered",
+          "field": "registrationHistory/reregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -304,7 +303,7 @@
         {
           "name": "reregistration_time",
           "type": "text",
-          "field": "registrationHistory.reregistrationTime",
+          "field": "registrationHistory/reregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -313,7 +312,7 @@
         {
           "name": "well_construction_date",
           "type": "text",
-          "field": "wellHistory.wellConstructionDate",
+          "field": "wellHistory/wellConstructionDate",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -322,7 +321,7 @@
         {
           "name": "well_construction_date_void_reason",
           "type": "text",
-          "field": "wellHistory.wellConstructionDate.voidReason",
+          "field": "wellHistory/wellConstructionDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -331,7 +330,7 @@
         {
           "name": "well_removal_date",
           "type": "text",
-          "field": "wellHistory.wellRemovalDate",
+          "field": "wellHistory/wellRemovalDate",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -340,7 +339,7 @@
         {
           "name": "well_removal_date_void_reason",
           "type": "text",
-          "field": "wellHistory.wellRemovalDate.voidReason",
+          "field": "wellHistory/wellRemovalDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -380,7 +379,8 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "delivered_location",
@@ -400,9 +400,27 @@
       "description": "",
       "columns": [
         {
-          "name": "location",
-          "type": "point",
-          "field": "location",
+          "name": "location_x",
+          "type": "float",
+          "field": "location/x",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "location_y",
+          "type": "float",
+          "field": "location/y",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "location_epsg",
+          "type": "text",
+          "field": "location/epsg",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -418,7 +436,15 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": [
+        {
+          "name": "location",
+          "x": "location_x",
+          "y": "location_y",
+          "epsg": "location_epsg"
+        }
+      ]
     },
     {
       "name": "delivered_vertical_position",
@@ -483,7 +509,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "standardized_location",
@@ -503,9 +530,27 @@
       "description": "De begrenzing van de bodemlocatie of het aangepakt gebied op het aardoppervlak zoals die door de basisregistratie ondergrond is getransformeerd.\n\nHet gegeven staat niet in een brondocument. De gestandaardiseerde locatie wordt door de basisregistratie ondergrond berekend ten behoeve van afnemers.",
       "columns": [
         {
-          "name": "location",
-          "type": "point",
-          "field": "location",
+          "name": "location_x",
+          "type": "float",
+          "field": "location/x",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "location_y",
+          "type": "float",
+          "field": "location/y",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "location_epsg",
+          "type": "text",
+          "field": "location/epsg",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -521,13 +566,21 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": [
+        {
+          "name": "location",
+          "x": "location_x",
+          "y": "location_y",
+          "epsg": "location_epsg"
+        }
+      ]
     },
     {
       "name": "intermediate_event",
       "places": [
         {
-          "at": "wellHistory.intermediateEvent",
+          "at": "wellHistory/intermediateEvent",
           "parent": "groundwater_monitoring_well",
           "parent_key": [
             "object_hash"
@@ -562,7 +615,7 @@
         {
           "name": "event_date_void_reason",
           "type": "text",
-          "field": "eventDate.voidReason",
+          "field": "eventDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -577,7 +630,8 @@
           ],
           "required": true
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "event_data",
@@ -598,7 +652,8 @@
       "index": null,
       "description": "",
       "columns": [],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "tube_data",
@@ -756,7 +811,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "electrode_data",
@@ -824,7 +880,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "well_data",
@@ -891,7 +948,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "event_data_survey",
@@ -916,7 +974,7 @@
         {
           "name": "geotechnical_cpt_survey_data",
           "type": "text",
-          "field": "geotechnicalCPTSurveyData.broId",
+          "field": "geotechnicalCPTSurveyData/broId",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -925,7 +983,7 @@
         {
           "name": "borehole_research_data",
           "type": "text",
-          "field": "boreholeResearchData.broId",
+          "field": "boreholeResearchData/broId",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -940,7 +998,8 @@
           ],
           "required": true
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "monitoring_tube",
@@ -1071,7 +1130,7 @@
         {
           "name": "tube_packing_material",
           "type": "text",
-          "field": "materialUsed.tubePackingMaterial",
+          "field": "materialUsed/tubePackingMaterial",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:gmw:TubePackingMaterial",
@@ -1080,7 +1139,7 @@
         {
           "name": "tube_material",
           "type": "text",
-          "field": "materialUsed.tubeMaterial",
+          "field": "materialUsed/tubeMaterial",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:gmw:TubeMaterial",
@@ -1089,7 +1148,7 @@
         {
           "name": "glue",
           "type": "text",
-          "field": "materialUsed.glue",
+          "field": "materialUsed/glue",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:gmw:Glue",
@@ -1098,7 +1157,7 @@
         {
           "name": "screen_length",
           "type": "float",
-          "field": "screen.screenLength",
+          "field": "screen/screenLength",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -1107,7 +1166,7 @@
         {
           "name": "screen_protection",
           "type": "text",
-          "field": "screen.screenProtection",
+          "field": "screen/screenProtection",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:gmw:ScreenProtection",
@@ -1116,7 +1175,7 @@
         {
           "name": "sock_material",
           "type": "text",
-          "field": "screen.sockMaterial",
+          "field": "screen/sockMaterial",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:gmw:SockMaterial",
@@ -1125,7 +1184,7 @@
         {
           "name": "screen_top_position",
           "type": "float",
-          "field": "screen.screenTopPosition",
+          "field": "screen/screenTopPosition",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -1134,7 +1193,7 @@
         {
           "name": "screen_bottom_position",
           "type": "float",
-          "field": "screen.screenBottomPosition",
+          "field": "screen/screenBottomPosition",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -1143,7 +1202,7 @@
         {
           "name": "plain_tube_part",
           "type": "float",
-          "field": "plainTubePart.plainTubePartLength",
+          "field": "plainTubePart/plainTubePartLength",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -1152,14 +1211,15 @@
         {
           "name": "sediment_sump",
           "type": "float",
-          "field": "sedimentSump.sedimentSumpLength",
+          "field": "sedimentSump/sedimentSumpLength",
           "description": "",
           "unit": "m",
           "code_list": "",
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "inserted_part",
@@ -1208,7 +1268,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "geo_ohm_cable",
@@ -1249,7 +1310,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "electrode",
@@ -1310,7 +1372,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "survey",
@@ -1333,7 +1396,7 @@
         {
           "name": "borehole_research",
           "type": "text",
-          "field": "boreholeResearch.broId",
+          "field": "boreholeResearch/broId",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -1342,7 +1405,7 @@
         {
           "name": "geotechnical_cpt_survey",
           "type": "text",
-          "field": "geotechnicalCPTSurvey.broId",
+          "field": "geotechnicalCPTSurvey/broId",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -1357,7 +1420,8 @@
           ],
           "required": true
         }
-      ]
+      ],
+      "points": []
     }
   ],
   "omitted": {}

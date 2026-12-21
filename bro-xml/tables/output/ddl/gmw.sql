@@ -90,13 +90,18 @@ comment on column gmw.groundwater_monitoring_well.registration_status is '[urn:b
 
 create table gmw.delivered_location (
   object_hash char(64) not null,
-  location geometry(Point) not null,
+  location_x double precision not null,
+  location_y double precision not null,
+  location_epsg text not null,
   horizontal_positioning_method text not null,
+  location geometry(Point) generated always as (ST_SetSRID(ST_MakePoint(location_x, location_y), split_part(location_epsg, ':', -1)::integer)) stored,
   primary key (object_hash),
   foreign key (object_hash) references gmw.groundwater_monitoring_well (object_hash) on delete cascade
 );
 
 comment on column gmw.delivered_location.horizontal_positioning_method is '[urn:bro:gmw:HorizontalPositioningMethod]';
+
+comment on column gmw.delivered_location.location is 'The point location_x, location_y in the CRS location_epsg, made by Postgres from those columns.';
 
 create index on gmw.delivered_location using gist (location);
 
@@ -123,8 +128,11 @@ comment on column gmw.delivered_vertical_position.ground_level_positioning_metho
 
 create table gmw.standardized_location (
   object_hash char(64) not null,
-  location geometry(Point) not null,
+  location_x double precision not null,
+  location_y double precision not null,
+  location_epsg text not null,
   coordinate_transformation text not null,
+  location geometry(Point) generated always as (ST_SetSRID(ST_MakePoint(location_x, location_y), split_part(location_epsg, ':', -1)::integer)) stored,
   primary key (object_hash),
   foreign key (object_hash) references gmw.groundwater_monitoring_well (object_hash) on delete cascade
 );
@@ -134,6 +142,8 @@ comment on table gmw.standardized_location is 'De begrenzing van de bodemlocatie
 Het gegeven staat niet in een brondocument. De gestandaardiseerde locatie wordt door de basisregistratie ondergrond berekend ten behoeve van afnemers.';
 
 comment on column gmw.standardized_location.coordinate_transformation is '[urn:bro:CoordinateTransformation]';
+
+comment on column gmw.standardized_location.location is 'The point location_x, location_y in the CRS location_epsg, made by Postgres from those columns.';
 
 create index on gmw.standardized_location using gist (location);
 
@@ -364,4 +374,4 @@ create table gmw.survey (
   check (num_nonnulls(borehole_research, geotechnical_cpt_survey) = 1)
 );
 
-insert into gmw.relational_schema (sha256, object_schema) values ('0b0b835c3dd3aa1b9f60e346da92e229d0e2b3c032600cb050fa059f1f5010a8', '{"registrationObjects": ["GMW_PO", "GMW_PO_DP", "GMW_PPO", "GMW_PPO_DP"], "version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');
+insert into gmw.relational_schema (sha256, object_schema) values ('bb078128d4d3b1be65478d555ed21193da3e1b3dbb3ffa926af5c843b9598157', '{"registrationObjects": ["GMW_PO", "GMW_PO_DP", "GMW_PPO", "GMW_PPO_DP"], "version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');

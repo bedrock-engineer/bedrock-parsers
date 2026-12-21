@@ -8,8 +8,10 @@
   can turn either way round, with the reason.
 - An object that only wraps one value (GML's `phenomenonTime/timePosition`) is
   that value: a column named after the object.
-- A list of values (BHR-GT's `boringProcedure`: codes) is one array column, in
-  document order; a code list the schema fixes leaves only the codes.
+- A list of values (BHR-GT's `boringProcedure`: codes) is a table too, with a row
+  per value, in document order: not every database has array columns. A code list
+  the schema fixes leaves only the codes. Its index is named after its column
+  (`removed_material_index`), not after the table, whose name can be long.
 - A row is keyed by the `object_hash` of the object it comes from
   (`object_hash.py`) and its position in each list it lies in, counting from 1
   within its parent's row: an electrode is (object_hash, monitoring_tube_index,
@@ -23,7 +25,9 @@
   numbered in the document (`soil_index`), and each row points to the one row it
   lies in by that row's key, the other pointers null. The choices can keep such
   an object apart (`separate`).
-- A table is named after its object, a column after its field, in snake_case.
+- A table is named after its object, a column after its field, in snake_case,
+  with any other character an underscore (BHR-G's `fraction0to0.2um` is
+  `fraction0to0_2um`).
   Table names that clash, or that Postgres reserves, each get one more part of
   their path in front until none do (GMW's `survey` and `event_data_survey`).
   Columns of one table that would share a name, or whose name Postgres reserves,
@@ -31,8 +35,10 @@
   `standardized_location`, `delivered_vertical_position_offset`).
 - Its type follows the field's decode: text, codes and BRO's partial dates and
   times are `text` (so `onbekend` and `2004` keep their meaning), numbers are
-  `float` or `integer`, locations are `point`, and a list of values is
-  `list<text>` and so on. The types are no database's: `postgres/ddl.py` maps them.
+  `float` or `integer`. The types are no database's: `postgres/ddl.py` maps them.
+- A location is three columns, `_x`, `_y` and `_epsg`, as in the object schema:
+  every database can hold those, and the table names them a point (`points`), so
+  a database with geometry can make one. Each keeps the CRS its document gives.
   The key's types are stated too: `object_hash` is `char(64)`, a fixed length
   that every database can key on, and each index is an `integer`.
 - A choice (`bro:choice`: GMW's survey is a CPT or a borehole research) holds one
@@ -47,8 +53,11 @@
 The choices (`tables/input/choices/<type>.json`) are ours, what the schema cannot
 decide: the root table, objects that are part of their table (`inline`) or a
 table of their own (`table`) against the rule, objects kept apart (`separate`),
-tables and columns to rename, and fields to leave out with the reason. A location
-column has no fixed SRID: each value keeps the CRS its document gives.
+tables and columns to rename, and fields to leave out with the reason.
+
+A path names a field in the object: the names of the fields from the object
+down, joined by `/` (`conePenetrometerSurvey/trajectory/finalDepth`). Not by
+`.`, which an XML name can hold (`fraction0to0.2um`) and `/` cannot.
 """
 
 from __future__ import annotations
@@ -76,9 +85,15 @@ TYPES = {
     "quantity": "float",
     "number": "float",
     "integer": "integer",
-    "gmlLocation": "point",
 }
 CSV_TYPES = {"number": "float", "integer": "integer"}
+NAME = re.compile(r"[a-z][a-z0-9_]*")
+"""A table or column name that every database takes without quotes."""
+
+
+def join(*parts: str) -> str:
+    """The path of the fields `parts`, leaving out empty ones (the root)."""
+    return "/".join(p for p in parts if p)
 
 
 @dataclass
@@ -93,15 +108,6 @@ class Column:
     """The code list the schema fixes for every code (its `codeSpace`)."""
     nullable: bool = True
 
-    @property
-    def is_list(self) -> bool:
-        return self.type.startswith("list<")
-
-    @property
-    def item_type(self) -> str:
-        """The type of each value: `text` for both `text` and `list<text>`."""
-        return self.type.removeprefix("list<").removesuffix(">")
-
 
 @dataclass
 class OneOf:
@@ -110,6 +116,17 @@ class OneOf:
 
     columns: list[str]
     required: bool
+
+
+@dataclass
+class Point:
+    """Columns that together are one location: a database with geometry can make
+    a point `name` of them, in the CRS of its `epsg` (`EPSG:28992`)."""
+
+    name: str
+    x: str
+    y: str
+    epsg: str
 
 
 @dataclass
@@ -139,6 +156,7 @@ class Table:
     description: str = ""
     columns: list[Column] = field(default_factory=list)
     one_of: list[OneOf] = field(default_factory=list)
+    points: list[Point] = field(default_factory=list)
 
     @property
     def shared(self) -> bool:
@@ -171,7 +189,6 @@ class Table:
 @dataclass
 class RelationalSchema:
     type: str
-    postgres_schema: str
     object_hash_type: str
     """The type of `object_hash`, the first column of every key."""
     index_type: str
@@ -189,7 +206,7 @@ class RelationalSchema:
     def paths(self, table: Table) -> list[str]:
         """Every path in the document where the object of a table occurs."""
         return [
-            f"{above}.{place.at}".strip(".")
+            join(above, place.at)
             for place in table.places
             for above in (
                 self.paths(self.table(place.parent)) if place.parent else [""]
@@ -199,7 +216,7 @@ class RelationalSchema:
     def cells(self) -> dict[str, tuple[str, str]]:
         """The (table, column) that holds each value path of the document."""
         return {
-            f"{path}.{column.field}".strip("."): (table.name, column.name)
+            join(path, column.field): (table.name, column.name)
             for table in self.tables
             for path in self.paths(table)
             for column in table.columns
@@ -316,19 +333,26 @@ MAX_NAME = 63
 
 def snake(name: str) -> str:
     """`porePressureU1Before` → `pore_pressure_u1_before`, `inclinationEW` →
-    `inclination_ew`: split before a capital, never before a digit."""
+    `inclination_ew`: split before a capital, never before a digit. Any other
+    character is an underscore: `fraction0to0.2um` → `fraction0to0_2um`."""
     name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", name)
-    return re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", "_", name).lower()
+    name = re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", "_", name).lower()
+    return re.sub(r"[^a-z0-9_]", "_", name)
 
 
 def check_name(name: str, where: str) -> None:
+    if not NAME.fullmatch(name):
+        raise ValueError(
+            f"{where}: {name} is not a name every database takes; rename it in "
+            "the choices (lower case letters, digits and _, starting with a letter)"
+        )
     if name in RESERVED:
         raise ValueError(
             f"{where}: {name} is reserved in Postgres; rename it in the choices"
         )
     if len(name) > MAX_NAME:
         raise ValueError(
-            f"{where}: {name} is longer than Postgres's {MAX_NAME} characters"
+            f"{where}: {name} is longer than {MAX_NAME} characters, the most every database takes; rename it in the choices"
         )
 
 
@@ -361,6 +385,10 @@ class Walk:
         self.alternatives: list[tuple[Table, list[Column], bool]] = []
         # the columns of a choice's alternatives, by id
         self.chosen: set[int] = set()
+        # the columns that are a location, until `locate` makes each three
+        self.locations: list[Column] = []
+        # the tables of a list of values, by id
+        self.values: set[int] = set()
 
     def resolve(self, node: dict) -> dict:
         while "$ref" in node:
@@ -431,7 +459,7 @@ class Walk:
 
         def visit(node: dict, at: str) -> None:
             for name, raw in node["properties"].items():
-                path = f"{at}.{name}".strip(".")
+                path = join(at, name)
                 if path in self.omit:
                     continue
                 kind, resolved = self.kind(raw)
@@ -502,7 +530,7 @@ class Walk:
                 f"{self.name}: {path} occurs twice in one table; keep it apart "
                 "with `separate` in the choices"
             )
-        at = path.removeprefix(self.base[id(parent)]).strip(".")
+        at = path.removeprefix(self.base[id(parent)]).strip("/")
         self.placements[id(table)].append((at, parent))
 
     def name_tables(self) -> None:
@@ -518,7 +546,7 @@ class Walk:
             elif path in renames:
                 fixed[id(table)] = renames[path]
         parts = {
-            id(t): self.base[id(t)].split(".")
+            id(t): self.base[id(t)].split("/")
             for t in self.tables
             if id(t) not in fixed
         }
@@ -558,7 +586,10 @@ class Walk:
                 continue
             if len(placements) == 1:
                 ((at, parent),) = placements
-                table.index = f"{table.name}_index" if self.listed[id(table)] else None
+                # a list of values: after its one column, as its table's name
+                # can be long (`water_content_determination_removed_material`)
+                own = table.columns[0].name if id(table) in self.values else table.name
+                table.index = f"{own}_index" if self.listed[id(table)] else None
                 table.key = parent.key + ([table.index] if table.index else [])
                 table.places = [Place(at, parent.name, list(parent.key))]
                 continue
@@ -572,6 +603,8 @@ class Walk:
                     last = f"{parent.name}_{last}"
                 table.places.append(Place(at, parent.name, [*outer, last]))
         for table in self.tables:
+            for name in table.key + table.parent_columns:
+                check_name(name, f"{self.name}: {table.name}")
             values = {c.name for c in table.columns}
             if clash := values & set(table.key + table.parent_columns):
                 raise ValueError(
@@ -592,7 +625,7 @@ class Walk:
         number and `_uom`, a code whose code list the schema leaves open its code
         and `_code_space`, and a date that can be void its date and
         `_void_reason`: what the schema fixes is the column's metadata instead."""
-        field_of = path.removeprefix(self.base[id(table)]).strip(".")
+        field_of = path.removeprefix(self.base[id(table)]).strip("/")
 
         def add(name, kind, field_, nullable, **metadata) -> Column:
             column = Column(name=name, type=kind, field=field_, nullable=nullable)
@@ -616,26 +649,22 @@ class Walk:
             )
             return
         decode = leaf.get("bro:decode", "text")
-
-        def typed(kind: str) -> str:
-            return f"list<{kind}>" if leaf.get("list") else kind
-
         description = leaf.get("description", "")
         if decode == "measure":
             add(
                 name,
-                typed("float"),
-                f"{field_of}.value",
+                "float",
+                join(field_of, "value"),
                 not required,
                 description=description,
             )
-            add(f"{name}_uom", typed("text"), f"{field_of}.uom", not required)
+            add(f"{name}_uom", "text", join(field_of, "uom"), not required)
             return
         if decode == "code":
             code_list = fixed_code_list(leaf)
             add(
                 name,
-                typed("text"),
+                "text",
                 field_of,
                 not required,
                 code_list=code_list,
@@ -644,19 +673,27 @@ class Walk:
             if not code_list:
                 add(
                     f"{name}_code_space",
-                    typed("text"),
-                    f"{field_of}.codeSpace",
+                    "text",
+                    join(field_of, "codeSpace"),
                     not required,
                 )
             return
         if decode == "date" and "bro:voidReason" in leaf:
             date = add(name, "text", field_of, True, description=description)
-            reason = add(f"{name}_void_reason", "text", f"{field_of}.voidReason", True)
+            reason = add(
+                f"{name}_void_reason", "text", join(field_of, "voidReason"), True
+            )
             self.alternatives.append((table, [date, reason], required))
+            return
+        if decode == "gmlLocation":
+            # one column while the columns are named, three after (`locate`)
+            self.locations.append(
+                add(name, "location", field_of, not required, description=description)
+            )
             return
         add(
             name,
-            typed(TYPES[decode]),
+            TYPES[decode],
             field_of,
             not required,
             unit=leaf.get("bro:unit", ""),
@@ -719,14 +756,14 @@ class Walk:
             return
         columns = []
         for name in node["properties"]:
-            at = f"{path}.{name}".strip(".")
+            at = join(path, name)
             if at in self.omit:
                 continue
             found = [
                 c
                 for c in table.columns[start:]
                 if (source := self.sources[id(c)][0]) == at
-                or source.startswith(f"{at}.")
+                or source.startswith(f"{at}/")
             ]
             if len(found) != 1:
                 raise ValueError(
@@ -765,7 +802,7 @@ class Walk:
         """The fields of `node` into `table`. `optional`: `node` is an object that
         can be absent and is part of `table`; `inside`: the name of that object."""
         for name, raw in node["properties"].items():
-            path = f"{at}.{name}".strip(".")
+            path = join(at, name)
             if path in self.omit:
                 self.omitted[path] = self.omit[path]
                 continue
@@ -778,7 +815,7 @@ class Walk:
                 for column in raw["bro:decoder"]["columns"]:
                     self.column(
                         rows,
-                        f"{path}.{column}",
+                        join(path, column),
                         snake(column),
                         {"csv": cells[column]},
                         required=not nullable(cells[column]),
@@ -789,27 +826,18 @@ class Walk:
                     self.walk(resolved, path, items)
                     self.choose(resolved, path, items, start, True)
             elif kind == "values":
-                # one column holding the list: its codes, or its values
-                listed = self.resolve(raw)
-                self.column(
-                    table,
-                    path,
-                    snake(name),
-                    {
-                        **listed["items"],
-                        "description": raw.get("description", ""),
-                        "list": True,
-                    },
-                    not optional
-                    and not nullable(raw)
-                    and listed.get("minItems", 0) > 0,
-                    inside,
-                )
+                # a table of the values, one per row: its codes, or its values. A
+                # value that is not there is no item, so the column is not null.
+                if values := self.table_for(name, raw, path, table, True):
+                    self.values.add(id(values))
+                    self.column(
+                        values, path, snake(name), self.resolve(raw)["items"], True
+                    )
             elif kind == "object" and (inner := self.wrapped(resolved)):
                 leaf_name, leaf = inner
                 self.column(
                     table,
-                    f"{path}.{leaf_name}",
+                    join(path, leaf_name),
                     snake(name),
                     leaf,
                     not optional and not nullable(raw) and not nullable(leaf),
@@ -838,6 +866,37 @@ class Walk:
                     not optional and not nullable(raw),
                     inside,
                 )
+
+    def locate(self, table: Table) -> None:
+        """Each location column, named now, as its three columns: `_x`, `_y` and
+        `_epsg`, which the table names a point. The column itself becomes `_x`, so
+        a choice of alternatives that holds it holds the location's `_x`."""
+        for column in [c for c in table.columns if c.type == "location"]:
+            name, location = column.name, column.field
+            at = table.columns.index(column)
+            column.name, column.type = f"{name}_x", "float"
+            column.field = join(location, "x")
+            rest = [
+                Column(
+                    name=f"{name}_{part}",
+                    type=kind,
+                    field=join(location, part),
+                    nullable=column.nullable,
+                )
+                for part, kind in (("y", "float"), ("epsg", "text"))
+            ]
+            table.columns[at + 1 : at + 1] = rest
+            table.points.append(Point(name, *(c.name for c in [column, *rest])))
+            where = f"{self.name}: {table.name}"
+            for new in [column, *rest]:
+                check_name(new.name, where)
+        names = Counter(c.name for c in table.columns)
+        names.update(p.name for p in table.points)
+        if repeated := [n for n, count in names.items() if count > 1]:
+            raise ValueError(
+                f"{self.name}: {table.name}.{repeated[0]} is both a column and a "
+                "point, or two of them; rename one in the choices"
+            )
 
 
 def in_front(prefix: str, name: str) -> str:
@@ -871,6 +930,7 @@ def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSc
     walk.name_tables()
     for table in walk.tables:
         walk.name_columns(table)
+        walk.locate(table)
     for table, columns, required in walk.alternatives:
         table.one_of.append(OneOf([c.name for c in columns], required))
     walk.tables = parents_first(walk)
@@ -891,7 +951,6 @@ def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSc
         raise ValueError(f"{name}: a choice matches no field: {sorted(stale)}")
     return RelationalSchema(
         type=name,
-        postgres_schema=choices.get("postgres_schema", name),
         object_hash_type=OBJECT_HASH_TYPE,
         index_type=INDEX_TYPE,
         source={"objectSchema": schema.get("bro:source", {})},

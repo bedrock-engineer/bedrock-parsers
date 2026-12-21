@@ -71,7 +71,7 @@ def execute(connection, sql: str) -> None:
 
 def prepare(connection, relational_schema: RelationalSchema, parser: Parser) -> None:
     """Create the schema, or rebuild its tables when the relational schema changed."""
-    postgres_schema = relational_schema.postgres_schema
+    postgres_schema = relational_schema.type
     execute(connection, source_file_ddl() + schema_ddl(postgres_schema))
     with connection.cursor() as cursor:
         cursor.execute(f"select sha256 from {postgres_schema}.relational_schema")
@@ -133,7 +133,7 @@ def append(
                     table.name,
                     data,
                     mode="append",
-                    db_schema_name=relational_schema.postgres_schema,
+                    db_schema_name=relational_schema.type,
                 )
             counts[table.name] = data.num_rows
     return counts
@@ -148,7 +148,7 @@ def load(
     relational_schema = build(name)
     parser = Parser(object_schema(name))
     report = Report()
-    root = f"{relational_schema.postgres_schema}.{relational_schema.tables[0].name}"
+    root = f"{relational_schema.type}.{relational_schema.tables[0].name}"
     with adbc.connect(uri) as connection:
         prepare(connection, relational_schema, parser)
         connection.commit()

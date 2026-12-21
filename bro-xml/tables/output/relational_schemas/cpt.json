@@ -1,6 +1,5 @@
 {
   "type": "cpt",
-  "postgres_schema": "cpt",
   "object_hash_type": "char(64)",
   "index_type": "integer",
   "source": {
@@ -113,7 +112,7 @@
         {
           "name": "research_report_date_void_reason",
           "type": "text",
-          "field": "researchReportDate.voidReason",
+          "field": "researchReportDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -138,9 +137,27 @@
           "nullable": false
         },
         {
-          "name": "standardized_location",
-          "type": "point",
-          "field": "standardizedLocation.location",
+          "name": "standardized_location_x",
+          "type": "float",
+          "field": "standardizedLocation/location/x",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "standardized_location_y",
+          "type": "float",
+          "field": "standardizedLocation/location/y",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "standardized_location_epsg",
+          "type": "text",
+          "field": "standardizedLocation/location/epsg",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -149,7 +166,7 @@
         {
           "name": "coordinate_transformation",
           "type": "text",
-          "field": "standardizedLocation.coordinateTransformation",
+          "field": "standardizedLocation/coordinateTransformation",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:CoordinateTransformation",
@@ -165,9 +182,27 @@
           "nullable": true
         },
         {
-          "name": "delivered_location",
-          "type": "point",
-          "field": "deliveredLocation.location",
+          "name": "delivered_location_x",
+          "type": "float",
+          "field": "deliveredLocation/location/x",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "delivered_location_y",
+          "type": "float",
+          "field": "deliveredLocation/location/y",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "delivered_location_epsg",
+          "type": "text",
+          "field": "deliveredLocation/location/epsg",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -176,7 +211,7 @@
         {
           "name": "horizontal_positioning_date",
           "type": "text",
-          "field": "deliveredLocation.horizontalPositioningDate",
+          "field": "deliveredLocation/horizontalPositioningDate",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -185,7 +220,7 @@
         {
           "name": "horizontal_positioning_date_void_reason",
           "type": "text",
-          "field": "deliveredLocation.horizontalPositioningDate.voidReason",
+          "field": "deliveredLocation/horizontalPositioningDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -194,7 +229,7 @@
         {
           "name": "horizontal_positioning_method",
           "type": "text",
-          "field": "deliveredLocation.horizontalPositioningMethod",
+          "field": "deliveredLocation/horizontalPositioningMethod",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:cpt:HorizontalPositioningMethod",
@@ -203,7 +238,7 @@
         {
           "name": "horizontal_positioning_operator",
           "type": "text",
-          "field": "deliveredLocation.horizontalPositioningOperator",
+          "field": "deliveredLocation/horizontalPositioningOperator",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -212,7 +247,7 @@
         {
           "name": "local_vertical_reference_point",
           "type": "text",
-          "field": "deliveredVerticalPosition.localVerticalReferencePoint",
+          "field": "deliveredVerticalPosition/localVerticalReferencePoint",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:cpt:LocalVerticalReferencePoint",
@@ -221,7 +256,7 @@
         {
           "name": "delivered_vertical_position_offset",
           "type": "float",
-          "field": "deliveredVerticalPosition.offset",
+          "field": "deliveredVerticalPosition/offset",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -230,7 +265,7 @@
         {
           "name": "water_depth",
           "type": "float",
-          "field": "deliveredVerticalPosition.waterDepth",
+          "field": "deliveredVerticalPosition/waterDepth",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -239,7 +274,7 @@
         {
           "name": "vertical_datum",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalDatum",
+          "field": "deliveredVerticalPosition/verticalDatum",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:cpt:VerticalDatum",
@@ -248,7 +283,7 @@
         {
           "name": "vertical_positioning_date",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalPositioningDate",
+          "field": "deliveredVerticalPosition/verticalPositioningDate",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -257,7 +292,7 @@
         {
           "name": "vertical_positioning_date_void_reason",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalPositioningDate.voidReason",
+          "field": "deliveredVerticalPosition/verticalPositioningDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -266,7 +301,7 @@
         {
           "name": "vertical_positioning_method",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalPositioningMethod",
+          "field": "deliveredVerticalPosition/verticalPositioningMethod",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:cpt:VerticalPositioningMethod",
@@ -275,7 +310,7 @@
         {
           "name": "vertical_positioning_operator",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalPositioningOperator",
+          "field": "deliveredVerticalPosition/verticalPositioningOperator",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -284,7 +319,7 @@
         {
           "name": "dissipation_test_performed",
           "type": "boolean",
-          "field": "conePenetrometerSurvey.dissipationTestPerformed",
+          "field": "conePenetrometerSurvey/dissipationTestPerformed",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -293,7 +328,7 @@
         {
           "name": "final_processing_date",
           "type": "text",
-          "field": "conePenetrometerSurvey.finalProcessingDate",
+          "field": "conePenetrometerSurvey/finalProcessingDate",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -302,7 +337,7 @@
         {
           "name": "final_processing_date_void_reason",
           "type": "text",
-          "field": "conePenetrometerSurvey.finalProcessingDate.voidReason",
+          "field": "conePenetrometerSurvey/finalProcessingDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -311,7 +346,7 @@
         {
           "name": "cpt_method",
           "type": "text",
-          "field": "conePenetrometerSurvey.cptMethod",
+          "field": "conePenetrometerSurvey/cptMethod",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:cpt:CPTMethod",
@@ -320,7 +355,7 @@
         {
           "name": "quality_class",
           "type": "text",
-          "field": "conePenetrometerSurvey.qualityClass",
+          "field": "conePenetrometerSurvey/qualityClass",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:cpt:QualityClass",
@@ -329,7 +364,7 @@
         {
           "name": "stop_criterion",
           "type": "text",
-          "field": "conePenetrometerSurvey.stopCriterion",
+          "field": "conePenetrometerSurvey/stopCriterion",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:cpt:StopCriterion",
@@ -338,7 +373,7 @@
         {
           "name": "sensor_azimuth",
           "type": "float",
-          "field": "conePenetrometerSurvey.sensorAzimuth",
+          "field": "conePenetrometerSurvey/sensorAzimuth",
           "description": "",
           "unit": "deg",
           "code_list": "",
@@ -347,7 +382,7 @@
         {
           "name": "predrilled_depth",
           "type": "float",
-          "field": "conePenetrometerSurvey.trajectory.predrilledDepth",
+          "field": "conePenetrometerSurvey/trajectory/predrilledDepth",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -356,7 +391,7 @@
         {
           "name": "final_depth",
           "type": "float",
-          "field": "conePenetrometerSurvey.trajectory.finalDepth",
+          "field": "conePenetrometerSurvey/trajectory/finalDepth",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -365,7 +400,7 @@
         {
           "name": "description",
           "type": "text",
-          "field": "conePenetrometerSurvey.conePenetrometer.description",
+          "field": "conePenetrometerSurvey/conePenetrometer/description",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -374,7 +409,7 @@
         {
           "name": "cone_penetrometer_type",
           "type": "text",
-          "field": "conePenetrometerSurvey.conePenetrometer.conePenetrometerType",
+          "field": "conePenetrometerSurvey/conePenetrometer/conePenetrometerType",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -383,7 +418,7 @@
         {
           "name": "cone_surface_area",
           "type": "float",
-          "field": "conePenetrometerSurvey.conePenetrometer.coneSurfaceArea",
+          "field": "conePenetrometerSurvey/conePenetrometer/coneSurfaceArea",
           "description": "",
           "unit": "mm2",
           "code_list": "",
@@ -392,7 +427,7 @@
         {
           "name": "cone_diameter",
           "type": "float",
-          "field": "conePenetrometerSurvey.conePenetrometer.coneDiameter",
+          "field": "conePenetrometerSurvey/conePenetrometer/coneDiameter",
           "description": "",
           "unit": "mm",
           "code_list": "",
@@ -401,7 +436,7 @@
         {
           "name": "cone_surface_quotient",
           "type": "float",
-          "field": "conePenetrometerSurvey.conePenetrometer.coneSurfaceQuotient",
+          "field": "conePenetrometerSurvey/conePenetrometer/coneSurfaceQuotient",
           "description": "",
           "unit": "1",
           "code_list": "",
@@ -410,7 +445,7 @@
         {
           "name": "cone_to_friction_sleeve_distance",
           "type": "float",
-          "field": "conePenetrometerSurvey.conePenetrometer.coneToFrictionSleeveDistance",
+          "field": "conePenetrometerSurvey/conePenetrometer/coneToFrictionSleeveDistance",
           "description": "",
           "unit": "mm",
           "code_list": "",
@@ -419,7 +454,7 @@
         {
           "name": "friction_sleeve_surface_area",
           "type": "float",
-          "field": "conePenetrometerSurvey.conePenetrometer.frictionSleeveSurfaceArea",
+          "field": "conePenetrometerSurvey/conePenetrometer/frictionSleeveSurfaceArea",
           "description": "",
           "unit": "mm2",
           "code_list": "",
@@ -428,7 +463,7 @@
         {
           "name": "friction_sleeve_surface_quotient",
           "type": "float",
-          "field": "conePenetrometerSurvey.conePenetrometer.frictionSleeveSurfaceQuotient",
+          "field": "conePenetrometerSurvey/conePenetrometer/frictionSleeveSurfaceQuotient",
           "description": "",
           "unit": "1",
           "code_list": "",
@@ -437,7 +472,7 @@
         {
           "name": "phenomenon_time",
           "type": "text",
-          "field": "conePenetrometerSurvey.conePenetrationTest.phenomenonTime.timePosition",
+          "field": "conePenetrometerSurvey/conePenetrationTest/phenomenonTime/timePosition",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -446,7 +481,7 @@
         {
           "name": "result_time",
           "type": "text",
-          "field": "conePenetrometerSurvey.conePenetrationTest.resultTime.timePosition",
+          "field": "conePenetrometerSurvey/conePenetrationTest/resultTime/timePosition",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -455,7 +490,7 @@
         {
           "name": "interruption_processing_performed",
           "type": "text",
-          "field": "conePenetrometerSurvey.procedure.interruptionProcessingPerformed",
+          "field": "conePenetrometerSurvey/procedure/interruptionProcessingPerformed",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -464,7 +499,7 @@
         {
           "name": "expert_correction_performed",
           "type": "text",
-          "field": "conePenetrometerSurvey.procedure.expertCorrectionPerformed",
+          "field": "conePenetrometerSurvey/procedure/expertCorrectionPerformed",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -473,7 +508,7 @@
         {
           "name": "signal_processing_performed",
           "type": "text",
-          "field": "conePenetrometerSurvey.procedure.signalProcessingPerformed",
+          "field": "conePenetrometerSurvey/procedure/signalProcessingPerformed",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -482,7 +517,7 @@
         {
           "name": "object_registration_time",
           "type": "text",
-          "field": "registrationHistory.objectRegistrationTime",
+          "field": "registrationHistory/objectRegistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -491,7 +526,7 @@
         {
           "name": "registration_status",
           "type": "text",
-          "field": "registrationHistory.registrationStatus",
+          "field": "registrationHistory/registrationStatus",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:RegistrationStatus",
@@ -500,7 +535,7 @@
         {
           "name": "latest_addition_time",
           "type": "text",
-          "field": "registrationHistory.latestAdditionTime",
+          "field": "registrationHistory/latestAdditionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -509,7 +544,7 @@
         {
           "name": "registration_completion_time",
           "type": "text",
-          "field": "registrationHistory.registrationCompletionTime",
+          "field": "registrationHistory/registrationCompletionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -518,7 +553,7 @@
         {
           "name": "corrected",
           "type": "boolean",
-          "field": "registrationHistory.corrected",
+          "field": "registrationHistory/corrected",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -527,7 +562,7 @@
         {
           "name": "latest_correction_time",
           "type": "text",
-          "field": "registrationHistory.latestCorrectionTime",
+          "field": "registrationHistory/latestCorrectionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -536,7 +571,7 @@
         {
           "name": "under_review",
           "type": "boolean",
-          "field": "registrationHistory.underReview",
+          "field": "registrationHistory/underReview",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -545,7 +580,7 @@
         {
           "name": "under_review_time",
           "type": "text",
-          "field": "registrationHistory.underReviewTime",
+          "field": "registrationHistory/underReviewTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -554,7 +589,7 @@
         {
           "name": "deregistered",
           "type": "boolean",
-          "field": "registrationHistory.deregistered",
+          "field": "registrationHistory/deregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -563,7 +598,7 @@
         {
           "name": "deregistration_time",
           "type": "text",
-          "field": "registrationHistory.deregistrationTime",
+          "field": "registrationHistory/deregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -572,7 +607,7 @@
         {
           "name": "reregistered",
           "type": "boolean",
-          "field": "registrationHistory.reregistered",
+          "field": "registrationHistory/reregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -581,7 +616,7 @@
         {
           "name": "reregistration_time",
           "type": "text",
-          "field": "registrationHistory.reregistrationTime",
+          "field": "registrationHistory/reregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -617,6 +652,20 @@
           ],
           "required": true
         }
+      ],
+      "points": [
+        {
+          "name": "standardized_location",
+          "x": "standardized_location_x",
+          "y": "standardized_location_y",
+          "epsg": "standardized_location_epsg"
+        },
+        {
+          "name": "delivered_location",
+          "x": "delivered_location_x",
+          "y": "delivered_location_y",
+          "epsg": "delivered_location_epsg"
+        }
       ]
     },
     {
@@ -648,7 +697,7 @@
         {
           "name": "investigation_date_void_reason",
           "type": "text",
-          "field": "investigationDate.voidReason",
+          "field": "investigationDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -690,7 +739,8 @@
           ],
           "required": true
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "removed_layer",
@@ -747,13 +797,14 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "zero_load_measurement",
       "places": [
         {
-          "at": "conePenetrometerSurvey.conePenetrometer.zeroLoadMeasurement",
+          "at": "conePenetrometerSurvey/conePenetrometer/zeroLoadMeasurement",
           "parent": "geotechnical_cpt_survey",
           "parent_key": [
             "object_hash"
@@ -929,13 +980,14 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "cone_penetration_test_result",
       "places": [
         {
-          "at": "conePenetrometerSurvey.conePenetrationTest.cptResult",
+          "at": "conePenetrometerSurvey/conePenetrationTest/cptResult",
           "parent": "geotechnical_cpt_survey",
           "parent_key": [
             "object_hash"
@@ -1175,13 +1227,14 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "dissipation_test",
       "places": [
         {
-          "at": "conePenetrometerSurvey.dissipationTest",
+          "at": "conePenetrometerSurvey/dissipationTest",
           "parent": "geotechnical_cpt_survey",
           "parent_key": [
             "object_hash"
@@ -1198,7 +1251,7 @@
         {
           "name": "phenomenon_time",
           "type": "text",
-          "field": "phenomenonTime.timePosition",
+          "field": "phenomenonTime/timePosition",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -1207,7 +1260,7 @@
         {
           "name": "result_time",
           "type": "text",
-          "field": "resultTime.timePosition",
+          "field": "resultTime/timePosition",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -1223,7 +1276,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "dissipation_test_result",
@@ -1291,13 +1345,14 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "parameters",
       "places": [
         {
-          "at": "conePenetrometerSurvey.parameters",
+          "at": "conePenetrometerSurvey/parameters",
           "parent": "geotechnical_cpt_survey",
           "parent_key": [
             "object_hash"
@@ -1536,14 +1591,15 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     }
   ],
   "omitted": {
-    "conePenetrometerSurvey.type": "O&M: the observation type, never given (0 of 97 corpus documents).",
-    "conePenetrometerSurvey.sampledFeature": "O&M: the sampled feature, never given (0 of 97).",
-    "conePenetrometerSurvey.relatedObservation": "O&M: related observations, never given (0 of 97).",
-    "conePenetrometerSurvey.relatedSamplingFeature": "O&M: related sampling features, never given (0 of 97).",
-    "conePenetrometerSurvey.parameter": "O&M: named parameters, never given (0 of 97)."
+    "conePenetrometerSurvey/type": "O&M: the observation type, never given (0 of 97 corpus documents).",
+    "conePenetrometerSurvey/sampledFeature": "O&M: the sampled feature, never given (0 of 97).",
+    "conePenetrometerSurvey/relatedObservation": "O&M: related observations, never given (0 of 97).",
+    "conePenetrometerSurvey/relatedSamplingFeature": "O&M: related sampling features, never given (0 of 97).",
+    "conePenetrometerSurvey/parameter": "O&M: named parameters, never given (0 of 97)."
   }
 }

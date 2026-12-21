@@ -1,6 +1,5 @@
 {
   "type": "gmn",
-  "postgres_schema": "gmn",
   "object_hash_type": "char(64)",
   "index_type": "integer",
   "source": {
@@ -124,7 +123,7 @@
         {
           "name": "start_date_monitoring",
           "type": "text",
-          "field": "monitoringNetHistory.startDateMonitoring",
+          "field": "monitoringNetHistory/startDateMonitoring",
           "description": "De datum die het begin aangeeft van de periode waarin het monitoren van het grondwater plaatsvindt.",
           "unit": "",
           "code_list": "",
@@ -133,7 +132,7 @@
         {
           "name": "start_date_monitoring_void_reason",
           "type": "text",
-          "field": "monitoringNetHistory.startDateMonitoring.voidReason",
+          "field": "monitoringNetHistory/startDateMonitoring/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -142,7 +141,7 @@
         {
           "name": "end_date_monitoring",
           "type": "text",
-          "field": "monitoringNetHistory.endDateMonitoring",
+          "field": "monitoringNetHistory/endDateMonitoring",
           "description": "De datum die het einde aangeeft van de periode waarin de grondwatermonitoring plaatsvindt.\n\nDe bronhouder geeft de einddatum op wanneer het monitoren in het kader van het monitoringnet eindigt. Tot die tijd blijft de einddatum leeg.",
           "unit": "",
           "code_list": "",
@@ -151,7 +150,7 @@
         {
           "name": "end_date_monitoring_void_reason",
           "type": "text",
-          "field": "monitoringNetHistory.endDateMonitoring.voidReason",
+          "field": "monitoringNetHistory/endDateMonitoring/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -160,7 +159,7 @@
         {
           "name": "object_registration_time",
           "type": "text",
-          "field": "registrationHistory.objectRegistrationTime",
+          "field": "registrationHistory/objectRegistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -169,7 +168,7 @@
         {
           "name": "registration_status",
           "type": "text",
-          "field": "registrationHistory.registrationStatus",
+          "field": "registrationHistory/registrationStatus",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:RegistrationStatus",
@@ -178,7 +177,7 @@
         {
           "name": "latest_addition_time",
           "type": "text",
-          "field": "registrationHistory.latestAdditionTime",
+          "field": "registrationHistory/latestAdditionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -187,7 +186,7 @@
         {
           "name": "registration_completion_time",
           "type": "text",
-          "field": "registrationHistory.registrationCompletionTime",
+          "field": "registrationHistory/registrationCompletionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -196,7 +195,7 @@
         {
           "name": "corrected",
           "type": "boolean",
-          "field": "registrationHistory.corrected",
+          "field": "registrationHistory/corrected",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -205,7 +204,7 @@
         {
           "name": "latest_correction_time",
           "type": "text",
-          "field": "registrationHistory.latestCorrectionTime",
+          "field": "registrationHistory/latestCorrectionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -214,7 +213,7 @@
         {
           "name": "under_review",
           "type": "boolean",
-          "field": "registrationHistory.underReview",
+          "field": "registrationHistory/underReview",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -223,7 +222,7 @@
         {
           "name": "under_review_time",
           "type": "text",
-          "field": "registrationHistory.underReviewTime",
+          "field": "registrationHistory/underReviewTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -232,7 +231,7 @@
         {
           "name": "deregistered",
           "type": "boolean",
-          "field": "registrationHistory.deregistered",
+          "field": "registrationHistory/deregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -241,7 +240,7 @@
         {
           "name": "deregistration_time",
           "type": "text",
-          "field": "registrationHistory.deregistrationTime",
+          "field": "registrationHistory/deregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -250,7 +249,7 @@
         {
           "name": "reregistered",
           "type": "boolean",
-          "field": "registrationHistory.reregistered",
+          "field": "registrationHistory/reregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -259,7 +258,7 @@
         {
           "name": "reregistration_time",
           "type": "text",
-          "field": "registrationHistory.reregistrationTime",
+          "field": "registrationHistory/reregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -281,13 +280,14 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "intermediate_event",
       "places": [
         {
-          "at": "monitoringNetHistory.intermediateEvent",
+          "at": "monitoringNetHistory/intermediateEvent",
           "parent": "groundwater_monitoring_net",
           "parent_key": [
             "object_hash"
@@ -322,7 +322,7 @@
         {
           "name": "event_date_void_reason",
           "type": "text",
-          "field": "eventDate.voidReason",
+          "field": "eventDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -346,7 +346,8 @@
           ],
           "required": true
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "measuring_point",
@@ -387,7 +388,7 @@
         {
           "name": "start_date_void_reason",
           "type": "text",
-          "field": "startDate.voidReason",
+          "field": "startDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -405,7 +406,7 @@
         {
           "name": "end_date_void_reason",
           "type": "text",
-          "field": "endDate.voidReason",
+          "field": "endDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -427,7 +428,8 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "monitoring_tube",
@@ -479,7 +481,7 @@
         {
           "name": "start_date_void_reason",
           "type": "text",
-          "field": "startDate.voidReason",
+          "field": "startDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -497,7 +499,7 @@
         {
           "name": "end_date_void_reason",
           "type": "text",
-          "field": "endDate.voidReason",
+          "field": "endDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -519,7 +521,8 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     }
   ],
   "omitted": {}

@@ -42,10 +42,14 @@ create table cpt.geotechnical_cpt_survey (
   research_report_date_void_reason text,
   cpt_standard text not null,
   additional_investigation_performed text not null,
-  standardized_location geometry(Point) not null,
+  standardized_location_x double precision not null,
+  standardized_location_y double precision not null,
+  standardized_location_epsg text not null,
   coordinate_transformation text not null,
   research_operator text,
-  delivered_location geometry(Point) not null,
+  delivered_location_x double precision not null,
+  delivered_location_y double precision not null,
+  delivered_location_epsg text not null,
   horizontal_positioning_date text,
   horizontal_positioning_date_void_reason text,
   horizontal_positioning_method text not null,
@@ -92,6 +96,8 @@ create table cpt.geotechnical_cpt_survey (
   deregistration_time text,
   reregistered boolean not null,
   reregistration_time text,
+  standardized_location geometry(Point) generated always as (ST_SetSRID(ST_MakePoint(standardized_location_x, standardized_location_y), split_part(standardized_location_epsg, ':', -1)::integer)) stored,
+  delivered_location geometry(Point) generated always as (ST_SetSRID(ST_MakePoint(delivered_location_x, delivered_location_y), split_part(delivered_location_epsg, ':', -1)::integer)) stored,
   primary key (object_hash),
   check (num_nonnulls(research_report_date, research_report_date_void_reason) = 1),
   check (num_nonnulls(horizontal_positioning_date, horizontal_positioning_date_void_reason) = 1),
@@ -146,6 +152,10 @@ comment on column cpt.geotechnical_cpt_survey.friction_sleeve_surface_area is '[
 comment on column cpt.geotechnical_cpt_survey.friction_sleeve_surface_quotient is '[1]';
 
 comment on column cpt.geotechnical_cpt_survey.registration_status is '[urn:bro:RegistrationStatus]';
+
+comment on column cpt.geotechnical_cpt_survey.standardized_location is 'The point standardized_location_x, standardized_location_y in the CRS standardized_location_epsg, made by Postgres from those columns.';
+
+comment on column cpt.geotechnical_cpt_survey.delivered_location is 'The point delivered_location_x, delivered_location_y in the CRS delivered_location_epsg, made by Postgres from those columns.';
 
 create index on cpt.geotechnical_cpt_survey using gist (standardized_location);
 
@@ -388,4 +398,4 @@ create table cpt.parameters (
   foreign key (object_hash) references cpt.geotechnical_cpt_survey (object_hash) on delete cascade
 );
 
-insert into cpt.relational_schema (sha256, object_schema) values ('4d61e391451438df38d8635289138e3d66b3e08da9a1a6640eab4b367de76215', '{"registrationObjects": ["CPT_O", "CPT_O_DP"], "version": "1.1.1", "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"}');
+insert into cpt.relational_schema (sha256, object_schema) values ('e0d756ff577e9f9dd9073a344d57c52a5e4fe6272c1bf6f1a59d60be012ff37d', '{"registrationObjects": ["CPT_O", "CPT_O_DP"], "version": "1.1.1", "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"}');

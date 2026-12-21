@@ -4,13 +4,12 @@ The projection needs nothing but the relational schema: each table reads the ins
 object below each row of its parent, at each of its places (one, or one per list
 item or CSV row), keys each by its parent's key and its position in the list it
 is (a shared table: in the document, pointing to the row it was found in), and
-reads each column from its field. A code is read as its code, a list of values as a list; a location
-as a PostGIS point (EWKB, which PostGIS reads from a bytea in binary COPY).
+reads each column from its field. A code is read as its code. A table of a list of
+values has a row per value, whose column reads the value itself (field "").
 """
 
 from __future__ import annotations
 
-import struct
 from collections.abc import Iterator
 
 import pyarrow as pa
@@ -22,7 +21,6 @@ ARROW = {
     "boolean": pa.bool_(),
     "float": pa.float64(),
     "integer": pa.int32(),
-    "point": pa.binary(),
 }
 
 
@@ -32,14 +30,7 @@ def arrow_of(kind: str) -> pa.DataType:
 
 
 def arrow_type(column: Column) -> pa.DataType:
-    item = arrow_of(column.item_type)
-    return pa.list_(item) if column.is_list else item
-
-
-def ewkb_point(location: dict) -> bytes:
-    """A point as little-endian EWKB with its SRID: type 1 with the SRID flag."""
-    srid = int(location["epsg"].rsplit(":", 1)[-1])
-    return struct.pack("<BIidd", 1, 0x20000001, srid, location["x"], location["y"])
+    return arrow_of(column.type)
 
 
 def instances(node, path: list[str]) -> Iterator[dict]:
@@ -71,19 +62,12 @@ def document_order(node, order: dict[int, int] | None = None) -> dict[int, int]:
 
 def value(instance: dict, column: Column):
     node = instance
-    for name in column.field.split("."):
+    for name in [n for n in column.field.split("/") if n]:
         if not isinstance(node, dict):
             return None
         node = node.get(name)
     if node is None:
         return None
-    if column.is_list:
-        # an empty list is NULL, like an absent value
-        return [
-            item["code"] if isinstance(item, dict) else item for item in node
-        ] or None
-    if column.type == "point":
-        return ewkb_point(node)
     if isinstance(node, dict):
         if "code" in node:
             return node["code"]
@@ -114,10 +98,16 @@ def project(
             if place.parent is None:
                 objects.append((parsed, place, None))
                 continue
-            at = [p for p in place.at.split(".") if p]
+            at = [p for p in place.at.split("/") if p]
             for owner in found[place.parent]:
                 objects += [(o, place, owner) for o in instances(owner, at)]
-        objects.sort(key=lambda found_object: order[id(found_object[0])])
+        # a text in a list of values is no object: it takes its owner's place,
+        # and the stable sort keeps it in its list's order
+        objects.sort(
+            key=lambda found: order[
+                id(found[0] if isinstance(found[0], dict) else found[2])
+            ]
+        )
         found[table.name] = [o for o, _, _ in objects]
         keys[table.name] = {}
         positions: dict[int, int] = {}  # per row of the parent: items so far

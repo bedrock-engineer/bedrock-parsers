@@ -1,6 +1,5 @@
 {
   "type": "bhrgt",
-  "postgres_schema": "bhrgt",
   "object_hash_type": "char(64)",
   "index_type": "integer",
   "source": {
@@ -131,7 +130,7 @@
         {
           "name": "research_report_date_void_reason",
           "type": "text",
-          "field": "researchReportDate.voidReason",
+          "field": "researchReportDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -140,7 +139,7 @@
         {
           "name": "research_operator_chamber_of_commerce_number",
           "type": "text",
-          "field": "researchOperator.chamberOfCommerceNumber",
+          "field": "researchOperator/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -149,7 +148,7 @@
         {
           "name": "research_operator_european_company_registration_number",
           "type": "text",
-          "field": "researchOperator.europeanCompanyRegistrationNumber",
+          "field": "researchOperator/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -167,7 +166,7 @@
         {
           "name": "object_registration_time",
           "type": "text",
-          "field": "registrationHistory.objectRegistrationTime",
+          "field": "registrationHistory/objectRegistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -176,7 +175,7 @@
         {
           "name": "registration_status",
           "type": "text",
-          "field": "registrationHistory.registrationStatus",
+          "field": "registrationHistory/registrationStatus",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:RegistrationStatus",
@@ -185,7 +184,7 @@
         {
           "name": "latest_addition_time",
           "type": "text",
-          "field": "registrationHistory.latestAdditionTime",
+          "field": "registrationHistory/latestAdditionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -194,7 +193,7 @@
         {
           "name": "registration_completion_time",
           "type": "text",
-          "field": "registrationHistory.registrationCompletionTime",
+          "field": "registrationHistory/registrationCompletionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -203,7 +202,7 @@
         {
           "name": "corrected",
           "type": "boolean",
-          "field": "registrationHistory.corrected",
+          "field": "registrationHistory/corrected",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -212,7 +211,7 @@
         {
           "name": "latest_correction_time",
           "type": "text",
-          "field": "registrationHistory.latestCorrectionTime",
+          "field": "registrationHistory/latestCorrectionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -221,7 +220,7 @@
         {
           "name": "under_review",
           "type": "boolean",
-          "field": "registrationHistory.underReview",
+          "field": "registrationHistory/underReview",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -230,7 +229,7 @@
         {
           "name": "under_review_time",
           "type": "text",
-          "field": "registrationHistory.underReviewTime",
+          "field": "registrationHistory/underReviewTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -239,7 +238,7 @@
         {
           "name": "deregistered",
           "type": "boolean",
-          "field": "registrationHistory.deregistered",
+          "field": "registrationHistory/deregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -248,7 +247,7 @@
         {
           "name": "deregistration_time",
           "type": "text",
-          "field": "registrationHistory.deregistrationTime",
+          "field": "registrationHistory/deregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -257,7 +256,7 @@
         {
           "name": "reregistered",
           "type": "boolean",
-          "field": "registrationHistory.reregistered",
+          "field": "registrationHistory/reregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -266,7 +265,7 @@
         {
           "name": "reregistration_time",
           "type": "text",
-          "field": "registrationHistory.reregistrationTime",
+          "field": "registrationHistory/reregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -275,7 +274,7 @@
         {
           "name": "report_start_date",
           "type": "text",
-          "field": "reportHistory.reportStartDate",
+          "field": "reportHistory/reportStartDate",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -284,7 +283,7 @@
         {
           "name": "report_start_date_void_reason",
           "type": "text",
-          "field": "reportHistory.reportStartDate.voidReason",
+          "field": "reportHistory/reportStartDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -293,7 +292,7 @@
         {
           "name": "report_end_date",
           "type": "text",
-          "field": "reportHistory.reportEndDate",
+          "field": "reportHistory/reportEndDate",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -302,16 +301,34 @@
         {
           "name": "report_end_date_void_reason",
           "type": "text",
-          "field": "reportHistory.reportEndDate.voidReason",
+          "field": "reportHistory/reportEndDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
           "nullable": true
         },
         {
-          "name": "delivered_location",
-          "type": "point",
-          "field": "deliveredLocation.location",
+          "name": "delivered_location_x",
+          "type": "float",
+          "field": "deliveredLocation/location/x",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "delivered_location_y",
+          "type": "float",
+          "field": "deliveredLocation/location/y",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "delivered_location_epsg",
+          "type": "text",
+          "field": "deliveredLocation/location/epsg",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -320,7 +337,7 @@
         {
           "name": "horizontal_positioning_date",
           "type": "text",
-          "field": "deliveredLocation.horizontalPositioningDate",
+          "field": "deliveredLocation/horizontalPositioningDate",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -329,7 +346,7 @@
         {
           "name": "horizontal_positioning_date_void_reason",
           "type": "text",
-          "field": "deliveredLocation.horizontalPositioningDate.voidReason",
+          "field": "deliveredLocation/horizontalPositioningDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -338,7 +355,7 @@
         {
           "name": "horizontal_positioning_method",
           "type": "text",
-          "field": "deliveredLocation.horizontalPositioningMethod",
+          "field": "deliveredLocation/horizontalPositioningMethod",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:HorizontalPositioningMethod",
@@ -347,7 +364,7 @@
         {
           "name": "horizontal_positioning_operator_chamber_of_commerce_number",
           "type": "text",
-          "field": "deliveredLocation.horizontalPositioningOperator.chamberOfCommerceNumber",
+          "field": "deliveredLocation/horizontalPositioningOperator/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -356,7 +373,7 @@
         {
           "name": "horizontal_positioning_operator_european_company_number",
           "type": "text",
-          "field": "deliveredLocation.horizontalPositioningOperator.europeanCompanyRegistrationNumber",
+          "field": "deliveredLocation/horizontalPositioningOperator/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -365,7 +382,7 @@
         {
           "name": "local_vertical_reference_point",
           "type": "text",
-          "field": "deliveredVerticalPosition.localVerticalReferencePoint",
+          "field": "deliveredVerticalPosition/localVerticalReferencePoint",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:LocalVerticalReferencePoint",
@@ -374,7 +391,7 @@
         {
           "name": "delivered_vertical_position_offset",
           "type": "float",
-          "field": "deliveredVerticalPosition.offset",
+          "field": "deliveredVerticalPosition/offset",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -383,7 +400,7 @@
         {
           "name": "water_depth",
           "type": "float",
-          "field": "deliveredVerticalPosition.waterDepth",
+          "field": "deliveredVerticalPosition/waterDepth",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -392,7 +409,7 @@
         {
           "name": "vertical_datum",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalDatum",
+          "field": "deliveredVerticalPosition/verticalDatum",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:VerticalDatum",
@@ -401,7 +418,7 @@
         {
           "name": "vertical_positioning_date",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalPositioningDate",
+          "field": "deliveredVerticalPosition/verticalPositioningDate",
           "description": "De datum waarop de verticale positie van het lokaal verticaal referentiepunt is bepaald.\n\nHet gegeven is van belang in verband met mogelijke veranderingen in de positie van het maaiveld of de waterbodem. In het geval de positie is bepaald op basis van het AHN geldt als datum 1 januari van het jaar waarin de gebruikte versie van het AHN voor het gebied waarin de locatie ligt, is vastgesteld.",
           "unit": "",
           "code_list": "",
@@ -410,7 +427,7 @@
         {
           "name": "vertical_positioning_date_void_reason",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalPositioningDate.voidReason",
+          "field": "deliveredVerticalPosition/verticalPositioningDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -419,7 +436,7 @@
         {
           "name": "vertical_positioning_method",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalPositioningMethod",
+          "field": "deliveredVerticalPosition/verticalPositioningMethod",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:VerticalPositioningMethod",
@@ -428,7 +445,7 @@
         {
           "name": "vertical_positioning_operator_chamber_of_commerce_number",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalPositioningOperator.chamberOfCommerceNumber",
+          "field": "deliveredVerticalPosition/verticalPositioningOperator/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -437,16 +454,34 @@
         {
           "name": "vertical_positioning_operator_european_company_number",
           "type": "text",
-          "field": "deliveredVerticalPosition.verticalPositioningOperator.europeanCompanyRegistrationNumber",
+          "field": "deliveredVerticalPosition/verticalPositioningOperator/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
           "nullable": true
         },
         {
-          "name": "standardized_location",
-          "type": "point",
-          "field": "standardizedLocation.location",
+          "name": "standardized_location_x",
+          "type": "float",
+          "field": "standardizedLocation/location/x",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "standardized_location_y",
+          "type": "float",
+          "field": "standardizedLocation/location/y",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "standardized_location_epsg",
+          "type": "text",
+          "field": "standardizedLocation/location/epsg",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -455,7 +490,7 @@
         {
           "name": "coordinate_transformation",
           "type": "text",
-          "field": "standardizedLocation.coordinateTransformation",
+          "field": "standardizedLocation/coordinateTransformation",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:CoordinateTransformation",
@@ -464,7 +499,7 @@
         {
           "name": "boring_start_date",
           "type": "text",
-          "field": "boring.boringStartDate",
+          "field": "boring/boringStartDate",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -473,7 +508,7 @@
         {
           "name": "boring_start_date_void_reason",
           "type": "text",
-          "field": "boring.boringStartDate.voidReason",
+          "field": "boring/boringStartDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -482,7 +517,7 @@
         {
           "name": "boring_end_date",
           "type": "text",
-          "field": "boring.boringEndDate",
+          "field": "boring/boringEndDate",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -491,7 +526,7 @@
         {
           "name": "boring_end_date_void_reason",
           "type": "text",
-          "field": "boring.boringEndDate.voidReason",
+          "field": "boring/boringEndDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -500,7 +535,7 @@
         {
           "name": "boring_operator_chamber_of_commerce_number",
           "type": "text",
-          "field": "boring.boringOperator.chamberOfCommerceNumber",
+          "field": "boring/boringOperator/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -509,7 +544,7 @@
         {
           "name": "boring_operator_european_company_registration_number",
           "type": "text",
-          "field": "boring.boringOperator.europeanCompanyRegistrationNumber",
+          "field": "boring/boringOperator/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -518,7 +553,7 @@
         {
           "name": "preparation",
           "type": "text",
-          "field": "boring.preparation",
+          "field": "boring/preparation",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:Preparation",
@@ -527,7 +562,7 @@
         {
           "name": "final_depth_preparation",
           "type": "float",
-          "field": "boring.finalDepthPreparation",
+          "field": "boring/finalDepthPreparation",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -536,7 +571,7 @@
         {
           "name": "trajectory_excavated",
           "type": "boolean",
-          "field": "boring.trajectoryExcavated",
+          "field": "boring/trajectoryExcavated",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -545,7 +580,7 @@
         {
           "name": "final_depth_excavation",
           "type": "float",
-          "field": "boring.finalDepthExcavation",
+          "field": "boring/finalDepthExcavation",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -554,25 +589,16 @@
         {
           "name": "rock_reached",
           "type": "boolean",
-          "field": "boring.rockReached",
+          "field": "boring/rockReached",
           "description": "",
           "unit": "",
           "code_list": "",
           "nullable": false
         },
         {
-          "name": "boring_procedure",
-          "type": "list<text>",
-          "field": "boring.boringProcedure",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:BoringProcedure",
-          "nullable": false
-        },
-        {
           "name": "final_depth_boring",
           "type": "float",
-          "field": "boring.finalDepthBoring",
+          "field": "boring/finalDepthBoring",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -581,7 +607,7 @@
         {
           "name": "stop_criterion",
           "type": "text",
-          "field": "boring.stopCriterion",
+          "field": "boring/stopCriterion",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:StopCriterion",
@@ -590,7 +616,7 @@
         {
           "name": "temporary_casing_used",
           "type": "boolean",
-          "field": "boring.temporaryCasingUsed",
+          "field": "boring/temporaryCasingUsed",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -599,7 +625,7 @@
         {
           "name": "final_depth_temporary_casing",
           "type": "float",
-          "field": "boring.finalDepthTemporaryCasing",
+          "field": "boring/finalDepthTemporaryCasing",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -608,7 +634,7 @@
         {
           "name": "flushing_medium_used",
           "type": "text",
-          "field": "boring.flushingMediumUsed",
+          "field": "boring/flushingMediumUsed",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -617,7 +643,7 @@
         {
           "name": "flushing_additive",
           "type": "text",
-          "field": "boring.flushingAdditive",
+          "field": "boring/flushingAdditive",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:FlushingAdditive",
@@ -626,7 +652,7 @@
         {
           "name": "groundwater_level",
           "type": "float",
-          "field": "boring.groundwaterLevel",
+          "field": "boring/groundwaterLevel",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -635,7 +661,7 @@
         {
           "name": "sampling_procedure",
           "type": "text",
-          "field": "boring.samplingProcedure",
+          "field": "boring/samplingProcedure",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:SamplingProcedure",
@@ -644,7 +670,7 @@
         {
           "name": "final_depth_sampling",
           "type": "float",
-          "field": "boring.finalDepthSampling",
+          "field": "boring/finalDepthSampling",
           "description": "",
           "unit": "m",
           "code_list": "",
@@ -653,7 +679,7 @@
         {
           "name": "subsurface_contaminated",
           "type": "boolean",
-          "field": "boring.subsurfaceContaminated",
+          "field": "boring/subsurfaceContaminated",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -662,7 +688,7 @@
         {
           "name": "borehole_completed",
           "type": "text",
-          "field": "boring.boreholeCompleted",
+          "field": "boring/boreholeCompleted",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -747,13 +773,27 @@
           ],
           "required": false
         }
+      ],
+      "points": [
+        {
+          "name": "delivered_location",
+          "x": "delivered_location_x",
+          "y": "delivered_location_y",
+          "epsg": "delivered_location_epsg"
+        },
+        {
+          "name": "standardized_location",
+          "x": "standardized_location_x",
+          "y": "standardized_location_y",
+          "epsg": "standardized_location_epsg"
+        }
       ]
     },
     {
       "name": "intermediate_event",
       "places": [
         {
-          "at": "reportHistory.intermediateEvent",
+          "at": "reportHistory/intermediateEvent",
           "parent": "borehole_research",
           "parent_key": [
             "object_hash"
@@ -788,7 +828,7 @@
         {
           "name": "event_date_void_reason",
           "type": "text",
-          "field": "eventDate.voidReason",
+          "field": "eventDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -803,13 +843,45 @@
           ],
           "required": true
         }
-      ]
+      ],
+      "points": []
+    },
+    {
+      "name": "boring_procedure",
+      "places": [
+        {
+          "at": "boring/boringProcedure",
+          "parent": "borehole_research",
+          "parent_key": [
+            "object_hash"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "boring_procedure_index"
+      ],
+      "index": "boring_procedure_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "boring_procedure",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:BoringProcedure",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "excavated_layer",
       "places": [
         {
-          "at": "boring.excavatedLayer",
+          "at": "boring/excavatedLayer",
           "parent": "borehole_research",
           "parent_key": [
             "object_hash"
@@ -851,13 +923,14 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "bored_interval",
       "places": [
         {
-          "at": "boring.boredInterval",
+          "at": "boring/boredInterval",
           "parent": "borehole_research",
           "parent_key": [
             "object_hash"
@@ -908,13 +981,14 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "boring_velocity",
       "places": [
         {
-          "at": "boring.boringVelocity",
+          "at": "boring/boringVelocity",
           "parent": "borehole_research",
           "parent_key": [
             "object_hash"
@@ -947,13 +1021,14 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "sampled_interval",
       "places": [
         {
-          "at": "boring.sampledInterval",
+          "at": "boring/sampledInterval",
           "parent": "borehole_research",
           "parent_key": [
             "object_hash"
@@ -1022,7 +1097,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "sampler",
@@ -1143,7 +1219,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "core_recovery",
@@ -1201,13 +1278,14 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "contaminated_interval",
       "places": [
         {
-          "at": "boring.contaminatedInterval",
+          "at": "boring/contaminatedInterval",
           "parent": "borehole_research",
           "parent_key": [
             "object_hash"
@@ -1240,13 +1318,14 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "completed_interval",
       "places": [
         {
-          "at": "boring.completedInterval",
+          "at": "boring/completedInterval",
           "parent": "borehole_research",
           "parent_key": [
             "object_hash"
@@ -1333,7 +1412,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "site_characteristic",
@@ -1380,7 +1460,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "fluid_mud_layer",
@@ -1436,7 +1517,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "borehole_sample_description",
@@ -1467,25 +1549,16 @@
         {
           "name": "description_report_date_void_reason",
           "type": "text",
-          "field": "descriptionReportDate.voidReason",
+          "field": "descriptionReportDate/voidReason",
           "description": "",
           "unit": "",
           "code_list": "",
           "nullable": true
         },
         {
-          "name": "description_procedure",
-          "type": "list<text>",
-          "field": "descriptionProcedure",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:DescriptionProcedure",
-          "nullable": false
-        },
-        {
           "name": "description_operator_chamber_of_commerce_number",
           "type": "text",
-          "field": "descriptionOperator.chamberOfCommerceNumber",
+          "field": "descriptionOperator/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -1494,7 +1567,7 @@
         {
           "name": "description_operator_european_company_registration_number",
           "type": "text",
-          "field": "descriptionOperator.europeanCompanyRegistrationNumber",
+          "field": "descriptionOperator/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -1516,7 +1589,39 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
+    },
+    {
+      "name": "description_procedure",
+      "places": [
+        {
+          "at": "descriptionProcedure",
+          "parent": "borehole_sample_description",
+          "parent_key": [
+            "object_hash"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "description_procedure_index"
+      ],
+      "index": "description_procedure_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "description_procedure",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:DescriptionProcedure",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "descriptive_borehole_log",
@@ -1609,7 +1714,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "layer",
@@ -1740,7 +1846,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "soil",
@@ -1800,15 +1907,6 @@
           "nullable": true
         },
         {
-          "name": "tertiary_constituent",
-          "type": "list<text>",
-          "field": "tertiaryConstituent",
-          "description": "Een bestanddeel dat uit materiaal bestaat dat niet tot een grondsoort wordt gerekend en niet bepalend is voor de geotechnische eigenschappen van de grond met, wanneer relevant, aanduiding van de relatieve hoeveelheid ervan.\n\nOnder NEN-EN-ISO 14688 moeten bijzondere bestanddelen worden beschreven wanneer ze belangrijk zijn voor het herleiden van de oorsprong van de grond of wanneer ze de geotechnische eigenschappen van de grond kunnen beïnvloeden. Bijzondere bestanddelen hebben gewoonlijk of een natuurlijke of een antropogene herkomst maar in enkele gevallen is beide mogelijk. In het geval er geen bijzondere bestanddelen aanwezig zijn wordt de waarde geen vastgelegd. Onder de procedure NEN 5104 staat het vrij bijzondere bestanddelen te benoemen en er wordt dan geen relatie met de geotechnische eigenschappen van de grond verondersteld.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:TertiaryConstituent",
-          "nullable": true
-        },
-        {
           "name": "colour",
           "type": "text",
           "field": "colour",
@@ -1833,15 +1931,6 @@
           "description": "De afwijkende laagjes in een samengestelde laag getypeerd naar dikte en soort grond of gesteente.",
           "unit": "",
           "code_list": "urn:bro:bhrgt:Interbedding",
-          "nullable": true
-        },
-        {
-          "name": "dispersed_inhomogeneity",
-          "type": "list<text>",
-          "field": "dispersedInhomogeneity",
-          "description": "De typering van willekeurig verspreid voorkomende concentraties van een afwijkende grondsoort of soort gesteente naar hoeveelheid en materiaal.\n\nHet gegeven wordt alleen vastgelegd onder klasse 2. Hoe het voorkomen van concentraties, brokjes en lensjes, van afwijkende grondsoort of soorten gesteente, moet worden geïnterpreteerd hangt af van de beschrijfkwaliteit. Wanneer het profiel als beschrijfkwaliteit de waarde klasse2ongeroerd heeft, mag men ervan uitgaan dat de inhomogeniteit een in-situ eigenschap is. In het geval de beschrijfkwaliteit een andere waarde heeft is dat niet altijd het geval en zal het voorkomen van afwijkende materialen veelal de expressie zijn van vermenging van lagen met een andere samenstelling. Lensjes worden alleen vastgelegd wanneer de kwaliteit van het monster dat rechtvaardigt en dat is wanneer de interne structuur intact is.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:DispersedInhomogeneity",
           "nullable": true
         },
         {
@@ -2016,7 +2105,78 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "soil_tertiary_constituent",
+      "places": [
+        {
+          "at": "tertiaryConstituent",
+          "parent": "soil",
+          "parent_key": [
+            "object_hash",
+            "descriptive_borehole_log_index",
+            "layer_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "descriptive_borehole_log_index",
+        "layer_index",
+        "tertiary_constituent_index"
+      ],
+      "index": "tertiary_constituent_index",
+      "description": "Een bestanddeel dat uit materiaal bestaat dat niet tot een grondsoort wordt gerekend en niet bepalend is voor de geotechnische eigenschappen van de grond met, wanneer relevant, aanduiding van de relatieve hoeveelheid ervan.\n\nOnder NEN-EN-ISO 14688 moeten bijzondere bestanddelen worden beschreven wanneer ze belangrijk zijn voor het herleiden van de oorsprong van de grond of wanneer ze de geotechnische eigenschappen van de grond kunnen beïnvloeden. Bijzondere bestanddelen hebben gewoonlijk of een natuurlijke of een antropogene herkomst maar in enkele gevallen is beide mogelijk. In het geval er geen bijzondere bestanddelen aanwezig zijn wordt de waarde geen vastgelegd. Onder de procedure NEN 5104 staat het vrij bijzondere bestanddelen te benoemen en er wordt dan geen relatie met de geotechnische eigenschappen van de grond verondersteld.",
+      "columns": [
+        {
+          "name": "tertiary_constituent",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:TertiaryConstituent",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "soil_dispersed_inhomogeneity",
+      "places": [
+        {
+          "at": "dispersedInhomogeneity",
+          "parent": "soil",
+          "parent_key": [
+            "object_hash",
+            "descriptive_borehole_log_index",
+            "layer_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "descriptive_borehole_log_index",
+        "layer_index",
+        "dispersed_inhomogeneity_index"
+      ],
+      "index": "dispersed_inhomogeneity_index",
+      "description": "De typering van willekeurig verspreid voorkomende concentraties van een afwijkende grondsoort of soort gesteente naar hoeveelheid en materiaal.\n\nHet gegeven wordt alleen vastgelegd onder klasse 2. Hoe het voorkomen van concentraties, brokjes en lensjes, van afwijkende grondsoort of soorten gesteente, moet worden geïnterpreteerd hangt af van de beschrijfkwaliteit. Wanneer het profiel als beschrijfkwaliteit de waarde klasse2ongeroerd heeft, mag men ervan uitgaan dat de inhomogeniteit een in-situ eigenschap is. In het geval de beschrijfkwaliteit een andere waarde heeft is dat niet altijd het geval en zal het voorkomen van afwijkende materialen veelal de expressie zijn van vermenging van lagen met een andere samenstelling. Lensjes worden alleen vastgelegd wanneer de kwaliteit van het monster dat rechtvaardigt en dat is wanneer de interne structuur intact is.",
+      "columns": [
+        {
+          "name": "dispersed_inhomogeneity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:DispersedInhomogeneity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "grainshape",
@@ -2076,7 +2236,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "rock",
@@ -2127,30 +2288,12 @@
           "nullable": false
         },
         {
-          "name": "tertiary_rock_constituent",
-          "type": "list<text>",
-          "field": "tertiaryRockConstituent",
-          "description": "Een bestanddeel dat niet in de naam van het gesteente is opgenomen.\n\nBijzondere bestanddelen worden beschreven wanneer ze belangrijk zijn voor het herleiden van de oorsprong van het gesteente. In het geval er geen bijzondere bestanddelen aanwezig zijn wordt de waarde geen vastgelegd.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:TertiaryRockConstituent",
-          "nullable": false
-        },
-        {
           "name": "interbedding",
           "type": "text",
           "field": "interbedding",
           "description": "De afwijkende laagjes in een samengestelde laag getypeerd naar dikte en soort grond of gesteente.",
           "unit": "",
           "code_list": "urn:bro:bhrgt:Interbedding",
-          "nullable": true
-        },
-        {
-          "name": "dispersed_inhomogeneity",
-          "type": "list<text>",
-          "field": "dispersedInhomogeneity",
-          "description": "De typering van willekeurig verspreid voorkomende concentraties van een afwijkende grondsoort of soort gesteente naar hoeveelheid en materiaal.\n\nHoe het voorkomen van concentraties, brokjes en lensjes, van afwijkende grondsoorten of soorten gesteente, moet worden geïnterpreteerd hangt af van de beschrijfkwaliteit. Wanneer het profiel als beschrijfkwaliteit de waarde klasse2ongeroerd heeft, mag men ervan uitgaan dat de inhomogeniteit een in-situ eigenschap is. In het geval de beschrijfkwaliteit een andere waarde heeft is dat niet altijd het geval en zal het voorkomen van afwijkende materialen veelal de expressie zijn van vermenging van lagen met een andere samenstelling.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:DispersedInhomogeneity",
           "nullable": true
         },
         {
@@ -2226,7 +2369,78 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "tertiary_rock_constituent",
+      "places": [
+        {
+          "at": "tertiaryRockConstituent",
+          "parent": "rock",
+          "parent_key": [
+            "object_hash",
+            "descriptive_borehole_log_index",
+            "layer_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "descriptive_borehole_log_index",
+        "layer_index",
+        "tertiary_rock_constituent_index"
+      ],
+      "index": "tertiary_rock_constituent_index",
+      "description": "Een bestanddeel dat niet in de naam van het gesteente is opgenomen.\n\nBijzondere bestanddelen worden beschreven wanneer ze belangrijk zijn voor het herleiden van de oorsprong van het gesteente. In het geval er geen bijzondere bestanddelen aanwezig zijn wordt de waarde geen vastgelegd.",
+      "columns": [
+        {
+          "name": "tertiary_rock_constituent",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:TertiaryRockConstituent",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "rock_dispersed_inhomogeneity",
+      "places": [
+        {
+          "at": "dispersedInhomogeneity",
+          "parent": "rock",
+          "parent_key": [
+            "object_hash",
+            "descriptive_borehole_log_index",
+            "layer_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "descriptive_borehole_log_index",
+        "layer_index",
+        "dispersed_inhomogeneity_index"
+      ],
+      "index": "dispersed_inhomogeneity_index",
+      "description": "De typering van willekeurig verspreid voorkomende concentraties van een afwijkende grondsoort of soort gesteente naar hoeveelheid en materiaal.\n\nHoe het voorkomen van concentraties, brokjes en lensjes, van afwijkende grondsoorten of soorten gesteente, moet worden geïnterpreteerd hangt af van de beschrijfkwaliteit. Wanneer het profiel als beschrijfkwaliteit de waarde klasse2ongeroerd heeft, mag men ervan uitgaan dat de inhomogeniteit een in-situ eigenschap is. In het geval de beschrijfkwaliteit een andere waarde heeft is dat niet altijd het geval en zal het voorkomen van afwijkende materialen veelal de expressie zijn van vermenging van lagen met een andere samenstelling.",
+      "columns": [
+        {
+          "name": "dispersed_inhomogeneity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:DispersedInhomogeneity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "weathering_degree",
@@ -2277,7 +2491,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "not_described_interval",
@@ -2327,7 +2542,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "post_sedimentary_discontinuity",
@@ -2431,7 +2647,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "borehole_sample_analysis",
@@ -2471,7 +2688,7 @@
         {
           "name": "analysis_operator_chamber_of_commerce_number",
           "type": "text",
-          "field": "analysisOperator.chamberOfCommerceNumber",
+          "field": "analysisOperator/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -2480,7 +2697,7 @@
         {
           "name": "analysis_operator_european_company_registration_number",
           "type": "text",
-          "field": "analysisOperator.europeanCompanyRegistrationNumber",
+          "field": "analysisOperator/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -2495,7 +2712,8 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "investigated_interval",
@@ -2606,7 +2824,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "investigated_material",
@@ -2643,15 +2862,6 @@
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:GeotechnicalSoilName",
-          "nullable": true
-        },
-        {
-          "name": "tertiary_constituent",
-          "type": "list<text>",
-          "field": "tertiaryConstituent",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:TertiaryConstituent",
           "nullable": true
         },
         {
@@ -2700,7 +2910,41 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "investigated_material_tertiary_constituent",
+      "places": [
+        {
+          "at": "tertiaryConstituent",
+          "parent": "investigated_material",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "tertiary_constituent_index"
+      ],
+      "index": "tertiary_constituent_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "tertiary_constituent",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:TertiaryConstituent",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "settlement_characteristics_determination",
@@ -2803,15 +3047,6 @@
           "nullable": true
         },
         {
-          "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
-          "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
-          "nullable": true
-        },
-        {
           "name": "irregular_result",
           "type": "boolean",
           "field": "irregularResult",
@@ -2819,18 +3054,76 @@
           "unit": "",
           "code_list": "",
           "nullable": true
-        },
-        {
-          "name": "material_irregularity",
-          "type": "list<text>",
-          "field": "materialIrregularity",
-          "description": "Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:MaterialIrregularity",
-          "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "settlement_characteristics_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "settlement_characteristics_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
+      "columns": [
+        {
+          "name": "performance_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "settlement_characteristics_determination_material_irregularity",
+      "places": [
+        {
+          "at": "materialIrregularity",
+          "parent": "settlement_characteristics_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "material_irregularity_index"
+      ],
+      "index": "material_irregularity_index",
+      "description": "Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
+      "columns": [
+        {
+          "name": "material_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:MaterialIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "saturation_stage_at_compression",
@@ -2924,7 +3217,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "determination_step",
@@ -3010,7 +3304,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "height_change_during_settlement",
@@ -3053,7 +3348,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "stress_change_during_settlement",
@@ -3123,7 +3419,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "maximum_undrained_shear_strength_determination",
@@ -3217,7 +3514,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "particle_size_distribution_determination",
@@ -3275,15 +3573,6 @@
           "nullable": true
         },
         {
-          "name": "removed_material",
-          "type": "list<text>",
-          "field": "removedMaterial",
-          "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nDe afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materiaal voorafgaand aan de bepaling worden verwijderd. Afhankelijk van de opdracht kunnen ook andere bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. Wanneer koolzure kalk of organische stof van te voren is verwijderd, is het gehalte ervan altijd bepaald. De afspraak wordt opgenomen in de Nationale Praktijkrichtlijn.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:RemovedMaterial",
-          "nullable": false
-        },
-        {
           "name": "equivalent_mass_determination_method",
           "type": "text",
           "field": "equivalentMassDeterminationMethod",
@@ -3302,24 +3591,6 @@
           "nullable": true
         },
         {
-          "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
-          "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
-          "nullable": true
-        },
-        {
-          "name": "material_irregularity",
-          "type": "list<text>",
-          "field": "materialIrregularity",
-          "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:MaterialIrregularity",
-          "nullable": true
-        },
-        {
           "name": "used_optical_model",
           "type": "text",
           "field": "usedOpticalModel",
@@ -3331,7 +3602,7 @@
         {
           "name": "fraction_smaller63um",
           "type": "float",
-          "field": "basicParticleSizeDistribution.fractionSmaller63um",
+          "field": "basicParticleSizeDistribution/fractionSmaller63um",
           "description": "",
           "unit": "%",
           "code_list": "",
@@ -3340,20 +3611,120 @@
         {
           "name": "fraction_larger63um",
           "type": "float",
-          "field": "basicParticleSizeDistribution.fractionLarger63um",
+          "field": "basicParticleSizeDistribution/fractionLarger63um",
           "description": "",
           "unit": "%",
           "code_list": "",
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "particle_size_distribution_determination_removed_material",
+      "places": [
+        {
+          "at": "removedMaterial",
+          "parent": "particle_size_distribution_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "removed_material_index"
+      ],
+      "index": "removed_material_index",
+      "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nDe afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materiaal voorafgaand aan de bepaling worden verwijderd. Afhankelijk van de opdracht kunnen ook andere bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. Wanneer koolzure kalk of organische stof van te voren is verwijderd, is het gehalte ervan altijd bepaald. De afspraak wordt opgenomen in de Nationale Praktijkrichtlijn.",
+      "columns": [
+        {
+          "name": "removed_material",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:RemovedMaterial",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "particle_size_distribution_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "particle_size_distribution_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
+      "columns": [
+        {
+          "name": "performance_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "particle_size_distribution_determination_material_irregularity",
+      "places": [
+        {
+          "at": "materialIrregularity",
+          "parent": "particle_size_distribution_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "material_irregularity_index"
+      ],
+      "index": "material_irregularity_index",
+      "description": "Een bijzonderheid die bij de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
+      "columns": [
+        {
+          "name": "material_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:MaterialIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "standard_distribution_fraction_smaller63um",
       "places": [
         {
-          "at": "basicParticleSizeDistribution.standardDistributionFractionSmaller63um",
+          "at": "basicParticleSizeDistribution/standardDistributionFractionSmaller63um",
           "parent": "particle_size_distribution_determination",
           "parent_key": [
             "object_hash",
@@ -3405,13 +3776,14 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "detailed_distribution_fraction_smaller63um",
       "places": [
         {
-          "at": "basicParticleSizeDistribution.detailedDistributionFractionSmaller63um",
+          "at": "basicParticleSizeDistribution/detailedDistributionFractionSmaller63um",
           "parent": "particle_size_distribution_determination",
           "parent_key": [
             "object_hash",
@@ -3490,13 +3862,14 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "standard_distribution_fraction_larger63um",
       "places": [
         {
-          "at": "basicParticleSizeDistribution.standardDistributionFractionLarger63um",
+          "at": "basicParticleSizeDistribution/standardDistributionFractionLarger63um",
           "parent": "particle_size_distribution_determination",
           "parent_key": [
             "object_hash",
@@ -3656,13 +4029,14 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "detailed_distribution_fraction_larger63um",
       "places": [
         {
-          "at": "basicParticleSizeDistribution.detailedDistributionFractionLarger63um",
+          "at": "basicParticleSizeDistribution/detailedDistributionFractionLarger63um",
           "parent": "particle_size_distribution_determination",
           "parent_key": [
             "object_hash",
@@ -3948,7 +4322,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "water_content_determination",
@@ -3995,27 +4370,43 @@
           "unit": "",
           "code_list": "urn:bro:bhrgt:SampleMoistness",
           "nullable": true
-        },
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "water_content_determination_removed_material",
+      "places": [
+        {
+          "at": "removedMaterial",
+          "parent": "water_content_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "removed_material_index"
+      ],
+      "index": "removed_material_index",
+      "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nDe afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materiaal voorafgaand aan de bepaling worden verwijderd. Afhankelijk van de opdracht kunnen ook andere bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. De afspraak wordt opgenomen in de Nationale Praktijkrichtlijn.",
+      "columns": [
         {
           "name": "removed_material",
-          "type": "list<text>",
-          "field": "removedMaterial",
-          "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nDe afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materiaal voorafgaand aan de bepaling worden verwijderd. Afhankelijk van de opdracht kunnen ook andere bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. De afspraak wordt opgenomen in de Nationale Praktijkrichtlijn.",
+          "type": "text",
+          "field": "",
+          "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:RemovedMaterial",
           "nullable": false
-        },
-        {
-          "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
-          "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "determination_result",
@@ -4074,7 +4465,41 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "water_content_determination_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "water_content_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "performance_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "organic_matter_content_determination",
@@ -4114,30 +4539,12 @@
           "nullable": false
         },
         {
-          "name": "removed_material",
-          "type": "list<text>",
-          "field": "removedMaterial",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:RemovedMaterial",
-          "nullable": false
-        },
-        {
           "name": "lutum_correction_applied",
           "type": "boolean",
           "field": "lutumCorrectionApplied",
           "description": "",
           "unit": "",
           "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
           "nullable": true
         },
         {
@@ -4150,7 +4557,74 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "organic_matter_content_determination_removed_material",
+      "places": [
+        {
+          "at": "removedMaterial",
+          "parent": "organic_matter_content_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "removed_material_index"
+      ],
+      "index": "removed_material_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "removed_material",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:RemovedMaterial",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "organic_matter_content_determination_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "organic_matter_content_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "performance_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "carbonate_content_determination",
@@ -4190,15 +4664,6 @@
           "nullable": false
         },
         {
-          "name": "removed_material",
-          "type": "list<text>",
-          "field": "removedMaterial",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:RemovedMaterial",
-          "nullable": false
-        },
-        {
           "name": "carbonate_content",
           "type": "float",
           "field": "carbonateContent",
@@ -4206,18 +4671,76 @@
           "unit": "%",
           "code_list": "",
           "nullable": false
-        },
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "carbonate_content_determination_removed_material",
+      "places": [
+        {
+          "at": "removedMaterial",
+          "parent": "carbonate_content_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "removed_material_index"
+      ],
+      "index": "removed_material_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "removed_material",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:RemovedMaterial",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "carbonate_content_determination_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "carbonate_content_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "",
+      "columns": [
         {
           "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
+          "type": "text",
+          "field": "",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
-          "nullable": true
+          "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "volumetric_mass_density_determination",
@@ -4266,15 +4789,6 @@
           "nullable": false
         },
         {
-          "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
-          "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
-          "nullable": true
-        },
-        {
           "name": "volumetric_mass_density",
           "type": "float",
           "field": "volumetricMassDensity",
@@ -4284,7 +4798,41 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "volumetric_mass_density_determination_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "volumetric_mass_density_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
+      "columns": [
+        {
+          "name": "performance_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "volumetric_mass_density_solids_determination",
@@ -4342,24 +4890,6 @@
           "nullable": false
         },
         {
-          "name": "removed_material",
-          "type": "list<text>",
-          "field": "removedMaterial",
-          "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nDe afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materiaal voorafgaand aan de bepaling worden verwijderd. Afhankelijk van de opdracht kunnen ook andere bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. De afspraak wordt opgenomen in de Nationale Praktijkrichtlijn.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:RemovedMaterial",
-          "nullable": false
-        },
-        {
-          "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
-          "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
-          "nullable": true
-        },
-        {
           "name": "volumetric_mass_density_solids",
           "type": "float",
           "field": "volumetricMassDensitySolids",
@@ -4369,7 +4899,74 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "volumetric_mass_density_solids_determination_removed_material",
+      "places": [
+        {
+          "at": "removedMaterial",
+          "parent": "volumetric_mass_density_solids_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "removed_material_index"
+      ],
+      "index": "removed_material_index",
+      "description": "De aanduiding die aangeeft welke bestanddelen voorafgaand aan de bepaling uit het te onderzoeken materiaal zijn verwijderd.\n\nDe afspraak is dat botresten, ijzerconcreties en niet-stenig antropogeen materiaal voorafgaand aan de bepaling worden verwijderd. Afhankelijk van de opdracht kunnen ook andere bestanddelen vooraf worden verwijderd. Die bestanddelen worden gespecificeerd. Verwijdering gebeurt handmatig en enkel grove bestanddelen worden verwijderd. De afspraak wordt opgenomen in de Nationale Praktijkrichtlijn.",
+      "columns": [
+        {
+          "name": "removed_material",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:RemovedMaterial",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "volumetric_mass_density_solids_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "volumetric_mass_density_solids_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de uitvoerder de bepaling niet helemaal op de ideale wijze kan uitvoeren. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
+      "columns": [
+        {
+          "name": "performance_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "shear_stress_change_during_loading_determination",
@@ -4518,27 +5115,9 @@
           "nullable": false
         },
         {
-          "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
-          "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de bepaling niet helemaal op de ideale wijze is uitgevoerd. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
-          "nullable": true
-        },
-        {
-          "name": "material_irregularity",
-          "type": "list<text>",
-          "field": "materialIrregularity",
-          "description": "Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:MaterialIrregularity",
-          "nullable": true
-        },
-        {
           "name": "correction_method",
           "type": "text",
-          "field": "membraneCorrection.correctionMethod",
+          "field": "membraneCorrection/correctionMethod",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:CorrectionMethod",
@@ -4547,7 +5126,7 @@
         {
           "name": "thickness",
           "type": "float",
-          "field": "membraneCorrection.thickness",
+          "field": "membraneCorrection/thickness",
           "description": "",
           "unit": "mm",
           "code_list": "",
@@ -4556,7 +5135,7 @@
         {
           "name": "stiffness_class",
           "type": "text",
-          "field": "membraneCorrection.stiffnessClass",
+          "field": "membraneCorrection/stiffnessClass",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:StiffnessClassMembrane",
@@ -4565,7 +5144,7 @@
         {
           "name": "deformation_rate",
           "type": "float",
-          "field": "loadStage.deformationRate",
+          "field": "loadStage/deformationRate",
           "description": "",
           "unit": "mm/h",
           "code_list": "",
@@ -4574,14 +5153,85 @@
         {
           "name": "specimen_shape",
           "type": "text",
-          "field": "loadStage.specimenShape",
+          "field": "loadStage/specimenShape",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:bhrgt:SpecimenShape",
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "shear_stress_change_during_loading_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "shear_stress_change_during_loading_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index",
+            "shear_stress_change_during_loading_determination_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "shear_stress_change_during_loading_determination_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de bepaling niet helemaal op de ideale wijze is uitgevoerd. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
+      "columns": [
+        {
+          "name": "performance_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "shear_stress_change_during_loading_material_irregularity",
+      "places": [
+        {
+          "at": "materialIrregularity",
+          "parent": "shear_stress_change_during_loading_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index",
+            "shear_stress_change_during_loading_determination_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "shear_stress_change_during_loading_determination_index",
+        "material_irregularity_index"
+      ],
+      "index": "material_irregularity_index",
+      "description": "Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
+      "columns": [
+        {
+          "name": "material_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:MaterialIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "drainage_strip_correction",
@@ -4632,7 +5282,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "made_specimen_for_loading",
@@ -4692,7 +5343,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "saturation_stage_at_loading",
@@ -4815,7 +5467,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "consolidation_stage_at_loading",
@@ -4893,7 +5546,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "volume_change_during_consolidation",
@@ -4954,13 +5608,14 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "shear_stress_change_during_loading",
       "places": [
         {
-          "at": "loadStage.shearStressChangeDuringLoading",
+          "at": "loadStage/shearStressChangeDuringLoading",
           "parent": "shear_stress_change_during_loading_determination",
           "parent_key": [
             "object_hash",
@@ -5033,7 +5688,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "shear_stress_change_during_horizontal_deformation_determination",
@@ -5154,24 +5810,6 @@
           "nullable": false
         },
         {
-          "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
-          "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de bepaling niet helemaal op de ideale wijze is uitgevoerd. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
-          "nullable": true
-        },
-        {
-          "name": "material_irregularity",
-          "type": "list<text>",
-          "field": "materialIrregularity",
-          "description": "Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:MaterialIrregularity",
-          "nullable": true
-        },
-        {
           "name": "membrane_correction_applied",
           "type": "boolean",
           "field": "membraneCorrectionApplied",
@@ -5201,7 +5839,7 @@
         {
           "name": "pedestal_fixed",
           "type": "boolean",
-          "field": "consolidationStageAtHorizontalDeformation.pedestalFixed",
+          "field": "consolidationStageAtHorizontalDeformation/pedestalFixed",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -5210,7 +5848,7 @@
         {
           "name": "deformation_rate",
           "type": "float",
-          "field": "shearStage.deformationRate",
+          "field": "shearStage/deformationRate",
           "description": "De vervormingssnelheid die het proefstuk is opgelegd.",
           "unit": "mm/h",
           "code_list": "",
@@ -5219,14 +5857,81 @@
         {
           "name": "active_height_control",
           "type": "boolean",
-          "field": "shearStage.activeHeightControl",
+          "field": "shearStage/activeHeightControl",
           "description": "De aanduiding die aangeeft of de hoogte constant wordt gehouden door middel van actieve hoogtesturing.\n\nTijdens de schuiffase wordt het proefstuk onder constante hoogte gehouden. Dit gebeurt door middel van actieve of passieve hoogtesturing. Bij passieve sturing kan de hoogte van het proefstuk iets variëren door apparaatrek.",
           "unit": "",
           "code_list": "",
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "horizontal_shear_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "shear_stress_change_during_horizontal_deformation_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nTijdens de uitvoering kunnen zich kleine problemen voordoen waardoor de bepaling niet helemaal op de ideale wijze is uitgevoerd. Wanneer een dergelijke situatie zich voordoet en het probleem van invloed kan zijn op het resultaat, legt de uitvoerder het als bijzonderheid vast.",
+      "columns": [
+        {
+          "name": "performance_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "horizontal_shear_material_irregularity",
+      "places": [
+        {
+          "at": "materialIrregularity",
+          "parent": "shear_stress_change_during_horizontal_deformation_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "material_irregularity_index"
+      ],
+      "index": "material_irregularity_index",
+      "description": "Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
+      "columns": [
+        {
+          "name": "material_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:MaterialIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "made_specimen_for_horizontal_deformation",
@@ -5275,13 +5980,14 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "consolidation_step",
       "places": [
         {
-          "at": "consolidationStageAtHorizontalDeformation.consolidationStep",
+          "at": "consolidationStageAtHorizontalDeformation/consolidationStep",
           "parent": "shear_stress_change_during_horizontal_deformation_determination",
           "parent_key": [
             "object_hash",
@@ -5316,7 +6022,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "height_change_during_consolidation",
@@ -5359,13 +6066,14 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "shear_stress_change_during_horizontal_deformation",
       "places": [
         {
-          "at": "shearStage.shearStressChangeDuringHorizontalDeformation",
+          "at": "shearStage/shearStressChangeDuringHorizontalDeformation",
           "parent": "shear_stress_change_during_horizontal_deformation_determination",
           "parent_key": [
             "object_hash",
@@ -5418,7 +6126,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "consistency_limits_determination",
@@ -5485,15 +6194,6 @@
           "nullable": true
         },
         {
-          "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
-          "nullable": true
-        },
-        {
           "name": "liquid_limit",
           "type": "float",
           "field": "liquidLimit",
@@ -5521,7 +6221,41 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "consistency_limits_determination_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "consistency_limits_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "",
+      "columns": [
+        {
+          "name": "performance_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "plasticity_at_specific_water_content",
@@ -5571,7 +6305,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "saturated_permeability_determination",
@@ -5710,24 +6445,6 @@
           "nullable": true
         },
         {
-          "name": "material_irregularity",
-          "type": "list<text>",
-          "field": "materialIrregularity",
-          "description": "Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:MaterialIrregularity",
-          "nullable": true
-        },
-        {
-          "name": "performance_irregularity",
-          "type": "list<text>",
-          "field": "performanceIrregularity",
-          "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nWanneer bij het uitsteken van het proefstuk voor de bepaling volgens de falling head methode wordt geconstateerd dat er als insluitsel een of meer relatief grote grindkorrels voorkomen, worden die vervangen door grindvrij materiaal uit de afsnijdsels van het proefstuk. Relatief groot is groot in verhouding tot de hoogte van het proefstuk. Voor de bepaling volgens de falling head methode moet grind groter dan 1/6 van de hoogte worden verwijderd. Een proefstukhoogte van 2 cm is gebruikelijk.",
-          "unit": "",
-          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
-          "nullable": true
-        },
-        {
           "name": "maximum_gradient",
           "type": "float",
           "field": "maximumGradient",
@@ -5746,7 +6463,74 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "saturated_permeability_determination_material_irregularity",
+      "places": [
+        {
+          "at": "materialIrregularity",
+          "parent": "saturated_permeability_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "material_irregularity_index"
+      ],
+      "index": "material_irregularity_index",
+      "description": "Een bijzonderheid die tijdens de bepaling is geconstateerd door het onderzochte materiaal te bekijken, en die van invloed kan zijn op de resultaten van de bepaling.\n\nTijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra informatie over de aard van het onderzochte materiaal geven. In de huidige praktijk legt de uitvoerder eventuele bijzonderheden altijd vast.",
+      "columns": [
+        {
+          "name": "material_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:MaterialIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
+    },
+    {
+      "name": "saturated_permeability_determination_performance_irregularity",
+      "places": [
+        {
+          "at": "performanceIrregularity",
+          "parent": "saturated_permeability_determination",
+          "parent_key": [
+            "object_hash",
+            "investigated_interval_index"
+          ]
+        }
+      ],
+      "key": [
+        "object_hash",
+        "investigated_interval_index",
+        "performance_irregularity_index"
+      ],
+      "index": "performance_irregularity_index",
+      "description": "Een bijzonderheid die zich tijdens de uitvoering van de bepaling heeft voorgedaan en die van invloed kan zijn op de resultaten.\n\nWanneer bij het uitsteken van het proefstuk voor de bepaling volgens de falling head methode wordt geconstateerd dat er als insluitsel een of meer relatief grote grindkorrels voorkomen, worden die vervangen door grindvrij materiaal uit de afsnijdsels van het proefstuk. Relatief groot is groot in verhouding tot de hoogte van het proefstuk. Voor de bepaling volgens de falling head methode moet grind groter dan 1/6 van de hoogte worden verwijderd. Een proefstukhoogte van 2 cm is gebruikelijk.",
+      "columns": [
+        {
+          "name": "performance_irregularity",
+          "type": "text",
+          "field": "",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:bhrgt:PerformanceIrregularity",
+          "nullable": false
+        }
+      ],
+      "one_of": [],
+      "points": []
     },
     {
       "name": "saturated_permeability_at_specific_density",
@@ -5787,7 +6571,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "saturated_permeability_at_specific_load",
@@ -5827,7 +6612,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     }
   ],
   "omitted": {}

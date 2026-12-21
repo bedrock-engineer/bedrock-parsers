@@ -1,6 +1,5 @@
 {
   "type": "frd",
-  "postgres_schema": "frd",
   "object_hash_type": "char(64)",
   "index_type": "integer",
   "source": {
@@ -113,7 +112,7 @@
         {
           "name": "object_registration_time",
           "type": "text",
-          "field": "registrationHistory.objectRegistrationTime",
+          "field": "registrationHistory/objectRegistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -122,7 +121,7 @@
         {
           "name": "registration_status",
           "type": "text",
-          "field": "registrationHistory.registrationStatus",
+          "field": "registrationHistory/registrationStatus",
           "description": "",
           "unit": "",
           "code_list": "urn:bro:RegistrationStatus",
@@ -131,7 +130,7 @@
         {
           "name": "latest_addition_time",
           "type": "text",
-          "field": "registrationHistory.latestAdditionTime",
+          "field": "registrationHistory/latestAdditionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -140,7 +139,7 @@
         {
           "name": "registration_completion_time",
           "type": "text",
-          "field": "registrationHistory.registrationCompletionTime",
+          "field": "registrationHistory/registrationCompletionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -149,7 +148,7 @@
         {
           "name": "corrected",
           "type": "boolean",
-          "field": "registrationHistory.corrected",
+          "field": "registrationHistory/corrected",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -158,7 +157,7 @@
         {
           "name": "latest_correction_time",
           "type": "text",
-          "field": "registrationHistory.latestCorrectionTime",
+          "field": "registrationHistory/latestCorrectionTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -167,7 +166,7 @@
         {
           "name": "under_review",
           "type": "boolean",
-          "field": "registrationHistory.underReview",
+          "field": "registrationHistory/underReview",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -176,7 +175,7 @@
         {
           "name": "under_review_time",
           "type": "text",
-          "field": "registrationHistory.underReviewTime",
+          "field": "registrationHistory/underReviewTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -185,7 +184,7 @@
         {
           "name": "deregistered",
           "type": "boolean",
-          "field": "registrationHistory.deregistered",
+          "field": "registrationHistory/deregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -194,7 +193,7 @@
         {
           "name": "deregistration_time",
           "type": "text",
-          "field": "registrationHistory.deregistrationTime",
+          "field": "registrationHistory/deregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -203,7 +202,7 @@
         {
           "name": "reregistered",
           "type": "boolean",
-          "field": "registrationHistory.reregistered",
+          "field": "registrationHistory/reregistered",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -212,7 +211,7 @@
         {
           "name": "reregistration_time",
           "type": "text",
-          "field": "registrationHistory.reregistrationTime",
+          "field": "registrationHistory/reregistrationTime",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -221,7 +220,7 @@
         {
           "name": "groundwater_monitoring_tube_bro_id",
           "type": "text",
-          "field": "groundwaterMonitoringTube.broId",
+          "field": "groundwaterMonitoringTube/broId",
           "description": "De identificatie van de grondwatermonitoringbuis in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
@@ -230,14 +229,15 @@
         {
           "name": "tube_number",
           "type": "integer",
-          "field": "groundwaterMonitoringTube.tubeNumber",
+          "field": "groundwaterMonitoringTube/tubeNumber",
           "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "groundwater_monitoring_net",
@@ -267,7 +267,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "instrument_configuration",
@@ -360,7 +361,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "measurement_configuration",
@@ -392,7 +394,7 @@
         {
           "name": "electrode1_cable_number",
           "type": "integer",
-          "field": "measurementPair.electrode1.cableNumber",
+          "field": "measurementPair/electrode1/cableNumber",
           "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
@@ -401,7 +403,7 @@
         {
           "name": "electrode1_electrode_number",
           "type": "integer",
-          "field": "measurementPair.electrode1.electrodeNumber",
+          "field": "measurementPair/electrode1/electrodeNumber",
           "description": "Het identificerende nummer van de elektrode van een geo-ohmkabel in de grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
@@ -410,7 +412,7 @@
         {
           "name": "electrode2_cable_number",
           "type": "integer",
-          "field": "measurementPair.electrode2.cableNumber",
+          "field": "measurementPair/electrode2/cableNumber",
           "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
@@ -419,14 +421,15 @@
         {
           "name": "electrode2_electrode_number",
           "type": "integer",
-          "field": "measurementPair.electrode2.electrodeNumber",
+          "field": "measurementPair/electrode2/electrodeNumber",
           "description": "Het identificerende nummer van de elektrode van een geo-ohmkabel in de grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "current_pair",
@@ -450,7 +453,7 @@
         {
           "name": "electrode1_cable_number",
           "type": "integer",
-          "field": "electrode1.cableNumber",
+          "field": "electrode1/cableNumber",
           "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
@@ -459,7 +462,7 @@
         {
           "name": "electrode1_electrode_number",
           "type": "integer",
-          "field": "electrode1.electrodeNumber",
+          "field": "electrode1/electrodeNumber",
           "description": "Het identificerende nummer van de elektrode van een geo-ohmkabel in de grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
@@ -468,7 +471,7 @@
         {
           "name": "electrode2_cable_number",
           "type": "integer",
-          "field": "electrode2.cableNumber",
+          "field": "electrode2/cableNumber",
           "description": "Het identificerende nummer van de geo-ohmkabel aan de monitoringsbuis van een grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
@@ -477,14 +480,15 @@
         {
           "name": "electrode2_electrode_number",
           "type": "integer",
-          "field": "electrode2.electrodeNumber",
+          "field": "electrode2/electrodeNumber",
           "description": "Het identificerende nummer van de elektrode van een geo-ohmkabel in de grondwatermonitoringput in de basisregistratie ondergrond.",
           "unit": "",
           "code_list": "",
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "related_electromagnetic_measurement",
@@ -516,7 +520,7 @@
         {
           "name": "measurement_operator_chamber_of_commerce_number",
           "type": "text",
-          "field": "measurementOperator.chamberOfCommerceNumber",
+          "field": "measurementOperator/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -525,7 +529,7 @@
         {
           "name": "measurement_operator_european_company_registration_number",
           "type": "text",
-          "field": "measurementOperator.europeanCompanyRegistrationNumber",
+          "field": "measurementOperator/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -567,7 +571,8 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "measurement_series",
@@ -617,7 +622,8 @@
           "nullable": true
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "related_geo_electric_measurement",
@@ -649,7 +655,7 @@
         {
           "name": "measurement_operator_chamber_of_commerce_number",
           "type": "text",
-          "field": "measurementOperator.chamberOfCommerceNumber",
+          "field": "measurementOperator/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -658,7 +664,7 @@
         {
           "name": "measurement_operator_european_company_registration_number",
           "type": "text",
-          "field": "measurementOperator.europeanCompanyRegistrationNumber",
+          "field": "measurementOperator/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -691,7 +697,8 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "related_calculated_apparent_formation_resistance",
@@ -723,7 +730,7 @@
         {
           "name": "calculation_operator_chamber_of_commerce_number",
           "type": "text",
-          "field": "calculationOperator.chamberOfCommerceNumber",
+          "field": "calculationOperator/chamberOfCommerceNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -732,7 +739,7 @@
         {
           "name": "calculation_operator_european_company_registration_number",
           "type": "text",
-          "field": "calculationOperator.europeanCompanyRegistrationNumber",
+          "field": "calculationOperator/europeanCompanyRegistrationNumber",
           "description": "",
           "unit": "",
           "code_list": "",
@@ -756,7 +763,8 @@
           ],
           "required": false
         }
-      ]
+      ],
+      "points": []
     },
     {
       "name": "apparent_formation_resistance_series",
@@ -806,7 +814,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     },
     {
       "name": "measure",
@@ -847,7 +856,8 @@
           "nullable": false
         }
       ],
-      "one_of": []
+      "one_of": [],
+      "points": []
     }
   ],
   "omitted": {}

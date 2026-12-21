@@ -213,7 +213,6 @@ create table gld.qualifier (
   identifier text,
   label text,
   description text,
-  quality text[],
   code_space text,
   value text,
   primary key (object_hash, observation_index, point_index, qualifier_index),
@@ -222,14 +221,35 @@ create table gld.qualifier (
 
 comment on table gld.qualifier is 'A general qualifier for the point to define influencing conditions, or other qualifying information. A broader, more flexible location for qualifiers.';
 
+create table gld.quality (
+  object_hash char(64) not null,
+  observation_index integer not null,
+  point_index integer not null,
+  qualifier_index integer not null,
+  quality_index integer not null,
+  quality text not null,
+  primary key (object_hash, observation_index, point_index, qualifier_index, quality_index),
+  foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier (object_hash, observation_index, point_index, qualifier_index) on delete cascade
+);
+
 create table gld.nil_values (
   object_hash char(64) not null,
   observation_index integer not null,
   point_index integer not null,
   qualifier_index integer not null,
-  nil_value text[] not null,
   primary key (object_hash, observation_index, point_index, qualifier_index),
   foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier (object_hash, observation_index, point_index, qualifier_index) on delete cascade
+);
+
+create table gld.nil_value (
+  object_hash char(64) not null,
+  observation_index integer not null,
+  point_index integer not null,
+  qualifier_index integer not null,
+  nil_value_index integer not null,
+  nil_value text not null,
+  primary key (object_hash, observation_index, point_index, qualifier_index, nil_value_index),
+  foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.nil_values (object_hash, observation_index, point_index, qualifier_index) on delete cascade
 );
 
 create table gld.qualifier_constraint (
@@ -237,10 +257,20 @@ create table gld.qualifier_constraint (
   observation_index integer not null,
   point_index integer not null,
   qualifier_index integer not null,
-  value text[],
   pattern text,
   primary key (object_hash, observation_index, point_index, qualifier_index),
   foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier (object_hash, observation_index, point_index, qualifier_index) on delete cascade
 );
 
-insert into gld.relational_schema (sha256, object_schema) values ('6efe70a7d3e1d0a4897b8efd4038c887fe69e0677f5d311ab155619efa1624a4', '{"registrationObjects": ["GLD_O", "GLD_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd"}');
+create table gld.value (
+  object_hash char(64) not null,
+  observation_index integer not null,
+  point_index integer not null,
+  qualifier_index integer not null,
+  value_index integer not null,
+  value text not null,
+  primary key (object_hash, observation_index, point_index, qualifier_index, value_index),
+  foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier_constraint (object_hash, observation_index, point_index, qualifier_index) on delete cascade
+);
+
+insert into gld.relational_schema (sha256, object_schema) values ('7a84b713a437263c98e08788e33054b233ea0086125d1c65116b5f0acbbfda95', '{"registrationObjects": ["GLD_O", "GLD_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd"}');
