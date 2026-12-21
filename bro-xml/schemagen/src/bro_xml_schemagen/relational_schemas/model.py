@@ -72,6 +72,8 @@ class Point:
     x: str
     y: str
     epsg: str
+    crs: str = ""
+    """The CRS that every row has, if the object schema fixes it."""
 
 
 @dataclass

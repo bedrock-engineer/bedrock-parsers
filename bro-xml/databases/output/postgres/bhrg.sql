@@ -120,7 +120,7 @@ CREATE TABLE bhrg.borehole_research (
 	boring_operator_chamber_of_commerce_number TEXT,
 	boring_operator_european_company_registration_number TEXT,
 	delivered_location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(delivered_location_x, delivered_location_y), CAST(split_part(delivered_location_epsg, ':', -1) AS INTEGER))) STORED,
-	standardized_location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(standardized_location_x, standardized_location_y), CAST(split_part(standardized_location_epsg, ':', -1) AS INTEGER))) STORED,
+	standardized_location geometry(Point, 4258) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(standardized_location_x, standardized_location_y), CAST(split_part(standardized_location_epsg, ':', -1) AS INTEGER))) STORED,
 	PRIMARY KEY (object_hash),
 	CHECK (CASE WHEN (research_report_date IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (research_report_date_void_reason IS NOT NULL) THEN 1 ELSE 0 END <= 1),
 	CHECK (CASE WHEN (research_operator_chamber_of_commerce_number IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (research_operator_european_company_registration_number IS NOT NULL) THEN 1 ELSE 0 END <= 1),
@@ -2979,4 +2979,4 @@ Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra in
 
 COMMENT ON COLUMN bhrg.volumetric_mass_density_solids_material_irregularity.material_irregularity IS '[urn:bro:bhrg:MaterialIrregularity]';
 
-INSERT INTO bhrg.relational_schema (type, sha256, object_schema) VALUES ('bhrg', '960585dcde05b780e42d0cd90cb49e2af9a21353378b34544d1d3c50cd2d3e6b', '{"version": "3.2.0", "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd"}');
+INSERT INTO bhrg.relational_schema (type, sha256, object_schema) VALUES ('bhrg', '7556e29f484f6631adbe9fe7f13d93377f6f9179efbc2ba609f06cfa53470fd2', '{"version": "3.2.0", "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd"}');

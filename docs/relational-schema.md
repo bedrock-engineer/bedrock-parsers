@@ -96,7 +96,8 @@ columns left out:
 - **`nullable`** is only there when it is `false`: then every row has a value.
 - **`choice`** lists columns of which at most one has a value, such as a date and the reason why it is missing. With
   `"nullable": false`, exactly one has a value.
-- **`points`** lists the columns that together are a location.
+- **`points`** lists the columns that together are a location. A point has a `crs` when every row has the same
+  one, such as `EPSG:4258` for a standardized location.
 - **`omitted`**, next to the tables, lists what is in the object but in no table, with the reason.
 - **A table in several places** has an `objectPath` in each foreign key, instead of one of its own. See the next section.
 

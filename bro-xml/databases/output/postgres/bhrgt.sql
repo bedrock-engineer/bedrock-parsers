@@ -122,7 +122,7 @@ CREATE TABLE bhrgt.borehole_research (
 	subsurface_contaminated BOOLEAN,
 	borehole_completed TEXT NOT NULL,
 	delivered_location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(delivered_location_x, delivered_location_y), CAST(split_part(delivered_location_epsg, ':', -1) AS INTEGER))) STORED,
-	standardized_location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(standardized_location_x, standardized_location_y), CAST(split_part(standardized_location_epsg, ':', -1) AS INTEGER))) STORED,
+	standardized_location geometry(Point, 4258) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(standardized_location_x, standardized_location_y), CAST(split_part(standardized_location_epsg, ':', -1) AS INTEGER))) STORED,
 	PRIMARY KEY (object_hash),
 	CHECK (CASE WHEN (research_report_date IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (research_report_date_void_reason IS NOT NULL) THEN 1 ELSE 0 END <= 1),
 	CHECK (CASE WHEN (research_operator_chamber_of_commerce_number IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (research_operator_european_company_registration_number IS NOT NULL) THEN 1 ELSE 0 END <= 1),
@@ -2396,4 +2396,4 @@ COMMENT ON COLUMN bhrgt.saturated_permeability_at_specific_load.saturated_permea
 
 Het gemiddelde van minimaal 4 metingen wordt vastgelegd. Het symbool voor de verzadigde waterdoorlatendheid is k. Vanwege de grote variatie in het bereik van de verzadigde waterdoorlatendheid, wordt de waarde in machten van tien vastgelegd.';
 
-INSERT INTO bhrgt.relational_schema (type, sha256, object_schema) VALUES ('bhrgt', 'c1b08776125718882575525808e8f139c8a4f4cadfda0cdd31d7242bf580297b', '{"version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');
+INSERT INTO bhrgt.relational_schema (type, sha256, object_schema) VALUES ('bhrgt', '15de8276ecca3d0b7c076464ae09e1b7e74eb559ee96b47403b76a01fe0d8fb4', '{"version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');

@@ -59,7 +59,7 @@ becoming a boolean, are in the Python code.
 |---|---|---|
 | `<type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
 | `keywords/*.meta.schema.json` | The format of an object schema: which `bedrock:` and `bro:` keywords exist, and what each may hold. See [the meta-schema](bro-keywords.md#the-meta-schema) | Ours |
-| `crs.json` | The CRSs of a location | Facts from BRO |
+| `crs.json` | The CRSs of a location, and the one of every standardized location | Facts from BRO |
 
 **`<type>-source.json`** is where the generator starts for a BRO type. It starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
 
@@ -82,6 +82,9 @@ supplement that no longer fits a new XSD is noticed.
 of the coordinates in `gml:pos`: easting first in RD (EPSG:28992), latitude first in ETRS89 (EPSG:4258)
 and WGS84 (EPSG:4326). BRO's catalogue lists them in
 [§5.2.8](https://docs.geostandaarden.nl/bro/gmw/#x5-2-8-coordinatenpaar).
+The BRO calculates every standardized location itself, always in ETRS89
+([§6.3.7.2](https://docs.geostandaarden.nl/bro/gmw/#x6-3-7-2-referentiestelsel)), so its object schema
+fixes the `epsg` of that location to `EPSG:4258`.
 
 ## The elements that can hold a BRO entry
 

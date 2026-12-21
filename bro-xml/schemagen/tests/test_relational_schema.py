@@ -226,6 +226,14 @@ def test_a_location_is_three_columns_that_the_table_names_a_point():
     ]
 
 
+def test_a_point_has_the_crs_that_the_object_schema_fixes():
+    survey = build("cpt").table("geotechnical_cpt_survey")
+    assert [(p.name, p.crs) for p in survey.points] == [
+        ("standardized_location", "EPSG:4258"),
+        ("delivered_location", ""),
+    ]
+
+
 def test_a_bro_id_is_an_ordinary_column_and_the_key_is_the_object_hash():
     # GMN's measuring points list monitoring tubes, each a well's BRO-ID: a column
     # named after its field, like the network's own

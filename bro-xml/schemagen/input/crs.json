@@ -8,5 +8,12 @@
     "EPSG:28992": { "name": "RD", "pos": ["easting", "northing"] },
     "EPSG:4258": { "name": "ETRS89", "pos": ["latitude", "longitude"] },
     "EPSG:4326": { "name": "WGS84", "pos": ["latitude", "longitude"] }
+  },
+  "standardizedLocation": {
+    "crs": "EPSG:4258",
+    "source": {
+      "description": "BRO catalogue §6.3.7.2, about the referentiestelsel of the Gestandaardiseerde locatie: \"Het standaard referentiestelsel is ETRS89 (European Terrestrial Reference System 1989).\" The BRO calculates this location itself.",
+      "url": "https://docs.geostandaarden.nl/bro/gmw/#x6-3-7-2-referentiestelsel"
+    }
   }
 }

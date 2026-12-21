@@ -98,7 +98,7 @@ CREATE TABLE gmw.groundwater_monitoring_well (
 	is_abroad BOOLEAN,
 	geometric_data_publicly_available BOOLEAN,
 	delivered_location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(delivered_location_x, delivered_location_y), CAST(split_part(delivered_location_epsg, ':', -1) AS INTEGER))) STORED,
-	standardized_location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(standardized_location_x, standardized_location_y), CAST(split_part(standardized_location_epsg, ':', -1) AS INTEGER))) STORED,
+	standardized_location geometry(Point, 4258) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(standardized_location_x, standardized_location_y), CAST(split_part(standardized_location_epsg, ':', -1) AS INTEGER))) STORED,
 	PRIMARY KEY (object_hash),
 	CHECK (CASE WHEN (well_construction_date IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (well_construction_date_void_reason IS NOT NULL) THEN 1 ELSE 0 END = 1),
 	CHECK (CASE WHEN (well_removal_date IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (well_removal_date_void_reason IS NOT NULL) THEN 1 ELSE 0 END <= 1)
@@ -369,4 +369,4 @@ CREATE TABLE gmw.survey (
 	CHECK (CASE WHEN (borehole_research IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (geotechnical_cpt_survey IS NOT NULL) THEN 1 ELSE 0 END = 1)
 );
 
-INSERT INTO gmw.relational_schema (type, sha256, object_schema) VALUES ('gmw', '27dfe68703e5e98b47964e66944576d2906d8688dd5d80e1d71cb05f62af78a3', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');
+INSERT INTO gmw.relational_schema (type, sha256, object_schema) VALUES ('gmw', 'e89fccacc30a42faa45d27cee4917839f1ff5ae13124c6a061c327636e85e81b', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');

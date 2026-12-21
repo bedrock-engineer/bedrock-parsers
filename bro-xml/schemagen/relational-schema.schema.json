@@ -202,7 +202,12 @@
         },
         "x": { "description": "The column of the easting or longitude.", "$ref": "#/$defs/name" },
         "y": { "description": "The column of the northing or latitude.", "$ref": "#/$defs/name" },
-        "epsg": { "description": "The column of the CRS, such as EPSG:28992.", "$ref": "#/$defs/name" }
+        "epsg": { "description": "The column of the CRS, such as EPSG:28992.", "$ref": "#/$defs/name" },
+        "crs": {
+          "description": "The CRS that every row has. Only there when the object schema fixes it.",
+          "type": "string",
+          "pattern": "^EPSG:[0-9]+$"
+        }
       }
     }
   }

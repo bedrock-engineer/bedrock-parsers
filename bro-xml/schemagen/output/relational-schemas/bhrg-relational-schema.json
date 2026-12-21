@@ -93,7 +93,7 @@
       ],
       "points": [
         {"name": "delivered_location", "x": "delivered_location_x", "y": "delivered_location_y", "epsg": "delivered_location_epsg"},
-        {"name": "standardized_location", "x": "standardized_location_x", "y": "standardized_location_y", "epsg": "standardized_location_epsg"}
+        {"name": "standardized_location", "x": "standardized_location_x", "y": "standardized_location_y", "epsg": "standardized_location_epsg", "crs": "EPSG:4258"}
       ]
     },
     {

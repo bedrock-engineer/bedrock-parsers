@@ -39,7 +39,8 @@
   (`bro_xml_databases/postgres/ddl.py`).
 - A location is three columns, `_x`, `_y` and `_epsg`, as in the object schema:
   every database can hold those, and the table names them a point (`points`), so
-  a database with geometry can make one. Each keeps the CRS its document gives.
+  a database with geometry can make one. Each keeps the CRS its document gives;
+  when the object schema fixes the CRS, the point has it (`crs`).
 - The columns of the keys come first: `object_hash` is a `string` of 64
   characters, and each index is an `int32`.
 - A choice (`bedrock:choice`: GMW's survey is a CPT or a borehole research) holds one
@@ -164,6 +165,8 @@ class Walk:
         self.chosen: set[int] = set()
         # the columns that are a location, until `locate` makes each three
         self.locations: list[Column] = []
+        # the CRS of a location, by the column's id, if the schema fixes it
+        self.crs: dict[int, str] = {}
         # the tables of a list of values, by id
         self.values: set[int] = set()
 
@@ -439,7 +442,7 @@ class Walk:
             add(f"{name}_uom", "string", join(field_of, "uom"), not required)
             return
         if decode == "code":
-            code_list = fixed_code_list(leaf)
+            code_list = fixed(leaf, "codeSpace")
             add(
                 name,
                 "string",
@@ -465,9 +468,11 @@ class Walk:
             return
         if decode == "gmlLocation":
             # one column while the columns are named, three after (`locate`)
-            self.locations.append(
-                add(name, "location", field_of, not required, description=description)
+            location = add(
+                name, "location", field_of, not required, description=description
             )
+            self.locations.append(location)
+            self.crs[id(location)] = fixed(leaf, "epsg")
             return
         add(
             name,
@@ -664,7 +669,8 @@ class Walk:
                 for part, kind in (("y", "float64"), ("epsg", "string"))
             ]
             table.columns[at + 1 : at + 1] = rest
-            table.points.append(Point(name, *(c.name for c in [column, *rest])))
+            x, y, epsg = (c.name for c in [column, *rest])
+            table.points.append(Point(name, x, y, epsg, self.crs[id(column)]))
             where = f"{self.name}: {table.name}"
             for new in [column, *rest]:
                 check_name(new.name, where)
@@ -702,12 +708,13 @@ def in_front(prefix: str, name: str) -> str:
     return prefix if prefix.endswith(name) else f"{prefix}_{name}"
 
 
-def fixed_code_list(raw: dict) -> str:
-    """The code list the schema fixes for a code (its const codeSpace), or ""."""
+def fixed(raw: dict, name: str) -> str:
+    """What the schema fixes for the field `name` of a value, or "": the `codeSpace` of
+    a code (its code list), or the `epsg` of a location."""
     for node in [raw, *raw.get("anyOf", [])]:
-        code_space = node.get("properties", {}).get("codeSpace", {})
-        if "const" in code_space:
-            return code_space["const"]
+        field = node.get("properties", {}).get(name, {})
+        if "const" in field:
+            return field["const"]
     return ""
 
 

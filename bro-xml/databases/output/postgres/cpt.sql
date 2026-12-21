@@ -113,7 +113,7 @@ CREATE TABLE cpt.geotechnical_cpt_survey (
 	deregistration_time TEXT,
 	reregistered BOOLEAN NOT NULL,
 	reregistration_time TEXT,
-	standardized_location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(standardized_location_x, standardized_location_y), CAST(split_part(standardized_location_epsg, ':', -1) AS INTEGER))) STORED,
+	standardized_location geometry(Point, 4258) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(standardized_location_x, standardized_location_y), CAST(split_part(standardized_location_epsg, ':', -1) AS INTEGER))) STORED,
 	delivered_location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(delivered_location_x, delivered_location_y), CAST(split_part(delivered_location_epsg, ':', -1) AS INTEGER))) STORED,
 	PRIMARY KEY (object_hash),
 	CHECK (CASE WHEN (research_report_date IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (research_report_date_void_reason IS NOT NULL) THEN 1 ELSE 0 END = 1),
@@ -415,4 +415,4 @@ CREATE TABLE cpt.parameters (
 	FOREIGN KEY(object_hash) REFERENCES cpt.geotechnical_cpt_survey (object_hash) ON DELETE CASCADE
 );
 
-INSERT INTO cpt.relational_schema (type, sha256, object_schema) VALUES ('cpt', '406ce79f1bed753987fa204aac369d63dfbb52805e9b47fd8a55ce6d760f5868', '{"version": "1.1.1", "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"}');
+INSERT INTO cpt.relational_schema (type, sha256, object_schema) VALUES ('cpt', '854f05bb4c66c57e8148ac2ecb8dd6caa8673ce0f9f1e324c04892d5b4eb2243', '{"version": "1.1.1", "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"}');

@@ -45,12 +45,17 @@ DIALECT = postgresql.dialect()
 
 
 class Point(UserDefinedType):
-    """A PostGIS point. No fixed SRID: each keeps the CRS its document gives
-    (`EPSG:28992` is SRID 28992)."""
+    """A PostGIS point. Each keeps the CRS its document gives (`EPSG:28992` is SRID
+    28992); when every row has the same one, the column has that SRID."""
 
     cache_ok = True
 
+    def __init__(self, crs: str = "") -> None:
+        self.crs = crs
+
     def get_col_spec(self, **kw) -> str:
+        if self.crs:
+            return f"geometry(Point, {self.crs.removeprefix('EPSG:')})"
         return "geometry(Point)"
 
 
@@ -106,7 +111,7 @@ def with_points(relational_schema: RelationalSchema) -> MetaData:
             c = sql_table.c
             geometry = Column(
                 point.name,
-                Point(),
+                Point(point.crs),
                 Computed(
                     func.ST_SetSRID(
                         func.ST_MakePoint(c[point.x], c[point.y]),
