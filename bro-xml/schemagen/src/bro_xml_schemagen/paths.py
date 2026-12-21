@@ -30,7 +30,8 @@ RELATIONAL_SCHEMA_SUFFIX = "-relational-schema.json"
 `source-file` is written by hand, in `INPUT`."""
 SQL = OUTPUT / "sql"
 """The SQL that creates the tables: `cpt.sql` and so on.
-`views/` has the part of each BRO type in each view."""
+`views/` has the part of each BRO type in each view, and `geopackage/` the tables for a
+GeoPackage."""
 REFCODES = OUTPUT / "refcodes"
 
 PARSER_SCHEMAS = [BRO_XML / "python-parser" / "src" / "bro_xml_parser" / "schemas"]

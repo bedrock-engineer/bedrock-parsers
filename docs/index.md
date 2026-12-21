@@ -59,7 +59,8 @@ reads it into tables directly, without an object schema.
 1. [Relational schema](relational-schema.md): how do objects become tables, for every format?
 1. [BRO relational schema](bro-xml/bro-relational-schema.md): which tables do BRO's objects become?
 1. [BRO data quirks](bro-xml/bro-data-quirks.md): what is odd about BRO's API and data?
-1. [Fill a database](bro-xml/fill-a-database.md): how do you get BRO-XML files into DuckDB or Postgres?
+1. [Fill a database or GeoPackage](bro-xml/fill-a-database.md): how do you get BRO-XML files into QGIS, DuckDB, Postgres or
+   SQLite?
 
 ## What works today
 
@@ -69,7 +70,7 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 |---|---|
 | Object schemas | Work |
 | Relational schemas | Work |
-| SQL | Works, for DuckDB and Postgres |
+| SQL | Works, for DuckDB, Postgres and GeoPackage (SQLite) |
 | Parse | Works, in a first version in Python |
 | Build tables | Works, in Python: `to_arrow` gives Arrow tables. The notebook still has its own rules, and puts its own tables in DuckDB |
 | Codegen | Planned |

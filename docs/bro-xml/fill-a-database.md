@@ -1,17 +1,80 @@
-# Fill a database with BRO-XML files
+# Fill a database or GeoPackage with BRO-XML files
 
 The Python package `bro-xml-parser` reads BRO-XML files into Arrow tables, and has the SQL that creates those
 tables in a database, with their keys. It does not connect to a database itself: the database's own Python
-package does that.
+package does that. There is an example for each:
+
+| You want | Example | Needs, next to `bro-xml-parser` |
+|---|---|---|
+| A map in QGIS | [GeoPackage](#geopackage-and-sqlite) | Nothing |
+| A database in one file, for analysis | [DuckDB](#duckdb) | `duckdb` |
+| A database that several people use | [Postgres](#postgres) | `adbc-driver-postgresql` |
+| A SQLite database | [GeoPackage](#geopackage-and-sqlite), which is one | Nothing |
 
 - `to_arrow("cpt", files)` gives every table by its name in the database, such as `cpt_dissipation_test`. A
   table comes after the ones it points to, so you can load them in this order.
 - `sql("cpt")` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
   The tables go into the default database schema.
+- `geopackage_sql("cpt")` gives the same for a GeoPackage.
 - `views_sql(["cpt", "bhrgt"])` gives the SQL that creates [views](#the-views) over the tables of several BRO types.
 
 The examples below load CPTs and BHR-GTs. Loading the same file again adds nothing. A file
 that can't be read, or that misses a [required value](bro-keywords.md#required-values), gives a Python warning and is left out.
+
+## GeoPackage and SQLite
+
+A GeoPackage is a SQLite database that QGIS can open. Python can already write one, so this needs no other
+package:
+
+```python
+import json
+import sqlite3
+import struct
+from pathlib import Path
+
+from bro_xml_parser import geopackage_sql, to_arrow
+
+files = {
+    "cpt": Path("cpt").glob("*.xml"),
+    "bhrgt": Path("bhrgt").glob("*.xml"),
+}
+
+
+def point(x, y):
+    """A point in ETRS89 (EPSG:4258), as a GeoPackage stores it."""
+    return struct.pack("<2sBBiBIdd", b"GP", 0, 1, 4258, 1, 1, x, y)
+
+
+sqlite3.register_adapter(list, json.dumps)  # SQLite has no lists
+connection = sqlite3.connect("ground_investigation.gpkg")
+connection.create_function("point", 2, point)
+for bro_type, paths in files.items():
+    connection.executescript(geopackage_sql(bro_type))
+    for name, rows in to_arrow(bro_type, paths).items():
+        columns = rows.column_names
+        connection.executemany(
+            f"insert into {name} ({', '.join(columns)}) values (:{', :'.join(columns)}) "
+            "on conflict do nothing",
+            rows.to_pylist(),
+        )
+        if "standardized_location_x" in columns:
+            connection.execute(
+                f"update {name} set geom = point(standardized_location_x, standardized_location_y)"
+            )
+connection.commit()
+connection.close()
+```
+
+Drag the file into QGIS and choose the layers you want. Every table is a layer, and those with a location, such as
+`cpt`, are on the map.
+
+To see the layers of a borehole when you click it, add the relations between the tables to your project once: **Project →
+Properties → Relations → Discover Relations**.
+
+- **A GMN, GLD, GAR or FRD is not on the map**, because it has no location of its own. It names its monitoring wells by
+  `bro_id`, so join it to `gmw`.
+- **Each table has a number, `fid`,** which a GeoPackage needs. The keys of the relational schema are there too.
+- **There are no [views](#the-views)**, because each BRO type is a layer of its own.
 
 ## DuckDB
 
@@ -77,7 +140,8 @@ with postgres.connect("postgresql://…") as connection, connection.cursor() as 
 
 ## Points
 
-A location is three columns: `_x`, `_y` and `_epsg`. If you need points, make them with your own tool.
+A location is three columns: `_x`, `_y` and `_epsg`. Only a GeoPackage also has a point. If you need points somewhere else, make
+them with your own tool.
 
 - **`standardized_location`** is always in ETRS89 (EPSG:4258), with the longitude as x.
 - **`delivered_location`** is mostly in RD (EPSG:28992), but not always. Look at `delivered_location_epsg` before you make one

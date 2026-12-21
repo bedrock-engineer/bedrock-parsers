@@ -16,6 +16,7 @@ from __future__ import annotations
 from ..relational_schemas.model import (
     OBJECT_HASH,
     Column,
+    ForeignKey,
     RelationalSchema,
     Table,
 )
@@ -50,15 +51,29 @@ def comment(column: Column) -> str:
     return " ".join(p for p in (unit, code_list, column.description) if p)
 
 
+def foreign_key_sql(foreign_key: ForeignKey) -> str:
+    return (
+        f"foreign key ({', '.join(foreign_key.columns)}) references "
+        f"{foreign_key.references.table} ({', '.join(foreign_key.references.columns)})"
+    )
+
+
+def foreign_key_indexes(table: Table) -> list[str]:
+    """The indexes of the foreign keys that the index of the primary key does not serve: it
+    only serves one that it starts with."""
+    return [
+        f"create index if not exists {table.name}_parent_{number} "
+        f"on {table.name} ({', '.join(foreign_key.columns)});"
+        for number, foreign_key in enumerate(table.foreign_keys, 1)
+        if foreign_key.columns != table.primary_key[: len(foreign_key.columns)]
+    ]
+
+
 def table_sql(table: Table) -> str:
     """The statements for one table."""
     lines = [column_sql(column) for column in table.columns]
     lines.append(f"primary key ({', '.join(table.primary_key)})")
-    lines += [
-        f"foreign key ({', '.join(foreign_key.columns)}) references "
-        f"{foreign_key.references.table} ({', '.join(foreign_key.references.columns)})"
-        for foreign_key in table.foreign_keys
-    ]
+    lines += [foreign_key_sql(foreign_key) for foreign_key in table.foreign_keys]
     body = ",\n  ".join(lines)
     statements = [f"create table if not exists {table.name} (\n  {body}\n);"]
     if table.description:
@@ -70,14 +85,7 @@ def table_sql(table: Table) -> str:
         for column in table.columns
         if comment(column)
     ]
-    statements += [
-        f"create index if not exists {table.name}_parent_{number} "
-        f"on {table.name} ({', '.join(foreign_key.columns)});"
-        for number, foreign_key in enumerate(table.foreign_keys, 1)
-        # the index of the primary key serves a foreign key that it starts with
-        if foreign_key.columns != table.primary_key[: len(foreign_key.columns)]
-    ]
-    return "\n".join(statements)
+    return "\n".join([*statements, *foreign_key_indexes(table)])
 
 
 def header(source: str) -> str:

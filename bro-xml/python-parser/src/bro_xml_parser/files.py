@@ -42,6 +42,18 @@ def sql(bro_type: str) -> str:
     return "\n".join(file.read_text(encoding="utf-8") for file in files)
 
 
+def geopackage_sql(bro_type: str) -> str:
+    """The SQL that creates every table that `to_arrow` returns for a BRO type in a
+    GeoPackage, or in an empty SQLite database, which it makes a GeoPackage. It leaves tables
+    that are already there as they are.
+
+    A main table with a location has a column `geom` for a point. It is empty until you
+    fill it, because SQLite can not make a point."""
+    names = ["start", SOURCE_FILE, check(bro_type)]
+    files = [SQL / "geopackage" / f"{name}.sql" for name in names]
+    return "\n".join(file.read_text(encoding="utf-8") for file in files)
+
+
 def views_sql(bro_types: Iterable[str]) -> str:
     """The SQL that creates the views `bro_location` and `bro_registration_history`, which
     put these BRO types together. Create their tables first. To add a BRO type later, run it

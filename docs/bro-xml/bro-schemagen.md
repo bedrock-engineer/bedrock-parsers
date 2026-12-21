@@ -29,6 +29,7 @@ bro-xml/schemagen/
 │   ├── sql/
 │   │   ├── cpt.sql                     and one for each other BRO type
 │   │   ├── source-file.sql
+│   │   ├── geopackage/                 the same tables, for a GeoPackage
 │   │   └── views/                      the part of each BRO type in each view
 │   └── refcodes/                       one file per code list
 └── tests/

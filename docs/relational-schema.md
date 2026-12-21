@@ -35,7 +35,7 @@ What an object becomes depends on how often it can occur. `0..1` means at most o
 
 A location becomes three columns: `_x`, `_y` and `_epsg`, the CRS its file gives, such as
 `EPSG:28992`. The relational schema names the three a point (`points`), but the tables have no column with a
-geometry. Every tool makes its own kind of point from these columns, see [Points](bro-xml/fill-a-database.md#points).
+geometry, except in a GeoPackage. Every other tool makes its own kind of point from these columns, see [Points](bro-xml/fill-a-database.md#points).
 
 An object that can be absent gets its own table so that a missing row means a missing
 object. Objects with one or two values stay columns, because a table for each of them
@@ -103,7 +103,7 @@ columns left out:
 A key that would be empty is left out.
 
 schemagen also makes the SQL that creates the tables, and the [views](bro-xml/bro-relational-schema.md#the-views-that-put-bro-types-together) that
-put BRO types together. DuckDB and Postgres take the same SQL. A database checks the primary and foreign keys, and `nullable`.
+put BRO types together. DuckDB and Postgres take the same SQL. A GeoPackage, which is a SQLite database, has its own. A database checks the primary and foreign keys, and `nullable`.
 It does not check the rest, such as a `choice`.
 
 ## An object in several places

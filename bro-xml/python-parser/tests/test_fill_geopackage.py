@@ -1,0 +1,92 @@
+"""Files into a GeoPackage, as docs/bro-xml/fill-a-database.md does it."""
+
+import json
+import sqlite3
+import struct
+
+import pytest
+from bro_xml_parser import geopackage_sql, relational_schema, types
+
+sqlite3.register_adapter(list, json.dumps)
+
+
+def point(x: float, y: float) -> bytes:
+    return struct.pack("<2sBBiBIdd", b"GP", 0, 1, 4258, 1, 1, x, y)
+
+
+def fill(connection, tables) -> None:
+    for name, rows in tables.items():
+        columns = rows.column_names
+        connection.executemany(
+            f"insert into {name} ({', '.join(columns)}) "
+            f"values (:{', :'.join(columns)}) on conflict do nothing",
+            rows.to_pylist(),
+        )
+        if "standardized_location_x" in columns:
+            connection.execute(
+                f"update {name} set "
+                "geom = point(standardized_location_x, standardized_location_y)"
+            )
+
+
+@pytest.fixture
+def connection():
+    connection = sqlite3.connect(":memory:")
+    connection.execute("pragma foreign_keys = on")
+    connection.create_function("point", 2, point)
+    return connection
+
+
+@pytest.mark.parametrize("bro_type", types())
+def test_a_geopackage_holds_every_row_and_loading_again_adds_none(
+    bro_type, example_tables, connection
+):
+    tables = example_tables(bro_type)
+    for _ in range(2):
+        connection.executescript(geopackage_sql(bro_type))
+        fill(connection, tables)
+        for name, rows in tables.items():
+            ((count,),) = connection.execute(f"select count(*) from {name}")
+            assert count == rows.num_rows, name
+    for name, rows in tables.items():
+        columns = rows.column_names
+        found = connection.execute(f"select {', '.join(columns)} from {name}")
+        expected = [
+            tuple(json.dumps(v) if isinstance(v, list) else v for v in row.values())
+            for row in rows.to_pylist()
+        ]
+        assert found.fetchall() == expected, name
+
+
+def test_the_bro_types_share_one_geopackage_with_a_layer_per_table(
+    example_tables, connection
+):
+    names = ["source_file"]
+    for bro_type in types():
+        connection.executescript(geopackage_sql(bro_type))
+        fill(connection, example_tables(bro_type))
+        names += [table["name"] for table in relational_schema(bro_type)["tables"]]
+    contents = connection.execute("select table_name, data_type from gpkg_contents")
+    layers = dict(contents.fetchall())
+    assert sorted(layers) == sorted(names)
+    # the BRO types with a location are on the map
+    on_the_map = [name for name, kind in layers.items() if kind == "features"]
+    assert sorted(on_the_map) == ["bhrg", "bhrgt", "cpt", "gmw"]
+    columns = connection.execute("select table_name from gpkg_geometry_columns")
+    assert sorted(name for (name,) in columns) == sorted(on_the_map)
+    for name in on_the_map:
+        rows = connection.execute(
+            f"select geom, standardized_location_x, standardized_location_y from {name}"
+        ).fetchall()
+        assert rows
+        for geom, x, y in rows:
+            assert struct.unpack("<dd", geom[-16:]) == (x, y)
+
+
+def test_a_missing_value_and_an_orphan_are_refused(example_tables, connection):
+    connection.executescript(geopackage_sql("cpt"))
+    fill(connection, example_tables("cpt"))
+    with pytest.raises(sqlite3.IntegrityError, match="NOT NULL"):
+        connection.execute("insert into cpt_parameters (object_hash) values ('x')")
+    with pytest.raises(sqlite3.IntegrityError, match="FOREIGN KEY"):
+        connection.execute("update cpt_dissipation_test set object_hash = 'none'")
