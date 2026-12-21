@@ -1,5 +1,5 @@
 {
-  "$comment": "Documents sampled from BRO's public REST API by bro_xml_tables.corpus. The documents are cached in .cache/bro-corpus/<type>/objects/.",
+  "$comment": "Documents sampled from BRO's public REST API by a sampler that is no longer in the repository (last in 20e97a3, bro-xml/tables/src/bro_xml_tables/junk/corpus.py). The documents are cached in .cache/bro-corpus/<type>/objects/.",
   "type": "cpt",
   "sampled": "2026-12-14",
   "sampling": {
