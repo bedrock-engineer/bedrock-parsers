@@ -41,9 +41,9 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 | Step | Status |
 |---|---|
 | 1. Generate the object schema | Works |
-| 2. Generate the relational schema | The rules work in a notebook, but not for GMN, GAR and FRD yet. No files yet |
+| 2. Generate the relational schema | Works, in schemagen: `bro-xml/schemagen/output/relational_schemas/` |
 | 3. Parse | Works, in Python |
-| 4. Build tables | Only in the notebook, which puts them in DuckDB |
+| 4. Build tables | In Postgres (`bro-xml/tables`), which reads the relational schema files. Joost's notebook puts them in DuckDB |
 
 ## The documents
 

@@ -17,6 +17,14 @@ format: format-python
 schemas *types:
     uv run python -m bro_xml_schemagen.schemas {{types}}
 
+# Regenerate bro-xml/schemagen/output/relational_schemas from the object schemas and the table choices
+relational-schemas *types:
+    uv run python -m bro_xml_schemagen.relational {{types}}
+
+# Regenerate the Postgres DDL in bro-xml/tables/output/ddl from the relational schemas
+ddl *types:
+    uv run bro-tables ddl {{types}}
+
 # Rewrite the expected output next to each document in bro-xml/testdata
 expected *types:
     uv run python bro-xml/python_parser/tests/test_expected.py {{types}}

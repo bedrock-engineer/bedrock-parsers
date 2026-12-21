@@ -59,17 +59,22 @@ The generator is in `bro-xml/schemagen/`:
 bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
 │   ├── crs.json
-│   └── cpt-source.json                 and one for each other BRO type
+│   ├── cpt-source.json                 and one for each other BRO type
+│   └── cpt-table-choices.json          our choices for the tables, see relational-schema.md
 ├── keywords/
 │   └── bro.meta.schema.json            the bro: keywords, see "The meta-schema"
+├── relational-schema.schema.json       the format of a relational schema
 ├── src/bro_xml_schemagen/
 │   ├── generator/                      from XSD to object schema: walk, supplement and emit
 │   │   └── rules/                      one module per rule, such as yes_no.py
 │   ├── schemas/                        runs the generator for each BRO type
+│   ├── relational/                     from object schema to relational schema
 │   └── refcodes/                       downloads the code lists
 ├── output/                             generated, so don't edit it
 │   ├── schemas/
 │   │   └── cpt-object.schema.json      and one for each other BRO type
+│   ├── relational_schemas/
+│   │   └── cpt-relational-schema.json  and one for each type with table choices
 │   └── refcodes/                       one file per code list
 └── tests/
 ```

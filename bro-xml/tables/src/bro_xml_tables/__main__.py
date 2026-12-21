@@ -1,32 +1,28 @@
-"""bro-tables relational-schema [types…]
-    write the relational schema and its DDL of each type (default: every type
-    with choices) to bro-xml/tables/output/relational_schemas/ and ddl/
+"""bro-tables ddl [types…]
+    write the Postgres DDL of each type's relational schema (default: every type
+    with one) to bro-xml/tables/output/ddl/
 
 bro-tables load <type> <postgres URI> <file or directory>…
+
+The relational schemas themselves are schemagen's:
+`uv run python -m bro_xml_schemagen.relational`.
 """
 
 from __future__ import annotations
 
-import json
 import sys
 
-from .paths import DDL, RELATIONAL_SCHEMAS, types
+from bro_xml_schemagen.relational import read, types
+
+from .paths import DDL
 from .postgres import load
 from .postgres.ddl import ddl
-from .relational_schema import build
 
 
-def write_relational_schema(name: str) -> None:
-    relational_schema = build(name)
-    RELATIONAL_SCHEMAS.mkdir(parents=True, exist_ok=True)
+def write_ddl(name: str) -> None:
     DDL.mkdir(parents=True, exist_ok=True)
-    (RELATIONAL_SCHEMAS / f"{name}.json").write_text(
-        json.dumps(relational_schema.to_json(), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    (DDL / f"{name}.sql").write_text(ddl(relational_schema), encoding="utf-8")
-    columns = sum(len(t.columns) for t in relational_schema.tables)
-    print(f"{name}: {len(relational_schema.tables)} tables, {columns} columns")
+    (DDL / f"{name}.sql").write_text(ddl(read(name)), encoding="utf-8")
+    print(f"{name}: {DDL / f'{name}.sql'}")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -34,10 +30,10 @@ def main(argv: list[str] | None = None) -> None:
     if argv and argv[0] == "load":
         load.main(argv[1:])
         return
-    if not argv or argv[0] != "relational-schema":
+    if not argv or argv[0] != "ddl":
         sys.exit(__doc__)
     for name in argv[1:] or types():
-        write_relational_schema(name)
+        write_ddl(name)
 
 
 if __name__ == "__main__":

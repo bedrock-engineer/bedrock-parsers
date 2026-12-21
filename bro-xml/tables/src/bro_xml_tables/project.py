@@ -13,8 +13,12 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 import pyarrow as pa
-
-from .relational_schema import OBJECT_HASH, Column, RelationalSchema, Table
+from bro_xml_schemagen.relational.model import (
+    OBJECT_HASH,
+    Column,
+    RelationalSchema,
+    Table,
+)
 
 ARROW = {
     "text": pa.string(),

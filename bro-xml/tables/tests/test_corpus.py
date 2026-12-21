@@ -9,10 +9,12 @@ from collections.abc import Iterator
 
 import pytest
 from bro_xml_parser import NotTheRegistrationObject, Parser
+from bro_xml_schemagen.paths import BRO_XML
+from bro_xml_schemagen.relational import read, types
+from bro_xml_schemagen.relational.model import RelationalSchema, join
 from bro_xml_tables.object_hash import object_hash
-from bro_xml_tables.paths import BRO_XML, object_schema, types
+from bro_xml_tables.paths import object_schema
 from bro_xml_tables.project import arrow, project
-from bro_xml_tables.relational_schema import RelationalSchema, build, join
 
 # Does every value the parser produces land in exactly one cell?
 #
@@ -96,7 +98,7 @@ def corpus(corpus_type, documents):
             continue
         parsed.append((bro_id, result.object))
         warnings[bro_id] = result.warnings
-    return name, build(name), parsed, warnings
+    return name, read(name), parsed, warnings
 
 
 def test_every_value_the_parser_produces_lands_in_exactly_one_cell(corpus):
@@ -155,7 +157,7 @@ EXAMPLES = sorted((BRO_XML / "testdata").glob("*/*.expected.json"))
     ids=lambda p: f"{p.parent.name}/{p.name.removesuffix('.expected.json')}",
 )
 def test_every_value_of_an_example_lands_in_exactly_one_cell(path):
-    relational_schema = build(path.parent.name)
+    relational_schema = read(path.parent.name)
     document = json.loads(path.read_text(encoding="utf-8"))
     rows = project(relational_schema, document, object_hash(document))
     # raises when a value does not fit its column's type

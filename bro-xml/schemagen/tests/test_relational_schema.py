@@ -1,18 +1,17 @@
 """The rules that turn an object schema into tables, on small cases, and the
-committed relational schema and DDL of each type against what the generator writes."""
+committed relational schema of each type against what the generator writes. What
+the rows look like is in bro-xml/tables/tests/test_project.py."""
 
 import json
 
 import pytest
-from bro_xml_tables.paths import (
-    CHOICES,
-    DDL,
+from bro_xml_schemagen.paths import (
     RELATIONAL_SCHEMA_SCHEMA,
+    RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
 )
-from bro_xml_tables.postgres.ddl import ddl
-from bro_xml_tables.project import project
-from bro_xml_tables.relational_schema import (
+from bro_xml_schemagen.relational import read, types
+from bro_xml_schemagen.relational.generator import (
     build,
     check_name,
     relational_schema_of,
@@ -20,7 +19,12 @@ from bro_xml_tables.relational_schema import (
 )
 from jsonschema import Draft202012Validator
 
-TYPES = sorted(p.stem for p in CHOICES.glob("*.json"))
+TYPES = types()
+
+
+def committed(name: str) -> dict:
+    path = RELATIONAL_SCHEMAS / f"{name}{RELATIONAL_SCHEMA_SUFFIX}"
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def test_snake_case_splits_before_a_capital_never_before_a_digit():
@@ -44,7 +48,7 @@ def test_a_name_reserved_too_long_or_with_another_character_is_refused():
         check_name("fraction0to0.2um", "bhrg")
 
 
-def test_a_field_with_a_dot_in_its_name_is_read_from_its_field():
+def test_a_field_with_a_dot_in_its_name_keeps_it_in_its_path():
     fractions = {
         "type": "array",
         "items": {
@@ -58,31 +62,23 @@ def test_a_field_with_a_dot_in_its_name_is_read_from_its_field():
     (column,) = relational_schema.table("sieve").columns
     # paths join field names with /, which an XML name cannot hold
     assert (column.name, column.field) == ("fraction0to0_2um", "fraction0to0.2um")
-    parsed = {"broId": "X1", "sieve": [{"fraction0to0.2um": 1.5}]}
-    (row,) = project(relational_schema, parsed, "X1")["sieve"]
-    assert row["fraction0to0_2um"] == 1.5
 
 
 @pytest.mark.parametrize("name", TYPES)
-def test_the_committed_relational_schema_and_ddl_are_what_the_generator_writes(name):
-    relational_schema = build(name)
-    committed = json.loads(
-        (RELATIONAL_SCHEMAS / f"{name}.json").read_text(encoding="utf-8")
-    )
-    assert committed == json.loads(json.dumps(relational_schema.to_json()))
-    assert (DDL / f"{name}.sql").read_text(encoding="utf-8") == ddl(relational_schema)
+def test_the_committed_relational_schema_is_what_the_generator_writes(name):
+    generated = json.loads(json.dumps(build(name).to_json()))
+    assert committed(name) == generated
+    # and what a loader reads from it is the same relational schema
+    assert read(name) == build(name)
 
 
 @pytest.mark.parametrize("name", TYPES)
 def test_the_committed_relational_schema_is_valid_against_its_schema(name):
     schema = json.loads(RELATIONAL_SCHEMA_SCHEMA.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
-    committed = json.loads(
-        (RELATIONAL_SCHEMAS / f"{name}.json").read_text(encoding="utf-8")
-    )
     errors = [
         f"{e.json_path}: {e.message}"
-        for e in Draft202012Validator(schema).iter_errors(committed)
+        for e in Draft202012Validator(schema).iter_errors(committed(name))
     ]
     assert not errors, "\n".join(errors)
 
@@ -154,19 +150,6 @@ def test_a_location_is_three_columns_that_the_table_names_a_point():
         ("a_location", "a_location_x", "a_location_y", "a_location_epsg"),
         ("b_location", "b_location_x", "b_location_y", "b_location_epsg"),
     ]
-    relational_schema = relational_schema_of(
-        "x",
-        {"properties": {"location": {"type": "object", "bro:decode": "gmlLocation"}}},
-        {"root": "x"},
-    )
-    parsed = {"location": {"x": 4.9, "y": 52.4, "epsg": "EPSG:4258"}}
-    (row,) = project(relational_schema, parsed, "X1")["x"]
-    # each keeps the CRS its document gives
-    assert (row["location_x"], row["location_y"], row["location_epsg"]) == (
-        4.9,
-        52.4,
-        "EPSG:4258",
-    )
 
 
 def test_a_bro_id_is_an_ordinary_column_and_the_key_is_the_object_hash():
@@ -216,32 +199,6 @@ def test_a_row_is_keyed_by_its_position_in_each_list_it_lies_in():
     assert place.parent_key == ["object_hash", "dissipation_test_index"]
 
 
-def test_rows_are_numbered_in_document_order_within_their_parent():
-    relational_schema = build("cpt")
-    parsed = {
-        "broId": "CPT1",
-        "conePenetrometerSurvey": {
-            "dissipationTest": [
-                {
-                    "penetrationLength": 3.0,
-                    "disResult": [{"elapsedTime": 0.0}, {"elapsedTime": 1.0}],
-                },
-                {"penetrationLength": 7.0, "disResult": [{"elapsedTime": 0.0}]},
-            ]
-        },
-    }
-    rows = project(relational_schema, parsed, "CPT1")
-    assert [
-        (r["dissipation_test_index"], r["penetration_length"])
-        for r in rows["dissipation_test"]
-    ] == [(1, 3.0), (2, 7.0)]
-    assert [
-        (r["dissipation_test_index"], r["dissipation_test_result_index"])
-        for r in rows["dissipation_test_result"]
-    ] == [(1, 1), (1, 2), (2, 1)]
-    assert rows["additional_investigation"] == []
-
-
 def test_a_list_of_values_is_a_table_with_a_row_per_value():
     code = {"$ref": "#/$defs/Coded", "bro:decode": "code"}
     schema = {
@@ -260,21 +217,6 @@ def test_a_list_of_values_is_a_table_with_a_row_per_value():
         ("method", "text", "", False),
         ("method_code_space", "text", "codeSpace", False),
     ]
-    parsed = {
-        "broId": "X1",
-        "method": [
-            {"code": "b", "codeSpace": "urn:x"},
-            {"code": "a", "codeSpace": "urn:x"},
-        ],
-        "note": ["first", "second"],
-    }
-    rows = project(relational_schema, parsed, "X1")
-    # the values, in document order
-    assert [(r["method_index"], r["method"]) for r in rows["method"]] == [
-        (1, "b"),
-        (2, "a"),
-    ]
-    assert [r["note"] for r in rows["note"]] == ["first", "second"]
 
 
 def layers(choices: dict | None = None, types=("t:Soil", "t:Soil")):
@@ -315,23 +257,6 @@ def test_the_same_object_in_several_places_is_one_table_pointing_to_one_of_them(
     # which starts with the layer's
     assert soil.key == ["object_hash", "soil_index"]
     assert soil.parent_columns == ["layer_index", "component_index"]
-    parsed = {
-        "broId": "X1",
-        "layer": [
-            {"soil": {"name": "clay"}, "component": [{"soil": {"name": "sand"}}]},
-            {"component": [{"soil": {"name": "peat"}}]},
-        ],
-    }
-    rows = project(relational_schema, parsed, "X1")["soil"]
-    # numbered in the document; each row points to the one row it lies in
-    assert [
-        (r["soil_index"], r["name"], r["layer_index"], r["component_index"])
-        for r in rows
-    ] == [
-        (1, "clay", 1, None),
-        (2, "sand", 1, 1),
-        (3, "peat", 2, 1),
-    ]
     # a row lies in a layer when only the layer's key is set
     assert soil.place_condition(soil.places[0]) == (
         "layer_index is not null and component_index is null"

@@ -28,11 +28,12 @@ from pathlib import Path
 import adbc_driver_postgresql.dbapi as adbc
 import pyarrow as pa
 from bro_xml_parser import NotTheRegistrationObject, Parser
+from bro_xml_schemagen.relational import read
+from bro_xml_schemagen.relational.model import OBJECT_HASH, RelationalSchema
 
 from ..object_hash import object_hash
 from ..paths import object_schema
 from ..project import arrow, project
-from ..relational_schema import OBJECT_HASH, RelationalSchema, build
 from .ddl import (
     SOURCE_FILE,
     drop_tables_ddl,
@@ -145,7 +146,7 @@ def load(
     sources: Iterable[tuple[str, bytes]],
     batch: int = BATCH,
 ) -> Report:
-    relational_schema = build(name)
+    relational_schema = read(name)
     parser = Parser(object_schema(name))
     report = Report()
     root = f"{relational_schema.type}.{relational_schema.tables[0].name}"

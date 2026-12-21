@@ -121,7 +121,7 @@ is `fraction0to0_2um`. A name is at most 63 characters, the least of the common 
 (Postgres). A longer name is renamed in the choices.
 
 A name is never a word that Postgres, DuckDB, MySQL, SQL Server or Oracle reserve, so every database
-takes it without quotes. SQLite takes all of them. The lists are in `bro-xml/tables/src/bro_xml_tables/reserved.py`.
+takes it without quotes. SQLite takes all of them. The lists are in `bro-xml/schemagen/src/bro_xml_schemagen/relational/reserved.py`.
 A reserved name gets something in front, like a taken one: GLD's `procedure` becomes `observation_procedure`.
 
 A path names a field: the names of the fields from the object down, joined by `/`, such as

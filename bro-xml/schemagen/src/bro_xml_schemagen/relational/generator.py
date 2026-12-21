@@ -13,7 +13,7 @@
   the schema fixes leaves only the codes. Its index is named after its column
   (`removed_material_index`), not after the table, whose name can be long.
 - A row is keyed by the `object_hash` of the object it comes from
-  (`object_hash.py`) and its position in each list it lies in, counting from 1
+  (`bro_xml_tables/object_hash.py`) and its position in each list it lies in, counting from 1
   within its parent's row: an electrode is (object_hash, monitoring_tube_index,
   geo_ohm_cable_index, electrode_index). A table of an object held once per row of
   its parent has its parent's key. The key of the parent is the start of the key,
@@ -35,7 +35,8 @@
   `standardized_location`, `delivered_vertical_position_offset`).
 - Its type follows the field's decode: text, codes and BRO's partial dates and
   times are `text` (so `onbekend` and `2004` keep their meaning), numbers are
-  `float` or `integer`. The types are no database's: `postgres/ddl.py` maps them.
+  `float` or `integer`. The types are no database's: each database's DDL maps
+  them (`bro_xml_tables/postgres/ddl.py`).
 - A location is three columns, `_x`, `_y` and `_epsg`, as in the object schema:
   every database can hold those, and the table names them a point (`points`), so
   a database with geometry can make one. Each keeps the CRS its document gives.
@@ -50,14 +51,11 @@
   its own has no row, so its table needs no exception.
   The schema's description and unit become the column's comment.
 
-The choices (`tables/input/choices/<type>.json`) are ours, what the schema cannot
+The choices (`schemagen/input/<type>-table-choices.json`) are ours, what the schema cannot
 decide: the root table, objects that are part of their table (`inline`) or a
 table of their own (`table`) against the rule, objects kept apart (`separate`),
 tables and columns to rename, and fields to leave out with the reason.
-
-A path names a field in the object: the names of the fields from the object
-down, joined by `/` (`conePenetrometerSurvey/trajectory/finalDepth`). Not by
-`.`, which an XML name can hold (`fraction0to0.2um`) and `/` cannot.
+A path names a field as in `model.py`.
 """
 
 from __future__ import annotations
@@ -65,17 +63,22 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
-from dataclasses import asdict, dataclass, field
 
-from .paths import CHOICES, object_schema
+from ..paths import INPUT, OBJECT_SCHEMA_SUFFIX, SCHEMAS, TABLE_CHOICES_SUFFIX
+from .model import (
+    INDEX_TYPE,
+    OBJECT_HASH,
+    OBJECT_HASH_TYPE,
+    Column,
+    OneOf,
+    Place,
+    Point,
+    RelationalSchema,
+    Table,
+    join,
+)
 from .reserved import RESERVED
 
-OBJECT_HASH = "object_hash"
-"""The first column of every key."""
-OBJECT_HASH_TYPE = "char(64)"
-"""SHA-256 as 64 hexadecimal digits. A fixed length, because some databases
-(MySQL, Oracle) cannot key on text of any length."""
-INDEX_TYPE = "integer"
 LEAF_DEFS = {"Coded", "Location", "VoidReason", "Measure"}
 TYPES = {
     "text": "text",
@@ -90,138 +93,6 @@ TYPES = {
 CSV_TYPES = {"number": "float", "integer": "integer"}
 NAME = re.compile(r"[a-z][a-z0-9_]*")
 """A table or column name that every database takes without quotes."""
-
-
-def join(*parts: str) -> str:
-    """The path of the fields `parts`, leaving out empty ones (the root)."""
-    return "/".join(p for p in parts if p)
-
-
-@dataclass
-class Column:
-    name: str
-    type: str
-    field: str
-    description: str = ""
-    unit: str = ""
-    """The unit the schema fixes for every value (`bro:unit`)."""
-    code_list: str = ""
-    """The code list the schema fixes for every code (its `codeSpace`)."""
-    nullable: bool = True
-
-
-@dataclass
-class OneOf:
-    """Columns that hold alternatives of one value, such as a date or the reason
-    it is missing: at most one is set, or exactly one when the value is required."""
-
-    columns: list[str]
-    required: bool
-
-
-@dataclass
-class Point:
-    """Columns that together are one location: a database with geometry can make
-    a point `name` of them, in the CRS of its `epsg` (`EPSG:28992`)."""
-
-    name: str
-    x: str
-    y: str
-    epsg: str
-
-
-@dataclass
-class Place:
-    """Where the object of a table occurs: at `at` below the object of a row of
-    `parent` (the root table: at "" with no parent). `parent_key` are the table's
-    columns that point to that row."""
-
-    at: str
-    parent: str | None = None
-    parent_key: list[str] = field(default_factory=list)
-
-
-@dataclass
-class Table:
-    name: str
-    places: list[Place]
-    key: list[str]
-    """`object_hash`, then the index of each list the table lies in, outermost first:
-    a row of an electrode is (object_hash, monitoring_tube_index, geo_ohm_cable_index,
-    electrode_index). A table of an object held once per row of its parent has
-    its parent's key."""
-    index: str | None = None
-    """The table's own index: its position in the list it is, counting from 1 in
-    each row of its parent; for a shared table, in the document. None for an
-    object held once per row of its parent."""
-    description: str = ""
-    columns: list[Column] = field(default_factory=list)
-    one_of: list[OneOf] = field(default_factory=list)
-    points: list[Point] = field(default_factory=list)
-
-    @property
-    def shared(self) -> bool:
-        """The same object in several places: each row points to one of them."""
-        return len(self.places) > 1
-
-    @property
-    def parent_columns(self) -> list[str]:
-        """The columns of a shared table that point to its parents' rows, each
-        once; null where they do not apply."""
-        return list(
-            dict.fromkeys(
-                n
-                for place in self.places
-                for n in place.parent_key
-                if n not in self.key
-            )
-        )
-
-    def place_condition(self, place: Place) -> str:
-        """SQL that holds when a row of a shared table lies in `place`: its own
-        pointer columns are set and the others are null."""
-        own = [n for n in place.parent_key if n not in self.key]
-        others = [n for n in self.parent_columns if n not in own]
-        return " and ".join(
-            [f"{n} is not null" for n in own] + [f"{n} is null" for n in others]
-        )
-
-
-@dataclass
-class RelationalSchema:
-    type: str
-    object_hash_type: str
-    """The type of `object_hash`, the first column of every key."""
-    index_type: str
-    """The type of every index in a key, and of a shared table's pointers."""
-    source: dict
-    tables: list[Table]
-    omitted: dict[str, str]
-
-    def to_json(self) -> dict:
-        return asdict(self)
-
-    def table(self, name: str) -> Table:
-        return next(t for t in self.tables if t.name == name)
-
-    def paths(self, table: Table) -> list[str]:
-        """Every path in the document where the object of a table occurs."""
-        return [
-            join(above, place.at)
-            for place in table.places
-            for above in (
-                self.paths(self.table(place.parent)) if place.parent else [""]
-            )
-        ]
-
-    def cells(self) -> dict[str, tuple[str, str]]:
-        """The (table, column) that holds each value path of the document."""
-        return {
-            join(path, column.field): (table.name, column.name)
-            for table in self.tables
-            for path in self.paths(table)
-            for column in table.columns
-        }
 
 
 MAX_NAME = 63
@@ -876,5 +747,11 @@ def parents_first(walk: Walk) -> list[Table]:
 
 
 def build(name: str) -> RelationalSchema:
-    choices = json.loads((CHOICES / f"{name}.json").read_text(encoding="utf-8"))
-    return relational_schema_of(name, object_schema(name), choices)
+    """The relational schema of a BRO type, from its object schema and choices."""
+    choices = json.loads(
+        (INPUT / f"{name}{TABLE_CHOICES_SUFFIX}").read_text(encoding="utf-8")
+    )
+    schema = json.loads(
+        (SCHEMAS / f"{name}{OBJECT_SCHEMA_SUFFIX}").read_text(encoding="utf-8")
+    )
+    return relational_schema_of(name, schema, choices)

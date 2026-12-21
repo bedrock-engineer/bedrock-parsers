@@ -11,12 +11,12 @@ from pathlib import Path
 import adbc_driver_postgresql.dbapi as adbc
 import pytest
 from bro_xml_parser import NotTheRegistrationObject, Parser
+from bro_xml_schemagen.relational import read
 from bro_xml_tables.object_hash import object_hash
 from bro_xml_tables.paths import object_schema
 from bro_xml_tables.postgres.ddl import SOURCE_FILE
 from bro_xml_tables.postgres.load import files, load
 from bro_xml_tables.project import project
-from bro_xml_tables.relational_schema import build
 
 URI = os.environ.get("BRO_TABLES_POSTGRES")
 pytestmark = pytest.mark.skipif(not URI, reason="BRO_TABLES_POSTGRES is not set")
@@ -31,7 +31,7 @@ def query(sql: str) -> list[tuple]:
 @pytest.fixture(scope="module")
 def loaded(corpus_type, documents):
     name = corpus_type
-    relational_schema = build(name)
+    relational_schema = read(name)
     with adbc.connect(URI) as connection, connection.cursor() as cursor:
         cursor.execute(f"drop schema if exists {relational_schema.type} cascade")
         cursor.execute(f"drop table if exists {SOURCE_FILE}")

@@ -6,15 +6,24 @@ import json
 import sqlite3
 
 import pytest
-from bro_xml_tables.paths import CHOICES, RELATIONAL_SCHEMAS
-from bro_xml_tables.reserved import DUCKDB, MYSQL, ORACLE, POSTGRES, SQL_SERVER
+from bro_xml_schemagen.paths import RELATIONAL_SCHEMA_SUFFIX, RELATIONAL_SCHEMAS
+from bro_xml_schemagen.relational import types
+from bro_xml_schemagen.relational.reserved import (
+    DUCKDB,
+    MYSQL,
+    ORACLE,
+    POSTGRES,
+    SQL_SERVER,
+)
 
-TYPES = sorted(p.stem for p in CHOICES.glob("*.json"))
+TYPES = types()
 
 
 def names(name: str) -> set[str]:
     relational_schema = json.loads(
-        (RELATIONAL_SCHEMAS / f"{name}.json").read_text(encoding="utf-8")
+        (RELATIONAL_SCHEMAS / f"{name}{RELATIONAL_SCHEMA_SUFFIX}").read_text(
+            encoding="utf-8"
+        )
     )
     return {
         found

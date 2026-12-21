@@ -127,6 +127,7 @@ source = { editable = "bro-xml/tables" }
 dependencies = [
     { name = "adbc-driver-postgresql" },
     { name = "bro-xml-parser" },
+    { name = "bro-xml-schemagen" },
     { name = "lxml" },
     { name = "pyarrow" },
     { name = "rfc8785" },
@@ -137,6 +138,7 @@ dependencies = [
 requires-dist = [
     { name = "adbc-driver-postgresql", specifier = ">=1.8" },
     { name = "bro-xml-parser", editable = "bro-xml/python_parser" },
+    { name = "bro-xml-schemagen", editable = "bro-xml/schemagen" },
     { name = "lxml", specifier = ">=5" },
     { name = "pyarrow", specifier = ">=21" },
     { name = "rfc8785", specifier = ">=0.1.4" },
