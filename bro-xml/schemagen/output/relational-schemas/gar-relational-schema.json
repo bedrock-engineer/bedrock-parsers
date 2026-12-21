@@ -137,6 +137,5 @@
         {"columns": ["object_hash", "laboratory_analysis_index", "analysis_process_index"], "references": {"table": "analysis_process", "columns": ["object_hash", "laboratory_analysis_index", "analysis_process_index"]}}
       ]
     }
-  ],
-  "omitted": []
+  ]
 }

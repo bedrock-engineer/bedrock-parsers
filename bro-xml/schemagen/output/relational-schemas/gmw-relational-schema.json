@@ -100,7 +100,7 @@
         {"columns": ["object_hash"], "references": {"table": "groundwater_monitoring_well", "columns": ["object_hash"]}}
       ],
       "points": [
-        {"name": "location", "x": "location_x", "y": "location_y", "epsg": "location_epsg"}
+        {"name": "location", "x": "location_x", "y": "location_y", "epsg": "location_epsg", "crs": "EPSG:4258"}
       ]
     },
     {
@@ -313,6 +313,5 @@
         {"columns": ["borehole_research", "geotechnical_cpt_survey"], "nullable": false}
       ]
     }
-  ],
-  "omitted": []
+  ]
 }

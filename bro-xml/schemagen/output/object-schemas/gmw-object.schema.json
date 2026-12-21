@@ -307,6 +307,11 @@
       "properties": {
         "location": {
           "$ref": "#/$defs/Location",
+          "properties": {
+            "epsg": {
+              "const": "EPSG:4258"
+            }
+          },
           "bedrock:at": "./brocom:location",
           "bedrock:decode": "gmlLocation"
         },

@@ -10,7 +10,7 @@ from bro_xml_schemagen.paths import (
     RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
 )
-from bro_xml_schemagen.relational_schemas import read, types
+from bro_xml_schemagen.relational_schemas import generate, names, read
 from bro_xml_schemagen.relational_schemas.generator import (
     build,
     check_name,
@@ -20,7 +20,7 @@ from bro_xml_schemagen.relational_schemas.generator import (
 from bro_xml_schemagen.relational_schemas.model import to_text
 from jsonschema import Draft202012Validator
 
-TYPES = types()
+NAMES = names()
 
 
 def committed(name: str) -> dict:
@@ -68,15 +68,15 @@ def test_a_field_with_a_dot_in_its_name_keeps_it_in_its_path():
     )
 
 
-@pytest.mark.parametrize("name", TYPES)
+@pytest.mark.parametrize("name", NAMES)
 def test_the_committed_relational_schema_is_what_the_generator_writes(name):
     path = RELATIONAL_SCHEMAS / f"{name}{RELATIONAL_SCHEMA_SUFFIX}"
-    assert path.read_text(encoding="utf-8") == to_text(build(name).to_json())
+    assert path.read_text(encoding="utf-8") == to_text(generate(name).to_json())
     # and what a loader reads from it is the same relational schema
-    assert read(name) == build(name)
+    assert read(name) == generate(name)
 
 
-@pytest.mark.parametrize("name", TYPES)
+@pytest.mark.parametrize("name", NAMES)
 def test_the_committed_relational_schema_is_valid_against_its_schema(name):
     schema = json.loads(RELATIONAL_SCHEMA_SCHEMA.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
@@ -87,7 +87,7 @@ def test_the_committed_relational_schema_is_valid_against_its_schema(name):
     assert not errors, "\n".join(errors)
 
 
-@pytest.mark.parametrize("name", TYPES)
+@pytest.mark.parametrize("name", NAMES)
 def test_every_key_names_columns_and_tables_that_are_there(name):
     earlier: dict[str, dict] = {}
     for table in committed(name)["tables"]:
@@ -109,7 +109,8 @@ def test_every_key_names_columns_and_tables_that_are_there(name):
         in_keys = {c for k in foreign_keys for c in k["columns"]}
         in_keys |= set(table["primaryKey"])
         without_path = {n for n, c in columns.items() if "objectPath" not in c}
-        assert without_path == in_keys, table["name"]
+        # source_file is about the file, not about an object
+        assert without_path == in_keys or name == "source-file", table["name"]
         earlier[table["name"]] = table
 
 
@@ -125,7 +126,6 @@ def test_the_file_leaves_out_what_is_empty_and_has_a_line_per_column():
         to_text(relational_schema.to_json())
         == """{
   "name": "x",
-  "source": {},
   "tables": [
     {
       "name": "x",
@@ -223,6 +223,14 @@ def test_a_location_is_three_columns_that_the_table_names_a_point():
     assert [(p.name, p.x, p.y, p.epsg) for p in root.points] == [
         ("a_location", "a_location_x", "a_location_y", "a_location_epsg"),
         ("b_location", "b_location_x", "b_location_y", "b_location_epsg"),
+    ]
+
+
+def test_a_point_has_the_crs_that_the_object_schema_fixes():
+    survey = build("cpt").table("geotechnical_cpt_survey")
+    assert [(p.name, p.crs) for p in survey.points] == [
+        ("standardized_location", "EPSG:4258"),
+        ("delivered_location", ""),
     ]
 
 

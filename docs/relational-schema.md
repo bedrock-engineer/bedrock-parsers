@@ -33,8 +33,8 @@ What an object becomes depends on how often it can occur. `0..1` means at most o
 
 A location becomes three columns: `_x`, `_y` and `_epsg`, the CRS its file gives, such as
 `EPSG:28992`. The table names the three a point (`points`), so a database with geometry can
-make one of them. The Postgres tables do: `standardized_location` is a PostGIS point, made
-from `standardized_location_x`, `standardized_location_y` and `standardized_location_epsg`.
+make one of them. DuckDB and PostGIS do: `standardized_location` is a point, made from
+`standardized_location_x` and `standardized_location_y`.
 
 An object that can be absent gets its own table so that a missing row means a missing
 object. Objects with one or two values stay columns, because a table for each of them
@@ -44,9 +44,7 @@ would add a join for very little.
 
 **The primary key** of every table starts with `object_hash`: a hash of the object that the row
 comes from (see [The object hash](#the-object-hash)). The same data always gets the same hash, so
-loading it twice changes nothing. It is always 64 characters, so its type is `char(64)`: a fixed
-length, which every database can use in a key. Some, such as MySQL and Oracle, cannot use text of
-any length. An ID in the data, such as a BRO-ID, is an ordinary column. It
+loading it twice changes nothing. It is always 64 characters. An ID in the data, such as a BRO-ID, is an ordinary column. It
 may be missing, and objects with different data may have the same one.
 
 A row that comes from a list also has its position in that list. Positions are integers, start
@@ -92,15 +90,19 @@ columns left out:
   that of a column at the object of the table. So `penetration_length` is at
   `/conePenetrometerSurvey/dissipationTest/penetrationLength` in the CPT object. A column without one is only
   part of a key.
-- **`type`** is an Arrow type: `string`, `bool`, `int32` or `float64`. Every database has a type for each.
+- **`type`** is an Arrow type, such as `string`, `bool`, `int32` or `float64`.
 - **`nullable`** is only there when it is `false`: then every row has a value.
 - **`choice`** lists columns of which at most one has a value, such as a date and the reason why it is missing. With
   `"nullable": false`, exactly one has a value.
-- **`points`** lists the columns that together are a location.
+- **`points`** lists the columns that together are a location. It has a `crs` when every row has the same one, such as
+  `EPSG:4258` for `standardized_location`.
 - **`omitted`**, next to the tables, lists what is in the object but in no table, with the reason.
 - **A table in several places** has an `objectPath` in each foreign key, instead of one of its own. See the next section.
 
 A key that would be empty is left out.
+
+schemagen also makes the SQL that creates the tables. A database checks the primary and foreign keys, and `nullable`.
+It does not check the rest, such as a `choice`.
 
 ## An object in several places
 
@@ -165,18 +167,19 @@ same `object_hash`.
 
 ### The source files
 
-The database also keeps every file itself, in one table for all formats and types: `source_file`.
-Values the parser could not read are still in there, and so are the files it refuses. And when the
+The parser also gives every file itself, in one table for all formats and types: `source_file`. It is not in
+the database schema of a type, such as `cpt`, but in the default one. Values the parser could not read are still in there, and so are the files it refuses. And when the
 parser improves, every file can be parsed again.
 
 | Column | What it is |
 |---|---|
-| `file_hash` | The SHA-256 hash of the file, `char(64)` like `object_hash`. The primary key |
-| `type` | The type the file was loaded as, such as `cpt` |
-| `object_hash` | The object the parser made from the file. Empty when it could not make one |
+| `file_hash` | The SHA-256 hash of the file. The primary key |
 | `file_name` | The name of the file |
-| `content` | The file itself, byte for byte (`BLOB`) |
-| `warnings` | What the parser could not read in the file. Parsing the file again replaces them |
+| `content` | The file itself, byte for byte |
+| `type` | The type the file was read as, such as `cpt` |
+| `object_hash` | The object the parser made from the file. Empty when it could not make one |
+| `warnings` | What the parser could not read in the file, or why it could not read the file at all |
+| `loaded_at` | When the row was added. The database fills it in |
 
 - **To find the file of a row**, join on `object_hash`. That can give several files, because files with
   the same data have the same one. So there is no foreign key.

@@ -8,6 +8,7 @@ bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
 │   ├── cpt-source.json                 and one for each other BRO type
 │   ├── cpt-table-choices.json          and one for each other BRO type
+│   ├── source-file-relational-schema.json   the table source_file, which all types share
 │   ├── crs.json
 │   └── keywords/                       the meta-schemas
 ├── relational-schema.schema.json       the format of a relational schema
@@ -16,12 +17,19 @@ bro-xml/schemagen/
 │   │   └── rules/                      one module per rule, such as yes_no.py
 │   ├── object_schemas/                 runs the generator for each BRO type
 │   ├── relational_schemas/             from object schema to relational schema
+│   ├── sql/                            from relational schema to SQL
+│   ├── copy_to_parsers.py              copies the output to each parser
 │   └── refcodes/                       downloads the code lists
 ├── output/                             generated, so don't edit it
 │   ├── object-schemas/
 │   │   └── cpt-object.schema.json      and one for each other BRO type
 │   ├── relational-schemas/
 │   │   └── cpt-relational-schema.json  and one for each other BRO type
+│   ├── sql/
+│   │   ├── duckdb/cpt.sql              and one for each other BRO type, and source-file.sql
+│   │   ├── duckdb-spatial/             the same, with a point for each location
+│   │   ├── postgres/
+│   │   └── postgis/                    the same, with a point for each location
 │   └── refcodes/                       one file per code list
 └── tests/
 ```
@@ -45,6 +53,10 @@ cpt-source.json ──► XSD ──► walk ──► rules ──► emit ─�
   Dutch. The XSD of CPT has none, and those of GMW and GLD have few
   ([issue 1](https://github.com/bedrock-engineer/bedrock-parsers/issues/1)). The result is checked
   against the meta-schema `bro.meta.schema.json`, which rejects an unknown `bedrock:` or `bro:` keyword.
+
+`just schemas` runs all of this, makes the relational schemas and the SQL from the object schemas, and copies
+the result to each parser. A parser has a copy of its own so that its package works without schemagen. A test
+fails when a copy is not the same.
 
 ## The input
 
@@ -77,7 +89,8 @@ supplement that no longer fits a new XSD is noticed.
 **`crs.json`** lists the three CRSs that a BRO location can have, with the order
 of the coordinates in `gml:pos`: easting first in RD (EPSG:28992), latitude first in ETRS89 (EPSG:4258)
 and WGS84 (EPSG:4326). BRO's catalogue lists them in
-[§5.2.8](https://docs.geostandaarden.nl/bro/gmw/#x5-2-8-coordinatenpaar).
+[§5.2.8](https://docs.geostandaarden.nl/bro/gmw/#x5-2-8-coordinatenpaar). It also says that the BRO calculates every
+`standardizedLocation` in ETRS89.
 
 ## The elements that can hold a BRO entry
 

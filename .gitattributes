@@ -1,3 +1,5 @@
 # LF in the repo and in every checkout, on every OS. Generated files (object
 # schemas, expected outputs) then compare byte for byte across machines.
 * text=auto eol=lf
+# A copy of schemagen's output, so GitHub hides it in a diff.
+bro-xml/python-parser/src/bro_xml_parser/schemas/** linguist-generated

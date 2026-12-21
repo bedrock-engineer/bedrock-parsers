@@ -289,6 +289,5 @@
         {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "qualifier_constraint", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
       ]
     }
-  ],
-  "omitted": []
+  ]
 }

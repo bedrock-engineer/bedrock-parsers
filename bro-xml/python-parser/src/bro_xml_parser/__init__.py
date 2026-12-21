@@ -1,9 +1,25 @@
-"""Parser for BRO-XML files, driven by the object schemas in bro-xml/schemagen/output/object-schemas:
-a file becomes an object (`Parser`), and an object the rows of its tables (`project`),
-keyed by its `object_hash`, driven by the relational schemas beside them."""
+"""Parser for BRO-XML files. `to_arrow` reads files into related tables, and `sql` gives the
+SQL that creates those tables in a database. `Parser` reads one file into an object.
 
+All of it follows the schemas in this package: `object_schema` and `relational_schema`."""
+
+from .arrow import to_arrow
+from .files import flavors, object_schema, relational_schema, sql, types
 from .object_hash import object_hash
-from .parser import NotTheRegistrationObject, Parsed, Parser
+from .parser import NotTheRegistrationObject, Parsed, Parser, UnreadableFile
 from .rows import project
 
-__all__ = ["NotTheRegistrationObject", "Parsed", "Parser", "object_hash", "project"]
+__all__ = [
+    "NotTheRegistrationObject",
+    "Parsed",
+    "Parser",
+    "UnreadableFile",
+    "flavors",
+    "object_hash",
+    "object_schema",
+    "project",
+    "relational_schema",
+    "sql",
+    "to_arrow",
+    "types",
+]

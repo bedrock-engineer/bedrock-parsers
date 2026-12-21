@@ -31,6 +31,8 @@ class Column:
     """The unit the schema fixes for every value (`bedrock:unit`)."""
     code_list: str = ""
     """The code list the schema fixes for every code (its `codeSpace`)."""
+    default: str = ""
+    """What the database fills in, in SQL. The parser leaves such a column out."""
     object_path: str | None = None
     """The path of the value below the object of the table. None for a column that
     is only part of a key."""
@@ -72,6 +74,8 @@ class Point:
     x: str
     y: str
     epsg: str
+    crs: str = ""
+    """The CRS that every row has, if the object schema fixes it."""
 
 
 @dataclass
@@ -143,21 +147,22 @@ class Table:
 @dataclass
 class RelationalSchema:
     name: str
-    source: dict
-    """What the object schema was generated from: its `bedrock:source`."""
     tables: list[Table]
-    omitted: dict[str, str]
+    source: dict = field(default_factory=dict)
+    """What the object schema was generated from: its `bedrock:source`."""
+    omitted: dict[str, str] = field(default_factory=dict)
     """The object path of each value that is in no table, with the reason."""
 
     def to_json(self) -> dict:
+        omitted = [
+            {"objectPath": path, "reason": reason}
+            for path, reason in self.omitted.items()
+        ]
         return {
             "name": self.name,
-            "source": self.source,
+            **({"source": self.source} if self.source else {}),
             "tables": [written(table) for table in self.tables],
-            "omitted": [
-                {"objectPath": path, "reason": reason}
-                for path, reason in self.omitted.items()
-            ],
+            **({"omitted": omitted} if omitted else {}),
         }
 
     @classmethod
@@ -165,9 +170,9 @@ class RelationalSchema:
         """The relational schema that `to_json` gave `data`."""
         return cls(
             name=data["name"],
-            source=data["source"],
             tables=[read_as(Table, table) for table in data["tables"]],
-            omitted={o["objectPath"]: o["reason"] for o in data["omitted"]},
+            source=data.get("source", {}),
+            omitted={o["objectPath"]: o["reason"] for o in data.get("omitted", [])},
         )
 
     def table(self, name: str) -> Table:

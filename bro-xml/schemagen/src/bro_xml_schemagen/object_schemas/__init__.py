@@ -107,6 +107,23 @@ def crs() -> dict[str, dict]:
     return json.loads(CRS.read_text(encoding="utf-8"))["crs"]
 
 
+def with_standardized_crs(schema: dict) -> dict:
+    """`schema` with the one CRS that the BRO puts every `standardizedLocation` in."""
+    standardized = schema["properties"].get("standardizedLocation")
+    if standardized is None:
+        return schema
+    crs = json.loads(CRS.read_text(encoding="utf-8"))["standardizedLocation"]["crs"]
+    location = standardized["properties"]["location"]
+    if location.get("$ref") != "#/$defs/Location":
+        raise ValueError("standardizedLocation/location is not a location")
+    standardized["properties"]["location"] = {
+        "$ref": location.pop("$ref"),
+        "properties": {"epsg": {"const": crs}},
+        **location,
+    }
+    return schema
+
+
 def object_schema_validator() -> Draft202012Validator:
     """A validator for object schemas: JSON Schema 2020-12 plus the bedrock: and bro:
     keywords that an object schema can have."""
@@ -133,7 +150,7 @@ def generate(name: str, cache: Path = CACHE) -> dict:
             for element in names
         }
     )
-    schema = with_registration_object(schema, names)
+    schema = with_standardized_crs(with_registration_object(schema, names))
     document = {
         "$schema": schema.pop("$schema"),
         "$id": f"urn:bro-xml:object-schema:{name}",

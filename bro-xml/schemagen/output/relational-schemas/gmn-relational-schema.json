@@ -103,6 +103,5 @@
         {"columns": ["end_date", "end_date_void_reason"]}
       ]
     }
-  ],
-  "omitted": []
+  ]
 }

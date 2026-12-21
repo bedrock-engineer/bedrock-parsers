@@ -1,0 +1,141 @@
+{
+  "name": "gar",
+  "source": {"xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd", "version": "1.0.0"},
+  "tables": [
+    {
+      "name": "groundwater_analysis_report",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
+        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
+        {"name": "delivery_accountable_party", "type": "string", "objectPath": "/deliveryAccountableParty"},
+        {"name": "object_id_accountable_party", "type": "string", "objectPath": "/objectIdAccountableParty"},
+        {"name": "delivery_responsible_party", "type": "string", "objectPath": "/deliveryResponsibleParty"},
+        {"name": "quality_regime", "type": "string", "nullable": false, "objectPath": "/qualityRegime"},
+        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
+        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
+        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
+        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
+        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
+        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
+        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
+        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
+        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
+        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
+        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
+        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"},
+        {"name": "quality_control_method", "type": "string", "nullable": false, "codeList": "urn:bro:gar:QualityControlMethod", "objectPath": "/qualityControlMethod", "description": "Het protocol of werkvoorschrift dat is toegepast bij de beoordeling van de kwaliteit van de meetwaarden die in het veld en/of het laboratorium gemeten zijn."},
+        {"name": "monitoring_point_bro_id", "type": "string", "nullable": false, "objectPath": "/monitoringPoint/broId", "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond."},
+        {"name": "tube_number", "type": "int32", "nullable": false, "objectPath": "/monitoringPoint/tubeNumber", "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond."},
+        {"name": "sampling_date_time", "type": "string", "nullable": false, "objectPath": "/fieldResearch/samplingDateTime", "description": "De datum en het tijdstip waarop het veldonderzoek is uitgevoerd en het grondwatermonster is genomen.\n\nDeze datum met het tijdstip is voor gebruikers de belangrijkste datum, omdat dit de datum is waarop meetwaarden betrekking hebben. Ook voor het laboratoriumonderzoek is deze datum belangrijk omdat tussen de bemonsteringsdatum en laboratoriumanalyse slechts een beperkte periode mag liggen. Het tijdstip kan van belang zijn, bijvoorbeeld bij monitoringbuizen die onder invloed staan van eb en vloed of omdat een monitoringbuis soms meer keer per dag bemonsterd wordt."},
+        {"name": "sampling_operator_chamber_of_commerce_number", "type": "string", "objectPath": "/fieldResearch/samplingOperator/chamberOfCommerceNumber"},
+        {"name": "sampling_operator_european_company_registration_number", "type": "string", "objectPath": "/fieldResearch/samplingOperator/europeanCompanyRegistrationNumber"},
+        {"name": "sampling_standard", "type": "string", "nullable": false, "codeList": "urn:bro:gar:SamplingStandard", "objectPath": "/fieldResearch/samplingStandard", "description": "De procedure die aangeeft onder welke afspraken de bemonstering en de andere activiteiten binnen het veldonderzoek zijn uitgevoerd.\n\nDe procedure beschrijft de manier van werken, de passende hulpmiddelen en de eisen waaraan de uitvoering van de bemonstering moet voldoen. Procedures zijn in het algemeen vastgelegd in een norm, protocol of richtlijn. Dat kan overigens een richtlijn zijn die uitvoerder voor zichzelf gebruikt. Het gegeven is opgenomen omdat het inzicht biedt in de kwaliteit van het werk."},
+        {"name": "sampling_device", "type": "string", "nullable": false, "codeList": "urn:bro:gar:PumpType", "objectPath": "/fieldResearch/samplingDevice/pumpType", "description": "Het type pomp dat is gebruikt voor het bemonsteren van het grondwater."},
+        {"name": "primary_colour", "type": "string", "codeList": "urn:bro:gar:Colour", "objectPath": "/fieldResearch/fieldObservation/primaryColour", "description": "De primaire kleur van het grondwater."},
+        {"name": "secondary_colour", "type": "string", "codeList": "urn:bro:gar:Colour", "objectPath": "/fieldResearch/fieldObservation/secondaryColour", "description": "De secundaire ofwel bijkleur van het grondwater."},
+        {"name": "colour_strength", "type": "string", "codeList": "urn:bro:gar:ColourStrength", "objectPath": "/fieldResearch/fieldObservation/colourStrength", "description": "De sterkte van de kleur van het grondwater."},
+        {"name": "abnormality_in_cooling", "type": "string", "nullable": false, "objectPath": "/fieldResearch/fieldObservation/abnormalityInCooling", "description": "De aanduiding die aangeeft of de temperatuur van het monster tijdens het transport afwijkt van de eisen die in de gebruikte bemonsteringsnorm worden gesteld."},
+        {"name": "abnormality_in_device", "type": "string", "nullable": false, "objectPath": "/fieldResearch/fieldObservation/abnormalityInDevice", "description": "De aanduiding die aangeeft of de gebruikte meetapparatuur een te groot verloop had.\n\nDe meetapparatuur wordt dagelijks in ieder geval een keer gekalibreerd. In de loop van de dag kan de meetapparatuur een groeiende afwijking gaan vertonen."},
+        {"name": "polluted_by_engine", "type": "string", "nullable": false, "objectPath": "/fieldResearch/fieldObservation/pollutedByEngine", "description": "De aanduiding die aangeeft of de genomen monsters mogelijk gecontamineerd zijn door vluchtige verbindingen, door aanwezige verbrandingsmotoren.\n\nDit kan gebeuren als een verbrandingsmotor wordt gebruikt tijdens het bemonsteren. Men wordt geacht bovenwinds te gaan staan van deze motor. Mocht het echter windstil zijn of de wind tijdens het bemonsteren gedraaid zijn, dan kan er toch contaminatie van het monster ontstaan."},
+        {"name": "filter_aerated", "type": "string", "nullable": false, "objectPath": "/fieldResearch/fieldObservation/filterAerated", "description": "De aanduiding die aangeeft of het filter is drooggevallen.\n\nDit kan zich voor doen wanneer de peilbuis tijdens de bemonstering slecht liep. Er is geen lucht in het monster terechtgekomen."},
+        {"name": "ground_water_level_dropped_too_much", "type": "string", "nullable": false, "objectPath": "/fieldResearch/fieldObservation/groundWaterLevelDroppedTooMuch", "description": "De aanduiding die aangeeft of de grondwaterstand tijdens en na het voorpompen met meer dan 50 centimeter verlaagd is."},
+        {"name": "abnormal_filter", "type": "string", "nullable": false, "objectPath": "/fieldResearch/fieldObservation/abnormalFilter", "description": "De aanduiding die aangeeft of tijdens monstername een type inline filter gebruikt is dat afwijkt van de eisen in de gebruikte bemonsteringsnorm."},
+        {"name": "sample_aerated", "type": "string", "nullable": false, "objectPath": "/fieldResearch/fieldObservation/sampleAerated", "description": "De aanduiding die aangeeft of het monster is belucht.\n\nDit kan zich voor doen wanneer de peilbuis tijdens de bemonstering slecht liep."},
+        {"name": "hose_reused", "type": "string", "nullable": false, "objectPath": "/fieldResearch/fieldObservation/hoseReused", "description": "De aanduiding die aangeeft of de slang die gebruikt is voor het oppompen van het grondwater nieuw is dan wel al eerder is gebruikt.\n\nVolgens de eisen in de gebruikte bemonsteringsnorm is dit meestal niet toegestaan. In de praktijk zal een slang alleen worden hergebruikt als het geen gevolgen voor het monster heeft, dat wil zeggen, wanneer de vorige bemonsteringen plaats vonden in schoon grondwater."},
+        {"name": "temperature_difficult_to_measure", "type": "string", "nullable": false, "objectPath": "/fieldResearch/fieldObservation/temperatureDifficultToMeasure", "description": "De aanduiding die aangeeft of de temperatuur van het grondwater tijdens de bemonstering moeilijk te bepalen was.\n\nDit kan voorkomen bij een temperatuurmeting in de doorstroomcel, bijvoorbeeld door extreem warm weer in combinatie met een slechtlopende peilbuis. De gemeten temperatuur wijkt dan af van de temperatuur van het grondwater in de put."}
+      ],
+      "primaryKey": ["object_hash"],
+      "choice": [
+        {"columns": ["sampling_operator_chamber_of_commerce_number", "sampling_operator_european_company_registration_number"]}
+      ]
+    },
+    {
+      "name": "groundwater_monitoring_net",
+      "objectPath": "/groundwaterMonitoringNet",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "groundwater_monitoring_net_index", "type": "int32", "nullable": false},
+        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId", "description": "De identificatie van het grondwatermonitoringnet in de basisregistratie ondergrond."}
+      ],
+      "primaryKey": ["object_hash", "groundwater_monitoring_net_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "groundwater_analysis_report", "columns": ["object_hash"]}}
+      ]
+    },
+    {
+      "name": "field_measurement",
+      "objectPath": "/fieldResearch/fieldMeasurement",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "field_measurement_index", "type": "int32", "nullable": false},
+        {"name": "parameter", "type": "int32", "nullable": false, "objectPath": "/parameter", "description": "Het ID van de in het veld gemeten parameter.\n\nIn het veld wordt vaak gemeten: zuurstofgehalte, zuurgraad, temperatuur, troebelheid, elektrisch geleidingsvermogen en waterstofcarbonaatgehalte. Indien de parameter gemeten is in het veld, moet de gemeten waarde opgenomen worden in de basisregistratie ondergrond. Het ID is het identificerend gegeven van de parameter en staat in de referentielijst Parameterlijst. ID's worden beheerd door SIKB en het Informatiehuis Water (IHW). In de basisregistratie ondergrond is het ID, samen met de Aquocode, het CASnummer (indien van toepassing), een omschrijving, de eenheid en de hoedanigheid opgenomen in de Parameterlijst."},
+        {"name": "field_measurement_value", "type": "float64", "nullable": false, "objectPath": "/fieldMeasurementValue/value", "description": "De in het veld gemeten waarde van de parameter.\n\nDe veldmeetwaarde wordt uitgedrukt in een meeteenheid. De meeteenheid is afhankelijk van de waarde van het attribuut parameter. De aan te leveren meeteenheid is vastgelegd in de referentietabel Parameterlijst. Alleen de prefix, het voorvoegsel van de eenheid in de parameterlijst mag afwijken. Staat er bijvoorbeeld ug/l in de parameterlijst, dan is mg/l ook toegestaan of als mS/m in de parameterlijst staat, is uS/cm ook toegestaan. Een dimensieloze waarde heeft een meeteenheid 1 (cijfer 1)."},
+        {"name": "field_measurement_value_uom", "type": "string", "nullable": false, "objectPath": "/fieldMeasurementValue/uom"},
+        {"name": "quality_control_status", "type": "string", "nullable": false, "codeList": "urn:bro:gar:QualityControlStatus", "objectPath": "/qualityControlStatus", "description": "Het eindoordeel van de bronhouder over de betrouwbaarheid van een individuele meting van het grondwatersamenstellingsonderzoek op basis van een, voor het hele onderzoek gebruikte, beoordelingsprocedure.\n\nBij gegevens met het IMBRO/A kwaliteitsregime kan het voorkomen dat de beoordelingsprocedure onbekend is of dat het niet mogelijk is de volledige procedure uit te voeren omdat daarvoor gegevens ontbreken."}
+      ],
+      "primaryKey": ["object_hash", "field_measurement_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "groundwater_analysis_report", "columns": ["object_hash"]}}
+      ]
+    },
+    {
+      "name": "laboratory_analysis",
+      "objectPath": "/laboratoryAnalysis",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "laboratory_analysis_index", "type": "int32", "nullable": false},
+        {"name": "responsible_laboratory_chamber_of_commerce_number", "type": "string", "objectPath": "/responsibleLaboratory/chamberOfCommerceNumber"},
+        {"name": "responsible_laboratory_european_company_registration_number", "type": "string", "objectPath": "/responsibleLaboratory/europeanCompanyRegistrationNumber"}
+      ],
+      "primaryKey": ["object_hash", "laboratory_analysis_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "groundwater_analysis_report", "columns": ["object_hash"]}}
+      ],
+      "choice": [
+        {"columns": ["responsible_laboratory_chamber_of_commerce_number", "responsible_laboratory_european_company_registration_number"]}
+      ]
+    },
+    {
+      "name": "analysis_process",
+      "objectPath": "/analysisProcess",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "laboratory_analysis_index", "type": "int32", "nullable": false},
+        {"name": "analysis_process_index", "type": "int32", "nullable": false},
+        {"name": "analysis_date", "type": "string", "objectPath": "/analysisDate", "description": "De datum waarop de analyse wordt uitgevoerd.\n\nWanneer de analyse, de bepalingstechniek, zich uitstrekt over meer dagen, wordt de datum vastgelegd waarop de bepalingstechniek is afgerond. Bij historische gegevens kan het voorkomen dat de analysedatum niet bekend is."},
+        {"name": "analysis_date_void_reason", "type": "string", "objectPath": "/analysisDate/voidReason"},
+        {"name": "analytical_technique", "type": "string", "codeList": "urn:bro:gar:AnalyticalTechnique", "objectPath": "/analyticalTechnique", "description": "De analysetechniek die gebruikt is bij het bepalen van het gehalte van parameters."},
+        {"name": "valuation_method", "type": "string", "codeList": "urn:bro:gar:ValuationMethod", "objectPath": "/valuationMethod", "description": "De norm of het voorschrift dat beschrijft hoe het onderzoek is uitgevoerd."}
+      ],
+      "primaryKey": ["object_hash", "laboratory_analysis_index", "analysis_process_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "laboratory_analysis_index"], "references": {"table": "laboratory_analysis", "columns": ["object_hash", "laboratory_analysis_index"]}}
+      ],
+      "choice": [
+        {"columns": ["analysis_date", "analysis_date_void_reason"]}
+      ]
+    },
+    {
+      "name": "analysis",
+      "objectPath": "/analysis",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "laboratory_analysis_index", "type": "int32", "nullable": false},
+        {"name": "analysis_process_index", "type": "int32", "nullable": false},
+        {"name": "analysis_index", "type": "int32", "nullable": false},
+        {"name": "parameter", "type": "int32", "nullable": false, "objectPath": "/parameter", "description": "Het ID van de, in het laboratorium bepaalde parameter.\n\nHet ID is het identificerend gegeven van de parameter en staat in de referentielijst Parameterlijst. ID's worden beheerd door SIKB en het Informatiehuis Water (IHW). In de basisregistratie ondergrond is het ID, samen met de Aquocode, het CASnummer (indien van toepassing), een omschrijving, de eenheid en de hoedanigheid opgenomen in de Parameterlijst."},
+        {"name": "analysis_measurement_value", "type": "float64", "objectPath": "/analysisMeasurementValue/value", "description": "Het in het laboratorium gemeten gehalte of de waargenomen waarde van de parameter. Wanneer het limietsymbool aanwezig is, mag hier de rapportagegrens geregistreerd worden in plaats van de gemeten waarde.\n\nDe bronhouder mag bij een gemeten waarde die kleiner is dan de waarde van het attribuut rapportagegrens of bij een waarde die groter is dan de hoogste grenswaarde besluiten of hij de gemeten waarde aanlevert of niet. Wanneer de bronhouder de gemeten waarde niet aanlevert, wordt in dit attribuut de rapportagegrens geregistreerd. De analysemeetwaarde wordt uitgedrukt in een meeteenheid. De meeteenheid is afhankelijk van de waarde van het attribuut parameter. De aan te leveren meeteenheid is vastgelegd in de referentietabel Parameterlijst. Alleen de prefix, het voorvoegsel van de eenheid in de parameterlijst mag afwijken. Staat er bijvoorbeeld ug/l in de parameterlijst, dan is mg/l ook toegestaan of als mS/m in de parameterlijst staat, is uS/cm ook toegestaan. Een dimensieloze waarde heeft een meeteenheid 1 (cijfer 1). Voor IMBRO/A gegevens kan het voorkomen dat de waarde van het gegeven en de eenheid (de waarde van het attribuut uom) ontbreken. In dat geval is er wel een limietsymbool aanwezig dat aangeeft dat er gemeten is en dat de gemeten waarde lager (of hoger) is dan de grenswaarde."},
+        {"name": "analysis_measurement_value_uom", "type": "string", "objectPath": "/analysisMeasurementValue/uom"},
+        {"name": "limit_symbol", "type": "string", "codeList": "urn:bro:gar:LimitSymbol", "objectPath": "/limitSymbol", "description": "Symbool dat aangeeft of de gemeten waarde kleiner is dan de rapportagegrens, ofwel groter is dan de hoogtse grenswaarde die gerapporteerd wordt.\n\nHet gegeven is alleen aanwezig wanneer bij het attribuut analysemeetwaarde niet de gemeten waarde is opgegeven maar in plaats daarvan de rapportagegrens."},
+        {"name": "reporting_limit", "type": "float64", "objectPath": "/reportingLimit/value", "description": "De door het uitvoerende laboratorium met de opdrachtgever afgesproken kleinste waarde van het gemeten gehalte of de waargenomen waarde van de parameter in een monster, die wordt gerapporteerd aan de opdrachtgever.\n\nAls de rapportagegrens, samen met het limietsymbool, al bji het gegeven analysemeetwaarde is opgenomen, hoeft het hier niet te worden herhaald. Afhankelijk van de afspraak tussen de opdrachtnemer en de opdrachtgever kan de rapportagegrens gelijk zijn aan de detectiegrens. In andere gevallen is de rapportagegrens hoger dan de detectiegrens. Waarden boven de rapportagegrens worden gerapporteerd aan de opdrachtgever. Bij een gemeten gehalte onder deze grenswaarde wordt de grenswaarde gerapporteerd aan de opdrachtgever. De rapportagegrens wordt uitgedrukt in een meeteenheid. De meeteenheid is afhankelijk van de waarde van het attribuut parameter. De aan te leveren meeteenheid is vastgelegd in de referentietabel Parameterlijst. Alleen een veelvoud of een deel van de eenheid mag voorkomen. De prefix, het voorvoegsel van de eenheid in de parameterlijst mag dus afwijken. Staat er bijvoorbeeld ug/l in de parameterlijst, dan is mg/l ook toegestaan of als mS/m in de parameterlijst staat, is uS/cm ook toegestaan. Een dimensieloze waarde heeft een meeteenheid 1 (cijfer 1)."},
+        {"name": "reporting_limit_uom", "type": "string", "objectPath": "/reportingLimit/uom"},
+        {"name": "quality_control_status", "type": "string", "nullable": false, "codeList": "urn:bro:gar:QualityControlStatus", "objectPath": "/qualityControlStatus", "description": "Het eindoordeel van de bronhouder over de betrouwbaarheid van een individuele meting van het grondwatersamenstellingsonderzoek op basis van een, voor het hele onderzoek gebruikte, beoordelingsprocedure.\n\nBij gegevens met het IMBRO/A kwaliteitsregime kan het voorkomen dat de beoordelingsprocedure onbekend is of dat het niet mogelijk is de volledige procedure uit te voeren omdat daarvoor gegevens ontbreken."}
+      ],
+      "primaryKey": ["object_hash", "laboratory_analysis_index", "analysis_process_index", "analysis_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "laboratory_analysis_index", "analysis_process_index"], "references": {"table": "analysis_process", "columns": ["object_hash", "laboratory_analysis_index", "analysis_process_index"]}}
+      ]
+    }
+  ]
+}

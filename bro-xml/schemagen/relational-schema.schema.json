@@ -4,13 +4,13 @@
   "title": "Relational schema",
   "description": "The tables that the objects of one type become, generated from its object schema and our choices for that type. Keys that would be empty are left out. JSON Schema cannot check that a key names a column or table that is in the file: schemagen's tests do.",
   "type": "object",
-  "required": ["name", "source", "tables", "omitted"],
+  "required": ["name", "tables"],
   "additionalProperties": false,
   "properties": {
     "name": {
-      "description": "The type, as its object schema is named: cpt, bhrgt, gmw, …",
+      "description": "The type, as its object schema is named (cpt, bhrgt, gmw, …), or source-file for the table that all types share.",
       "type": "string",
-      "pattern": "^[a-z]+$"
+      "pattern": "^[a-z]+(-[a-z]+)*$"
     },
     "source": {
       "description": "What the object schema was generated from: its bedrock:source.",
@@ -122,7 +122,7 @@
         "name": { "$ref": "#/$defs/name" },
         "type": {
           "description": "The Arrow type of the column. A database has its own type for each.",
-          "enum": ["string", "bool", "int32", "float64"]
+          "enum": ["string", "bool", "int32", "float64", "binary", "list<string>", "timestamp[us, tz=UTC]"]
         },
         "nullable": {
           "description": "Only there when it is false: then every row has a value.",
@@ -139,6 +139,10 @@
           "description": "The code list that every value is a code of (its codeSpace in the object schema).",
           "type": "string",
           "minLength": 1
+        },
+        "default": {
+          "description": "The SQL expression that the database fills in. The parser leaves such a column out.",
+          "const": "current_timestamp"
         },
         "objectPath": {
           "description": "Where the value is inside the object of the table. Not in a column that is only part of a key. Empty in the table of a list of values: the value itself.",
@@ -202,7 +206,12 @@
         },
         "x": { "description": "The column of the easting or longitude.", "$ref": "#/$defs/name" },
         "y": { "description": "The column of the northing or latitude.", "$ref": "#/$defs/name" },
-        "epsg": { "description": "The column of the CRS, such as EPSG:28992.", "$ref": "#/$defs/name" }
+        "epsg": { "description": "The column of the CRS, such as EPSG:28992.", "$ref": "#/$defs/name" },
+        "crs": {
+          "description": "The CRS that every row has. Only there when the object schema fixes it.",
+          "type": "string",
+          "pattern": "^EPSG:[0-9]+$"
+        }
       }
     }
   }
