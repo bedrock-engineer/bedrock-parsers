@@ -73,6 +73,7 @@ about, and gives the `source` that says so:
 | `decodes` | How to read a value that has no type in the XSD |
 | `ids` | Which elements have a `gml:id` that BRO registers. It becomes an `id` field |
 | `notUsed` | Fields that the XSD allows, but that BRO says the type does not use. They are left out |
+| `required` | Fields that the XSD makes optional, but that BRO says are always there. They are read as required |
 
 Generating fails when a section has no `source`, or names a field that does not exist. So a
 supplement that no longer fits a new XSD is noticed.

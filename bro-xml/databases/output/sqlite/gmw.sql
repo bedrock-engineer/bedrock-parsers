@@ -50,6 +50,19 @@ CREATE TABLE IF NOT EXISTS groundwater_monitoring_well (
 	owner TEXT,
 	maintenance_responsible_party TEXT,
 	well_head_protector TEXT NOT NULL,
+	delivered_location_x DOUBLE NOT NULL,
+	delivered_location_y DOUBLE NOT NULL,
+	delivered_location_epsg TEXT NOT NULL,
+	horizontal_positioning_method TEXT NOT NULL,
+	local_vertical_reference_point TEXT NOT NULL,
+	delivered_vertical_position_offset DOUBLE NOT NULL,
+	vertical_datum TEXT NOT NULL,
+	ground_level_position DOUBLE,
+	ground_level_positioning_method TEXT NOT NULL,
+	standardized_location_x DOUBLE NOT NULL,
+	standardized_location_y DOUBLE NOT NULL,
+	standardized_location_epsg TEXT NOT NULL,
+	coordinate_transformation TEXT NOT NULL,
 	object_registration_time TEXT NOT NULL,
 	registration_status TEXT NOT NULL,
 	latest_addition_time TEXT,
@@ -71,37 +84,6 @@ CREATE TABLE IF NOT EXISTS groundwater_monitoring_well (
 	PRIMARY KEY (object_hash),
 	CHECK (CASE WHEN (well_construction_date IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (well_construction_date_void_reason IS NOT NULL) THEN 1 ELSE 0 END = 1),
 	CHECK (CASE WHEN (well_removal_date IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (well_removal_date_void_reason IS NOT NULL) THEN 1 ELSE 0 END <= 1)
-);
-
-CREATE TABLE IF NOT EXISTS delivered_location (
-	object_hash TEXT NOT NULL,
-	location_x DOUBLE NOT NULL,
-	location_y DOUBLE NOT NULL,
-	location_epsg TEXT NOT NULL,
-	horizontal_positioning_method TEXT NOT NULL,
-	PRIMARY KEY (object_hash),
-	FOREIGN KEY(object_hash) REFERENCES groundwater_monitoring_well (object_hash) ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS delivered_vertical_position (
-	object_hash TEXT NOT NULL,
-	local_vertical_reference_point TEXT NOT NULL,
-	delivered_vertical_position_offset DOUBLE NOT NULL,
-	vertical_datum TEXT NOT NULL,
-	ground_level_position DOUBLE,
-	ground_level_positioning_method TEXT NOT NULL,
-	PRIMARY KEY (object_hash),
-	FOREIGN KEY(object_hash) REFERENCES groundwater_monitoring_well (object_hash) ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS standardized_location (
-	object_hash TEXT NOT NULL,
-	location_x DOUBLE NOT NULL,
-	location_y DOUBLE NOT NULL,
-	location_epsg TEXT NOT NULL,
-	coordinate_transformation TEXT NOT NULL,
-	PRIMARY KEY (object_hash),
-	FOREIGN KEY(object_hash) REFERENCES groundwater_monitoring_well (object_hash) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS intermediate_event (

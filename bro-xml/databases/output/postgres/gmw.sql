@@ -66,6 +66,19 @@ CREATE TABLE gmw.groundwater_monitoring_well (
 	owner TEXT,
 	maintenance_responsible_party TEXT,
 	well_head_protector TEXT NOT NULL,
+	delivered_location_x DOUBLE PRECISION NOT NULL,
+	delivered_location_y DOUBLE PRECISION NOT NULL,
+	delivered_location_epsg TEXT NOT NULL,
+	horizontal_positioning_method TEXT NOT NULL,
+	local_vertical_reference_point TEXT NOT NULL,
+	delivered_vertical_position_offset DOUBLE PRECISION NOT NULL,
+	vertical_datum TEXT NOT NULL,
+	ground_level_position DOUBLE PRECISION,
+	ground_level_positioning_method TEXT NOT NULL,
+	standardized_location_x DOUBLE PRECISION NOT NULL,
+	standardized_location_y DOUBLE PRECISION NOT NULL,
+	standardized_location_epsg TEXT NOT NULL,
+	coordinate_transformation TEXT NOT NULL,
 	object_registration_time TEXT NOT NULL,
 	registration_status TEXT NOT NULL,
 	latest_addition_time TEXT,
@@ -84,6 +97,8 @@ CREATE TABLE gmw.groundwater_monitoring_well (
 	well_removal_date_void_reason TEXT,
 	is_abroad BOOLEAN,
 	geometric_data_publicly_available BOOLEAN,
+	delivered_location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(delivered_location_x, delivered_location_y), CAST(split_part(delivered_location_epsg, ':', -1) AS INTEGER))) STORED,
+	standardized_location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(standardized_location_x, standardized_location_y), CAST(split_part(standardized_location_epsg, ':', -1) AS INTEGER))) STORED,
 	PRIMARY KEY (object_hash),
 	CHECK (CASE WHEN (well_construction_date IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (well_construction_date_void_reason IS NOT NULL) THEN 1 ELSE 0 END = 1),
 	CHECK (CASE WHEN (well_removal_date IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (well_removal_date_void_reason IS NOT NULL) THEN 1 ELSE 0 END <= 1)
@@ -103,66 +118,29 @@ COMMENT ON COLUMN gmw.groundwater_monitoring_well.well_stability IS '[urn:bro:gm
 
 COMMENT ON COLUMN gmw.groundwater_monitoring_well.well_head_protector IS '[urn:bro:gmw:WellHeadProtector]';
 
+COMMENT ON COLUMN gmw.groundwater_monitoring_well.horizontal_positioning_method IS '[urn:bro:gmw:HorizontalPositioningMethod]';
+
+COMMENT ON COLUMN gmw.groundwater_monitoring_well.local_vertical_reference_point IS '[urn:bro:gmw:LocalVerticalReferencePoint]';
+
+COMMENT ON COLUMN gmw.groundwater_monitoring_well.delivered_vertical_position_offset IS '[m]';
+
+COMMENT ON COLUMN gmw.groundwater_monitoring_well.vertical_datum IS '[urn:bro:gmw:VerticalDatum]';
+
+COMMENT ON COLUMN gmw.groundwater_monitoring_well.ground_level_position IS '[m]';
+
+COMMENT ON COLUMN gmw.groundwater_monitoring_well.ground_level_positioning_method IS '[urn:bro:gmw:GroundLevelPositioningMethod]';
+
+COMMENT ON COLUMN gmw.groundwater_monitoring_well.coordinate_transformation IS '[urn:bro:CoordinateTransformation]';
+
 COMMENT ON COLUMN gmw.groundwater_monitoring_well.registration_status IS '[urn:bro:RegistrationStatus]';
 
-CREATE TABLE gmw.delivered_location (
-	object_hash CHAR(64) NOT NULL,
-	location_x DOUBLE PRECISION NOT NULL,
-	location_y DOUBLE PRECISION NOT NULL,
-	location_epsg TEXT NOT NULL,
-	horizontal_positioning_method TEXT NOT NULL,
-	location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(location_x, location_y), CAST(split_part(location_epsg, ':', -1) AS INTEGER))) STORED,
-	PRIMARY KEY (object_hash),
-	FOREIGN KEY(object_hash) REFERENCES gmw.groundwater_monitoring_well (object_hash) ON DELETE CASCADE
-);
+COMMENT ON COLUMN gmw.groundwater_monitoring_well.delivered_location IS 'The point delivered_location_x, delivered_location_y in the CRS delivered_location_epsg, made by Postgres from those columns.';
 
-COMMENT ON COLUMN gmw.delivered_location.horizontal_positioning_method IS '[urn:bro:gmw:HorizontalPositioningMethod]';
+COMMENT ON COLUMN gmw.groundwater_monitoring_well.standardized_location IS 'The point standardized_location_x, standardized_location_y in the CRS standardized_location_epsg, made by Postgres from those columns.';
 
-COMMENT ON COLUMN gmw.delivered_location.location IS 'The point location_x, location_y in the CRS location_epsg, made by Postgres from those columns.';
+CREATE INDEX ix_groundwater_monitoring_well_delivered_location ON gmw.groundwater_monitoring_well USING gist (delivered_location);
 
-CREATE INDEX ix_delivered_location_location ON gmw.delivered_location USING gist (location);
-
-CREATE TABLE gmw.delivered_vertical_position (
-	object_hash CHAR(64) NOT NULL,
-	local_vertical_reference_point TEXT NOT NULL,
-	delivered_vertical_position_offset DOUBLE PRECISION NOT NULL,
-	vertical_datum TEXT NOT NULL,
-	ground_level_position DOUBLE PRECISION,
-	ground_level_positioning_method TEXT NOT NULL,
-	PRIMARY KEY (object_hash),
-	FOREIGN KEY(object_hash) REFERENCES gmw.groundwater_monitoring_well (object_hash) ON DELETE CASCADE
-);
-
-COMMENT ON COLUMN gmw.delivered_vertical_position.local_vertical_reference_point IS '[urn:bro:gmw:LocalVerticalReferencePoint]';
-
-COMMENT ON COLUMN gmw.delivered_vertical_position.delivered_vertical_position_offset IS '[m]';
-
-COMMENT ON COLUMN gmw.delivered_vertical_position.vertical_datum IS '[urn:bro:gmw:VerticalDatum]';
-
-COMMENT ON COLUMN gmw.delivered_vertical_position.ground_level_position IS '[m]';
-
-COMMENT ON COLUMN gmw.delivered_vertical_position.ground_level_positioning_method IS '[urn:bro:gmw:GroundLevelPositioningMethod]';
-
-CREATE TABLE gmw.standardized_location (
-	object_hash CHAR(64) NOT NULL,
-	location_x DOUBLE PRECISION NOT NULL,
-	location_y DOUBLE PRECISION NOT NULL,
-	location_epsg TEXT NOT NULL,
-	coordinate_transformation TEXT NOT NULL,
-	location geometry(Point) GENERATED ALWAYS AS (ST_SetSRID(ST_MakePoint(location_x, location_y), CAST(split_part(location_epsg, ':', -1) AS INTEGER))) STORED,
-	PRIMARY KEY (object_hash),
-	FOREIGN KEY(object_hash) REFERENCES gmw.groundwater_monitoring_well (object_hash) ON DELETE CASCADE
-);
-
-COMMENT ON TABLE gmw.standardized_location IS 'De begrenzing van de bodemlocatie of het aangepakt gebied op het aardoppervlak zoals die door de basisregistratie ondergrond is getransformeerd.
-
-Het gegeven staat niet in een brondocument. De gestandaardiseerde locatie wordt door de basisregistratie ondergrond berekend ten behoeve van afnemers.';
-
-COMMENT ON COLUMN gmw.standardized_location.coordinate_transformation IS '[urn:bro:CoordinateTransformation]';
-
-COMMENT ON COLUMN gmw.standardized_location.location IS 'The point location_x, location_y in the CRS location_epsg, made by Postgres from those columns.';
-
-CREATE INDEX ix_standardized_location_location ON gmw.standardized_location USING gist (location);
+CREATE INDEX ix_groundwater_monitoring_well_standardized_location ON gmw.groundwater_monitoring_well USING gist (standardized_location);
 
 CREATE TABLE gmw.intermediate_event (
 	object_hash CHAR(64) NOT NULL,
@@ -391,4 +369,4 @@ CREATE TABLE gmw.survey (
 	CHECK (CASE WHEN (borehole_research IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (geotechnical_cpt_survey IS NOT NULL) THEN 1 ELSE 0 END = 1)
 );
 
-INSERT INTO gmw.relational_schema (type, sha256, object_schema) VALUES ('gmw', '9d75fcc467d7da54d46bf7aa894a7a2024fb7ec2b014332e04e8bc276d09a7ce', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');
+INSERT INTO gmw.relational_schema (type, sha256, object_schema) VALUES ('gmw', '86c21e1b0c5bea33f611fc828537867f8db1dfe23b04c28ed46237957adc0037', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');

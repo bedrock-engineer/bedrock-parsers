@@ -196,6 +196,123 @@
           "nullable": false
         },
         {
+          "name": "delivered_location_x",
+          "type": "float",
+          "field": "deliveredLocation/location/x",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "delivered_location_y",
+          "type": "float",
+          "field": "deliveredLocation/location/y",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "delivered_location_epsg",
+          "type": "text",
+          "field": "deliveredLocation/location/epsg",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "horizontal_positioning_method",
+          "type": "text",
+          "field": "deliveredLocation/horizontalPositioningMethod",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:HorizontalPositioningMethod",
+          "nullable": false
+        },
+        {
+          "name": "local_vertical_reference_point",
+          "type": "text",
+          "field": "deliveredVerticalPosition/localVerticalReferencePoint",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:LocalVerticalReferencePoint",
+          "nullable": false
+        },
+        {
+          "name": "delivered_vertical_position_offset",
+          "type": "float",
+          "field": "deliveredVerticalPosition/offset",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "vertical_datum",
+          "type": "text",
+          "field": "deliveredVerticalPosition/verticalDatum",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:VerticalDatum",
+          "nullable": false
+        },
+        {
+          "name": "ground_level_position",
+          "type": "float",
+          "field": "deliveredVerticalPosition/groundLevelPosition",
+          "description": "",
+          "unit": "m",
+          "code_list": "",
+          "nullable": true
+        },
+        {
+          "name": "ground_level_positioning_method",
+          "type": "text",
+          "field": "deliveredVerticalPosition/groundLevelPositioningMethod",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:gmw:GroundLevelPositioningMethod",
+          "nullable": false
+        },
+        {
+          "name": "standardized_location_x",
+          "type": "float",
+          "field": "standardizedLocation/location/x",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "standardized_location_y",
+          "type": "float",
+          "field": "standardizedLocation/location/y",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "standardized_location_epsg",
+          "type": "text",
+          "field": "standardizedLocation/location/epsg",
+          "description": "",
+          "unit": "",
+          "code_list": "",
+          "nullable": false
+        },
+        {
+          "name": "coordinate_transformation",
+          "type": "text",
+          "field": "standardizedLocation/coordinateTransformation",
+          "description": "",
+          "unit": "",
+          "code_list": "urn:bro:CoordinateTransformation",
+          "nullable": false
+        },
+        {
           "name": "object_registration_time",
           "type": "text",
           "field": "registrationHistory/objectRegistrationTime",
@@ -374,199 +491,18 @@
           "required": false
         }
       ],
-      "points": []
-    },
-    {
-      "name": "delivered_location",
-      "places": [
-        {
-          "at": "deliveredLocation",
-          "parent": "groundwater_monitoring_well",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash"
-      ],
-      "index": null,
-      "description": "",
-      "columns": [
-        {
-          "name": "location_x",
-          "type": "float",
-          "field": "location/x",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "location_y",
-          "type": "float",
-          "field": "location/y",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "location_epsg",
-          "type": "text",
-          "field": "location/epsg",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "horizontal_positioning_method",
-          "type": "text",
-          "field": "horizontalPositioningMethod",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:gmw:HorizontalPositioningMethod",
-          "nullable": false
-        }
-      ],
-      "one_of": [],
       "points": [
         {
-          "name": "location",
-          "x": "location_x",
-          "y": "location_y",
-          "epsg": "location_epsg"
-        }
-      ]
-    },
-    {
-      "name": "delivered_vertical_position",
-      "places": [
-        {
-          "at": "deliveredVerticalPosition",
-          "parent": "groundwater_monitoring_well",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash"
-      ],
-      "index": null,
-      "description": "",
-      "columns": [
-        {
-          "name": "local_vertical_reference_point",
-          "type": "text",
-          "field": "localVerticalReferencePoint",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:gmw:LocalVerticalReferencePoint",
-          "nullable": false
+          "name": "delivered_location",
+          "x": "delivered_location_x",
+          "y": "delivered_location_y",
+          "epsg": "delivered_location_epsg"
         },
         {
-          "name": "delivered_vertical_position_offset",
-          "type": "float",
-          "field": "offset",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "vertical_datum",
-          "type": "text",
-          "field": "verticalDatum",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:gmw:VerticalDatum",
-          "nullable": false
-        },
-        {
-          "name": "ground_level_position",
-          "type": "float",
-          "field": "groundLevelPosition",
-          "description": "",
-          "unit": "m",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "ground_level_positioning_method",
-          "type": "text",
-          "field": "groundLevelPositioningMethod",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:gmw:GroundLevelPositioningMethod",
-          "nullable": false
-        }
-      ],
-      "one_of": [],
-      "points": []
-    },
-    {
-      "name": "standardized_location",
-      "places": [
-        {
-          "at": "standardizedLocation",
-          "parent": "groundwater_monitoring_well",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash"
-      ],
-      "index": null,
-      "description": "De begrenzing van de bodemlocatie of het aangepakt gebied op het aardoppervlak zoals die door de basisregistratie ondergrond is getransformeerd.\n\nHet gegeven staat niet in een brondocument. De gestandaardiseerde locatie wordt door de basisregistratie ondergrond berekend ten behoeve van afnemers.",
-      "columns": [
-        {
-          "name": "location_x",
-          "type": "float",
-          "field": "location/x",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "location_y",
-          "type": "float",
-          "field": "location/y",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "location_epsg",
-          "type": "text",
-          "field": "location/epsg",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "coordinate_transformation",
-          "type": "text",
-          "field": "coordinateTransformation",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:CoordinateTransformation",
-          "nullable": false
-        }
-      ],
-      "one_of": [],
-      "points": [
-        {
-          "name": "location",
-          "x": "location_x",
-          "y": "location_y",
-          "epsg": "location_epsg"
+          "name": "standardized_location",
+          "x": "standardized_location_x",
+          "y": "standardized_location_y",
+          "epsg": "standardized_location_epsg"
         }
       ]
     },

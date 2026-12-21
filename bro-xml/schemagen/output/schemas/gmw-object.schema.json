@@ -205,10 +205,7 @@
       "bedrock:decode": "code"
     },
     "deliveredLocation": {
-      "type": [
-        "object",
-        "null"
-      ],
+      "type": "object",
       "bedrock:type": "gmwcom:DeliveredLocationType",
       "properties": {
         "location": {
@@ -235,10 +232,7 @@
       "bedrock:at": "./dsgmw:deliveredLocation"
     },
     "deliveredVerticalPosition": {
-      "type": [
-        "object",
-        "null"
-      ],
+      "type": "object",
       "bedrock:type": "gmwcom:DeliveredVerticalPositionType",
       "properties": {
         "localVerticalReferencePoint": {
@@ -299,10 +293,7 @@
     },
     "standardizedLocation": {
       "description": "De begrenzing van de bodemlocatie of het aangepakt gebied op het aardoppervlak zoals die door de basisregistratie ondergrond is getransformeerd.\n\nHet gegeven staat niet in een brondocument. De gestandaardiseerde locatie wordt door de basisregistratie ondergrond berekend ten behoeve van afnemers.",
-      "type": [
-        "object",
-        "null"
-      ],
+      "type": "object",
       "bedrock:type": "brocom:StandardizedLocationType",
       "properties": {
         "location": {

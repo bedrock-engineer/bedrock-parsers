@@ -18,6 +18,8 @@ their path of output field names in the parsed object
   field. Most `gml:id`s are document-local labels.
 - `notUsed`: fields the XSD allows but BRO says the type does not use; they are left
   out.
+- `required`: optional fields that BRO says are always there; they are read as
+  required. Naming a field the XSD already requires is an error.
 
 A path that matches no field, or a section without a source, is an error, so the
 supplement cannot silently go stale when BRO issues a new XSD.
@@ -32,7 +34,7 @@ from .rules.columns import Record
 from .rules.property import unwrap
 from .walk import Element
 
-SECTIONS = ("records", "elements", "decodes", "ids", "notUsed")
+SECTIONS = ("records", "elements", "decodes", "ids", "notUsed", "required")
 
 
 @dataclass(frozen=True)
@@ -43,6 +45,7 @@ class Patch:
     element: str | None = None
     decode: str | None = None
     id: bool = False
+    required: bool = False
 
 
 @dataclass
@@ -89,6 +92,8 @@ class Supplement:
             patch(path, decode=decode)
         for path in fields("ids"):
             patch(path, id=True)
+        for path in fields("required"):
+            patch(path, required=True)
         return cls(patches=patches, not_used=set(fields("notUsed")))
 
     def is_used(self, path: str) -> bool:
@@ -114,6 +119,10 @@ class Supplement:
         if patch.decode is not None:
             element.decode = patch.decode
             element.children = []
+        if patch.required:
+            if element.min_occurs > 0:
+                raise ValueError(f"{path}: required already in the XSD")
+            element.min_occurs = 1
         return element
 
     def after_rules(self, element: Element, path: str) -> Element:
