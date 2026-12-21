@@ -46,7 +46,8 @@ A view holds no data of its own. It has a row for each object, with its `object_
 `cpt`. A view is only in a database, not in the Arrow tables or in a relational schema. You choose whether to create
 the views, and for which BRO types, see [Fill a database](fill-a-database.md#the-views).
 
-We only decided which objects go into them. The columns follow from the relational schemas. The decisions are in
+We only decided which objects go into them, and which fields of different BRO types mean the same. The rest
+follows from the relational schemas. The decisions are in
 `bro-xml/schemagen/input/bro-table-decisions.json`.
 
 ### `bro_location`
@@ -68,10 +69,17 @@ This view has a CPT, BHR-GT, BHR-G and GMW. They describe their location with ne
 | `ground_level_positioning_date`, `…_void_reason` | When the height was measured, or why that date is missing. Empty for a GMW |
 | `ground_level_positioning_method` | How the height was measured |
 
-- **The ground level** is `offset` in the XML of a CPT or borehole, and `groundLevelPosition` in
-  that of a GMW. In the tables it is `ground_level_position` for all of them.
-- **A GMW has an `offset` too**, but there it is the height of its reference point, which is `NAP` itself. So it is
-  [always 0](https://docs.geostandaarden.nl/bro/gmw/). It is in `gmw`, as `delivered_vertical_position_offset`, and not in the view.
+- **The ground level comes from different fields.** In the main table a column has the name of its field, so these
+  have another name there:
+
+  | In `bro_location` | In `cpt`, `bhrgt` and `bhrg` | In `gmw` |
+  |---|---|---|
+  | `ground_level_position` | `delivered_vertical_position_offset` | `ground_level_position` |
+  | `ground_level_positioning_date`, `…_void_reason` | `vertical_positioning_date`, `…_void_reason` | |
+  | `ground_level_positioning_method` | `vertical_positioning_method` | `ground_level_positioning_method` |
+
+- **`offset` is the height of the reference point.** For a CPT or borehole that point is at the ground level. For a GMW it
+  is `NAP` itself, so its `offset` is [always 0](https://docs.geostandaarden.nl/bro/gmw/) and not in the view.
 - **The ground level of a GMW can be empty**, only in an entry of the quality regime IMBRO/A. Its
   `ground_level_positioning_method` is then `geen`.
 - **Every object in the view has a point.** The BRO requires both locations, so the parser

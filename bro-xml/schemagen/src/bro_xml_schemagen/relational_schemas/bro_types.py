@@ -1,7 +1,5 @@
-"""The relational schema of each BRO type, from its object schema and our decisions: its own
-(`schemagen/input/cpt-table-decisions.json`) and those for the views that put BRO types
-together (`bro-table-decisions.json`), which give some columns the same name in every
-BRO type."""
+"""The relational schema of each BRO type, from its object schema and our decisions, such as
+`schemagen/input/cpt-table-decisions.json`."""
 
 from __future__ import annotations
 
@@ -36,31 +34,6 @@ def view_decisions() -> dict[str, dict]:
     return {k: v for k, v in decisions("bro").items() if not k.startswith("$")}
 
 
-def has(schema: dict, path: str) -> bool:
-    """An object schema has a field at `path`."""
-    for name in path.split("/"):
-        schema = schema.get("properties", {}).get(name)
-        if schema is None:
-            return False
-    return True
-
-
-def not_in_view(bro_type: str) -> set[str]:
-    """The fields that only this BRO type leaves out of the views."""
-    paths = set(decisions(bro_type).get("notInView", {}))
-    if stale := {p for p in paths if not has(object_schema(bro_type), p)}:
-        raise ValueError(f"{bro_type}: a decision matches no field: {sorted(stale)}")
-    return paths
-
-
 def build(bro_type: str) -> RelationalSchema:
     """The relational schema of a BRO type."""
-    schema, own = object_schema(bro_type), decisions(bro_type)
-    columns = {
-        path: name
-        for view in view_decisions().values()
-        for path, name in view.get("columns", {}).items()
-        if has(schema, path) and path not in not_in_view(bro_type)
-    }
-    columns |= own.get("columns", {})
-    return relational_schema_of(bro_type, schema, {**own, "columns": columns})
+    return relational_schema_of(bro_type, object_schema(bro_type), decisions(bro_type))

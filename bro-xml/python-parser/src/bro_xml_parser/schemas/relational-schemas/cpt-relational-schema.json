@@ -31,12 +31,12 @@
         {"name": "horizontal_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:HorizontalPositioningMethod", "objectPath": "/deliveredLocation/horizontalPositioningMethod"},
         {"name": "horizontal_positioning_operator", "type": "string", "objectPath": "/deliveredLocation/horizontalPositioningOperator"},
         {"name": "local_vertical_reference_point", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:LocalVerticalReferencePoint", "objectPath": "/deliveredVerticalPosition/localVerticalReferencePoint"},
-        {"name": "ground_level_position", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/offset"},
+        {"name": "delivered_vertical_position_offset", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/offset"},
         {"name": "water_depth", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/waterDepth"},
         {"name": "vertical_datum", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:VerticalDatum", "objectPath": "/deliveredVerticalPosition/verticalDatum"},
-        {"name": "ground_level_positioning_date", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningDate"},
-        {"name": "ground_level_positioning_date_void_reason", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningDate/voidReason"},
-        {"name": "ground_level_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:VerticalPositioningMethod", "objectPath": "/deliveredVerticalPosition/verticalPositioningMethod"},
+        {"name": "vertical_positioning_date", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningDate"},
+        {"name": "vertical_positioning_date_void_reason", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningDate/voidReason"},
+        {"name": "vertical_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:cpt:VerticalPositioningMethod", "objectPath": "/deliveredVerticalPosition/verticalPositioningMethod"},
         {"name": "vertical_positioning_operator", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningOperator"},
         {"name": "dissipation_test_performed", "type": "bool", "nullable": false, "objectPath": "/conePenetrometerSurvey/dissipationTestPerformed"},
         {"name": "final_processing_date", "type": "string", "objectPath": "/conePenetrometerSurvey/finalProcessingDate"},
@@ -77,7 +77,7 @@
       "choice": [
         {"columns": ["research_report_date", "research_report_date_void_reason"], "nullable": false},
         {"columns": ["horizontal_positioning_date", "horizontal_positioning_date_void_reason"], "nullable": false},
-        {"columns": ["ground_level_positioning_date", "ground_level_positioning_date_void_reason"]},
+        {"columns": ["vertical_positioning_date", "vertical_positioning_date_void_reason"]},
         {"columns": ["final_processing_date", "final_processing_date_void_reason"], "nullable": false}
       ],
       "points": [

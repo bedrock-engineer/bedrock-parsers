@@ -152,16 +152,17 @@ def table_files(schema: RelationalSchema) -> dict[str, str]:
 
 def part_sql(view: View, bro_type: str, *, points: bool) -> str:
     """The part of a view with the rows of one BRO type."""
+    sources = view.sources[bro_type]
+
+    def taken(column: Column) -> str:
+        source = sources.get(column.name, f"cast(null as {TYPES[column.type]})")
+        return column.name if source == column.name else f"{source} as {column.name}"
+
     columns = [
         OBJECT_HASH,
         BRO_ID,
         f"{quoted(bro_type)} as bro_type",
-        *(
-            column.name
-            if column.name in view.has[bro_type]
-            else f"cast(null as {TYPES[column.type]}) as {column.name}"
-            for column in view.columns
-        ),
+        *(taken(column) for column in view.columns),
         *(point.name for point in view.points if points),
     ]
     return "select\n  " + ",\n  ".join(columns) + f"\nfrom {bro_type}\n"
@@ -174,7 +175,7 @@ def view_files(views: list[View]) -> dict[str, str]:
         f"views/{view.name}/{bro_type}{suffix}.sql": f"{first}\n"
         + part_sql(view, bro_type, points=bool(suffix))
         for view in views
-        for bro_type in view.has
+        for bro_type in view.sources
         for suffix in ("", "-points")
         if view.points or not suffix
     }

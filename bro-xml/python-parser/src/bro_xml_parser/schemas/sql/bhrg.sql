@@ -40,12 +40,12 @@ create table if not exists bhrg (
   horizontal_positioning_operator_chamber_of_commerce_number text,
   horizontal_positioning_operator_european_company_number text,
   local_vertical_reference_point text not null,
-  ground_level_position double precision,
+  delivered_vertical_position_offset double precision,
   water_depth double precision,
   vertical_datum text not null,
-  ground_level_positioning_date text,
-  ground_level_positioning_date_void_reason text,
-  ground_level_positioning_method text not null,
+  vertical_positioning_date text,
+  vertical_positioning_date_void_reason text,
+  vertical_positioning_method text not null,
   vertical_positioning_operator_chamber_of_commerce_number text,
   vertical_positioning_operator_european_company_number text,
   standardized_location_x double precision not null,
@@ -108,17 +108,17 @@ Het gegeven geeft inzicht in de nauwkeurigheid waarmee de plaats van het boorond
 comment on column bhrg.local_vertical_reference_point is '[urn:bro:bhrg:LocalVerticalReferencePoint] Het punt dat in het booronderzoek is gebruikt als nulpunt voor de diepte.
 
 Het domein bevat begrippen die naar een oppervlak verwijzen. Het lokaal verticaal referentiepunt geldt als het punt waar het onderzoek aan de ondergrond begonnen is. De laag slib die plaatselijk op de waterbodem ligt, wordt niet tot de ondergrond gerekend en ligt boven het lokaal verticaal referentiepunt.';
-comment on column bhrg.ground_level_position is '[m] De verticale positie van het lokaal verticaal referentiepunt t.o.v. het verticaal referentievlak.
+comment on column bhrg.delivered_vertical_position_offset is '[m] De verticale positie van het lokaal verticaal referentiepunt t.o.v. het verticaal referentievlak.
 
 De waarde kan positief of negatief zijn. Als de waarde positief is, ligt het lokaal verticaal referentiepunt boven het verticaal referentievlak. Met behulp van de verschuiving kan een diepte omgerekend worden naar een positie ten opzichte van het verticaal referentievlak. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht kan de verschuiving niet bepaald zijn.';
 comment on column bhrg.water_depth is '[m] De positie van de waterbodem ten opzichte van het wateroppervlak op het moment van verticale positiebepaling.
 
 Het gegeven geldt op het moment van verticale positiebepaling. Er wordt geen rekening gehouden met de veranderlijkheid die het gevolg is van getijden. Het gegeven heeft vooral betekenis op land. Het geeft extra informatie over de omstandigheden op plaatsen op land waar de waterdiepte veranderlijk is, bijvoorbeeld in uiterwaarden. De waterdiepte moet beschouwd worden als indicatief.';
 comment on column bhrg.vertical_datum is '[urn:bro:bhrg:VerticalDatum] Het referentieniveau voor de verticale positie van het lokaal verticaal referentiepunt.';
-comment on column bhrg.ground_level_positioning_date is 'De datum waarop de verticale positie van het lokaal verticaal referentiepunt is bepaald.
+comment on column bhrg.vertical_positioning_date is 'De datum waarop de verticale positie van het lokaal verticaal referentiepunt is bepaald.
 
 Het gegeven is van belang in verband met mogelijke veranderingen in de positie van het maaiveld of de waterbodem. In het geval de positie is bepaald op basis van het AHN geldt als datum 1 januari van het jaar waarin de gebruikte versie van het AHN voor het gebied waarin de locatie ligt, is vastgesteld.';
-comment on column bhrg.ground_level_positioning_method is '[urn:bro:bhrg:VerticalPositioningMethod] De werkwijze die is gevolgd voor de bepaling van de verticale positie van het lokaal verticaal referentiepunt.
+comment on column bhrg.vertical_positioning_method is '[urn:bro:bhrg:VerticalPositioningMethod] De werkwijze die is gevolgd voor de bepaling van de verticale positie van het lokaal verticaal referentiepunt.
 
 Het gegeven geeft inzicht in de nauwkeurigheid waarmee de verticale positie is bepaald.';
 comment on column bhrg.coordinate_transformation is '[urn:bro:CoordinateTransformation]';

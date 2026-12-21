@@ -1,5 +1,5 @@
 {
-  "$comment": "The views that put BRO types together. Each has the fields of some objects at the top of the object, of every BRO type that has them. `columns`: other names for some of those fields, in the main table of each BRO type and in the view. `notInView`: fields that are only in the main table.",
+  "$comment": "The views that put BRO types together. Each has the columns that the main tables have for some objects at the top of the object. `columns`: columns of the view that take the first of these fields that the BRO type has, because they mean the same. The other fields are not in the view. `notInView`: fields that are only in the main table.",
   "bro_registration_history": {
     "objects": [
       "registrationHistory"
@@ -12,9 +12,17 @@
       "deliveredVerticalPosition"
     ],
     "columns": {
-      "deliveredVerticalPosition/offset": "ground_level_position",
-      "deliveredVerticalPosition/verticalPositioningDate": "ground_level_positioning_date",
-      "deliveredVerticalPosition/verticalPositioningMethod": "ground_level_positioning_method"
+      "ground_level_position": [
+        "deliveredVerticalPosition/groundLevelPosition",
+        "deliveredVerticalPosition/offset"
+      ],
+      "ground_level_positioning_date": [
+        "deliveredVerticalPosition/verticalPositioningDate"
+      ],
+      "ground_level_positioning_method": [
+        "deliveredVerticalPosition/groundLevelPositioningMethod",
+        "deliveredVerticalPosition/verticalPositioningMethod"
+      ]
     },
     "notInView": {
       "deliveredLocation/horizontalPositioningOperator": "CPT and the boreholes describe the operator differently: CPT with a text, the boreholes with an object.",

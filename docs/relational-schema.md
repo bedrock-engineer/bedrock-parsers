@@ -131,7 +131,7 @@ So the tables of all BRO types fit in one database, without a database schema fo
 
 A name is never a word that Postgres, DuckDB, MySQL, SQL Server or Oracle reserve, so every database
 takes it without quotes. SQLite takes all of them. The lists are in `bro-xml/schemagen/src/bro_xml_schemagen/relational_schemas/reserved.py`.
-A reserved name gets something in front, like a taken one: `offset` in a GMW becomes `delivered_vertical_position_offset`.
+A reserved name gets something in front, like a taken one: `offset` becomes `delivered_vertical_position_offset`.
 
 A path names a field: the names of the fields from the object down, joined by `/`, such as
 `trajectory/finalDepth`. Not by `.`, because an XML name can hold a `.` but never a `/`. An `objectPath` in the

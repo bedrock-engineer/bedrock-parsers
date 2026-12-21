@@ -27,12 +27,12 @@ create table if not exists cpt (
   horizontal_positioning_method text not null,
   horizontal_positioning_operator text,
   local_vertical_reference_point text not null,
-  ground_level_position double precision,
+  delivered_vertical_position_offset double precision,
   water_depth double precision,
   vertical_datum text not null,
-  ground_level_positioning_date text,
-  ground_level_positioning_date_void_reason text,
-  ground_level_positioning_method text not null,
+  vertical_positioning_date text,
+  vertical_positioning_date_void_reason text,
+  vertical_positioning_method text not null,
   vertical_positioning_operator text,
   dissipation_test_performed boolean not null,
   final_processing_date text,
@@ -79,10 +79,10 @@ comment on column cpt.cpt_standard is '[urn:bro:cpt:CPTStandard]';
 comment on column cpt.coordinate_transformation is '[urn:bro:CoordinateTransformation]';
 comment on column cpt.horizontal_positioning_method is '[urn:bro:cpt:HorizontalPositioningMethod]';
 comment on column cpt.local_vertical_reference_point is '[urn:bro:cpt:LocalVerticalReferencePoint]';
-comment on column cpt.ground_level_position is '[m]';
+comment on column cpt.delivered_vertical_position_offset is '[m]';
 comment on column cpt.water_depth is '[m]';
 comment on column cpt.vertical_datum is '[urn:bro:cpt:VerticalDatum]';
-comment on column cpt.ground_level_positioning_method is '[urn:bro:cpt:VerticalPositioningMethod]';
+comment on column cpt.vertical_positioning_method is '[urn:bro:cpt:VerticalPositioningMethod]';
 comment on column cpt.cpt_method is '[urn:bro:cpt:CPTMethod]';
 comment on column cpt.quality_class is '[urn:bro:cpt:QualityClass]';
 comment on column cpt.stop_criterion is '[urn:bro:cpt:StopCriterion]';

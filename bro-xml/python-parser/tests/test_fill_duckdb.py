@@ -114,6 +114,11 @@ def test_the_views_put_the_bro_types_together(points, example_tables):
         from bro_location v join gmw w using (object_hash)
     """).fetchall()
     assert set(wells) == {(True, True, None)}
+    cpts = connection.execute("""
+        select distinct v.ground_level_position = c.delivered_vertical_position_offset
+        from bro_location v join cpt c using (object_hash)
+    """).fetchall()
+    assert cpts == [(True,)]
     if points:
         same = "select distinct st_x(delivered_location) = delivered_location_x from "
         assert connection.execute(same + "bro_location").fetchall() == [(True,)]

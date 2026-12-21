@@ -18,11 +18,11 @@ from bro_xml_schemagen.relational_schemas.generator import (
     snake,
 )
 from bro_xml_schemagen.relational_schemas.model import Column, to_text
-from bro_xml_schemagen.relational_schemas.views import together, views
+from bro_xml_schemagen.relational_schemas.views import together, view, views
 from jsonschema import Draft202012Validator
 
 NAMES = names()
-VIEWS = {view.name: view for view in views([read(name) for name in types()])}
+VIEWS = {v.name: v for v in views([read(name) for name in types()])}
 
 
 def committed(name: str) -> dict:
@@ -132,26 +132,43 @@ def test_a_view_has_the_columns_of_all_bro_types_together():
 
 
 def test_a_view_has_the_bro_types_that_have_its_objects():
-    assert set(VIEWS["bro_registration_history"].has) == set(types())
+    assert set(VIEWS["bro_registration_history"].sources) == set(types())
     # a GMN names its wells, so it has no location of its own
-    assert set(VIEWS["bro_location"].has) == {"bhrg", "bhrgt", "cpt", "gmw"}
+    assert set(VIEWS["bro_location"].sources) == {"bhrg", "bhrgt", "cpt", "gmw"}
 
 
-def test_the_ground_level_has_the_same_name_in_every_bro_type_and_offset_is_not_in_the_view():
-    def path_of(bro_type: str, name: str) -> str:
+def test_the_ground_level_has_one_name_in_the_view_and_the_name_of_its_field_in_the_tables():
+    location = VIEWS["bro_location"]
+
+    def path_of(bro_type: str, column: str) -> str:
+        """The field that a column of the view takes from a BRO type."""
+        source = location.sources[bro_type][column]
         columns = build(bro_type).table(bro_type).columns
-        return next(c.object_path for c in columns if c.name == name)
+        return next(c.object_path for c in columns if c.name == source)
 
-    ground_level, offset = "ground_level_position", "delivered_vertical_position_offset"
     position = "/deliveredVerticalPosition"
-    assert path_of("cpt", ground_level) == f"{position}/offset"
-    assert path_of("gmw", ground_level) == f"{position}/groundLevelPosition"
-    assert path_of("gmw", offset) == f"{position}/offset"
-    location = [c.name for c in VIEWS["bro_location"].columns]
-    assert ground_level in location
-    assert offset not in location
+    offset = "delivered_vertical_position_offset"
+    for bro_type in ("bhrg", "bhrgt", "cpt"):
+        assert location.sources[bro_type]["ground_level_position"] == offset
+        assert path_of(bro_type, "ground_level_position") == f"{position}/offset"
+        assert path_of(bro_type, "ground_level_positioning_date_void_reason") == (
+            f"{position}/verticalPositioningDate/voidReason"
+        )
+    gmw = path_of("gmw", "ground_level_position")
+    assert gmw == f"{position}/groundLevelPosition"
+    # a GMW's own offset is always 0, so it is only in its table
+    assert offset in [c.name for c in build("gmw").table("gmw").columns]
+    names = [c.name for c in location.columns]
+    assert offset not in names
+    assert offset not in location.sources["gmw"].values()
     # the operators are in the main table only
-    assert [name for name in location if "operator" in name] == []
+    assert [name for name in names if "operator" in name] == []
+
+
+def test_a_decision_for_a_view_that_matches_no_field_is_an_error():
+    decision = {"objects": ["deliveredLocation"], "columns": {"depth": ["a/b"]}}
+    with pytest.raises(ValueError, match="x: a decision matches no field: a/b"):
+        view("x", decision, [read("cpt")])
 
 
 def test_the_file_leaves_out_what_is_empty_and_has_a_line_per_column():
