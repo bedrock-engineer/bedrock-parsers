@@ -138,7 +138,7 @@ create table gld.valid_time (
   foreign key (object_hash, observation_index) references gld.observation (object_hash, observation_index) on delete cascade
 );
 
-create table gld.procedure (
+create table gld.observation_procedure (
   object_hash char(64) not null,
   observation_index integer not null,
   id text,
@@ -148,31 +148,31 @@ create table gld.procedure (
   foreign key (object_hash, observation_index) references gld.observation (object_hash, observation_index) on delete cascade
 );
 
-comment on column gld.procedure.process_type is 'A defintion of the type of process used in the observation. This may be a Sensor, ManualMethod, Algorithm or Simulation (including models).';
+comment on column gld.observation_procedure.process_type is 'A defintion of the type of process used in the observation. This may be a Sensor, ManualMethod, Algorithm or Simulation (including models).';
 
-comment on column gld.procedure.process_reference is 'Reference to an external process definition.';
+comment on column gld.observation_procedure.process_reference is 'Reference to an external process definition.';
 
 create table gld.parameter (
   object_hash char(64) not null,
   parameter_index integer not null,
   observation_metadata_observation_index integer,
-  procedure_observation_index integer,
+  observation_procedure_observation_index integer,
   observation_index integer,
   name text not null,
   value text not null,
   value_code_space text not null,
   primary key (object_hash, parameter_index),
   foreign key (object_hash, observation_metadata_observation_index) references gld.observation_metadata (object_hash, observation_index) on delete cascade,
-  foreign key (object_hash, procedure_observation_index) references gld.procedure (object_hash, observation_index) on delete cascade,
+  foreign key (object_hash, observation_procedure_observation_index) references gld.observation_procedure (object_hash, observation_index) on delete cascade,
   foreign key (object_hash, observation_index) references gld.observation (object_hash, observation_index) on delete cascade,
-  check ((observation_metadata_observation_index is not null and procedure_observation_index is null and observation_index is null)::int + (procedure_observation_index is not null and observation_metadata_observation_index is null and observation_index is null)::int + (observation_index is not null and observation_metadata_observation_index is null and procedure_observation_index is null)::int = 1)
+  check ((observation_metadata_observation_index is not null and observation_procedure_observation_index is null and observation_index is null)::int + (observation_procedure_observation_index is not null and observation_metadata_observation_index is null and observation_index is null)::int + (observation_index is not null and observation_metadata_observation_index is null and observation_procedure_observation_index is null)::int = 1)
 );
 
 comment on table gld.parameter is 'A soft-typed parameter to allow extension through name-value pairs.';
 
 create index on gld.parameter (object_hash, observation_metadata_observation_index);
 
-create index on gld.parameter (object_hash, procedure_observation_index);
+create index on gld.parameter (object_hash, observation_procedure_observation_index);
 
 create index on gld.parameter (object_hash, observation_index);
 
@@ -273,4 +273,4 @@ create table gld.value (
   foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier_constraint (object_hash, observation_index, point_index, qualifier_index) on delete cascade
 );
 
-insert into gld.relational_schema (sha256, object_schema) values ('7a84b713a437263c98e08788e33054b233ea0086125d1c65116b5f0acbbfda95', '{"registrationObjects": ["GLD_O", "GLD_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd"}');
+insert into gld.relational_schema (sha256, object_schema) values ('ab7e0212b3b29fdc7b826bf60df55c8dfdf445a7eb945f81f8ace1dc2ffbcaa9', '{"registrationObjects": ["GLD_O", "GLD_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd"}');

@@ -2363,7 +2363,7 @@ Het symbool voor de verzadigde waterdoorlatendheid is k. Vanwege de grote variat
 create table bhrgt.saturated_permeability_at_specific_load (
   object_hash char(64) not null,
   investigated_interval_index integer not null,
-  load double precision not null,
+  saturated_permeability_at_specific_load double precision not null,
   saturated_permeability double precision not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrgt.saturated_permeability_determination (object_hash, investigated_interval_index) on delete cascade
@@ -2371,7 +2371,7 @@ create table bhrgt.saturated_permeability_at_specific_load (
 
 comment on table bhrgt.saturated_permeability_at_specific_load is 'De snelheid waarmee water door de met waterverzadigde grond stroomt bij een bepaalde belasting.';
 
-comment on column bhrgt.saturated_permeability_at_specific_load.load is '[kPa] De hoeveelheid druk die op het proefstuk is aangebracht.
+comment on column bhrgt.saturated_permeability_at_specific_load.saturated_permeability_at_specific_load is '[kPa] De hoeveelheid druk die op het proefstuk is aangebracht.
 
 De druk die wordt opgelegd volgt uit de opdracht. In bepaalde gevallen wil men een druk die overeenkomt met de druk op de in-situ diepte en in andere gevallen wil men een druk die past bij een hypothetische situatie, bijvoorbeeld na de realisatie van een bepaalde constructie.';
 
@@ -2379,4 +2379,4 @@ comment on column bhrgt.saturated_permeability_at_specific_load.saturated_permea
 
 Het gemiddelde van minimaal 4 metingen wordt vastgelegd. Het symbool voor de verzadigde waterdoorlatendheid is k. Vanwege de grote variatie in het bereik van de verzadigde waterdoorlatendheid, wordt de waarde in machten van tien vastgelegd.';
 
-insert into bhrgt.relational_schema (sha256, object_schema) values ('2d30edc3f82c0eb19a3b36756f13ff6d8e2f747ae09f8c2bf2df1844f88c5f7c', '{"registrationObjects": ["BHR_GT_O", "BHR_GT_O_DP"], "version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');
+insert into bhrgt.relational_schema (sha256, object_schema) values ('ecdec395a14ea9ecca79a7acc4f1aecc556dfebe2567427dab9b7f57258a708e', '{"registrationObjects": ["BHR_GT_O", "BHR_GT_O_DP"], "version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');

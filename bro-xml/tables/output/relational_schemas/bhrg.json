@@ -776,7 +776,7 @@
       "description": "De overdracht van een rapport van het onderzoek aan de bronhouder.",
       "columns": [
         {
-          "name": "date",
+          "name": "event_date",
           "type": "text",
           "field": "date",
           "description": "De datum waarop de gebeurtenis heeft plaatsgevonden.\n\nDe basisregistratie ondergrond leidt bij het registreren de juiste waarde af uit de gegevens in het brondocument. De datum is gelijk aan de rapportagedatum van het deelonderzoek of de deelonderzoeken die worden overgedragen.",
@@ -806,7 +806,7 @@
       "one_of": [
         {
           "columns": [
-            "date",
+            "event_date",
             "date_void_reason"
           ],
           "required": true
@@ -6143,7 +6143,7 @@
           "nullable": true
         },
         {
-          "name": "load",
+          "name": "saturated_permeability_at_specific_load",
           "type": "float",
           "field": "saturatedPermeabilityAtSpecificLoad/load",
           "description": "De hoeveelheid druk die op het proefstuk is aangebracht.\n\nDe druk die wordt opgelegd volgt uit de opdracht. In het geologisch booronderzoek wil men een druk die overeenkomt met de druk op de in-situ diepte. Bij het bepalen van de verzadigde waterdoorlatendheid bij onvoldoende cohesief materiaal, is de aanname dat de in situ situatie voldoende wordt nagebootst door een druk van 0 kilopascal te nemen. Het symbool voor de verzadigde waterdoorlatendheid is p.",

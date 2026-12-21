@@ -247,22 +247,22 @@ def test_a_list_of_values_is_a_table_with_a_row_per_value():
     schema = {
         "properties": {
             "broId": {"type": "string"},
-            "procedure": {"type": "array", "items": code, "minItems": 1},
+            "method": {"type": "array", "items": code, "minItems": 1},
             "note": {"type": "array", "items": {"type": "string"}},
         }
     }
     relational_schema = relational_schema_of("x", schema, {"root": "x"})
     assert [c.name for c in relational_schema.table("x").columns] == ["bro_id"]
-    procedure = relational_schema.table("procedure")
+    method = relational_schema.table("method")
     # its index is named after its one column, which reads the value itself
-    assert procedure.key == ["object_hash", "procedure_index"]
-    assert [(c.name, c.type, c.field, c.nullable) for c in procedure.columns] == [
-        ("procedure", "text", "", False),
-        ("procedure_code_space", "text", "codeSpace", False),
+    assert method.key == ["object_hash", "method_index"]
+    assert [(c.name, c.type, c.field, c.nullable) for c in method.columns] == [
+        ("method", "text", "", False),
+        ("method_code_space", "text", "codeSpace", False),
     ]
     parsed = {
         "broId": "X1",
-        "procedure": [
+        "method": [
             {"code": "b", "codeSpace": "urn:x"},
             {"code": "a", "codeSpace": "urn:x"},
         ],
@@ -270,7 +270,7 @@ def test_a_list_of_values_is_a_table_with_a_row_per_value():
     }
     rows = project(relational_schema, parsed, "X1")
     # the values, in document order
-    assert [(r["procedure_index"], r["procedure"]) for r in rows["procedure"]] == [
+    assert [(r["method_index"], r["method"]) for r in rows["method"]] == [
         (1, "b"),
         (2, "a"),
     ]

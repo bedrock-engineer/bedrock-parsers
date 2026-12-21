@@ -6594,7 +6594,7 @@
       "description": "De snelheid waarmee water door de met waterverzadigde grond stroomt bij een bepaalde belasting.",
       "columns": [
         {
-          "name": "load",
+          "name": "saturated_permeability_at_specific_load",
           "type": "float",
           "field": "load",
           "description": "De hoeveelheid druk die op het proefstuk is aangebracht.\n\nDe druk die wordt opgelegd volgt uit de opdracht. In bepaalde gevallen wil men een druk die overeenkomt met de druk op de in-situ diepte en in andere gevallen wil men een druk die past bij een hypothetische situatie, bijvoorbeeld na de realisatie van een bepaalde constructie.",

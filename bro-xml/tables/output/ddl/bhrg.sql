@@ -255,17 +255,17 @@ create index on bhrg.borehole_research using gist (standardized_location);
 create table bhrg.event (
   object_hash char(64) not null,
   event_index integer not null,
-  date text,
+  event_date text,
   date_void_reason text,
   name text not null,
   primary key (object_hash, event_index),
   foreign key (object_hash) references bhrg.borehole_research (object_hash) on delete cascade,
-  check (num_nonnulls(date, date_void_reason) = 1)
+  check (num_nonnulls(event_date, date_void_reason) = 1)
 );
 
 comment on table bhrg.event is 'De overdracht van een rapport van het onderzoek aan de bronhouder.';
 
-comment on column bhrg.event.date is 'De datum waarop de gebeurtenis heeft plaatsgevonden.
+comment on column bhrg.event.event_date is 'De datum waarop de gebeurtenis heeft plaatsgevonden.
 
 De basisregistratie ondergrond leidt bij het registreren de juiste waarde af uit de gegevens in het brondocument. De datum is gelijk aan de rapportagedatum van het deelonderzoek of de deelonderzoeken die worden overgedragen.';
 
@@ -2521,7 +2521,7 @@ create table bhrg.saturated_permeability_determination (
   temperature double precision not null,
   maximum_gradient double precision not null,
   water_content_afterwards double precision,
-  load double precision not null,
+  saturated_permeability_at_specific_load double precision not null,
   saturated_permeability double precision not null,
   primary key (object_hash, investigated_interval_index),
   foreign key (object_hash, investigated_interval_index) references bhrg.investigated_interval (object_hash, investigated_interval_index) on delete cascade
@@ -2585,7 +2585,7 @@ comment on column bhrg.saturated_permeability_determination.water_content_afterw
 
 Bij de falling head methode wordt het watergehalte na afloop van de bepaling bepaald. Wanneer de volumieke massa vaste delen van het onderzochte interval bepaald is, kan worden vastgesteld in welke mate het proefstuk verzadigd was. Wanneer dat niet bepaald is, moeten aannames worden gedaan over de mate van verzadiging. Het watergehalte is bepaald volgens de daarvoor geldende procedure door droging van het materiaal op 105 of 110 °C met een droogtijd van 16 tot 24 uur.';
 
-comment on column bhrg.saturated_permeability_determination.load is '[kPa] De hoeveelheid druk die op het proefstuk is aangebracht.
+comment on column bhrg.saturated_permeability_determination.saturated_permeability_at_specific_load is '[kPa] De hoeveelheid druk die op het proefstuk is aangebracht.
 
 De druk die wordt opgelegd volgt uit de opdracht. In het geologisch booronderzoek wil men een druk die overeenkomt met de druk op de in-situ diepte. Bij het bepalen van de verzadigde waterdoorlatendheid bij onvoldoende cohesief materiaal, is de aanname dat de in situ situatie voldoende wordt nagebootst door een druk van 0 kilopascal te nemen. Het symbool voor de verzadigde waterdoorlatendheid is p.';
 
@@ -2962,4 +2962,4 @@ Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra in
 
 comment on column bhrg.volumetric_mass_density_solids_material_irregularity.material_irregularity is '[urn:bro:bhrg:MaterialIrregularity]';
 
-insert into bhrg.relational_schema (sha256, object_schema) values ('60d9819428d81384ade530f4a5c1b323c3c203929c24bd25f7fa0f73787f2191', '{"registrationObjects": ["BHR_G_O", "BHR_G_O_DP"], "version": "3.2.0", "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd"}');
+insert into bhrg.relational_schema (sha256, object_schema) values ('c123abed91967d420acd556e6935e26e0c9c2e9a773b6940447d0c6b2d5a44ff', '{"registrationObjects": ["BHR_G_O", "BHR_G_O_DP"], "version": "3.2.0", "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd"}');

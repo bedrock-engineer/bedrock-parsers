@@ -539,7 +539,7 @@
       "points": []
     },
     {
-      "name": "procedure",
+      "name": "observation_procedure",
       "places": [
         {
           "at": "procedure",
@@ -601,10 +601,10 @@
         },
         {
           "at": "parameter",
-          "parent": "procedure",
+          "parent": "observation_procedure",
           "parent_key": [
             "object_hash",
-            "procedure_observation_index"
+            "observation_procedure_observation_index"
           ]
         },
         {

@@ -28,9 +28,9 @@
 - A table is named after its object, a column after its field, in snake_case,
   with any other character an underscore (BHR-G's `fraction0to0.2um` is
   `fraction0to0_2um`).
-  Table names that clash, or that Postgres reserves, each get one more part of
+  Table names that clash, or that a database reserves (`reserved.py`), each get one more part of
   their path in front until none do (GMW's `survey` and `event_data_survey`).
-  Columns of one table that would share a name, or whose name Postgres reserves,
+  Columns of one table that would share a name, or whose name a database reserves,
   get the name of the object they sit in in front (`delivered_location`,
   `standardized_location`, `delivered_vertical_position_offset`).
 - Its type follows the field's decode: text, codes and BRO's partial dates and
@@ -68,6 +68,7 @@ from collections import Counter
 from dataclasses import asdict, dataclass, field
 
 from .paths import CHOICES, object_schema
+from .reserved import RESERVED
 
 OBJECT_HASH = "object_hash"
 """The first column of every key."""
@@ -223,111 +224,6 @@ class RelationalSchema:
         }
 
 
-# Words Postgres does not take as a bare column or table name (pg_get_keywords(),
-# categories R and T, PostgreSQL 18).
-RESERVED = {
-    "all",
-    "analyse",
-    "analyze",
-    "and",
-    "any",
-    "array",
-    "as",
-    "asc",
-    "asymmetric",
-    "authorization",
-    "binary",
-    "both",
-    "case",
-    "cast",
-    "check",
-    "collate",
-    "collation",
-    "column",
-    "concurrently",
-    "constraint",
-    "create",
-    "cross",
-    "current_catalog",
-    "current_date",
-    "current_role",
-    "current_schema",
-    "current_time",
-    "current_timestamp",
-    "current_user",
-    "default",
-    "deferrable",
-    "desc",
-    "distinct",
-    "do",
-    "else",
-    "end",
-    "except",
-    "false",
-    "fetch",
-    "for",
-    "foreign",
-    "freeze",
-    "from",
-    "full",
-    "grant",
-    "group",
-    "having",
-    "ilike",
-    "in",
-    "initially",
-    "inner",
-    "intersect",
-    "into",
-    "is",
-    "isnull",
-    "join",
-    "lateral",
-    "leading",
-    "left",
-    "like",
-    "limit",
-    "localtime",
-    "localtimestamp",
-    "natural",
-    "not",
-    "notnull",
-    "null",
-    "offset",
-    "on",
-    "only",
-    "or",
-    "order",
-    "outer",
-    "overlaps",
-    "placing",
-    "primary",
-    "references",
-    "returning",
-    "right",
-    "select",
-    "session_user",
-    "similar",
-    "some",
-    "symmetric",
-    "system_user",
-    "table",
-    "tablesample",
-    "then",
-    "to",
-    "trailing",
-    "true",
-    "union",
-    "unique",
-    "user",
-    "using",
-    "variadic",
-    "verbose",
-    "when",
-    "where",
-    "window",
-    "with",
-}
 MAX_NAME = 63
 
 
@@ -348,7 +244,7 @@ def check_name(name: str, where: str) -> None:
         )
     if name in RESERVED:
         raise ValueError(
-            f"{where}: {name} is reserved in Postgres; rename it in the choices"
+            f"{where}: {name} is reserved in a database; rename it in the choices"
         )
     if len(name) > MAX_NAME:
         raise ValueError(
@@ -534,7 +430,7 @@ class Walk:
         self.placements[id(table)].append((at, parent))
 
     def name_tables(self) -> None:
-        """Each table is named after its object. Names that clash, or that Postgres
+        """Each table is named after its object. Names that clash, or that a database
         reserves, get one more part of their path in front, again until none do:
         GMW's `survey` and `event_data_survey`. The choices name a table outright."""
         renames = self.choices.get("tables", {})
@@ -702,7 +598,7 @@ class Walk:
 
     def name_columns(self, table: Table) -> None:
         """Columns that would share a name, that are an alternative of a choice
-        part of the table, whose name Postgres reserves, or that are a BRO-ID other
+        part of the table, whose name a database reserves, or that are a BRO-ID other
         than the document's own, get the name of their object in front; then the
         choices rename."""
         uses = Counter(c.name for c in table.columns)
@@ -714,9 +610,9 @@ class Walk:
             chosen = id(column) in self.chosen
             if (uses[column.name] > 1 or chosen) and inside is not None:
                 column.name = in_front(snake(inside), column.name)
-            # a name Postgres reserves: the object it sits in in front
+            # a name a database reserves: the object it sits in in front
             # (`delivered_vertical_position_offset`)
-            owner = inside or self.base[id(table)].rsplit(".", 1)[-1]
+            owner = inside or self.base[id(table)].rsplit("/", 1)[-1]
             if column.name in RESERVED and owner:
                 column.name = in_front(snake(owner), column.name)
             column.name = renames.get(path, column.name)
