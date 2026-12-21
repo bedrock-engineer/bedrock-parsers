@@ -8,6 +8,18 @@ create table if not exists gar (
   object_id_accountable_party text,
   delivery_responsible_party text,
   quality_regime text not null,
+  object_registration_time text not null,
+  registration_status text not null,
+  latest_addition_time text,
+  registration_completion_time text,
+  corrected boolean not null,
+  latest_correction_time text,
+  under_review boolean not null,
+  under_review_time text,
+  deregistered boolean not null,
+  deregistration_time text,
+  reregistered boolean not null,
+  reregistration_time text,
   quality_control_method text not null,
   monitoring_point_bro_id text not null,
   tube_number integer not null,
@@ -28,10 +40,10 @@ create table if not exists gar (
   sample_aerated text not null,
   hose_reused text not null,
   temperature_difficult_to_measure text not null,
-  primary key (object_hash),
-  foreign key (object_hash) references bro_registration_history (object_hash)
+  primary key (object_hash)
 );
 comment on column gar.registration_object is 'The name of the element in the BRO-XML file that held the BRO entry.';
+comment on column gar.registration_status is '[urn:bro:RegistrationStatus]';
 comment on column gar.quality_control_method is '[urn:bro:gar:QualityControlMethod] Het protocol of werkvoorschrift dat is toegepast bij de beoordeling van de kwaliteit van de meetwaarden die in het veld en/of het laboratorium gemeten zijn.';
 comment on column gar.monitoring_point_bro_id is 'De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond.';
 comment on column gar.tube_number is 'Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond.';

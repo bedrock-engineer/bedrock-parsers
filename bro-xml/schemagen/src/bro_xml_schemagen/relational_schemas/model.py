@@ -33,11 +33,9 @@ class Column:
     """The code list the schema fixes for every code (its `codeSpace`)."""
     default: str = ""
     """What the database fills in, in SQL. The parser leaves such a column out."""
-    const: str = ""
-    """The one value that every row has."""
     object_path: str | None = None
     """The path of the value below the object of the table. None for a column that
-    is only part of a key, or that an object of this BRO type never fills."""
+    is only part of a key."""
     description: str = ""
 
 
@@ -104,8 +102,7 @@ class Table:
 
     @property
     def whole_object(self) -> bool:
-        """One row for the whole object: the main table, and the tables that all BRO
-        types share."""
+        """One row for the whole object: the main table."""
         return self.object_path is None and not self.shared
 
     @property
@@ -196,16 +193,16 @@ class RelationalSchema:
             for above in self.paths(self.table(foreign_key.references.table))
         ]
 
-    def cells(self) -> dict[str, list[tuple[str, str]]]:
-        """The (table, column) that holds each value path of the document: one, except
-        that the BRO-ID is also in the tables that all BRO types share."""
-        cells: dict[str, list[tuple[str, str]]] = {}
+    def cells(self) -> dict[str, tuple[str, str]]:
+        """The one (table, column) that holds each value path of the document."""
+        cells: dict[str, tuple[str, str]] = {}
         for table in self.tables:
             for path in self.paths(table):
                 for column in table.value_columns:
-                    cells.setdefault(path + column.object_path, []).append(
-                        (table.name, column.name)
-                    )
+                    at = path + column.object_path
+                    if at in cells:
+                        raise ValueError(f"{self.name}: {at} is in two columns")
+                    cells[at] = (table.name, column.name)
         return cells
 
 

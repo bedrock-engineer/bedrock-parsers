@@ -16,8 +16,19 @@ create table if not exists gmn (
   start_date_monitoring_void_reason text,
   end_date_monitoring text,
   end_date_monitoring_void_reason text,
-  primary key (object_hash),
-  foreign key (object_hash) references bro_registration_history (object_hash)
+  object_registration_time text not null,
+  registration_status text not null,
+  latest_addition_time text,
+  registration_completion_time text,
+  corrected boolean not null,
+  latest_correction_time text,
+  under_review boolean not null,
+  under_review_time text,
+  deregistered boolean not null,
+  deregistration_time text,
+  reregistered boolean not null,
+  reregistration_time text,
+  primary key (object_hash)
 );
 comment on column gmn.registration_object is 'The name of the element in the BRO-XML file that held the BRO entry.';
 comment on column gmn.name is 'De naam waaronder het monitoringnet bekend is.
@@ -36,6 +47,7 @@ comment on column gmn.start_date_monitoring is 'De datum die het begin aangeeft 
 comment on column gmn.end_date_monitoring is 'De datum die het einde aangeeft van de periode waarin de grondwatermonitoring plaatsvindt.
 
 De bronhouder geeft de einddatum op wanneer het monitoren in het kader van het monitoringnet eindigt. Tot die tijd blijft de einddatum leeg.';
+comment on column gmn.registration_status is '[urn:bro:RegistrationStatus]';
 
 create table if not exists gmn_intermediate_event (
   object_hash text not null,

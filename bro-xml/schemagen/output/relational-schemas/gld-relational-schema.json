@@ -3,11 +3,15 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd", "version": "1.0.0"},
   "tables": [
     {
-      "name": "bro_registration_history",
+      "name": "gld",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
         {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
-        {"name": "bro_type", "type": "string", "nullable": false, "const": "gld"},
+        {"name": "delivery_accountable_party", "type": "string", "objectPath": "/deliveryAccountableParty"},
+        {"name": "object_id_accountable_party", "type": "string", "objectPath": "/objectIdAccountableParty"},
+        {"name": "delivery_responsible_party", "type": "string", "objectPath": "/deliveryResponsibleParty"},
+        {"name": "quality_regime", "type": "string", "nullable": false, "objectPath": "/qualityRegime"},
         {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
         {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
         {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
@@ -19,29 +23,13 @@
         {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
         {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
         {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
-        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"}
-      ],
-      "primaryKey": ["object_hash"]
-    },
-    {
-      "name": "gld",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
-        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
-        {"name": "delivery_accountable_party", "type": "string", "objectPath": "/deliveryAccountableParty"},
-        {"name": "object_id_accountable_party", "type": "string", "objectPath": "/objectIdAccountableParty"},
-        {"name": "delivery_responsible_party", "type": "string", "objectPath": "/deliveryResponsibleParty"},
-        {"name": "quality_regime", "type": "string", "nullable": false, "objectPath": "/qualityRegime"},
+        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"},
         {"name": "research_first_date", "type": "string", "objectPath": "/researchFirstDate", "description": "De datum waarop de eerste meting van het grondwaterstandonderzoek is uitgevoerd.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de begindatum van de observatieperiode van de entiteit Observatie behorende bij de observatie met de oudste begindatum."},
         {"name": "research_last_date", "type": "string", "objectPath": "/researchLastDate", "description": "De datum van de recentste meting die beschikbaar is van het grondwaterstandonderzoek.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de einddatum van de observatieperiode van de entiteit Observatie behorende bij de observatie met de meest recente einddatum."},
         {"name": "monitoring_point_bro_id", "type": "string", "nullable": false, "objectPath": "/monitoringPoint/broId", "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond."},
         {"name": "tube_number", "type": "int32", "nullable": false, "objectPath": "/monitoringPoint/tubeNumber", "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond."}
       ],
-      "primaryKey": ["object_hash"],
-      "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "bro_registration_history", "columns": ["object_hash"]}}
-      ]
+      "primaryKey": ["object_hash"]
     },
     {
       "name": "gld_groundwater_monitoring_net",

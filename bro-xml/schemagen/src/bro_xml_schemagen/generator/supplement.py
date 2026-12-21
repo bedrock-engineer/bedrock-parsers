@@ -16,6 +16,8 @@ their path of output field names in the parsed object
 - `decodes`: the `bedrock:decode` of an untyped leaf.
 - `ids`: elements whose `gml:id` BRO registers as an identifier, read into an `id`
   field. Most `gml:id`s are document-local labels.
+- `required`: fields that the XSD lets be absent but BRO requires. A parser refuses a file
+  without one.
 - `notUsed`: fields the XSD allows but BRO says the BRO type does not use; they are left
   out.
 
@@ -32,7 +34,7 @@ from .rules.columns import Record
 from .rules.property import unwrap
 from .walk import Element
 
-SECTIONS = ("records", "elements", "decodes", "ids", "notUsed")
+SECTIONS = ("records", "elements", "decodes", "ids", "required", "notUsed")
 
 
 @dataclass(frozen=True)
@@ -43,6 +45,7 @@ class Patch:
     element: str | None = None
     decode: str | None = None
     id: bool = False
+    required: bool = False
 
 
 @dataclass
@@ -89,6 +92,8 @@ class Supplement:
             patch(path, decode=decode)
         for path in fields("ids"):
             patch(path, id=True)
+        for path in fields("required"):
+            patch(path, required=True)
         return cls(patches=patches, not_used=set(fields("notUsed")))
 
     def is_used(self, path: str) -> bool:
@@ -122,6 +127,12 @@ class Supplement:
             if patch.record is not None and element.decoder is None:
                 raise ValueError(f"{path}: a record for what is not a DataArray")
             element.read_id = patch.id
+            if patch.required:
+                if element.min_occurs or element.nillable:
+                    raise ValueError(
+                        f"{path}: the XSD requires it already, or lets it be nil"
+                    )
+                element.min_occurs = 1
         return element
 
     def check(self) -> None:

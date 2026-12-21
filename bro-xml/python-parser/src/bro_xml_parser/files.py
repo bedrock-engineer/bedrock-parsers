@@ -4,14 +4,14 @@ generates (`just schemas` makes it)."""
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Literal, get_args
 
 SCHEMAS = Path(__file__).parent / "schemas"
+SQL = SCHEMAS / "sql"
 SOURCE_FILE = "source-file"
 """The relational schema of the table `source_file`."""
-LOCATION = "bro_location"
-"""The table with the locations, which not every BRO type has."""
 
 Points = Literal["duckdb-spatial", "postgis"]
 POINTS = get_args(Points)
@@ -43,17 +43,45 @@ def sql(bro_type: str, points: Points | None = None) -> str:
     """The SQL that creates every table that `to_arrow` returns for a BRO type, in DuckDB
     or Postgres. It leaves tables that are already there as they are.
 
-    With `points`, the table `bro_location` also has its locations as points, which
-    needs DuckDB's spatial extension or PostGIS. A BRO type without that table, such as
-    `gld`, gives the same SQL with and without `points`."""
-    tables = {table["name"] for table in relational_schema(bro_type)["tables"]}
+    With `points`, the main table also has its locations as points, which needs DuckDB's
+    spatial extension or PostGIS. A BRO type without a location, such as `gld`, gives the
+    same SQL with and without `points`."""
+    check(bro_type)
+    check_points(points)
+    file = SQL / f"{bro_type}-{points}.sql"
+    if not file.exists():
+        file = SQL / f"{bro_type}.sql"
+    files = [SQL / f"{SOURCE_FILE}.sql", file]
+    return "\n".join(file.read_text(encoding="utf-8") for file in files)
+
+
+def views_sql(bro_types: Iterable[str], points: Points | None = None) -> str:
+    """The SQL that creates the views `bro_location` and `bro_registration_history`, which
+    put these BRO types together. Create their tables first, with the same `points`. To add
+    a BRO type later, run it again with all of them.
+
+    A BRO type without a location, such as `gld`, is not in `bro_location`. That view is
+    left out when none of them has one."""
+    bro_types = [check(bro_type) for bro_type in dict.fromkeys(bro_types)]
+    check_points(points)
+    statements = []
+    for view in sorted((SQL / "views").iterdir()):
+        parts = []
+        for bro_type in bro_types:
+            file = view / f"{bro_type}-points.sql"
+            if points is None or not file.exists():
+                file = view / f"{bro_type}.sql"
+            if file.exists():
+                parts.append(file.read_text(encoding="utf-8"))
+        if parts:
+            select = "union all\n".join(parts)
+            statements.append(f"create or replace view {view.name} as\n{select};\n")
+    return "\n".join(statements)
+
+
+def check_points(points: str | None) -> None:
     if points not in (None, *POINTS):
         raise ValueError(f"No points for {points}, only for {', '.join(POINTS)}")
-    location = [f"location/{points or 'plain'}"] if LOCATION in tables else []
-    return "\n".join(
-        (SCHEMAS / "sql" / f"{name}.sql").read_text(encoding="utf-8")
-        for name in (SOURCE_FILE, "bro", *location, bro_type)
-    )
 
 
 def check(bro_type: str) -> str:

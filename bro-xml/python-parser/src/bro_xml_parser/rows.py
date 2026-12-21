@@ -101,7 +101,7 @@ def project(
         foreign_keys = table.get("foreignKeys", [])
         # the same object in several places: each row points to one of its parents
         shared = any("objectPath" in foreign_key for foreign_key in foreign_keys)
-        # one row for the whole object: the main table, and those all BRO types share
+        # one row for the whole object: the main table
         whole_object = "objectPath" not in table and not shared
         # (object, the foreign key to its parent, the object of the row it lies in)
         objects = [(parsed, None, None)] if whole_object else []
@@ -136,9 +136,7 @@ def project(
             if shared:
                 row.update(zip(foreign_key["columns"][1:], above, strict=True))
             for column in table["columns"]:
-                if "const" in column:
-                    row[column["name"]] = column["const"]
-                elif "objectPath" in column:
+                if "objectPath" in column:
                     row[column["name"]] = value(instance, column)
             table_rows.append(row)
         rows[name] = table_rows

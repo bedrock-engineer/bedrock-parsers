@@ -4,6 +4,7 @@ dataframe library can read."""
 from __future__ import annotations
 
 import hashlib
+import warnings
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 
@@ -30,12 +31,12 @@ File = str | Path | tuple[str, bytes]
 
 def to_arrow(bro_type: str, files: File | Iterable[File]) -> dict[str, pa.Table]:
     """The tables of BRO-XML files of one BRO type, such as `cpt`, by their name in the
-    database: `source_file`, `bro_location` and so on, then `cpt`, `cpt_dissipation_test` and so on. Each table
+    database: `source_file`, `cpt`, `cpt_dissipation_test` and so on. Each table
     comes after the ones it points to, so they can be loaded in this order.
 
     `source_file` has every file once. When two files have the same data, the other
-    tables have it once. A file that can't be read is only in `source_file`, with the
-    reason in `warnings`."""
+    tables have it once. A file that can't be read, or that misses a required value, is only
+    in `source_file`, with the reason in `warnings`. It also gives a Python warning."""
     schema = relational_schema(bro_type)
     parser = Parser(object_schema(bro_type))
     source_files: dict[str, dict] = {}
@@ -44,13 +45,16 @@ def to_arrow(bro_type: str, files: File | Iterable[File]) -> dict[str, pa.Table]
         file_hash = hashlib.sha256(content).hexdigest()
         if file_hash in source_files:
             continue
-        hash_, warnings = None, []
+        hash_, problems = None, []
         try:
             parsed = parser.parse(content)
         except UnreadableFile as error:
-            warnings = [str(error)]
+            problems = [str(error), *getattr(error, "warnings", [])]
+            warnings.warn(
+                f"{file_name} is left out of the tables. {error}", stacklevel=2
+            )
         else:
-            hash_, warnings = object_hash(parsed.object), parsed.warnings
+            hash_, problems = object_hash(parsed.object), parsed.warnings
             if hash_ not in parts:
                 rows = project(schema, parsed.object, hash_)
                 parts[hash_] = arrow_tables(schema, rows)
@@ -60,7 +64,7 @@ def to_arrow(bro_type: str, files: File | Iterable[File]) -> dict[str, pa.Table]
             "content": content,
             "type": bro_type,
             "object_hash": hash_,
-            "warnings": warnings,
+            "warnings": problems,
         }
     empty = arrow_tables(schema, {})
     return {

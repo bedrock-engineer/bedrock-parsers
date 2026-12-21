@@ -10,22 +10,19 @@ from bro_xml_schemagen.paths import (
     RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
 )
-from bro_xml_schemagen.relational_schemas import generate, names, read
+from bro_xml_schemagen.relational_schemas import generate, names, read, types
+from bro_xml_schemagen.relational_schemas.bro_types import build
 from bro_xml_schemagen.relational_schemas.generator import (
     check_name,
     relational_schema_of,
     snake,
 )
-from bro_xml_schemagen.relational_schemas.model import Column, Table, to_text
-from bro_xml_schemagen.relational_schemas.shared_tables import (
-    build,
-    schema_of_shared_tables,
-    together,
-)
+from bro_xml_schemagen.relational_schemas.model import Column, to_text
+from bro_xml_schemagen.relational_schemas.views import together, views
 from jsonschema import Draft202012Validator
 
 NAMES = names()
-SHARED = schema_of_shared_tables().to_json()["tables"]
+VIEWS = {view.name: view for view in views([read(name) for name in types()])}
 
 
 def committed(name: str) -> dict:
@@ -114,78 +111,47 @@ def test_every_key_names_columns_and_tables_that_are_there(name):
         in_keys = {c for k in foreign_keys for c in k["columns"]}
         in_keys |= set(table["primaryKey"])
         without_path = {n for n, c in columns.items() if "objectPath" not in c}
-        # source_file is about the file, not about an object, and in a shared table
-        # not every BRO type fills every column
-        if name != "source-file" and not table["name"].startswith("bro_"):
+        # source_file is about the file, not about an object
+        if name != "source-file":
             assert without_path == in_keys, table["name"]
         earlier[table["name"]] = table
 
 
 def test_no_two_relational_schemas_have_a_table_with_the_same_name():
-    shared = {table["name"] for table in SHARED}
     tables = [table["name"] for name in NAMES for table in committed(name)["tables"]]
-    own = [table for table in tables if table not in shared]
-    assert len(own) == len(set(own))
+    assert len(tables) == len(set(tables))
+    assert set(VIEWS) & set(tables) == set()
 
 
-@pytest.mark.parametrize("name", sorted(set(NAMES) - {"source-file"}))
-def test_a_shared_table_is_the_same_in_every_bro_type(name):
-    def same(table: dict) -> dict:
-        """Without what each BRO type has of its own."""
-        differs = ("objectPath", "const", "codeList", "description")
-        columns = [
-            {key: value for key, value in column.items() if key not in differs}
-            for column in table["columns"]
-        ]
-        return {**table, "columns": columns}
-
-    shared = {t["name"]: same(t) for t in SHARED}
-    tables = {t["name"]: t for t in committed(name)["tables"]}
-    # the main table points to each of them, so that every object has a row there
-    pointed_to = [k["references"]["table"] for k in tables[name]["foreignKeys"]]
-    assert pointed_to == [table for table in tables if table in shared]
-    for table in pointed_to:
-        assert same(tables[table]) == shared[table]
-        (bro_type,) = [c for c in tables[table]["columns"] if c["name"] == "bro_type"]
-        assert bro_type["const"] == name
+def test_a_view_has_the_columns_of_all_bro_types_together():
+    one = [Column("a", "string"), Column("c", "float64", unit="m")]
+    two = [Column("a", "string"), Column("b", "bool"), Column("c", "float64", unit="m")]
+    assert [c.name for c in together("x", [one, two])] == ["a", "b", "c"]
+    with pytest.raises(ValueError, match="x.c differs between the BRO types"):
+        together("x", [one, [Column("c", "string")]])
 
 
-def test_a_shared_table_has_the_columns_of_all_bro_types_together():
-    def table(*columns: Column) -> Table:
-        bro_id = Column("bro_id", "string", nullable=False, object_path="/broId")
-        return Table("bro_x", columns=[bro_id, *columns], primary_key=["bro_id"])
-
-    one = table(
-        Column("a", "string", nullable=False, code_list="urn:one"),
-        Column("c", "float64", nullable=False, unit="m"),
-    )
-    two = table(
-        Column("a", "string", nullable=False, code_list="urn:two"),
-        Column("b", "bool", nullable=False),
-        Column("c", "float64", unit="m"),
-    )
-    columns = together([one, two]).columns
-    # not nullable only when it is so in every BRO type, and all of them have it
-    assert [(c.name, c.nullable, c.code_list) for c in columns] == [
-        ("bro_id", False, ""),
-        ("bro_type", False, ""),
-        ("a", False, ""),
-        ("b", True, ""),
-        ("c", True, ""),
-    ]
-    with pytest.raises(ValueError, match="bro_x.c differs between the BRO types"):
-        together([one, table(Column("c", "string"))])
-
-
-def test_a_shared_table_is_filled_from_the_fields_of_each_bro_type():
-    def ground_level(name: str) -> str:
-        columns = build(name).table("bro_location").columns
-        return next(c.object_path for c in columns if c.name == "ground_level_position")
-
-    assert ground_level("cpt") == "/deliveredVerticalPosition/offset"
-    assert ground_level("gmw") == "/deliveredVerticalPosition/groundLevelPosition"
+def test_a_view_has_the_bro_types_that_have_its_objects():
+    assert set(VIEWS["bro_registration_history"].has) == set(types())
     # a GMN names its wells, so it has no location of its own
-    assert "bro_location" not in [t.name for t in build("gmn").tables]
+    assert set(VIEWS["bro_location"].has) == {"bhrg", "bhrgt", "cpt", "gmw"}
+
+
+def test_the_ground_level_has_the_same_name_in_every_bro_type_and_offset_is_not_in_the_view():
+    def path_of(bro_type: str, name: str) -> str:
+        columns = build(bro_type).table(bro_type).columns
+        return next(c.object_path for c in columns if c.name == name)
+
+    ground_level, offset = "ground_level_position", "delivered_vertical_position_offset"
+    position = "/deliveredVerticalPosition"
+    assert path_of("cpt", ground_level) == f"{position}/offset"
+    assert path_of("gmw", ground_level) == f"{position}/groundLevelPosition"
+    assert path_of("gmw", offset) == f"{position}/offset"
+    location = [c.name for c in VIEWS["bro_location"].columns]
+    assert ground_level in location
+    assert offset not in location
+    # the operators are in the main table only
+    assert [name for name in location if "operator" in name] == []
 
 
 def test_the_file_leaves_out_what_is_empty_and_has_a_line_per_column():
@@ -301,8 +267,7 @@ def test_a_location_is_three_columns_that_the_table_names_a_point():
 
 
 def test_a_point_has_the_crs_that_the_object_schema_fixes():
-    location = build("cpt").table("bro_location")
-    assert [(p.name, p.crs) for p in location.points] == [
+    assert [(p.name, p.crs) for p in build("cpt").table("cpt").points] == [
         ("standardized_location", "EPSG:4258"),
         ("delivered_location", ""),
     ]

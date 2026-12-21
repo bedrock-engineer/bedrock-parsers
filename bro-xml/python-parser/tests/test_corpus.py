@@ -73,11 +73,9 @@ def differences(
     """Where produced and stored counts differ, as (produced, stored): by the
     (table, column) that should hold a value, or by its path if none does."""
     cells = relational_schema.cells()
-    # only the BRO-ID is in several tables
-    assert {path for path, found in cells.items() if len(found) > 1} == {"/broId"}
     code_lists = {
         f"{path}/codeSpace"
-        for path, ((table, column), *_) in cells.items()
+        for path, (table, column) in cells.items()
         if next(
             c for c in relational_schema.table(table).columns if c.name == column
         ).code_list
@@ -85,8 +83,7 @@ def differences(
     have: Counter = Counter()
     for path, count in produced(parsed).items():
         if path not in code_lists:
-            for cell in cells.get(path, [path]):
-                have[cell] += count
+            have[cells.get(path, path)] += count
     put = stored(relational_schema, rows)
     return {
         key: (have.get(key, 0), put.get(key, 0))

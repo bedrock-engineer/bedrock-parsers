@@ -21,16 +21,38 @@ create table if not exists gmw (
   owner text,
   maintenance_responsible_party text,
   well_head_protector text not null,
-  delivered_vertical_position_offset double precision,
+  delivered_location_x double precision not null,
+  delivered_location_y double precision not null,
+  delivered_location_epsg text not null,
+  horizontal_positioning_method text not null,
+  local_vertical_reference_point text not null,
+  delivered_vertical_position_offset double precision not null,
+  vertical_datum text not null,
+  ground_level_position double precision,
+  ground_level_positioning_method text not null,
+  standardized_location_x double precision not null,
+  standardized_location_y double precision not null,
+  standardized_location_epsg text not null,
+  coordinate_transformation text not null,
+  object_registration_time text not null,
+  registration_status text not null,
+  latest_addition_time text,
+  registration_completion_time text,
+  corrected boolean not null,
+  latest_correction_time text,
+  under_review boolean not null,
+  under_review_time text,
+  deregistered boolean not null,
+  deregistration_time text,
+  reregistered boolean not null,
+  reregistration_time text,
   well_construction_date text,
   well_construction_date_void_reason text,
   well_removal_date text,
   well_removal_date_void_reason text,
   is_abroad boolean,
   geometric_data_publicly_available boolean,
-  primary key (object_hash),
-  foreign key (object_hash) references bro_registration_history (object_hash),
-  foreign key (object_hash) references bro_location (object_hash)
+  primary key (object_hash)
 );
 comment on column gmw.registration_object is 'The name of the element in the BRO-XML file that held the BRO entry.';
 comment on column gmw.delivery_context is '[urn:bro:gmw:DeliveryContext] De rechtsgrond op basis waarvan, of bij afwezigheid daarvan, de activiteit naar aanleiding waarvan, het betreffende gegeven is aangeleverd aan de basisregistratie ondergrond.
@@ -40,7 +62,14 @@ comment on column gmw.construction_standard is '[urn:bro:gmw:ConstructionStandar
 comment on column gmw.initial_function is '[urn:bro:gmw:InitialFunction]';
 comment on column gmw.well_stability is '[urn:bro:gmw:WellStability]';
 comment on column gmw.well_head_protector is '[urn:bro:gmw:WellHeadProtector]';
+comment on column gmw.horizontal_positioning_method is '[urn:bro:gmw:HorizontalPositioningMethod]';
+comment on column gmw.local_vertical_reference_point is '[urn:bro:gmw:LocalVerticalReferencePoint]';
 comment on column gmw.delivered_vertical_position_offset is '[m]';
+comment on column gmw.vertical_datum is '[urn:bro:gmw:VerticalDatum]';
+comment on column gmw.ground_level_position is '[m]';
+comment on column gmw.ground_level_positioning_method is '[urn:bro:gmw:GroundLevelPositioningMethod]';
+comment on column gmw.coordinate_transformation is '[urn:bro:CoordinateTransformation]';
+comment on column gmw.registration_status is '[urn:bro:RegistrationStatus]';
 
 create table if not exists gmw_intermediate_event (
   object_hash text not null,

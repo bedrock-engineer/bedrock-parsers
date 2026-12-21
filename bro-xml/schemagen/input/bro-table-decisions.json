@@ -1,5 +1,5 @@
 {
-  "$comment": "The tables that all BRO types share. Each has the fields of some objects at the top of the object, in every BRO type that has them. `keep`: fields that stay in the main table of the BRO type.",
+  "$comment": "The views that put BRO types together. Each has the fields of some objects at the top of the object, of every BRO type that has them. `columns`: other names for some of those fields, in the main table of each BRO type and in the view. `notInView`: fields that are only in the main table.",
   "bro_registration_history": {
     "objects": [
       "registrationHistory"
@@ -11,14 +11,14 @@
       "deliveredLocation",
       "deliveredVerticalPosition"
     ],
-    "keep": {
-      "deliveredLocation/horizontalPositioningOperator": "CPT and the boreholes describe the operator differently: CPT with a text, the boreholes with an object.",
-      "deliveredVerticalPosition/verticalPositioningOperator": "CPT and the boreholes describe the operator differently: CPT with a text, the boreholes with an object."
-    },
     "columns": {
       "deliveredVerticalPosition/offset": "ground_level_position",
       "deliveredVerticalPosition/verticalPositioningDate": "ground_level_positioning_date",
       "deliveredVerticalPosition/verticalPositioningMethod": "ground_level_positioning_method"
+    },
+    "notInView": {
+      "deliveredLocation/horizontalPositioningOperator": "CPT and the boreholes describe the operator differently: CPT with a text, the boreholes with an object.",
+      "deliveredVerticalPosition/verticalPositioningOperator": "CPT and the boreholes describe the operator differently: CPT with a text, the boreholes with an object."
     }
   }
 }

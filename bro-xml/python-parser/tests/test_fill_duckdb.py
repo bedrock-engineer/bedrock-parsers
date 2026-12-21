@@ -2,7 +2,7 @@
 
 import duckdb
 import pytest
-from bro_xml_parser import sql, to_arrow, types
+from bro_xml_parser import sql, to_arrow, types, views_sql
 
 
 def fill(connection, tables) -> None:
@@ -79,27 +79,44 @@ def test_each_location_is_a_point_and_a_fixed_crs_is_in_its_type(cpts):
         select typeof(standardized_location), typeof(delivered_location),
           st_x(standardized_location) = standardized_location_x,
           st_y(delivered_location) = delivered_location_y
-        from bro_location
+        from cpt
     """).fetchall()
     assert set(rows) == {("GEOMETRY('EPSG:4258')", "GEOMETRY", True, True)}
 
 
-def test_the_bro_types_share_one_database(example_tables):
-    connection = connect(None)
-    for bro_type in ("cpt", "gmw", "gmn"):
-        connection.execute(sql(bro_type))
-        fill(connection, example_tables(bro_type))
-    found = {
-        table: {
-            row[0]
-            for row in connection.execute(f"select bro_type from {table}").fetchall()
-        }
-        for table in ("bro_registration_history", "bro_location")
-    }
-    assert found == {
-        "bro_registration_history": {"cpt", "gmw", "gmn"},
-        "bro_location": {"cpt", "gmw"},
-    }
+VIEWS = ("bro_location", "bro_registration_history")
+
+
+def bro_types_in(connection, view: str) -> set[str]:
+    rows = connection.execute(f"select distinct bro_type from {view}").fetchall()
+    return {bro_type for (bro_type,) in rows}
+
+
+@pytest.mark.parametrize("points", [None, "duckdb-spatial"])
+def test_the_views_put_the_bro_types_together(points, example_tables):
+    connection = connect(points)
+    rows = 0
+    for bro_type in types():
+        connection.execute(sql(bro_type, points))
+        tables = example_tables(bro_type)
+        fill(connection, tables)
+        rows += tables[bro_type].num_rows
+    # a BRO type can be added later
+    connection.execute(views_sql(["cpt"], points))
+    assert bro_types_in(connection, "bro_location") == {"cpt"}
+    connection.execute(views_sql(types(), points))
+    assert bro_types_in(connection, "bro_location") == {"bhrg", "bhrgt", "cpt", "gmw"}
+    assert bro_types_in(connection, "bro_registration_history") == set(types())
+    assert counts(connection, VIEWS)["bro_registration_history"] == rows
+    wells = connection.execute("""
+        select v.ground_level_position is not distinct from w.ground_level_position,
+          v.delivered_location_x = w.delivered_location_x, v.water_depth
+        from bro_location v join gmw w using (object_hash)
+    """).fetchall()
+    assert set(wells) == {(True, True, None)}
+    if points:
+        same = "select distinct st_x(delivered_location) = delivered_location_x from "
+        assert connection.execute(same + "bro_location").fetchall() == [(True,)]
 
 
 def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
@@ -111,4 +128,4 @@ def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
     for name in reversed(tables):
         cpts.execute(f"delete from {name} where object_hash = ?", [object_hash])
     left = counts(cpts, tables)
-    assert left["cpt"] == left["bro_location"] == tables["cpt"].num_rows - 1
+    assert left["cpt"] == tables["cpt"].num_rows - 1

@@ -3,11 +3,15 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd", "version": "1.0.0"},
   "tables": [
     {
-      "name": "bro_registration_history",
+      "name": "gar",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
         {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
-        {"name": "bro_type", "type": "string", "nullable": false, "const": "gar"},
+        {"name": "delivery_accountable_party", "type": "string", "objectPath": "/deliveryAccountableParty"},
+        {"name": "object_id_accountable_party", "type": "string", "objectPath": "/objectIdAccountableParty"},
+        {"name": "delivery_responsible_party", "type": "string", "objectPath": "/deliveryResponsibleParty"},
+        {"name": "quality_regime", "type": "string", "nullable": false, "objectPath": "/qualityRegime"},
         {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
         {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
         {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
@@ -19,20 +23,7 @@
         {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
         {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
         {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
-        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"}
-      ],
-      "primaryKey": ["object_hash"]
-    },
-    {
-      "name": "gar",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
-        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
-        {"name": "delivery_accountable_party", "type": "string", "objectPath": "/deliveryAccountableParty"},
-        {"name": "object_id_accountable_party", "type": "string", "objectPath": "/objectIdAccountableParty"},
-        {"name": "delivery_responsible_party", "type": "string", "objectPath": "/deliveryResponsibleParty"},
-        {"name": "quality_regime", "type": "string", "nullable": false, "objectPath": "/qualityRegime"},
+        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"},
         {"name": "quality_control_method", "type": "string", "nullable": false, "codeList": "urn:bro:gar:QualityControlMethod", "objectPath": "/qualityControlMethod", "description": "Het protocol of werkvoorschrift dat is toegepast bij de beoordeling van de kwaliteit van de meetwaarden die in het veld en/of het laboratorium gemeten zijn."},
         {"name": "monitoring_point_bro_id", "type": "string", "nullable": false, "objectPath": "/monitoringPoint/broId", "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond."},
         {"name": "tube_number", "type": "int32", "nullable": false, "objectPath": "/monitoringPoint/tubeNumber", "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond."},
@@ -55,9 +46,6 @@
         {"name": "temperature_difficult_to_measure", "type": "string", "nullable": false, "objectPath": "/fieldResearch/fieldObservation/temperatureDifficultToMeasure", "description": "De aanduiding die aangeeft of de temperatuur van het grondwater tijdens de bemonstering moeilijk te bepalen was.\n\nDit kan voorkomen bij een temperatuurmeting in de doorstroomcel, bijvoorbeeld door extreem warm weer in combinatie met een slechtlopende peilbuis. De gemeten temperatuur wijkt dan af van de temperatuur van het grondwater in de put."}
       ],
       "primaryKey": ["object_hash"],
-      "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "bro_registration_history", "columns": ["object_hash"]}}
-      ],
       "choice": [
         {"columns": ["sampling_operator_chamber_of_commerce_number", "sampling_operator_european_company_registration_number"]}
       ]

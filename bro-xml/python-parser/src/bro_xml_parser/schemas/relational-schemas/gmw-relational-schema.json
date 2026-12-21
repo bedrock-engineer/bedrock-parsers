@@ -3,61 +3,6 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd", "version": "1.1.4"},
   "tables": [
     {
-      "name": "bro_registration_history",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
-        {"name": "bro_type", "type": "string", "nullable": false, "const": "gmw"},
-        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
-        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
-        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
-        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
-        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
-        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
-        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
-        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
-        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
-        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
-        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
-        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"}
-      ],
-      "primaryKey": ["object_hash"]
-    },
-    {
-      "name": "bro_location",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
-        {"name": "bro_type", "type": "string", "nullable": false, "const": "gmw"},
-        {"name": "standardized_location_x", "type": "float64", "objectPath": "/standardizedLocation/location/x"},
-        {"name": "standardized_location_y", "type": "float64", "objectPath": "/standardizedLocation/location/y"},
-        {"name": "standardized_location_epsg", "type": "string", "objectPath": "/standardizedLocation/location/epsg"},
-        {"name": "coordinate_transformation", "type": "string", "codeList": "urn:bro:CoordinateTransformation", "objectPath": "/standardizedLocation/coordinateTransformation"},
-        {"name": "delivered_location_x", "type": "float64", "objectPath": "/deliveredLocation/location/x"},
-        {"name": "delivered_location_y", "type": "float64", "objectPath": "/deliveredLocation/location/y"},
-        {"name": "delivered_location_epsg", "type": "string", "objectPath": "/deliveredLocation/location/epsg"},
-        {"name": "horizontal_positioning_date", "type": "string"},
-        {"name": "horizontal_positioning_date_void_reason", "type": "string"},
-        {"name": "horizontal_positioning_method", "type": "string", "codeList": "urn:bro:gmw:HorizontalPositioningMethod", "objectPath": "/deliveredLocation/horizontalPositioningMethod"},
-        {"name": "local_vertical_reference_point", "type": "string", "codeList": "urn:bro:gmw:LocalVerticalReferencePoint", "objectPath": "/deliveredVerticalPosition/localVerticalReferencePoint"},
-        {"name": "ground_level_position", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/groundLevelPosition"},
-        {"name": "water_depth", "type": "float64", "unit": "m"},
-        {"name": "vertical_datum", "type": "string", "codeList": "urn:bro:gmw:VerticalDatum", "objectPath": "/deliveredVerticalPosition/verticalDatum"},
-        {"name": "ground_level_positioning_date", "type": "string"},
-        {"name": "ground_level_positioning_date_void_reason", "type": "string"},
-        {"name": "ground_level_positioning_method", "type": "string", "codeList": "urn:bro:gmw:GroundLevelPositioningMethod", "objectPath": "/deliveredVerticalPosition/groundLevelPositioningMethod"}
-      ],
-      "primaryKey": ["object_hash"],
-      "choice": [
-        {"columns": ["horizontal_positioning_date", "horizontal_positioning_date_void_reason"]},
-        {"columns": ["ground_level_positioning_date", "ground_level_positioning_date_void_reason"]}
-      ],
-      "points": [
-        {"name": "standardized_location", "x": "standardized_location_x", "y": "standardized_location_y", "epsg": "standardized_location_epsg", "crs": "EPSG:4258"},
-        {"name": "delivered_location", "x": "delivered_location_x", "y": "delivered_location_y", "epsg": "delivered_location_epsg"}
-      ]
-    },
-    {
       "name": "gmw",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -80,7 +25,31 @@
         {"name": "owner", "type": "string", "objectPath": "/owner"},
         {"name": "maintenance_responsible_party", "type": "string", "objectPath": "/maintenanceResponsibleParty"},
         {"name": "well_head_protector", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:WellHeadProtector", "objectPath": "/wellHeadProtector"},
-        {"name": "delivered_vertical_position_offset", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/offset"},
+        {"name": "delivered_location_x", "type": "float64", "nullable": false, "objectPath": "/deliveredLocation/location/x"},
+        {"name": "delivered_location_y", "type": "float64", "nullable": false, "objectPath": "/deliveredLocation/location/y"},
+        {"name": "delivered_location_epsg", "type": "string", "nullable": false, "objectPath": "/deliveredLocation/location/epsg"},
+        {"name": "horizontal_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:HorizontalPositioningMethod", "objectPath": "/deliveredLocation/horizontalPositioningMethod"},
+        {"name": "local_vertical_reference_point", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:LocalVerticalReferencePoint", "objectPath": "/deliveredVerticalPosition/localVerticalReferencePoint"},
+        {"name": "delivered_vertical_position_offset", "type": "float64", "nullable": false, "unit": "m", "objectPath": "/deliveredVerticalPosition/offset"},
+        {"name": "vertical_datum", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:VerticalDatum", "objectPath": "/deliveredVerticalPosition/verticalDatum"},
+        {"name": "ground_level_position", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/groundLevelPosition"},
+        {"name": "ground_level_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:GroundLevelPositioningMethod", "objectPath": "/deliveredVerticalPosition/groundLevelPositioningMethod"},
+        {"name": "standardized_location_x", "type": "float64", "nullable": false, "objectPath": "/standardizedLocation/location/x"},
+        {"name": "standardized_location_y", "type": "float64", "nullable": false, "objectPath": "/standardizedLocation/location/y"},
+        {"name": "standardized_location_epsg", "type": "string", "nullable": false, "objectPath": "/standardizedLocation/location/epsg"},
+        {"name": "coordinate_transformation", "type": "string", "nullable": false, "codeList": "urn:bro:CoordinateTransformation", "objectPath": "/standardizedLocation/coordinateTransformation"},
+        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
+        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
+        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
+        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
+        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
+        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
+        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
+        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
+        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
+        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
+        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
+        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"},
         {"name": "well_construction_date", "type": "string", "objectPath": "/wellHistory/wellConstructionDate"},
         {"name": "well_construction_date_void_reason", "type": "string", "objectPath": "/wellHistory/wellConstructionDate/voidReason"},
         {"name": "well_removal_date", "type": "string", "objectPath": "/wellHistory/wellRemovalDate"},
@@ -89,13 +58,13 @@
         {"name": "geometric_data_publicly_available", "type": "bool", "objectPath": "/geometricDataPubliclyAvailable"}
       ],
       "primaryKey": ["object_hash"],
-      "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "bro_registration_history", "columns": ["object_hash"]}},
-        {"columns": ["object_hash"], "references": {"table": "bro_location", "columns": ["object_hash"]}}
-      ],
       "choice": [
         {"columns": ["well_construction_date", "well_construction_date_void_reason"], "nullable": false},
         {"columns": ["well_removal_date", "well_removal_date_void_reason"]}
+      ],
+      "points": [
+        {"name": "delivered_location", "x": "delivered_location_x", "y": "delivered_location_y", "epsg": "delivered_location_epsg"},
+        {"name": "standardized_location", "x": "standardized_location_x", "y": "standardized_location_y", "epsg": "standardized_location_epsg", "crs": "EPSG:4258"}
       ]
     },
     {

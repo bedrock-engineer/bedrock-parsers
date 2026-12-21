@@ -1,8 +1,13 @@
 """The parser against small hand-written object schemas: the format version,
-missing fields, reading an attribute such as `gml:id`, locations, and what it warns about."""
+missing and required fields, reading an attribute such as `gml:id`, locations, and what it warns about."""
 
 import pytest
-from bro_xml_parser import NotTheRegistrationObject, Parsed, Parser
+from bro_xml_parser import (
+    NotTheRegistrationObject,
+    Parsed,
+    Parser,
+    RequiredValueMissing,
+)
 from bro_xml_parser.parser import decode_rows, epsg
 
 NS = "urn:test"
@@ -19,7 +24,20 @@ def schema(properties: dict, *, version: str = "2.0") -> dict:
 
 
 def text(at: str, **keywords) -> dict:
-    return {"bedrock:at": at, "bedrock:decode": "text", **keywords}
+    """A text that can be null."""
+    return {
+        "type": ["string", "null"],
+        "bedrock:at": at,
+        "bedrock:decode": "text",
+        **keywords,
+    }
+
+
+LAYER = {
+    "type": ["object", "null"],
+    "bedrock:at": "./t:layer",
+    "properties": {"top": text("./t:top")},
+}
 
 
 def document(body: str) -> bytes:
@@ -74,14 +92,14 @@ def test_a_missing_optional_field_is_null():
 
 
 def test_a_missing_object_is_null():
-    layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    layer = LAYER
     parsed = Parser(schema({"layer": layer})).parse(document(""))
 
     assert parsed.object["layer"] is None
 
 
 def test_a_nil_object_is_null_like_a_missing_one():
-    layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    layer = LAYER
     nil = '<t:layer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"/>'
     parsed = Parser(schema({"layer": layer})).parse(document(nil))
 
@@ -89,10 +107,63 @@ def test_a_nil_object_is_null_like_a_missing_one():
 
 
 def test_an_object_has_every_key_even_when_its_fields_are_missing():
-    layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    layer = LAYER
     parsed = Parser(schema({"layer": layer})).parse(document("<t:layer/>"))
 
     assert parsed.object["layer"] == {"top": None}
+
+
+def required(at: str, decode: str = "text") -> dict:
+    return {"type": "string", "bedrock:at": at, "bedrock:decode": decode}
+
+
+def refused(properties: dict, body: str) -> RequiredValueMissing:
+    with pytest.raises(RequiredValueMissing) as error:
+        Parser(schema(properties)).parse(document(body))
+    return error.value
+
+
+@pytest.mark.parametrize("body", ["", "<t:name/>"])
+def test_a_file_without_a_required_value_is_refused(body):
+    error = refused({"name": required("./t:name"), "note": text("./t:note")}, body)
+
+    assert str(error) == "Required value missing: name"
+
+
+def test_a_required_value_that_can_not_be_read_is_missing_and_says_why():
+    day = required("./t:day", "date")
+    error = refused({"day": day}, "<t:day>late</t:day>")
+
+    assert error.missing == ["day"]
+    assert error.warnings == ['Failed to parse date value: "late" at day']
+
+
+def test_a_required_object_that_is_missing_is_named_once_without_its_fields():
+    top = {"top": required("./t:top")}
+    layer = {"type": "object", "bedrock:at": "./t:layer", "properties": top}
+
+    assert refused({"layer": layer}, "").missing == ["layer"]
+    assert refused({"layer": layer}, "<t:layer/>").missing == ["layer/top"]
+    # an object that may be missing still has to be complete when it is there
+    optional = {**layer, "type": ["object", "null"]}
+    assert Parser(schema({"layer": optional})).parse(document("")).object == {
+        "layer": None
+    }
+    assert refused({"layer": optional}, "<t:layer/>").missing == ["layer/top"]
+
+
+def test_a_required_value_missing_in_many_elements_is_named_once():
+    layers = {
+        "type": "array",
+        "bedrock:each": "./t:layer",
+        "minItems": 1,
+        "items": {"type": "object", "properties": {"top": required("./t:top")}},
+    }
+
+    body = "<t:layer><t:top>1</t:top></t:layer><t:layer/><t:layer/>"
+    assert refused({"layers": layers}, body).missing == ["layer[2]/top (2 times)"]
+    # a list that needs at least one item
+    assert refused({"layers": layers}, "").missing == ["layers"]
 
 
 def test_an_id_is_read_from_the_gml_id_attribute():
@@ -117,7 +188,13 @@ def location(srs_name: str, pos: str) -> Parsed:
     parser = Parser(
         {
             **schema(
-                {"where": {"bedrock:at": "./t:where", "bedrock:decode": "gmlLocation"}}
+                {
+                    "where": {
+                        "type": ["object", "null"],
+                        "bedrock:at": "./t:where",
+                        "bedrock:decode": "gmlLocation",
+                    }
+                }
             ),
             "bedrock:crs": CRS,
         }
@@ -191,9 +268,7 @@ def test_a_location_without_a_crs_warns():
 
 @pytest.mark.parametrize("decode", ["boolean", "date"])
 def test_a_value_of_another_type_is_null_with_a_warning(decode):
-    parser = Parser(
-        schema({"value": {"bedrock:at": "./t:value", "bedrock:decode": decode}})
-    )
+    parser = Parser(schema({"value": text("./t:value", **{"bedrock:decode": decode})}))
 
     assert parser.parse(document("<t:value>maybe</t:value>")) == Parsed(
         {"value": None}, [f'Failed to parse {decode} value: "maybe" at value']
@@ -204,7 +279,7 @@ def test_a_value_of_another_type_is_null_with_a_warning(decode):
 def test_only_the_schema_says_which_numbers_stand_for_no_value():
     """`bedrock:nil` does, and only CSV columns have it."""
     parser = Parser(
-        schema({"depth": {"bedrock:at": "./t:depth", "bedrock:decode": "number"}})
+        schema({"depth": text("./t:depth", **{"bedrock:decode": "number"})})
     )
 
     assert parser.parse(document("<t:depth>-999999</t:depth>")) == Parsed(
@@ -216,7 +291,7 @@ def test_only_the_schema_says_which_numbers_stand_for_no_value():
 
 
 def test_an_element_that_is_not_in_the_schema_warns_once():
-    layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    layer = LAYER
     parsed = Parser(schema({"layer": layer})).parse(
         document(
             "<t:layer><t:top>2</t:top><t:soil><t:name>clay</t:name><t:color>gray</t:color></t:soil></t:layer>"
@@ -239,7 +314,7 @@ def test_elements_after_the_first_warn_when_the_schema_has_one():
 
 
 def test_text_beside_the_elements_of_an_object_warns():
-    layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    layer = LAYER
     parsed = Parser(schema({"layer": layer})).parse(
         document("<t:layer>wet<t:top>2</t:top></t:layer>")
     )
@@ -293,9 +368,9 @@ LAYERS = {
     "bedrock:each": "./t:layer",
     "items": {
         "properties": {
-            "top": {"bedrock:at": "./t:top", "bedrock:decode": "date"},
-            "color": {"bedrock:at": "./t:color", "bedrock:decode": "code"},
-            "rooted": {"bedrock:at": "./@rooted", "bedrock:decode": "boolean"},
+            "top": text("./t:top", **{"bedrock:decode": "date"}),
+            "color": text("./t:color", **{"bedrock:decode": "code"}),
+            "rooted": text("./@rooted", **{"bedrock:decode": "boolean"}),
         }
     },
 }

@@ -8,7 +8,7 @@ bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
 │   ├── cpt-source.json                 and one for each other BRO type
 │   ├── cpt-table-decisions.json        and one for each other BRO type that needs decisions
-│   ├── bro-table-decisions.json        for the tables that all BRO types share
+│   ├── bro-table-decisions.json        for the views that put BRO types together
 │   ├── source-file-relational-schema.json   the table of the files themselves, by hand
 │   ├── crs.json
 │   └── keywords/                       the meta-schemas
@@ -18,7 +18,7 @@ bro-xml/schemagen/
 │   │   └── rules/                      one module per rule, such as yes_no.py
 │   ├── object_schemas/                 runs the generator for each BRO type
 │   ├── relational_schemas/             from object schema to relational schema
-│   ├── sql/                            from relational schema to SQL
+│   ├── sql/                            from relational schemas to SQL
 │   ├── copy_to_parsers.py              copies the output to each parser
 │   └── refcodes/                       downloads the code lists
 ├── output/                             generated, so don't edit it
@@ -28,9 +28,10 @@ bro-xml/schemagen/
 │   │   └── cpt-relational-schema.json  and one for each other BRO type
 │   ├── sql/
 │   │   ├── cpt.sql                     and one for each other BRO type
-│   │   ├── bro.sql                     bro_registration_history
-│   │   ├── location/                   bro_location: plain, duckdb-spatial and postgis
-│   │   └── source-file.sql
+│   │   ├── cpt-duckdb-spatial.sql      with points, for each BRO type with a location
+│   │   ├── cpt-postgis.sql
+│   │   ├── source-file.sql
+│   │   └── views/                      the part of each BRO type in each view
 │   └── refcodes/                       one file per code list
 └── tests/
 ```
@@ -68,7 +69,7 @@ becoming a boolean, are in the Python code.
 |---|---|---|
 | `<bro type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
 | `<bro type>-table-decisions.json` | Our decisions for the tables of a BRO type, see [Relational schema](../relational-schema.md) | Our decisions |
-| `bro-table-decisions.json` | Which objects go into the tables that all BRO types share, see [BRO relational schema](bro-relational-schema.md#the-tables-that-all-bro-types-share) | Our decisions |
+| `bro-table-decisions.json` | Which objects go into the views, and which columns have the same name in every BRO type, see [BRO relational schema](bro-relational-schema.md#the-views-that-put-bro-types-together) | Our decisions |
 | `source-file-relational-schema.json` | The table [`source_file`](../relational-schema.md#the-source-files) | Our decisions |
 | `crs.json` | The CRSs of a location | Facts from BRO |
 | `keywords/*.meta.schema.json` | Which `bedrock:` and `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our decisions |
@@ -84,6 +85,7 @@ about, and gives the `source` that says so:
 | `elements` | Which element BRO puts in a place that the XSD leaves open, such as `gml:TimeInstant` |
 | `decodes` | How to read a value that has no type in the XSD |
 | `ids` | Which elements have a `gml:id` that BRO registers. It becomes an `id` field |
+| `required` | Fields that the XSD lets be absent, but that BRO requires, such as the location of a GMW. A parser refuses a file without one |
 | `notUsed` | Fields that the XSD allows, but that BRO says the BRO type does not use. They are left out |
 
 Generating fails when a section has no `source`, or names a field that does not exist. So a

@@ -8,11 +8,13 @@ package does that.
   table comes after the ones it points to, so you can load them in this order.
 - `sql("cpt")` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
   The tables go into the default database schema.
-- `sql("cpt", points="duckdb-spatial")` and `sql("cpt", points="postgis")` give the same, but then `bro_location` also
+- `sql("cpt", points="duckdb-spatial")` and `sql("cpt", points="postgis")` give the same, but then `cpt` also
   has its locations as points. They need DuckDB's spatial extension, or PostGIS. A GMN, GLD, GAR or FRD has no
-  `bro_location`, so there `points` changes nothing.
+  location, so there `points` changes nothing.
+- `views_sql(["cpt", "bhrgt"])` gives the SQL that creates [views](#the-views) over the tables of several BRO types.
 
-The examples below load CPTs and BHR-GTs. Loading the same file again adds nothing.
+The examples below load CPTs and BHR-GTs. Loading the same file again adds nothing. A file
+that can't be read, or that misses a [required value](bro-keywords.md#required-values), gives a Python warning and is left out.
 
 ## DuckDB
 
@@ -20,7 +22,7 @@ The examples below load CPTs and BHR-GTs. Loading the same file again adds nothi
 from pathlib import Path
 
 import duckdb
-from bro_xml_parser import sql, to_arrow
+from bro_xml_parser import sql, to_arrow, views_sql
 
 files = {
     "cpt": Path("cpt").glob("*.xml"),
@@ -34,6 +36,7 @@ for bro_type, paths in files.items():
     for name, rows in to_arrow(bro_type, paths).items():
         connection.register("rows", rows)
         connection.execute(f"insert or ignore into {name} by name select * from rows")
+connection.execute(views_sql(files, points="duckdb-spatial"))
 ```
 
 Load the spatial extension each time you open this database. Without it, you can only read the columns that are not
@@ -48,7 +51,7 @@ This uses [ADBC](https://arrow.apache.org/adbc/), which loads Arrow tables into 
 from pathlib import Path
 
 import adbc_driver_postgresql.dbapi as postgres
-from bro_xml_parser import sql, to_arrow
+from bro_xml_parser import sql, to_arrow, views_sql
 
 files = {
     "cpt": Path("cpt").glob("*.xml"),
@@ -67,8 +70,18 @@ with postgres.connect("postgresql://…") as connection, connection.cursor() as 
                 "on conflict do nothing"
             )
             cursor.execute("drop table new_rows")
+    cursor.executescript(views_sql(files, points="postgis"))
     connection.commit()
 ```
+
+## The views
+
+`views_sql` creates `bro_location` and `bro_registration_history`. They put the BRO types that you name together, see
+[BRO relational schema](bro-relational-schema.md#the-views-that-put-bro-types-together).
+
+- **Leave them out** if you don't need them. The tables work without them.
+- **Create the tables first**, for each BRO type that you name, and use the same `points`.
+- **To add a BRO type later**, run `views_sql` again with all of them.
 
 ## The files themselves
 

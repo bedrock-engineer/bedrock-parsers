@@ -1,4 +1,15 @@
 {
-  "$comment": "BRO's XSD for GMW. BRO publishes nothing about GMW beside its XSD that the generator needs.",
-  "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"
+  "$comment": "BRO's XSD for GMW, and what BRO publishes about GMW beside its XSD, with where BRO says so.",
+  "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd",
+  "required": {
+    "source": {
+      "description": "Catalogus Grondwatermonitoringput (GMW) §6.3.1.20 aangeleverde locatie, §6.3.1.21 aangeleverde verticale positie, §6.3.1.22 gestandaardiseerde locatie: each \"Kardinaliteit 1\". The XSD has minOccurs=\"0\".",
+      "url": "https://docs.geostandaarden.nl/bro/gmw/"
+    },
+    "fields": [
+      "deliveredLocation",
+      "deliveredVerticalPosition",
+      "standardizedLocation"
+    ]
+  }
 }

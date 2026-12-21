@@ -16,11 +16,27 @@ def test_the_committed_sql_is_what_the_relational_schemas_give():
     assert [path for path in GENERATED if committed[path] != GENERATED[path]] == []
 
 
+def test_a_bro_type_with_a_location_has_three_files_that_differ_only_in_the_points():
+    for suffix in ("-duckdb-spatial", "-postgis"):
+        with_points = [p for p in GENERATED if p.endswith(f"{suffix}.sql")]
+        assert with_points == [
+            f"{name}{suffix}.sql" for name in ("bhrg", "bhrgt", "cpt", "gmw")
+        ]
+        for path in with_points:
+            plain = GENERATED[path.replace(suffix, "")].splitlines()
+            lines = GENERATED[path].splitlines()
+            assert [line for line in plain if line not in lines] == []
+            more = [line for line in lines if line not in plain]
+            assert all("geometry" in line or "using gist" in line for line in more), (
+                more
+            )
+
+
 def test_every_table_and_index_has_a_name_of_its_own_that_postgres_does_not_cut_off():
     created = [
         name
         for path, text in GENERATED.items()
-        if path not in ("location/plain.sql", "location/duckdb-spatial.sql")
+        if not path.endswith(("-duckdb-spatial.sql", "-postgis.sql"))
         for name in re.findall(
             r"^create (?:table|index) if not exists (\w+)", text, re.MULTILINE
         )

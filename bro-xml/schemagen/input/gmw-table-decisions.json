@@ -1,8 +1,5 @@
 {
-  "keep": {
-    "deliveredVerticalPosition/offset": "It should always be 0. The ground level is groundLevelPosition."
-  },
-  "inline": {
-    "deliveredVerticalPosition": "Only its offset stays in the table of the GMW, the rest is in bro_location."
+  "notInView": {
+    "deliveredVerticalPosition/offset": "BRO's catalogue for GMW says that it is always 0 (§6.3.6.2 verschuiving). The ground level is groundLevelPosition."
   }
 }

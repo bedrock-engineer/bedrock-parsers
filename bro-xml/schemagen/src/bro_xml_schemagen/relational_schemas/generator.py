@@ -43,8 +43,6 @@
   the object schema fixes the CRS (`standardizedLocation`), the point has it too.
 - The columns of the keys come first: `object_hash` is a `string` of 64
   characters, and each index is an `int32`.
-- The tables that all BRO types share (`shared_tables.py`) take the location and the registration
-  history. The main table points to them.
 - A choice (`bedrock:choice`: GMW's survey is a CPT or a borehole research) holds one
   value with alternatives: exactly one of its columns is set, or at most one when
   it can be absent. So a choice that can be absent is part of its table (an
@@ -57,8 +55,7 @@
 The decisions (`schemagen/input/<bro type>-table-decisions.json`) are ours, what the schema cannot
 decide: objects that are part of their table (`inline`) or a
 table of their own (`table`) against the rule, objects kept apart (`separate`),
-tables and columns to rename, fields to leave out with the reason, and fields that stay
-in the main table although their object is in a shared table (`keep`).
+tables and columns to rename, and fields to leave out with the reason.
 A path in the decisions names a field by the names of the fields from the object down,
 joined by `/` (`conePenetrometerSurvey/trajectory/finalDepth`). Not by `.`, which an
 XML name can hold (`fraction0to0.2um`) and `/` cannot.
@@ -68,7 +65,6 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from dataclasses import dataclass, field
 
 from .model import (
     OBJECT_HASH,
@@ -136,23 +132,11 @@ def check_name(name: str, where: str) -> None:
         )
 
 
-@dataclass
-class Shared:
-    """What the tables that all BRO types share take from one BRO type."""
-
-    objects: set[str] = field(default_factory=set)
-    """The objects whose fields they have."""
-    keep: set[str] = field(default_factory=set)
-    """The paths in those objects that stay in the main table, with all below them."""
-    tables: list[Table] = field(default_factory=list)
-
-
 class Walk:
     """The object schema walked into tables."""
 
-    def __init__(self, name: str, schema: dict, decisions: dict, shared_tables: Shared):
+    def __init__(self, name: str, schema: dict, decisions: dict):
         self.name = name
-        self.shared_tables = shared_tables
         self.defs = schema.get("$defs", {})
         self.decisions = decisions
         self.omit: dict[str, str] = decisions.get("omit", {})
@@ -254,7 +238,7 @@ class Walk:
         def visit(node: dict, at: str) -> None:
             for name, raw in node["properties"].items():
                 path = join(at, name)
-                if path in self.omit or self.all_shared(path, raw):
+                if path in self.omit:
                     continue
                 kind, resolved = self.kind(raw)
                 if kind == "object" and self.wrapped(resolved):
@@ -592,18 +576,6 @@ class Walk:
         if len(columns) > 1:
             self.alternatives.append((table, columns, required))
 
-    def all_shared(self, path: str, raw: dict) -> bool:
-        """Everything at `path` is in a table that all BRO types share."""
-        parts = path.split("/")
-        above = {"/".join(parts[:n]) for n in range(1, len(parts) + 1)}
-        if not above & self.shared_tables.objects or above & self.shared_tables.keep:
-            return False
-        kind, resolved = self.kind(raw)
-        return kind != "object" or all(
-            self.all_shared(join(path, name), field)
-            for name, field in resolved["properties"].items()
-        )
-
     def table_for(
         self, name: str, raw: dict, path: str, parent: Table, listed: bool
     ) -> Table | None:
@@ -635,8 +607,6 @@ class Walk:
             path = join(at, name)
             if path in self.omit:
                 self.omitted[path] = self.omit[path]
-                continue
-            if self.all_shared(path, raw):
                 continue
             kind, resolved = self.kind(raw)
             if kind == "csv":
@@ -779,14 +749,9 @@ def nullable(raw: dict) -> bool:
     return any(nullable(alternative) for alternative in raw.get("anyOf", []))
 
 
-def relational_schema_of(
-    name: str, schema: dict, decisions: dict, shared_tables: Shared | None = None
-) -> RelationalSchema:
-    """The relational schema of a BRO type from its object schema and our decisions. The
-    main table points to the tables that all BRO types share, so that each object has a
-    row in them."""
-    shared_tables = shared_tables or Shared()
-    walk = Walk(name, schema, decisions, shared_tables)
+def relational_schema_of(name: str, schema: dict, decisions: dict) -> RelationalSchema:
+    """The relational schema of a BRO type from its object schema and our decisions."""
+    walk = Walk(name, schema, decisions)
     root = walk.table("", False, None, schema.get("description", ""))
     walk.walk(schema, "", root)
     walk.name_tables()
@@ -798,7 +763,6 @@ def relational_schema_of(
     walk.tables = parents_first(walk)
     walk.key_tables()
     walk.put_type_in_front()
-    root.foreign_keys = [foreign_key(t.primary_key, t) for t in shared_tables.tables]
     stale = set(walk.omit) - set(walk.omitted)
     known = set(walk.base.values()) | {path for path, _ in walk.sources.values()}
     stale |= {
@@ -816,7 +780,7 @@ def relational_schema_of(
     return RelationalSchema(
         name=name,
         source=schema.get("bedrock:source", {}),
-        tables=shared_tables.tables + walk.tables,
+        tables=walk.tables,
         omitted={object_path(p): reason for p, reason in walk.omitted.items()},
     )
 

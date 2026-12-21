@@ -35,7 +35,7 @@ What an object becomes depends on how often it can occur. `0..1` means at most o
 
 A location becomes three columns: `_x`, `_y` and `_epsg`, the CRS its file gives, such as
 `EPSG:28992`. The table names the three a point (`points`), so a database with geometry can
-make one of them. DuckDB and PostGIS do: `standardized_location` in `bro_location` is a point, made from
+make one of them. DuckDB and PostGIS do: `standardized_location` in `cpt` is a point, made from
 `standardized_location_x` and `standardized_location_y`.
 
 An object that can be absent gets its own table so that a missing row means a missing
@@ -63,9 +63,8 @@ enough: you also need to know of which log. These are two rows of `bhrgt_layer`,
 | d515… | 1 | 3 | Log 1, layer 3 |
 | d515… | 2 | 3 | Log 2, layer 3 |
 
-**A foreign key** points to the parent: the table the object sits in. The main table points to the
-[tables that all BRO types share](bro-xml/bro-relational-schema.md#the-tables-that-all-bro-types-share). For `cpt_dissipation_test`
-that is `cpt`, and for `bhrgt_layer` it is `bhrgt_descriptive_borehole_log`.
+**A foreign key** points to the parent: the table the object sits in. For `cpt_dissipation_test`
+that is `cpt`, and for `bhrgt_layer` it is `bhrgt_descriptive_borehole_log`. The main table has no parent.
 
 ## The relational schema file
 
@@ -92,9 +91,8 @@ columns left out:
 - **`objectPath`** says where something is in the object. That of a table starts at the object of its parent, and
   that of a column at the object of the table. So `penetration_length` is at
   `/conePenetrometerSurvey/dissipationTest/penetrationLength` in the CPT object. A column without one is only
-  part of a key, or is never filled for this BRO type.
+  part of a key.
 - **`type`** is an Arrow type, such as `string`, `bool`, `int32`, `float64` or `list<string>`.
-- **`const`** is the value that every row has, such as the `bro_type` of `bro_location`.
 - **`nullable`** is only there when it is `false`: then every row has a value.
 - **`choice`** lists columns of which at most one has a value, such as a date and the reason why it is missing. With
   `"nullable": false`, exactly one has a value.
@@ -105,7 +103,8 @@ columns left out:
 
 A key that would be empty is left out.
 
-schemagen also makes the SQL that creates the tables. DuckDB and Postgres take the same SQL, except for the points. A database checks the primary and foreign keys, and `nullable`.
+schemagen also makes the SQL that creates the tables, and the [views](bro-xml/bro-relational-schema.md#the-views-that-put-bro-types-together) that
+put BRO types together. DuckDB and Postgres take the same SQL, except for the points. A database checks the primary and foreign keys, and `nullable`.
 It does not check the rest, such as a `choice`.
 
 ## An object in several places
@@ -132,7 +131,7 @@ So the tables of all BRO types fit in one database, without a database schema fo
 
 A name is never a word that Postgres, DuckDB, MySQL, SQL Server or Oracle reserve, so every database
 takes it without quotes. SQLite takes all of them. The lists are in `bro-xml/schemagen/src/bro_xml_schemagen/relational_schemas/reserved.py`.
-A reserved name gets something in front, like a taken one: `offset` becomes `delivered_vertical_position_offset`.
+A reserved name gets something in front, like a taken one: `offset` in a GMW becomes `delivered_vertical_position_offset`.
 
 A path names a field: the names of the fields from the object down, joined by `/`, such as
 `trajectory/finalDepth`. Not by `.`, because an XML name can hold a `.` but never a `/`. An `objectPath` in the
@@ -174,7 +173,8 @@ same `object_hash`.
 
 ### The source files
 
-The parser also gives every file itself, in one table for all formats and types: `source_file`. Values the parser could not read are still in there, and so are the files it refuses. And when the
+The parser also gives every file itself, in one table for all formats and types: `source_file`. Values the parser could not read are still in there, and so are the files it refuses,
+such as one without a [required value](bro-xml/bro-keywords.md#required-values). And when the
 parser improves, every file can be parsed again.
 
 | Column | What it is |

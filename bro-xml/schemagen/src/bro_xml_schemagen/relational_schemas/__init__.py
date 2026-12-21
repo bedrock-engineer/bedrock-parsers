@@ -14,8 +14,8 @@ from ..paths import (
     RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
 )
+from .bro_types import build, types
 from .model import RelationalSchema, to_text
-from .shared_tables import build, types
 
 
 def handwritten() -> list[str]:

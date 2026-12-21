@@ -157,6 +157,16 @@ class NotTheRegistrationObject(UnreadableFile):
         self.expected = expected
 
 
+class RequiredValueMissing(UnreadableFile):
+    """The file has no value for a field that the object schema requires, or one that
+    could not be read. `warnings` says what could not be read."""
+
+    def __init__(self, missing: list[str], warnings: list[str]):
+        super().__init__(f"Required value missing: {', '.join(missing)}")
+        self.missing = missing
+        self.warnings = warnings
+
+
 @dataclass
 class Parsed:
     """What a parser returns for one BRO-XML file: the object, which the object schema
@@ -184,12 +194,16 @@ class Parser:
         # What could not be read: how often, and the text and node of the first one, by
         # problem and path without positions.
         self.problems: dict[tuple[str, str], list] = {}
+        # The required fields without a value: how often, and the path of the first one, by
+        # path without positions.
+        self.missing: dict[str, list] = {}
         # The elements of the file whose text was read, and those a schema node is at.
         self.read: set = set()
         self.reached: set = set()
 
     def parse(self, xml: bytes) -> Parsed:
-        """The BRO entry in one BRO-XML file as an object, with the warnings."""
+        """The BRO entry in one BRO-XML file as an object, with the warnings. The object
+        always follows the schema: a file without a required value is an error."""
         try:
             root = etree.fromstring(xml)
         except etree.XMLSyntaxError as error:
@@ -207,7 +221,8 @@ class Parser:
         if expected and found not in expected:
             raise NotTheRegistrationObject(found, expected)
         self.start = start[0]
-        self.problems, self.read, self.reached = {}, set(), set()
+        self.problems, self.missing = {}, {}
+        self.read, self.reached = set(), set()
         value, _ = self.object(self.start, self.schema)
         self.find_unread(self.start)
         warnings = self.warnings()
@@ -216,7 +231,39 @@ class Parser:
                 0,
                 f"The document holds {len(start)} BRO entries, only the first was read",
             )
+        if self.missing:
+            raise RequiredValueMissing(
+                [
+                    f"{path} ({times} times)" if times > 1 else path
+                    for times, path in self.missing.values()
+                ],
+                warnings,
+            )
         return Parsed(value, warnings)
+
+    # Required values
+
+    def require(self, value, schema: dict, node, name: str) -> None:
+        """Record that a field has no value although its schema requires one: it is null,
+        or a list with too few items. `node` is the element that the field is in."""
+        if isinstance(value, list):
+            if len(value) >= schema.get("minItems", 0):
+                return
+        elif value is not None or self.allows_null(schema):
+            return
+        inside, first = (
+            ""
+            if node is self.start
+            else steps(node, self.start, positions=positions) + "/"
+            for positions in (False, True)
+        )
+        self.missing.setdefault(inside + name, [0, first + name])[0] += 1
+
+    def allows_null(self, schema: dict) -> bool:
+        types = schema.get("type")
+        if types == "null" or (isinstance(types, list) and "null" in types):
+            return True
+        return any(self.allows_null(one) for one in schema.get("anyOf", []))
 
     # Warnings
 
@@ -293,6 +340,7 @@ class Parser:
         out = {}
         for key, field in schema["properties"].items():
             out[key], _ = self.run(node, field)
+            self.require(out[key], field, node, key)
         return out, True
 
     def array(self, node, schema: dict) -> tuple[list, bool]:
@@ -302,6 +350,7 @@ class Parser:
         for item_node in items:
             value, found = self.run(item_node, item)
             if found:
+                self.require(value, item, node, etree.QName(item_node).localname)
                 out.append(value)
         return out, len(items) > 0
 
@@ -447,6 +496,10 @@ class Parser:
         )
         for problem, example in problems:
             self.warn(problem, example, block)
+        for name in spec["columns"]:
+            if not self.allows_null(cells[name]):
+                for row in rows:
+                    self.require(row[name], cells[name], block, name)
         stated = self.text_at(node, spec["count"]) if "count" in spec else None
         if stated is not None and to_int(stated) != len(rows):
             example = f"{len(rows)} instead of {quoted(stated)}"

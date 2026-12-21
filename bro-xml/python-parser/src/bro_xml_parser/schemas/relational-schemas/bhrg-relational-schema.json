@@ -3,61 +3,6 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd", "version": "3.2.0"},
   "tables": [
     {
-      "name": "bro_registration_history",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
-        {"name": "bro_type", "type": "string", "nullable": false, "const": "bhrg"},
-        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
-        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
-        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
-        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
-        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
-        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
-        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
-        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
-        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
-        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
-        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
-        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"}
-      ],
-      "primaryKey": ["object_hash"]
-    },
-    {
-      "name": "bro_location",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
-        {"name": "bro_type", "type": "string", "nullable": false, "const": "bhrg"},
-        {"name": "standardized_location_x", "type": "float64", "objectPath": "/standardizedLocation/location/x"},
-        {"name": "standardized_location_y", "type": "float64", "objectPath": "/standardizedLocation/location/y"},
-        {"name": "standardized_location_epsg", "type": "string", "objectPath": "/standardizedLocation/location/epsg"},
-        {"name": "coordinate_transformation", "type": "string", "codeList": "urn:bro:CoordinateTransformation", "objectPath": "/standardizedLocation/coordinateTransformation"},
-        {"name": "delivered_location_x", "type": "float64", "objectPath": "/deliveredLocation/location/x", "description": "De coördinaten die zijn aangeleverd."},
-        {"name": "delivered_location_y", "type": "float64", "objectPath": "/deliveredLocation/location/y"},
-        {"name": "delivered_location_epsg", "type": "string", "objectPath": "/deliveredLocation/location/epsg"},
-        {"name": "horizontal_positioning_date", "type": "string", "objectPath": "/deliveredLocation/horizontalPositioningDate", "description": "De datum waarop de plaats van het booronderzoek op het aardoppervlak is bepaald."},
-        {"name": "horizontal_positioning_date_void_reason", "type": "string", "objectPath": "/deliveredLocation/horizontalPositioningDate/voidReason"},
-        {"name": "horizontal_positioning_method", "type": "string", "codeList": "urn:bro:bhrg:HorizontalPositioningMethod", "objectPath": "/deliveredLocation/horizontalPositioningMethod", "description": "De werkwijze die is gevolgd voor de bepaling van de plaats van het booronderzoek op het aardoppervlak.\n\nHet gegeven geeft inzicht in de nauwkeurigheid waarmee de plaats van het booronderzoek op het aardoppervlak is bepaald."},
-        {"name": "local_vertical_reference_point", "type": "string", "codeList": "urn:bro:bhrg:LocalVerticalReferencePoint", "objectPath": "/deliveredVerticalPosition/localVerticalReferencePoint", "description": "Het punt dat in het booronderzoek is gebruikt als nulpunt voor de diepte.\n\nHet domein bevat begrippen die naar een oppervlak verwijzen. Het lokaal verticaal referentiepunt geldt als het punt waar het onderzoek aan de ondergrond begonnen is. De laag slib die plaatselijk op de waterbodem ligt, wordt niet tot de ondergrond gerekend en ligt boven het lokaal verticaal referentiepunt."},
-        {"name": "ground_level_position", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/offset", "description": "De verticale positie van het lokaal verticaal referentiepunt t.o.v. het verticaal referentievlak.\n\nDe waarde kan positief of negatief zijn. Als de waarde positief is, ligt het lokaal verticaal referentiepunt boven het verticaal referentievlak. Met behulp van de verschuiving kan een diepte omgerekend worden naar een positie ten opzichte van het verticaal referentievlak. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht kan de verschuiving niet bepaald zijn."},
-        {"name": "water_depth", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/waterDepth", "description": "De positie van de waterbodem ten opzichte van het wateroppervlak op het moment van verticale positiebepaling.\n\nHet gegeven geldt op het moment van verticale positiebepaling. Er wordt geen rekening gehouden met de veranderlijkheid die het gevolg is van getijden. Het gegeven heeft vooral betekenis op land. Het geeft extra informatie over de omstandigheden op plaatsen op land waar de waterdiepte veranderlijk is, bijvoorbeeld in uiterwaarden. De waterdiepte moet beschouwd worden als indicatief."},
-        {"name": "vertical_datum", "type": "string", "codeList": "urn:bro:bhrg:VerticalDatum", "objectPath": "/deliveredVerticalPosition/verticalDatum", "description": "Het referentieniveau voor de verticale positie van het lokaal verticaal referentiepunt."},
-        {"name": "ground_level_positioning_date", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningDate", "description": "De datum waarop de verticale positie van het lokaal verticaal referentiepunt is bepaald.\n\nHet gegeven is van belang in verband met mogelijke veranderingen in de positie van het maaiveld of de waterbodem. In het geval de positie is bepaald op basis van het AHN geldt als datum 1 januari van het jaar waarin de gebruikte versie van het AHN voor het gebied waarin de locatie ligt, is vastgesteld."},
-        {"name": "ground_level_positioning_date_void_reason", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningDate/voidReason"},
-        {"name": "ground_level_positioning_method", "type": "string", "codeList": "urn:bro:bhrg:VerticalPositioningMethod", "objectPath": "/deliveredVerticalPosition/verticalPositioningMethod", "description": "De werkwijze die is gevolgd voor de bepaling van de verticale positie van het lokaal verticaal referentiepunt.\n\nHet gegeven geeft inzicht in de nauwkeurigheid waarmee de verticale positie is bepaald."}
-      ],
-      "primaryKey": ["object_hash"],
-      "choice": [
-        {"columns": ["horizontal_positioning_date", "horizontal_positioning_date_void_reason"]},
-        {"columns": ["ground_level_positioning_date", "ground_level_positioning_date_void_reason"]}
-      ],
-      "points": [
-        {"name": "standardized_location", "x": "standardized_location_x", "y": "standardized_location_y", "epsg": "standardized_location_epsg", "crs": "EPSG:4258"},
-        {"name": "delivered_location", "x": "delivered_location_x", "y": "delivered_location_y", "epsg": "delivered_location_epsg"}
-      ]
-    },
-    {
       "name": "bhrg",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -78,10 +23,39 @@
         {"name": "site_characteristic_determined", "type": "bool", "objectPath": "/siteCharacteristicDetermined", "description": "De aanduiding die aangeeft of in het onderzoek gegevens over de toestand van het terrein zijn vastgelegd die van betekenis zijn voor de beoordeling van de resultaten.\n\nIMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is zelden informatie over de toestand van het terrein vastgelegd."},
         {"name": "nitg_code", "type": "string", "objectPath": "/nitgCode"},
         {"name": "uu_code", "type": "string", "objectPath": "/uuCode", "description": "De identificatie die het booronderzoek in de registratie bij de Universiteit Utrecht had.\n\nIMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en is alleen aanwezig wanneer het booronderzoek voor opname in de BRO geregistreerd was in de registratie bij de Universiteit Utrecht. De code begint met de letters UU en dan volgen 9 cijfers (4 voor de aanduiding van het jaar, 2 voor de aanduiding van de groep en 3 voor het volgnummer). Het gegeven is opgenomen om historische verwijzingen naar het booronderzoek te kunnen duiden."},
+        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
+        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
+        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
+        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
+        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
+        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
+        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
+        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
+        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
+        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
+        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
+        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"},
+        {"name": "delivered_location_x", "type": "float64", "nullable": false, "objectPath": "/deliveredLocation/location/x", "description": "De coördinaten die zijn aangeleverd."},
+        {"name": "delivered_location_y", "type": "float64", "nullable": false, "objectPath": "/deliveredLocation/location/y"},
+        {"name": "delivered_location_epsg", "type": "string", "nullable": false, "objectPath": "/deliveredLocation/location/epsg"},
+        {"name": "horizontal_positioning_date", "type": "string", "objectPath": "/deliveredLocation/horizontalPositioningDate", "description": "De datum waarop de plaats van het booronderzoek op het aardoppervlak is bepaald."},
+        {"name": "horizontal_positioning_date_void_reason", "type": "string", "objectPath": "/deliveredLocation/horizontalPositioningDate/voidReason"},
+        {"name": "horizontal_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:HorizontalPositioningMethod", "objectPath": "/deliveredLocation/horizontalPositioningMethod", "description": "De werkwijze die is gevolgd voor de bepaling van de plaats van het booronderzoek op het aardoppervlak.\n\nHet gegeven geeft inzicht in de nauwkeurigheid waarmee de plaats van het booronderzoek op het aardoppervlak is bepaald."},
         {"name": "horizontal_positioning_operator_chamber_of_commerce_number", "type": "string", "objectPath": "/deliveredLocation/horizontalPositioningOperator/chamberOfCommerceNumber"},
         {"name": "horizontal_positioning_operator_european_company_number", "type": "string", "objectPath": "/deliveredLocation/horizontalPositioningOperator/europeanCompanyRegistrationNumber"},
+        {"name": "local_vertical_reference_point", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:LocalVerticalReferencePoint", "objectPath": "/deliveredVerticalPosition/localVerticalReferencePoint", "description": "Het punt dat in het booronderzoek is gebruikt als nulpunt voor de diepte.\n\nHet domein bevat begrippen die naar een oppervlak verwijzen. Het lokaal verticaal referentiepunt geldt als het punt waar het onderzoek aan de ondergrond begonnen is. De laag slib die plaatselijk op de waterbodem ligt, wordt niet tot de ondergrond gerekend en ligt boven het lokaal verticaal referentiepunt."},
+        {"name": "ground_level_position", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/offset", "description": "De verticale positie van het lokaal verticaal referentiepunt t.o.v. het verticaal referentievlak.\n\nDe waarde kan positief of negatief zijn. Als de waarde positief is, ligt het lokaal verticaal referentiepunt boven het verticaal referentievlak. Met behulp van de verschuiving kan een diepte omgerekend worden naar een positie ten opzichte van het verticaal referentievlak. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht kan de verschuiving niet bepaald zijn."},
+        {"name": "water_depth", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/waterDepth", "description": "De positie van de waterbodem ten opzichte van het wateroppervlak op het moment van verticale positiebepaling.\n\nHet gegeven geldt op het moment van verticale positiebepaling. Er wordt geen rekening gehouden met de veranderlijkheid die het gevolg is van getijden. Het gegeven heeft vooral betekenis op land. Het geeft extra informatie over de omstandigheden op plaatsen op land waar de waterdiepte veranderlijk is, bijvoorbeeld in uiterwaarden. De waterdiepte moet beschouwd worden als indicatief."},
+        {"name": "vertical_datum", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:VerticalDatum", "objectPath": "/deliveredVerticalPosition/verticalDatum", "description": "Het referentieniveau voor de verticale positie van het lokaal verticaal referentiepunt."},
+        {"name": "ground_level_positioning_date", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningDate", "description": "De datum waarop de verticale positie van het lokaal verticaal referentiepunt is bepaald.\n\nHet gegeven is van belang in verband met mogelijke veranderingen in de positie van het maaiveld of de waterbodem. In het geval de positie is bepaald op basis van het AHN geldt als datum 1 januari van het jaar waarin de gebruikte versie van het AHN voor het gebied waarin de locatie ligt, is vastgesteld."},
+        {"name": "ground_level_positioning_date_void_reason", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningDate/voidReason"},
+        {"name": "ground_level_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:bhrg:VerticalPositioningMethod", "objectPath": "/deliveredVerticalPosition/verticalPositioningMethod", "description": "De werkwijze die is gevolgd voor de bepaling van de verticale positie van het lokaal verticaal referentiepunt.\n\nHet gegeven geeft inzicht in de nauwkeurigheid waarmee de verticale positie is bepaald."},
         {"name": "vertical_positioning_operator_chamber_of_commerce_number", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningOperator/chamberOfCommerceNumber"},
         {"name": "vertical_positioning_operator_european_company_number", "type": "string", "objectPath": "/deliveredVerticalPosition/verticalPositioningOperator/europeanCompanyRegistrationNumber"},
+        {"name": "standardized_location_x", "type": "float64", "nullable": false, "objectPath": "/standardizedLocation/location/x"},
+        {"name": "standardized_location_y", "type": "float64", "nullable": false, "objectPath": "/standardizedLocation/location/y"},
+        {"name": "standardized_location_epsg", "type": "string", "nullable": false, "objectPath": "/standardizedLocation/location/epsg"},
+        {"name": "coordinate_transformation", "type": "string", "nullable": false, "codeList": "urn:bro:CoordinateTransformation", "objectPath": "/standardizedLocation/coordinateTransformation"},
         {"name": "boring_start_date", "type": "string", "objectPath": "/boring/boringStartDate", "description": "De datum waarop het boren is begonnen.\n\nIMBRO/A Hoewel een groot deel historische gegevens nog buiten het bereik van deze versie van de catalogus vallen, is wel al met zekerheid vast te stellen dat de oudst bekende datum van boren in 1605 ligt."},
         {"name": "boring_start_date_void_reason", "type": "string", "objectPath": "/boring/boringStartDate/voidReason"},
         {"name": "boring_end_date", "type": "string", "objectPath": "/boring/boringEndDate", "description": "De datum waarop het boren is beëindigd.\n\nIMBRO/A Hoewel een groot deel historische gegevens nog buiten het bereik van deze versie van de catalogus vallen, is wel al met zekerheid vast te stellen dat de oudst bekende datum van boren in 1605 ligt."},
@@ -107,18 +81,20 @@
         {"name": "boring_operator_european_company_registration_number", "type": "string", "objectPath": "/boring/boringOperator/europeanCompanyRegistrationNumber"}
       ],
       "primaryKey": ["object_hash"],
-      "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "bro_registration_history", "columns": ["object_hash"]}},
-        {"columns": ["object_hash"], "references": {"table": "bro_location", "columns": ["object_hash"]}}
-      ],
       "choice": [
         {"columns": ["research_report_date", "research_report_date_void_reason"]},
         {"columns": ["research_operator_chamber_of_commerce_number", "research_operator_european_company_registration_number"]},
+        {"columns": ["horizontal_positioning_date", "horizontal_positioning_date_void_reason"], "nullable": false},
         {"columns": ["horizontal_positioning_operator_chamber_of_commerce_number", "horizontal_positioning_operator_european_company_number"]},
+        {"columns": ["ground_level_positioning_date", "ground_level_positioning_date_void_reason"]},
         {"columns": ["vertical_positioning_operator_chamber_of_commerce_number", "vertical_positioning_operator_european_company_number"]},
         {"columns": ["boring_start_date", "boring_start_date_void_reason"], "nullable": false},
         {"columns": ["boring_end_date", "boring_end_date_void_reason"], "nullable": false},
         {"columns": ["boring_operator_chamber_of_commerce_number", "boring_operator_european_company_registration_number"]}
+      ],
+      "points": [
+        {"name": "delivered_location", "x": "delivered_location_x", "y": "delivered_location_y", "epsg": "delivered_location_epsg"},
+        {"name": "standardized_location", "x": "standardized_location_x", "y": "standardized_location_y", "epsg": "standardized_location_epsg", "crs": "EPSG:4258"}
       ]
     },
     {

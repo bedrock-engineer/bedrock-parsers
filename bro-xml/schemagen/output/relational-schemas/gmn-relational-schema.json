@@ -3,27 +3,6 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd", "version": "1.0.3"},
   "tables": [
     {
-      "name": "bro_registration_history",
-      "columns": [
-        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
-        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
-        {"name": "bro_type", "type": "string", "nullable": false, "const": "gmn"},
-        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
-        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
-        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
-        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
-        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
-        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
-        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
-        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
-        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
-        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
-        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
-        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"}
-      ],
-      "primaryKey": ["object_hash"]
-    },
-    {
       "name": "gmn",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -40,12 +19,21 @@
         {"name": "start_date_monitoring", "type": "string", "objectPath": "/monitoringNetHistory/startDateMonitoring", "description": "De datum die het begin aangeeft van de periode waarin het monitoren van het grondwater plaatsvindt."},
         {"name": "start_date_monitoring_void_reason", "type": "string", "objectPath": "/monitoringNetHistory/startDateMonitoring/voidReason"},
         {"name": "end_date_monitoring", "type": "string", "objectPath": "/monitoringNetHistory/endDateMonitoring", "description": "De datum die het einde aangeeft van de periode waarin de grondwatermonitoring plaatsvindt.\n\nDe bronhouder geeft de einddatum op wanneer het monitoren in het kader van het monitoringnet eindigt. Tot die tijd blijft de einddatum leeg."},
-        {"name": "end_date_monitoring_void_reason", "type": "string", "objectPath": "/monitoringNetHistory/endDateMonitoring/voidReason"}
+        {"name": "end_date_monitoring_void_reason", "type": "string", "objectPath": "/monitoringNetHistory/endDateMonitoring/voidReason"},
+        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
+        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
+        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
+        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
+        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
+        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
+        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
+        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
+        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
+        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
+        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
+        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"}
       ],
       "primaryKey": ["object_hash"],
-      "foreignKeys": [
-        {"columns": ["object_hash"], "references": {"table": "bro_registration_history", "columns": ["object_hash"]}}
-      ],
       "choice": [
         {"columns": ["start_date_monitoring", "start_date_monitoring_void_reason"], "nullable": false},
         {"columns": ["end_date_monitoring", "end_date_monitoring_void_reason"]}

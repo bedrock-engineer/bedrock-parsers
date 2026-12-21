@@ -14,8 +14,25 @@ create table if not exists cpt (
   research_report_date_void_reason text,
   cpt_standard text not null,
   additional_investigation_performed text not null,
+  standardized_location_x double precision not null,
+  standardized_location_y double precision not null,
+  standardized_location_epsg text not null,
+  coordinate_transformation text not null,
   research_operator text,
+  delivered_location_x double precision not null,
+  delivered_location_y double precision not null,
+  delivered_location_epsg text not null,
+  horizontal_positioning_date text,
+  horizontal_positioning_date_void_reason text,
+  horizontal_positioning_method text not null,
   horizontal_positioning_operator text,
+  local_vertical_reference_point text not null,
+  ground_level_position double precision,
+  water_depth double precision,
+  vertical_datum text not null,
+  ground_level_positioning_date text,
+  ground_level_positioning_date_void_reason text,
+  ground_level_positioning_method text not null,
   vertical_positioning_operator text,
   dissipation_test_performed boolean not null,
   final_processing_date text,
@@ -39,14 +56,31 @@ create table if not exists cpt (
   interruption_processing_performed text not null,
   expert_correction_performed text not null,
   signal_processing_performed text not null,
-  primary key (object_hash),
-  foreign key (object_hash) references bro_registration_history (object_hash),
-  foreign key (object_hash) references bro_location (object_hash)
+  object_registration_time text not null,
+  registration_status text not null,
+  latest_addition_time text,
+  registration_completion_time text,
+  corrected boolean not null,
+  latest_correction_time text,
+  under_review boolean not null,
+  under_review_time text,
+  deregistered boolean not null,
+  deregistration_time text,
+  reregistered boolean not null,
+  reregistration_time text,
+  primary key (object_hash)
 );
 comment on column cpt.registration_object is 'The name of the element in the BRO-XML file that held the BRO entry.';
 comment on column cpt.delivery_context is '[urn:bro:cpt:DeliveryContext]';
 comment on column cpt.survey_purpose is '[urn:bro:cpt:SurveyPurpose]';
 comment on column cpt.cpt_standard is '[urn:bro:cpt:CPTStandard]';
+comment on column cpt.coordinate_transformation is '[urn:bro:CoordinateTransformation]';
+comment on column cpt.horizontal_positioning_method is '[urn:bro:cpt:HorizontalPositioningMethod]';
+comment on column cpt.local_vertical_reference_point is '[urn:bro:cpt:LocalVerticalReferencePoint]';
+comment on column cpt.ground_level_position is '[m]';
+comment on column cpt.water_depth is '[m]';
+comment on column cpt.vertical_datum is '[urn:bro:cpt:VerticalDatum]';
+comment on column cpt.ground_level_positioning_method is '[urn:bro:cpt:VerticalPositioningMethod]';
 comment on column cpt.cpt_method is '[urn:bro:cpt:CPTMethod]';
 comment on column cpt.quality_class is '[urn:bro:cpt:QualityClass]';
 comment on column cpt.stop_criterion is '[urn:bro:cpt:StopCriterion]';
@@ -59,6 +93,7 @@ comment on column cpt.cone_surface_quotient is '[1]';
 comment on column cpt.cone_to_friction_sleeve_distance is '[mm]';
 comment on column cpt.friction_sleeve_surface_area is '[mm2]';
 comment on column cpt.friction_sleeve_surface_quotient is '[1]';
+comment on column cpt.registration_status is '[urn:bro:RegistrationStatus]';
 
 create table if not exists cpt_additional_investigation (
   object_hash text not null,

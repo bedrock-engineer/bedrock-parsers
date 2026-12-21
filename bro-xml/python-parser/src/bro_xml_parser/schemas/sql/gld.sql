@@ -8,14 +8,26 @@ create table if not exists gld (
   object_id_accountable_party text,
   delivery_responsible_party text,
   quality_regime text not null,
+  object_registration_time text not null,
+  registration_status text not null,
+  latest_addition_time text,
+  registration_completion_time text,
+  corrected boolean not null,
+  latest_correction_time text,
+  under_review boolean not null,
+  under_review_time text,
+  deregistered boolean not null,
+  deregistration_time text,
+  reregistered boolean not null,
+  reregistration_time text,
   research_first_date text,
   research_last_date text,
   monitoring_point_bro_id text not null,
   tube_number integer not null,
-  primary key (object_hash),
-  foreign key (object_hash) references bro_registration_history (object_hash)
+  primary key (object_hash)
 );
 comment on column gld.registration_object is 'The name of the element in the BRO-XML file that held the BRO entry.';
+comment on column gld.registration_status is '[urn:bro:RegistrationStatus]';
 comment on column gld.research_first_date is 'De datum waarop de eerste meting van het grondwaterstandonderzoek is uitgevoerd.
 
 Het gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de begindatum van de observatieperiode van de entiteit Observatie behorende bij de observatie met de oudste begindatum.';

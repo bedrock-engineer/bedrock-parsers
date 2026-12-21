@@ -9,7 +9,7 @@ import os
 
 import adbc_driver_postgresql.dbapi as postgres
 import pytest
-from bro_xml_parser import sql, types
+from bro_xml_parser import sql, types, views_sql
 
 URI = os.environ.get("BRO_XML_PARSER_POSTGRES")
 pytestmark = pytest.mark.skipif(not URI, reason="BRO_XML_PARSER_POSTGRES is not set")
@@ -89,7 +89,7 @@ def test_each_location_is_a_point_and_an_object_can_be_deleted(
         "select distinct st_srid(standardized_location), "
         "'EPSG:' || st_srid(delivered_location) = delivered_location_epsg, "
         "st_x(delivered_location) = delivered_location_x "
-        "from bro_location",
+        "from cpt",
     )
     assert points == [(4258, True, True)]
     object_hash = tables["cpt"]["object_hash"][0].as_py()
@@ -97,6 +97,23 @@ def test_each_location_is_a_point_and_an_object_can_be_deleted(
     names = [name for name in reversed(tables) if name != "source_file"]
     for name in names:
         run(connection, f"delete from {name} where object_hash = '{object_hash}';")
-    for name in ("cpt", "bro_location"):
-        ((count,),) = query(connection, f"select count(*) from {name}")
-        assert count == tables[name].num_rows - 1
+    ((count,),) = query(connection, "select count(*) from cpt")
+    assert count == tables["cpt"].num_rows - 1
+
+
+@pytest.mark.parametrize("points", [None, "postgis"])
+def test_the_views_put_the_bro_types_together(points, example_tables, connection):
+    rows = 0
+    for bro_type in types():
+        run(connection, sql(bro_type, points))
+        tables = example_tables(bro_type)
+        fill(connection, tables)
+        rows += tables[bro_type].num_rows
+    # a BRO type can be added later
+    for bro_types in (["cpt"], types()):
+        run(connection, views_sql(bro_types, points))
+        found = query(connection, "select distinct bro_type from bro_location")
+        with_location = {"bhrg", "bhrgt", "cpt", "gmw"} & set(bro_types)
+        assert {bro_type for (bro_type,) in found} == with_location
+    ((count,),) = query(connection, "select count(*) from bro_registration_history")
+    assert count == rows

@@ -19,10 +19,39 @@ create table if not exists bhrg (
   site_characteristic_determined boolean,
   nitg_code text,
   uu_code text,
+  object_registration_time text not null,
+  registration_status text not null,
+  latest_addition_time text,
+  registration_completion_time text,
+  corrected boolean not null,
+  latest_correction_time text,
+  under_review boolean not null,
+  under_review_time text,
+  deregistered boolean not null,
+  deregistration_time text,
+  reregistered boolean not null,
+  reregistration_time text,
+  delivered_location_x double precision not null,
+  delivered_location_y double precision not null,
+  delivered_location_epsg text not null,
+  horizontal_positioning_date text,
+  horizontal_positioning_date_void_reason text,
+  horizontal_positioning_method text not null,
   horizontal_positioning_operator_chamber_of_commerce_number text,
   horizontal_positioning_operator_european_company_number text,
+  local_vertical_reference_point text not null,
+  ground_level_position double precision,
+  water_depth double precision,
+  vertical_datum text not null,
+  ground_level_positioning_date text,
+  ground_level_positioning_date_void_reason text,
+  ground_level_positioning_method text not null,
   vertical_positioning_operator_chamber_of_commerce_number text,
   vertical_positioning_operator_european_company_number text,
+  standardized_location_x double precision not null,
+  standardized_location_y double precision not null,
+  standardized_location_epsg text not null,
+  coordinate_transformation text not null,
   boring_start_date text,
   boring_start_date_void_reason text,
   boring_end_date text,
@@ -46,9 +75,7 @@ create table if not exists bhrg (
   borehole_completed text not null,
   boring_operator_chamber_of_commerce_number text,
   boring_operator_european_company_registration_number text,
-  primary key (object_hash),
-  foreign key (object_hash) references bro_registration_history (object_hash),
-  foreign key (object_hash) references bro_location (object_hash)
+  primary key (object_hash)
 );
 comment on column bhrg.registration_object is 'The name of the element in the BRO-XML file that held the BRO entry.';
 comment on column bhrg.delivery_context is '[urn:bro:bhrg:DeliveryContext] De rechtsgrond op basis waarvan, of bij afwezigheid daarvan, de activiteit naar aanleiding waarvan, het betreffende gegeven is aangeleverd aan de basisregistratie ondergrond.
@@ -72,6 +99,29 @@ IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is
 comment on column bhrg.uu_code is 'De identificatie die het booronderzoek in de registratie bij de Universiteit Utrecht had.
 
 IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en is alleen aanwezig wanneer het booronderzoek voor opname in de BRO geregistreerd was in de registratie bij de Universiteit Utrecht. De code begint met de letters UU en dan volgen 9 cijfers (4 voor de aanduiding van het jaar, 2 voor de aanduiding van de groep en 3 voor het volgnummer). Het gegeven is opgenomen om historische verwijzingen naar het booronderzoek te kunnen duiden.';
+comment on column bhrg.registration_status is '[urn:bro:RegistrationStatus]';
+comment on column bhrg.delivered_location_x is 'De coördinaten die zijn aangeleverd.';
+comment on column bhrg.horizontal_positioning_date is 'De datum waarop de plaats van het booronderzoek op het aardoppervlak is bepaald.';
+comment on column bhrg.horizontal_positioning_method is '[urn:bro:bhrg:HorizontalPositioningMethod] De werkwijze die is gevolgd voor de bepaling van de plaats van het booronderzoek op het aardoppervlak.
+
+Het gegeven geeft inzicht in de nauwkeurigheid waarmee de plaats van het booronderzoek op het aardoppervlak is bepaald.';
+comment on column bhrg.local_vertical_reference_point is '[urn:bro:bhrg:LocalVerticalReferencePoint] Het punt dat in het booronderzoek is gebruikt als nulpunt voor de diepte.
+
+Het domein bevat begrippen die naar een oppervlak verwijzen. Het lokaal verticaal referentiepunt geldt als het punt waar het onderzoek aan de ondergrond begonnen is. De laag slib die plaatselijk op de waterbodem ligt, wordt niet tot de ondergrond gerekend en ligt boven het lokaal verticaal referentiepunt.';
+comment on column bhrg.ground_level_position is '[m] De verticale positie van het lokaal verticaal referentiepunt t.o.v. het verticaal referentievlak.
+
+De waarde kan positief of negatief zijn. Als de waarde positief is, ligt het lokaal verticaal referentiepunt boven het verticaal referentievlak. Met behulp van de verschuiving kan een diepte omgerekend worden naar een positie ten opzichte van het verticaal referentievlak. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht kan de verschuiving niet bepaald zijn.';
+comment on column bhrg.water_depth is '[m] De positie van de waterbodem ten opzichte van het wateroppervlak op het moment van verticale positiebepaling.
+
+Het gegeven geldt op het moment van verticale positiebepaling. Er wordt geen rekening gehouden met de veranderlijkheid die het gevolg is van getijden. Het gegeven heeft vooral betekenis op land. Het geeft extra informatie over de omstandigheden op plaatsen op land waar de waterdiepte veranderlijk is, bijvoorbeeld in uiterwaarden. De waterdiepte moet beschouwd worden als indicatief.';
+comment on column bhrg.vertical_datum is '[urn:bro:bhrg:VerticalDatum] Het referentieniveau voor de verticale positie van het lokaal verticaal referentiepunt.';
+comment on column bhrg.ground_level_positioning_date is 'De datum waarop de verticale positie van het lokaal verticaal referentiepunt is bepaald.
+
+Het gegeven is van belang in verband met mogelijke veranderingen in de positie van het maaiveld of de waterbodem. In het geval de positie is bepaald op basis van het AHN geldt als datum 1 januari van het jaar waarin de gebruikte versie van het AHN voor het gebied waarin de locatie ligt, is vastgesteld.';
+comment on column bhrg.ground_level_positioning_method is '[urn:bro:bhrg:VerticalPositioningMethod] De werkwijze die is gevolgd voor de bepaling van de verticale positie van het lokaal verticaal referentiepunt.
+
+Het gegeven geeft inzicht in de nauwkeurigheid waarmee de verticale positie is bepaald.';
+comment on column bhrg.coordinate_transformation is '[urn:bro:CoordinateTransformation]';
 comment on column bhrg.boring_start_date is 'De datum waarop het boren is begonnen.
 
 IMBRO/A Hoewel een groot deel historische gegevens nog buiten het bereik van deze versie van de catalogus vallen, is wel al met zekerheid vast te stellen dat de oudst bekende datum van boren in 1605 ligt.';

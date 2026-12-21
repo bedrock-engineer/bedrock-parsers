@@ -17,14 +17,43 @@ create table if not exists bhrgt (
   research_operator_chamber_of_commerce_number text,
   research_operator_european_company_registration_number text,
   site_characteristic_determined boolean,
+  object_registration_time text not null,
+  registration_status text not null,
+  latest_addition_time text,
+  registration_completion_time text,
+  corrected boolean not null,
+  latest_correction_time text,
+  under_review boolean not null,
+  under_review_time text,
+  deregistered boolean not null,
+  deregistration_time text,
+  reregistered boolean not null,
+  reregistration_time text,
   report_start_date text,
   report_start_date_void_reason text,
   report_end_date text,
   report_end_date_void_reason text,
+  delivered_location_x double precision not null,
+  delivered_location_y double precision not null,
+  delivered_location_epsg text not null,
+  horizontal_positioning_date text,
+  horizontal_positioning_date_void_reason text,
+  horizontal_positioning_method text not null,
   horizontal_positioning_operator_chamber_of_commerce_number text,
   horizontal_positioning_operator_european_company_number text,
+  local_vertical_reference_point text not null,
+  ground_level_position double precision,
+  water_depth double precision,
+  vertical_datum text not null,
+  ground_level_positioning_date text,
+  ground_level_positioning_date_void_reason text,
+  ground_level_positioning_method text not null,
   vertical_positioning_operator_chamber_of_commerce_number text,
   vertical_positioning_operator_european_company_number text,
+  standardized_location_x double precision not null,
+  standardized_location_y double precision not null,
+  standardized_location_epsg text not null,
+  coordinate_transformation text not null,
   boring_start_date text,
   boring_start_date_void_reason text,
   boring_end_date text,
@@ -48,15 +77,24 @@ create table if not exists bhrgt (
   final_depth_sampling double precision,
   subsurface_contaminated boolean,
   borehole_completed text not null,
-  primary key (object_hash),
-  foreign key (object_hash) references bro_registration_history (object_hash),
-  foreign key (object_hash) references bro_location (object_hash)
+  primary key (object_hash)
 );
 comment on column bhrgt.registration_object is 'The name of the element in the BRO-XML file that held the BRO entry.';
 comment on column bhrgt.delivery_context is '[urn:bro:bhrgt:DeliveryContext]';
 comment on column bhrgt.survey_purpose is '[urn:bro:bhrgt:SurveyPurpose]';
 comment on column bhrgt.discipline is '[urn:bro:bhrgt:Discipline]';
 comment on column bhrgt.survey_procedure is '[urn:bro:bhrgt:SurveyProcedure]';
+comment on column bhrgt.registration_status is '[urn:bro:RegistrationStatus]';
+comment on column bhrgt.horizontal_positioning_method is '[urn:bro:bhrgt:HorizontalPositioningMethod]';
+comment on column bhrgt.local_vertical_reference_point is '[urn:bro:bhrgt:LocalVerticalReferencePoint]';
+comment on column bhrgt.ground_level_position is '[m]';
+comment on column bhrgt.water_depth is '[m]';
+comment on column bhrgt.vertical_datum is '[urn:bro:bhrgt:VerticalDatum]';
+comment on column bhrgt.ground_level_positioning_date is 'De datum waarop de verticale positie van het lokaal verticaal referentiepunt is bepaald.
+
+Het gegeven is van belang in verband met mogelijke veranderingen in de positie van het maaiveld of de waterbodem. In het geval de positie is bepaald op basis van het AHN geldt als datum 1 januari van het jaar waarin de gebruikte versie van het AHN voor het gebied waarin de locatie ligt, is vastgesteld.';
+comment on column bhrgt.ground_level_positioning_method is '[urn:bro:bhrgt:VerticalPositioningMethod]';
+comment on column bhrgt.coordinate_transformation is '[urn:bro:CoordinateTransformation]';
 comment on column bhrgt.preparation is '[urn:bro:bhrgt:Preparation]';
 comment on column bhrgt.final_depth_preparation is '[m]';
 comment on column bhrgt.final_depth_excavation is '[m]';

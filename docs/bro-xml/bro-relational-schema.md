@@ -1,7 +1,7 @@
 # BRO relational schema
 
 The tables of every BRO type follow the general rules in [Relational schema](../relational-schema.md).
-This document covers what is special about BRO: the tables that all BRO types share, how BRO's values
+This document covers what is special about BRO: the views that put BRO types together, how BRO's values
 become columns, and the exceptions.
 
 ## The tables of a BRO type
@@ -22,60 +22,63 @@ cpt
 
 ### `object_hash` and `bro_id`
 
-Every table has `object_hash` as the first column of its key. The `bro_id` is only in the main table
-and in the tables that all BRO types share. It is not a key, because the data of a BRO entry can change,
+Every table has `object_hash` as the first column of its key. The `bro_id` is only in the main
+table. It is not a key, because the data of a BRO entry can change,
 and each version of it is an object of its own.
 
 - **Downloading an entry again gives the same `object_hash`**, unless its data changed. The time of
   the download (`dispatchTime`) is in the file, but not in the object. So each download does become a
   row of its own in [`source_file`](../relational-schema.md#the-source-files).
 - **To count BRO entries**, first pick one `object_hash` for each `bro_id`. The newest data is in the
-  one with the latest times in `bro_registration_history`. A GMW can also be there twice with the same
+  one with the latest times of its registration history, such as `latest_correction_time`. A GMW can also be there twice with the same
   times: with its current values and with its history. The column `registration_object` in `gmw`
   [says which one it is](bro-data-quirks.md#a-gmw-or-gmn-comes-as-it-is-now-or-as-it-was-first-delivered).
 - **A GMN, GLD, GAR or FRD names its monitoring wells by BRO-ID**, so it joins on `bro_id`. There is no
   foreign key, because that `bro_id` can occur more than once.
 
-## The tables that all BRO types share
+## The views that put BRO types together
 
-Both have one row per object, with its `object_hash` as the key, its `bro_id` and its `bro_type`, such as `cpt`. The
-main table of a BRO type points to them with a foreign key, so an object always has a row there.
+Every BRO type has a registration history, and four of them have a location. Those are columns in the main table of
+each BRO type, such as `cpt`. Two views put them together, so that "what is near this spot?" is one query for all
+BRO types: `bro_location` and `bro_registration_history`.
 
-We only decided which objects go into them. The columns follow from the object schemas, by the same rules as every other
-table. A column can be empty unless every BRO type requires it. The decisions are in
+A view holds no data of its own. It has a row for each object, with its `object_hash`, `bro_id` and `bro_type`, such as
+`cpt`. A view is only in a database, not in the Arrow tables or in a relational schema. You choose whether to create
+the views, and for which BRO types, see [Fill a database](fill-a-database.md#the-views).
+
+We only decided which objects go into them. The columns follow from the relational schemas. The decisions are in
 `bro-xml/schemagen/input/bro-table-decisions.json`.
-
-The relational schema of each BRO type has these tables too, with the same columns. It says where that BRO type has each
-value, and which code lists it uses. So one relational schema is all you need to fill every table of a BRO type.
 
 ### `bro_location`
 
-Every BRO type that has a location describes it with nearly the same fields, in `standardizedLocation`,
-`deliveredLocation` and `deliveredVerticalPosition`. In one table, "what is near this spot?" is one query for all
-BRO types.
+This view has a CPT, BHR-GT, BHR-G and GMW. They describe their location with nearly the same fields, in
+`standardizedLocation`, `deliveredLocation` and `deliveredVerticalPosition`.
 
 | Column | What it is |
 |---|---|
 | `standardized_location_x`, `…_y`, `…_epsg` | The point in ETRS89 (EPSG:4258), calculated by the BRO. The same CRS for every object, so use it for a map |
 | `coordinate_transformation` | How the BRO calculated that point |
 | `delivered_location_x`, `…_y`, `…_epsg` | The point as delivered, mostly in RD, with its CRS. Use it for distances in meters |
-| `horizontal_positioning_date`, `…_void_reason` | When the point was measured, or why that date is missing |
+| `horizontal_positioning_date`, `…_void_reason` | When the point was measured, or why that date is missing. Empty for a GMW |
 | `horizontal_positioning_method` | How the point was measured |
 | `local_vertical_reference_point` | Where depth 0 is: `maaiveld` (on land) or `waterbodem` (under water). `NAP` for a GMW |
 | `ground_level_position` | The height where the ground starts, on land or under water, in m above the vertical datum |
-| `water_depth` | The depth of the water in m, only under water |
+| `water_depth` | The depth of the water in m, only under water. Empty for a GMW |
 | `vertical_datum` | What that height is relative to: `NAP`, `MSL` or `LAT` |
-| `ground_level_positioning_date`, `…_void_reason` | When the height was measured, or why that date is missing |
+| `ground_level_positioning_date`, `…_void_reason` | When the height was measured, or why that date is missing. Empty for a GMW |
 | `ground_level_positioning_method` | How the height was measured |
 
 - **The ground level** is `offset` in the XML of a CPT or borehole, and `groundLevelPosition` in
-  that of a GMW. We use the name of the GMW for all of them. A GMW also has an `offset`, which should always be 0. It stays in `gmw`, as
-  `delivered_vertical_position_offset`.
-- **A GMN, GLD, GAR or FRD has no row.** It names its monitoring wells, so its location is that of those
+  that of a GMW. In the tables it is `ground_level_position` for all of them.
+- **A GMW has an `offset` too**, but there it is the height of its reference point, which is `NAP` itself. So it is
+  [always 0](https://docs.geostandaarden.nl/bro/gmw/). It is in `gmw`, as `delivered_vertical_position_offset`, and not in the view.
+- **The ground level of a GMW can be empty**, only in an entry of the quality regime IMBRO/A. Its
+  `ground_level_positioning_method` is then `geen`.
+- **Every object in the view has a point.** The BRO requires both locations, so the parser
+  [refuses a file](bro-keywords.md#required-values) without one.
+- **A GMN, GLD, GAR or FRD is not in this view.** It names its monitoring wells, so its location is that of those
   GMWs.
-- **A GMW may come without a location.** Its row is then empty. For a CPT or borehole the BRO requires a location, but
-  the table does not check that.
-- **The operators** who measured the position stay in the main table, such as `cpt`, because CPT and
+- **The operators** who measured the position are only in the main table, because CPT and
   the boreholes describe them differently.
 
 ### `bro_registration_history`

@@ -173,6 +173,22 @@ read from the enclosing node.
 - **Count**: when `count` selects a number of rows that differs from the number of decoded rows, warn.
 - **Order**: rows stay in the order of the document. Every row has every column of the record.
 
+## Required values
+
+An object always follows its schema. When a field that can't be `null` has no value, the parser refuses the file with an
+error that names the field. That goes for a value that is missing, and for one that can't be read:
+
+```
+Required value missing: qualityRegime, deliveredLocation
+Required value missing: observation[2]/resultTime/timePosition (3 times)
+```
+
+The names are those of the fields. The path in front of a field has the names of the elements, as in a
+[warning](#warnings).
+
+When you read many files with `to_arrow`, a file that is refused does not stop the rest. It gives a Python warning with the name of the
+file, and is only in [`source_file`](../relational-schema.md#the-source-files), with the reason.
+
 ## Warnings
 
 A parser reads what it can, and says in warnings what it could not read. It returns the
@@ -182,7 +198,8 @@ it is empty, except for a `NaN` or `INF` (see [Numbers](#numbers)).
 There are three kinds:
 
 - **A value that can't be read**, such as a date that is not a date, a number in another unit, or a point in
-  another CRS. The field becomes `null`. The sections above say when.
+  another CRS. The field becomes `null`. The sections above say when. If the field can't be `null`, the file is
+  [refused](#required-values).
 - **A CSV block that is not as expected**, such as a row with too few cells. [Columns](#columns) says when.
 - **Something in the file that was not read**: an element that is not in the schema, or that occurs more often
   than the schema says, text next to the elements inside an object, or a second BRO entry in the file.
