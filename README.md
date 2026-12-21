@@ -1,11 +1,28 @@
 # bedrock-parsers
 
-Reads ground investigation files into objects and tables.
+Reads ground investigation files into objects and related tables.
 
 | Format | Status |
 |---|---|
-| BRO-XML | CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD files into objects, with Python. Tables are being worked on |
+| BRO-XML | Files into objects works, with Python. Tables are being worked on |
 | AGS | Planned |
 | GEF | Planned |
 
-The documentation is in [docs/](docs/index.md). Start there to see how it works.
+[docs/](docs/index.md) says how it works, and what works today.
+
+## Working on the repo
+
+The code needs [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/). `just`
+lists the recipes:
+
+| Recipe | What it does |
+|---|---|
+| `just test` | Runs every test |
+| `just lint`, `just format` | Checks or fixes the code style |
+| `just schemas [types]` | Generates the object schemas of every BRO type, or only of some: `just schemas cpt` |
+| `just refcodes` | Downloads the code lists that the object schemas name, from BRO's refcodes API |
+| `just expected [types]` | Rewrites the expected output of every test document. It records what the parser does, right or wrong, so read the diff before you commit it |
+
+When you change how something works, update its document in the same commit. Each document answers one
+question, and [docs/index.md](docs/index.md#documentation-table-of-contents) lists them. A document outside `docs/bro-xml/` only
+says things that hold for every format, and uses BRO as an example at most.

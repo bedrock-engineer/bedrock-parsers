@@ -1,7 +1,7 @@
 # BRO data quirks
 
-What real BRO files hold that the XSD does not tell you, and that can give wrong results if you
-don't know it. Each quirk is in the data itself, so it is still there after parsing.
+What is odd about BRO's API and about the data in real BRO files, and can give wrong results if you
+don't know it. This is about the BRO itself, so it is true whatever parser you use.
 
 The numbers come from two sources:
 
@@ -9,6 +9,61 @@ The numbers come from two sources:
   different cases, such as both quality regimes and the deepest CPTs. So a number shows that
   something happens, not how often it happens in the whole BRO.
 - **The full sets** that PDOK publishes, with every CPT, BHR-GT, BHR-G and GMW.
+
+## What BRO's API gives
+
+### A file holds more than the BRO entry
+
+Every file from the API has the same parts, whatever the BRO type:
+
+```
+dispatchDataResponse
+├── responseType
+├── requestReference      the name you gave the request, or "-"
+├── dispatchTime          the time of the download
+└── dispatchDocument
+    └── CPT_O             the BRO entry
+```
+
+Everything outside `dispatchDocument` is about the request, not about the entry. So two downloads of the
+same entry are different files.
+
+### The public API leaves things out
+
+The party that delivered the data (`deliveryResponsibleParty`) and the owner's own ID for the entry
+(`objectIdAccountableParty`) are empty in every test document, of all eight BRO types. The company that did a
+CPT (`researchOperator`) is empty in all 97 CPTs of the sample. An empty value here does not mean that the file
+is wrong. The owner (*bronhouder*) itself is there, as `deliveryAccountableParty`.
+
+The BRO only gives these values to the owner and to the party that delivered the data, through another service
+that needs an authorization. They get the entry in another element, with the same fields: `CPT_O_DP` instead of
+`CPT_O`. Every BRO type has such elements that end in `_DP`. The public API never returns one, so there is no
+test document with one.
+
+### An entry that was taken out of registration has no data
+
+The API still answers for such an entry, but only with its BRO-ID and when it was deregistered, in a
+`BRO_DO` element. The parser raises `NotTheRegistrationObject`.
+
+### A GMW or GMN comes as it is now, or as it was first delivered
+
+A monitoring well changes after it is built: a tube is shortened, or its top is measured again. BRO's API
+can give the same well in two ways, with the same fields but not the same values:
+
+| Request | `registrationObject` | Values |
+|---|---|---|
+| `…/objects/<BRO-ID>` | `GMW_PO` | As they are now. `intermediateEvent` says what happened and when, but `eventData` is empty |
+| `…/objects/<BRO-ID>?fullHistory=ja` | `GMW_PPO` | As first delivered. `eventData` in `intermediateEvent` holds what changed since |
+
+For `GMW000000012500`, the top of the tube (`tubeTopPosition`) is at 23.42 m in the `GMW_PO` and at 23.48 m
+in the `GMW_PPO`, because it was measured again in 2016. So look at `registrationObject` before you use a
+height, and don't mix the two. Both files are in `bro-xml/testdata/gmw/`.
+
+`?fullHistory=nee` also gives the `GMW_PPO`. According to
+[BRO's API specification](https://publiek.broservices.nl/gm/gmw/v1/openapi), it only matters whether the
+parameter is there, not what its value is. So leave it out to get the current values.
+
+A GMN comes in the same two ways, as `GMN_PO` and `GMN_PPO`.
 
 ## Every BRO type
 
@@ -42,11 +97,6 @@ The standardized location is always in ETRS89.
 
 The height of the ground level can be missing too: for 3,950 GMWs, 384 BHR-Gs and 182 CPTs.
 
-### An entry that was taken out of registration has no data
-
-The API still answers for such an entry, but only with its BRO-ID and when it was deregistered, in a
-`BRO_DO` element. The parser raises `NotTheRegistrationObject`.
-
 ## CPT
 
 ### The measurements are not in order of penetration
@@ -67,38 +117,3 @@ the rod is not vertical.
   ready.
 - `timePosition` is only a date in the 47 CPTs under IMBRO/A, and a date with a time in the 50 under
   IMBRO.
-
-### The public API does not say who did the work
-
-The company that did the CPT (`researchOperator`), the party that delivered it
-(`deliveryResponsibleParty`) and the owner's own ID for it (`objectIdAccountableParty`) are empty in all
-97 CPTs. The BRO only gives them to the party that delivered the data and to the owner (*bronhouder*), so
-an empty value does not mean the file is wrong. The owner itself is there, as `deliveryAccountableParty`.
-
-## GMW
-
-### A GMW comes as it is now, or as it was first delivered
-
-A monitoring well changes after it is built: a tube is shortened, or its top is measured again. BRO's API
-can give the same well in two ways, with the same fields but not the same values:
-
-| Request | `registrationObject` | Values |
-|---|---|---|
-| `…/objects/<BRO-ID>` | `GMW_PO` | As they are now. `intermediateEvent` says what happened and when, but `eventData` is empty |
-| `…/objects/<BRO-ID>?fullHistory=ja` | `GMW_PPO` | As first delivered. `eventData` in `intermediateEvent` holds what changed since |
-
-For `GMW000000012500`, the top of the tube (`tubeTopPosition`) is at 23.42 m in the `GMW_PO` and at 23.48 m
-in the `GMW_PPO`, because it was measured again in 2016. So look at `registrationObject` before you use a
-height, and don't mix the two. Both files are in `bro-xml/testdata/gmw/`.
-
-`?fullHistory=nee` also gives the `GMW_PPO`. According to
-[BRO's API specification](https://publiek.broservices.nl/gm/gmw/v1/openapi), it only matters whether the
-parameter is there, not what its value is. So leave it out to get the current values.
-
-A GMN comes in the same two ways, as `GMN_PO` and `GMN_PPO`.
-
-## What the parser solves for you
-
-Some quirks of the XML are gone after parsing, such as `-999999` for "no value", coordinates with the
-latitude first, and several namespaces for one XSD. They are in
-[How a parser uses a schema](bro-object-schema.md#how-a-parser-uses-a-schema).

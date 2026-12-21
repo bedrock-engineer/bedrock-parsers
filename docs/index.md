@@ -4,75 +4,76 @@ A ground investigation file is read in two steps: first into nested objects, the
 into related tables, which refer to each other with keys. A schema describes what
 the result of each step looks like.
 
-Two programs do the work:
+The schemas come first, the parsers later. We first define the object schema and the relational
+schema of a format. The parsers then follow straight from them: generated code where possible, and
+documented rules where a schema can't say it.
 
 ```
-source format ───► object schema ───► relational schema       schemagen
-                         │                    │
-                         ▼                    ▼
-file ────────────────► objects ─────────► related tables      parser
-           parse               build tables
+schemagen   source format ──► object schema ───────► relational schema
+                                    │                        │
+                                 codegen                  codegen
+                                    ▼                        ▼
+parser      file ───────────────► parse ──► object ──► build tables ──► related tables
+                                    ▲                        ▲
+                            documented rules         documented rules
 ```
 
 **schemagen** generates the schemas. We run it when the source format or one of our
 rules changes.
 
-1. **Generate the object schema** from what the source format publishes about itself,
-   such as an XSD. It says what one parsed object looks like, and where in the file
-   each value is.
-2. **Generate the relational schema** from the object schema, by fixed rules. It says
-   which tables, columns and keys the objects become.
+- The **object schema** comes from what the source format publishes about itself, such as an
+  XSD. It says what one parsed object looks like, and where in the file each value is.
+- The **relational schema** (planned) comes from the object schema, by fixed rules. It says
+  which tables, columns and keys the objects become.
 
-**The parser** reads files. It needs the schemas, but not schemagen.
+**The parser** reads files in two steps. It needs the schemas, but not schemagen.
 
-3. **Parse** a file into an object, using the object schema.
-4. **Build tables** from one or more objects, using the relational schema.
+- **Parse** reads a file into an object.
+- **Build tables** (planned) makes related tables from one or more objects.
 
-The schemas are committed to the repo, so the diff shows what a change does to the
+**Codegen** (planned) makes code from a schema, such as types, or the SQL that creates the
+tables. It is a choice per language: the Python parser has no generated code, and reads the
+object schema while it runs.
+
+**Documented rules** are what a schema can't say. They are written by hand, once per language.
+To parse BRO-XML, for example, they say how to read a location, which is in
+[BRO keywords](bro-xml/bro-keywords.md#locations). To build tables, they say how to make the
+`object_hash`, which is in [Relational schema](relational-schema.md#the-object-hash).
+
+Objects come before tables because they keep the structure of the file. Tables are easier to
+query across many files.
+
+The object schemas are committed to the repo, so the diff shows what a change does to the
 output.
 
-Not every format needs all four steps. An AGS file already holds related tables, so
-the parser reads it into tables directly, without an object schema.
+Not every format needs all of this. An AGS file already holds related tables, so the parser
+reads it into tables directly, without an object schema.
+
+## Documentation table of contents
+
+1. [BRO object schema](bro-xml/bro-object-schema.md): what is an object schema, and what does the parser
+   return?
+1. [schemagen](bro-xml/bro-schemagen.md): how is an object schema made from the XSD?
+1. [BRO keywords and parsing rules](bro-xml/bro-keywords.md): how do you parse a file with an object
+   schema, exactly?
+1. [Relational schema](relational-schema.md): how do objects become tables, for every format?
+1. [BRO relational schema](bro-xml/bro-relational-schema.md): which tables do BRO's objects become?
+1. [BRO data quirks](bro-xml/bro-data-quirks.md): what is odd about BRO's API and data?
 
 ## What works today
 
 Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 
-| Step | Status |
+| Part | Status |
 |---|---|
-| 1. Generate the object schema | Works |
-| 2. Generate the relational schema | The rules work in a notebook, but not for GMN, GAR and FRD yet. No files yet |
-| 3. Parse | Works, in Python |
-| 4. Build tables | Only in the notebook, which puts them in DuckDB |
+| Object schemas | Work |
+| Relational schemas | The rules work in a notebook, but not for GMN, GAR and FRD yet. No files yet |
+| Parse | Works, in a first version in Python |
+| Build tables | Only in the notebook, which puts the tables in DuckDB. It does not have the table `source_file` yet |
+| Codegen | Planned |
 
-## The documents
+The notebook is `bro-xml/notebooks/bro_struct_to_tables_mo.py`. It shows every table and column, loads the
+test documents into DuckDB, and checks that no value is lost.
 
-- [Glossary](glossary.md): the words we use
-- [Relational schema](relational-schema.md): the rules that turn objects into tables
-
-About BRO-XML:
-
-- [BRO object schema](bro-xml/bro-object-schema.md): how it is generated, and how to write
-  a parser that uses it
-- [BRO relational schema](bro-xml/bro-relational-schema.md): the shared tables, the names
-  and the exceptions
-- [BRO data quirks](bro-xml/bro-data-quirks.md): what real BRO files hold that the XSD does not
-  tell you
-
-A document outside `bro-xml/` only says things that hold for every format, and uses BRO
-as an example at most.
-
-## Working on the repo
-
-The code needs [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/). `just`
-lists the recipes:
-
-| Recipe | What it does |
-|---|---|
-| `just test` | Runs every test |
-| `just lint`, `just format` | Checks or fixes the code style |
-| `just schemas [types]` | Generates the object schemas |
-| `just refcodes` | Downloads the code lists that the object schemas name |
-| `just expected [types]` | Rewrites the expected output of every test document |
-
-When you change how something works, update its document in the same commit.
+An FRD can hold an electromagnetic measurement, but we have not found one that does, so no test
+document covers that part of its object schema.
