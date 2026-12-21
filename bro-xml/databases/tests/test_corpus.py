@@ -13,8 +13,8 @@ from bro_xml_databases.paths import object_schema
 from bro_xml_databases.rows import project
 from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
 from bro_xml_schemagen.paths import BRO_XML
-from bro_xml_schemagen.relational import read, types
-from bro_xml_schemagen.relational.model import RelationalSchema, join
+from bro_xml_schemagen.relational_schemas import read, types
+from bro_xml_schemagen.relational_schemas.model import RelationalSchema, join
 
 # Does every value the parser produces land in exactly one cell?
 #

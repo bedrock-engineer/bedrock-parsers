@@ -2,7 +2,7 @@
 
 import pytest
 from bro_xml_databases.tables import metadata
-from bro_xml_schemagen.relational import read, types
+from bro_xml_schemagen.relational_schemas import read, types
 from sqlalchemy import create_engine, insert, inspect
 from sqlalchemy.exc import IntegrityError
 

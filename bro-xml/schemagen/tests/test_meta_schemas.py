@@ -6,7 +6,7 @@ import json
 
 import pytest
 from bro_xml_schemagen.paths import KEYWORDS, META_SCHEMA, META_SCHEMA_SUFFIX
-from bro_xml_schemagen.schemas import object_schema_validator
+from bro_xml_schemagen.object_schemas import object_schema_validator
 from jsonschema.exceptions import ValidationError
 
 PREFIXES = ("bedrock:", "bro:")

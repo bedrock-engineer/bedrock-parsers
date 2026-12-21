@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import adbc_driver_postgresql.dbapi as adbc
 import pyarrow as pa
-from bro_xml_schemagen.relational.model import OBJECT_HASH, RelationalSchema
+from bro_xml_schemagen.relational_schemas.model import OBJECT_HASH, RelationalSchema
 
 from .. import load as loading
 from ..arrow import arrow

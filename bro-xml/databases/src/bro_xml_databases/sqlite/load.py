@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from bro_xml_schemagen.relational.model import OBJECT_HASH, RelationalSchema
+from bro_xml_schemagen.relational_schemas.model import OBJECT_HASH, RelationalSchema
 from sqlalchemy import (
     Column,
     Connection,

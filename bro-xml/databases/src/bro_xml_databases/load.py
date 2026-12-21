@@ -29,8 +29,8 @@ from pathlib import Path
 from typing import Protocol
 
 from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
-from bro_xml_schemagen.relational import read
-from bro_xml_schemagen.relational.model import OBJECT_HASH, RelationalSchema
+from bro_xml_schemagen.relational_schemas import read
+from bro_xml_schemagen.relational_schemas.model import OBJECT_HASH, RelationalSchema
 
 from .paths import object_schema
 from .rows import project

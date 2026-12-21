@@ -1,5 +1,5 @@
 """The relational schema as data: what `generator.py` writes to
-`schemagen/output/relational_schemas/<type>-relational-schema.json`, and what a
+`schemagen/output/relational-schemas/<type>-relational-schema.json`, and what a
 loader reads from there (`RelationalSchema.from_json`). Its format is
 `schemagen/relational-schema.schema.json`.
 

@@ -12,7 +12,7 @@ from bro_xml_databases.rows import project
 from bro_xml_databases.sqlite import geopackage
 from bro_xml_databases.sqlite.load import load
 from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
-from bro_xml_schemagen.relational import read
+from bro_xml_schemagen.relational_schemas import read
 
 
 @pytest.fixture(scope="module", params=[".sqlite", ".gpkg"])

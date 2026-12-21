@@ -19,8 +19,8 @@ from __future__ import annotations
 import hashlib
 import json
 
-from bro_xml_schemagen.relational import model
-from bro_xml_schemagen.relational.model import (
+from bro_xml_schemagen.relational_schemas import model
+from bro_xml_schemagen.relational_schemas.model import (
     OBJECT_HASH,
     OBJECT_HASH_TYPE,
     RelationalSchema,

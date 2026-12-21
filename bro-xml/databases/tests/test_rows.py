@@ -2,8 +2,8 @@
 bro-xml/schemagen/tests/test_relational_schema.py."""
 
 from bro_xml_databases.rows import project
-from bro_xml_schemagen.relational import read
-from bro_xml_schemagen.relational.generator import relational_schema_of
+from bro_xml_schemagen.relational_schemas import read
+from bro_xml_schemagen.relational_schemas.generator import relational_schema_of
 
 
 def test_a_field_with_a_dot_in_its_name_is_read_from_its_field():

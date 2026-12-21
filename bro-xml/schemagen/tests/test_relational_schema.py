@@ -10,8 +10,8 @@ from bro_xml_schemagen.paths import (
     RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
 )
-from bro_xml_schemagen.relational import read, types
-from bro_xml_schemagen.relational.generator import (
+from bro_xml_schemagen.relational_schemas import read, types
+from bro_xml_schemagen.relational_schemas.generator import (
     build,
     check_name,
     relational_schema_of,

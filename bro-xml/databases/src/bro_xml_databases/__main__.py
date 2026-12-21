@@ -8,7 +8,7 @@ bro-databases load [--without-files] <type> <database> <file or directory>…
     keeps no source_file: the tables cannot be rebuilt from it then.
 
 The relational schemas themselves are schemagen's:
-`uv run python -m bro_xml_schemagen.relational`.
+`uv run python -m bro_xml_schemagen.relational_schemas`.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import json
 import sys
 from pathlib import Path
 
-from bro_xml_schemagen.relational import read, types
+from bro_xml_schemagen.relational_schemas import read, types
 
 from .load import files
 from .paths import POSTGRES_DDL, SQLITE_DDL

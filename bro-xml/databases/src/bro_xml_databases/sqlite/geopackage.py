@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import struct
 
-from bro_xml_schemagen.relational.model import Point, RelationalSchema
+from bro_xml_schemagen.relational_schemas.model import Point, RelationalSchema
 from sqlalchemy import (
     Column,
     Connection,

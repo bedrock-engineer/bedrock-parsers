@@ -29,7 +29,7 @@ def expected_warnings_path(document: Path) -> Path:
 def parsed_as_json(document: Path) -> tuple[str, str | None]:
     """The object as JSON, and the warnings as JSON, or None when there are none."""
     bro_type = document.parent.name
-    schema = BRO_XML / "schemagen/output/schemas" / f"{bro_type}-object.schema.json"
+    schema = BRO_XML / "schemagen/output/object-schemas" / f"{bro_type}-object.schema.json"
     parser = Parser(json.loads(schema.read_text(encoding="utf-8")))
     parsed = parser.parse(document.read_bytes())
     warnings = to_json(parsed.warnings) + "\n" if parsed.warnings else None
