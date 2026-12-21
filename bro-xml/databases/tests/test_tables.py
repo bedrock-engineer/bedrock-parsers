@@ -31,8 +31,8 @@ def test_a_value_and_the_reason_it_is_missing_cannot_both_be_given(engine):
     row = {"object_hash": "a" * 64}
     for column in root.columns:
         if not column.nullable:
-            row[column.name] = {"float": 1.0, "boolean": True}.get(column.type, "x")
-    required = [o.columns for o in root.one_of if o.required]
+            row[column.name] = {"float64": 1.0, "bool": True}.get(column.type, "x")
+    required = [c.columns for c in root.choice if not c.nullable]
     for columns in required:
         row[columns[0]] = "x"
     table = meta.tables[root.name]

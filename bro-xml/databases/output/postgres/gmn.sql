@@ -178,4 +178,4 @@ COMMENT ON COLUMN gmn.monitoring_tube.end_date IS 'De datum waarop de monitoring
 
 Wanneer het grondwatermonitoringnet wordt beëindigd, blijft de einddatum buisverwijzing afwezig van alle, nog aan actieve meetpunten gekoppelde, monitoringbuizen. Wanneer het meetpunt voor de beëindiging van het meetnet wordt beëindigd, blijft de einddatum buisverwijzing afwezig van de, aan het meetpunt gekoppelde monitoringbuis. Wanneer de verwijzing naar de monitoringbuis (en put) van een actief meetpunt tussentijds wijzigt, wordt de einddatum van de buisverwijzing van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis monitoringbuisVervangen.';
 
-INSERT INTO gmn.relational_schema (type, sha256, object_schema) VALUES ('gmn', 'c1928aca2f435ec55ad7fa1cca917e0228e95eaede2f03cad423e046c3055c6f', '{"version": "1.0.3", "xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd"}');
+INSERT INTO gmn.relational_schema (type, sha256, object_schema) VALUES ('gmn', '1e058a08254202a8c85a66247d51206e37f25c8455373c285c29f48bd56c01a8', '{"version": "1.0.3", "xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd"}');

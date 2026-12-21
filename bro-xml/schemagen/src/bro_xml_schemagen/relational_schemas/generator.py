@@ -34,14 +34,14 @@
   get the name of the object they sit in in front (`delivered_location`,
   `standardized_location`, `delivered_vertical_position_offset`).
 - Its type follows the field's decode: text, codes and BRO's partial dates and
-  times are `text` (so `onbekend` and `2004` keep their meaning), numbers are
-  `float` or `integer`. The types are no database's: each database's DDL maps
-  them (`bro_xml_databases/postgres/ddl.py`).
+  times are `string` (so `onbekend` and `2004` keep their meaning), numbers are
+  `float64` or `int32`. The types are Arrow's: each database's DDL maps them
+  (`bro_xml_databases/postgres/ddl.py`).
 - A location is three columns, `_x`, `_y` and `_epsg`, as in the object schema:
   every database can hold those, and the table names them a point (`points`), so
   a database with geometry can make one. Each keeps the CRS its document gives.
-  The key's types are stated too: `object_hash` is `char(64)`, a fixed length
-  that every database can key on, and each index is an `integer`.
+- The columns of the keys come first: `object_hash` is a `string` of 64
+  characters, and each index is an `int32`.
 - A choice (`bedrock:choice`: GMW's survey is a CPT or a borehole research) holds one
   value with alternatives: exactly one of its columns is set, or at most one when
   it can be absent. So a choice that can be absent is part of its table (an
@@ -55,7 +55,9 @@ The choices (`schemagen/input/<type>-table-choices.json`) are ours, what the sch
 decide: the root table, objects that are part of their table (`inline`) or a
 table of their own (`table`) against the rule, objects kept apart (`separate`),
 tables and columns to rename, and fields to leave out with the reason.
-A path names a field as in `model.py`.
+A path in the choices names a field by the names of the fields from the object down,
+joined by `/` (`conePenetrometerSurvey/trajectory/finalDepth`). Not by `.`, which an
+XML name can hold (`fraction0to0.2um`) and `/` cannot.
 """
 
 from __future__ import annotations
@@ -66,36 +68,44 @@ from collections import Counter
 
 from ..paths import INPUT, OBJECT_SCHEMA_SUFFIX, SCHEMAS, TABLE_CHOICES_SUFFIX
 from .model import (
-    INDEX_TYPE,
     OBJECT_HASH,
-    OBJECT_HASH_TYPE,
+    Choice,
     Column,
-    OneOf,
-    Place,
+    ForeignKey,
     Point,
+    References,
     RelationalSchema,
     Table,
-    join,
 )
 from .reserved import RESERVED
 
 LEAF_DEFS = {"Coded", "Location", "VoidReason", "Measure"}
 TYPES = {
-    "text": "text",
-    "code": "text",
-    "elementName": "text",
-    "date": "text",
-    "boolean": "boolean",
-    "quantity": "float",
-    "number": "float",
-    "integer": "integer",
+    "text": "string",
+    "code": "string",
+    "elementName": "string",
+    "date": "string",
+    "boolean": "bool",
+    "quantity": "float64",
+    "number": "float64",
+    "integer": "int32",
 }
-CSV_TYPES = {"number": "float", "integer": "integer"}
+CSV_TYPES = {"number": "float64", "integer": "int32"}
 NAME = re.compile(r"[a-z][a-z0-9_]*")
 """A table or column name that every database takes without quotes."""
 
 
 MAX_NAME = 63
+
+
+def join(*parts: str) -> str:
+    """The path of the fields `parts`, leaving out empty ones (the root)."""
+    return "/".join(p for p in parts if p)
+
+
+def object_path(path: str) -> str:
+    """A path as the relational schema writes it: with a `/` in front."""
+    return f"/{path}" if path else ""
 
 
 def snake(name: str) -> str:
@@ -269,7 +279,7 @@ class Walk:
         `many`: it can have several rows per document; `listed`: it is a list or a
         CSV block, so it has an index of its own; a shared table has one too, once
         it has met its several places."""
-        table = Table(name="", places=[], key=[], description=description)
+        table = Table(name="", description=description)
         self.base[id(table)] = path
         self.many[id(table)] = many
         self.listed[id(table)] = listed
@@ -340,44 +350,45 @@ class Walk:
             )
 
     def key_tables(self) -> None:
-        """Places with their parents' names, and the keys (see `Table.key`). A
-        shared table points to each parent by the parent's key; where two parents
+        """The keys (see `Table.primary_key`), and the columns of the keys. A shared table points to each parent by the parent's key; where two parents
         have the same key, its last column gets the parent's name in front, unless
         it is that parent's own index (BHR-G's `shell_fraction_soil_index`)."""
         for table in self.tables:
             placements = self.placements[id(table)]
             parents = [parent for _, parent in placements]
             if parents == [None]:
-                table.key = [OBJECT_HASH]
-                table.places = [Place(at="")]
+                table.primary_key = [OBJECT_HASH]
                 continue
             if len(placements) == 1:
                 ((at, parent),) = placements
                 # a list of values: after its one column, as its table's name
                 # can be long (`water_content_determination_removed_material`)
                 own = table.columns[0].name if id(table) in self.values else table.name
-                table.index = f"{own}_index" if self.listed[id(table)] else None
-                table.key = parent.key + ([table.index] if table.index else [])
-                table.places = [Place(at, parent.name, list(parent.key))]
+                index = [f"{own}_index"] if self.listed[id(table)] else []
+                table.primary_key = parent.primary_key + index
+                table.object_path = object_path(at)
+                table.foreign_keys = [foreign_key(parent.primary_key, parent)]
                 continue
-            table.index = f"{table.name}_index"
-            table.key = [OBJECT_HASH, table.index]
-            keys = [tuple(parent.key) for parent in parents]
-            table.places = []
+            table.primary_key = [OBJECT_HASH, f"{table.name}_index"]
+            keys = [tuple(parent.primary_key) for parent in parents]
             for at, parent in placements:
-                *outer, last = parent.key
-                if keys.count(tuple(parent.key)) > 1 and last != parent.index:
+                *outer, last = parent.primary_key
+                if keys.count((*outer, last)) > 1 and last != parent.index:
                     last = f"{parent.name}_{last}"
-                table.places.append(Place(at, parent.name, [*outer, last]))
+                table.foreign_keys.append(
+                    foreign_key([*outer, last], parent, object_path(at))
+                )
         for table in self.tables:
-            for name in table.key + table.parent_columns:
+            for name in table.primary_key + table.parent_columns:
                 check_name(name, f"{self.name}: {table.name}")
             values = {c.name for c in table.columns}
-            if clash := values & set(table.key + table.parent_columns):
+            if clash := values & set(table.primary_key + table.parent_columns):
                 raise ValueError(
                     f"{self.name}: {table.name}.{min(clash)} is both a key "
                     "and a value; rename the value in the choices"
                 )
+        for table in self.tables:
+            table.columns = key_columns(table) + table.columns
 
     def column(
         self,
@@ -395,7 +406,7 @@ class Walk:
         field_of = path.removeprefix(self.base[id(table)]).strip("/")
 
         def add(name, kind, field_, nullable, **metadata) -> Column:
-            column = Column(name=name, type=kind, field=field_, nullable=nullable)
+            column = Column(name, kind, nullable, object_path=object_path(field_))
             for key, value in metadata.items():
                 setattr(column, key, value)
             table.columns.append(column)
@@ -405,7 +416,7 @@ class Walk:
         if "csv" in leaf:
             cell = leaf["csv"]
             types = cell["type"] if isinstance(cell["type"], list) else [cell["type"]]
-            kind = CSV_TYPES.get(next(t for t in types if t != "null"), "text")
+            kind = CSV_TYPES.get(next(t for t in types if t != "null"), "string")
             add(
                 name,
                 kind,
@@ -420,18 +431,18 @@ class Walk:
         if decode == "measure":
             add(
                 name,
-                "float",
+                "float64",
                 join(field_of, "value"),
                 not required,
                 description=description,
             )
-            add(f"{name}_uom", "text", join(field_of, "uom"), not required)
+            add(f"{name}_uom", "string", join(field_of, "uom"), not required)
             return
         if decode == "code":
             code_list = fixed_code_list(leaf)
             add(
                 name,
-                "text",
+                "string",
                 field_of,
                 not required,
                 code_list=code_list,
@@ -440,15 +451,15 @@ class Walk:
             if not code_list:
                 add(
                     f"{name}_code_space",
-                    "text",
+                    "string",
                     join(field_of, "codeSpace"),
                     not required,
                 )
             return
         if decode == "date" and "bro:voidReason" in leaf:
-            date = add(name, "text", field_of, True, description=description)
+            date = add(name, "string", field_of, True, description=description)
             reason = add(
-                f"{name}_void_reason", "text", join(field_of, "voidReason"), True
+                f"{name}_void_reason", "string", join(field_of, "voidReason"), True
             )
             self.alternatives.append((table, [date, reason], required))
             return
@@ -639,18 +650,18 @@ class Walk:
         `_epsg`, which the table names a point. The column itself becomes `_x`, so
         a choice of alternatives that holds it holds the location's `_x`."""
         for column in [c for c in table.columns if c.type == "location"]:
-            name, location = column.name, column.field
+            name, location = column.name, column.object_path
             at = table.columns.index(column)
-            column.name, column.type = f"{name}_x", "float"
-            column.field = join(location, "x")
+            column.name, column.type = f"{name}_x", "float64"
+            column.object_path = f"{location}/x"
             rest = [
                 Column(
                     name=f"{name}_{part}",
                     type=kind,
-                    field=join(location, part),
                     nullable=column.nullable,
+                    object_path=f"{location}/{part}",
                 )
-                for part, kind in (("y", "float"), ("epsg", "text"))
+                for part, kind in (("y", "float64"), ("epsg", "string"))
             ]
             table.columns[at + 1 : at + 1] = rest
             table.points.append(Point(name, *(c.name for c in [column, *rest])))
@@ -664,6 +675,25 @@ class Walk:
                 f"{self.name}: {table.name}.{repeated[0]} is both a column and a "
                 "point, or two of them; rename one in the choices"
             )
+
+
+def foreign_key(
+    columns: list[str], parent: Table, object_path: str | None = None
+) -> ForeignKey:
+    references = References(parent.name, list(parent.primary_key))
+    return ForeignKey(list(columns), references, object_path)
+
+
+def key_columns(table: Table) -> list[Column]:
+    """The columns that are only part of a key: those of the primary key and, for a
+    shared table, those that point to its parents, which may be null."""
+    _, *indexes = table.primary_key
+    return [
+        # a SHA-256 hash in hexadecimal digits
+        Column(OBJECT_HASH, "string", nullable=False, min_length=64, max_length=64),
+        *(Column(name, "int32", nullable=False) for name in indexes),
+        *(Column(name, "int32") for name in table.parent_columns),
+    ]
 
 
 def in_front(prefix: str, name: str) -> str:
@@ -699,7 +729,7 @@ def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSc
         walk.name_columns(table)
         walk.locate(table)
     for table, columns, required in walk.alternatives:
-        table.one_of.append(OneOf([c.name for c in columns], required))
+        table.choice.append(Choice([c.name for c in columns], nullable=not required))
     walk.tables = parents_first(walk)
     walk.key_tables()
     stale = set(walk.omit) - set(walk.omitted)
@@ -717,12 +747,10 @@ def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSc
     if stale:
         raise ValueError(f"{name}: a choice matches no field: {sorted(stale)}")
     return RelationalSchema(
-        type=name,
-        object_hash_type=OBJECT_HASH_TYPE,
-        index_type=INDEX_TYPE,
-        source={"objectSchema": schema.get("bedrock:source", {})},
+        name=name,
+        source=schema.get("bedrock:source", {}),
         tables=walk.tables,
-        omitted=walk.omitted,
+        omitted={object_path(p): reason for p, reason in walk.omitted.items()},
     )
 
 

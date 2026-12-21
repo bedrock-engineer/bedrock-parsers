@@ -245,4 +245,4 @@ COMMENT ON COLUMN gar.analysis.quality_control_status IS '[urn:bro:gar:QualityCo
 
 Bij gegevens met het IMBRO/A kwaliteitsregime kan het voorkomen dat de beoordelingsprocedure onbekend is of dat het niet mogelijk is de volledige procedure uit te voeren omdat daarvoor gegevens ontbreken.';
 
-INSERT INTO gar.relational_schema (type, sha256, object_schema) VALUES ('gar', 'f7a008c7b7f91cbafa7636af41059b2888bb3069cb1a336611c40cfec5cb5e7d', '{"version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd"}');
+INSERT INTO gar.relational_schema (type, sha256, object_schema) VALUES ('gar', 'bab8fe8f9ffe22db7c19925164759f9dd20797643fe60adf96a7ca01ab385244', '{"version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd"}');

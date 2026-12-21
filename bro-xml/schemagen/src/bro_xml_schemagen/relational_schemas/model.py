@@ -1,50 +1,66 @@
 """The relational schema as data: what `generator.py` writes to
 `schemagen/output/relational-schemas/<type>-relational-schema.json`, and what a
 loader reads from there (`RelationalSchema.from_json`). Its format is
-`schemagen/relational-schema.schema.json`.
+`schemagen/relational-schema.schema.json`. The keys in the file are these names in
+camelCase, and a key with its default is left out.
 
-A path names a field in the object: the names of the fields from the object
-down, joined by `/` (`conePenetrometerSurvey/trajectory/finalDepth`). Not by
-`.`, which an XML name can hold (`fraction0to0.2um`) and `/` cannot.
+An `object_path` says where something is in the object: the names of the fields
+from the object down, each after a `/`
+(`/conePenetrometerSurvey/trajectory/finalDepth`). It is a JSON Pointer, except that
+it says nothing about the items of a list.
 """
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+import json
+import re
+from dataclasses import MISSING, dataclass, field, fields
 
 OBJECT_HASH = "object_hash"
 """The first column of every key."""
-OBJECT_HASH_TYPE = "char(64)"
-"""SHA-256 as 64 hexadecimal digits. A fixed length, because some databases
-(MySQL, Oracle) cannot key on text of any length."""
-INDEX_TYPE = "integer"
-
-
-def join(*parts: str) -> str:
-    """The path of the fields `parts`, leaving out empty ones (the root)."""
-    return "/".join(p for p in parts if p)
 
 
 @dataclass
 class Column:
     name: str
     type: str
-    field: str
-    description: str = ""
+    nullable: bool = True
+    min_length: int | None = None
+    max_length: int | None = None
     unit: str = ""
     """The unit the schema fixes for every value (`bedrock:unit`)."""
     code_list: str = ""
     """The code list the schema fixes for every code (its `codeSpace`)."""
-    nullable: bool = True
+    object_path: str | None = None
+    """The path of the value below the object of the table. None for a column that
+    is only part of a key."""
+    description: str = ""
 
 
 @dataclass
-class OneOf:
-    """Columns that hold alternatives of one value, such as a date or the reason
-    it is missing: at most one is set, or exactly one when the value is required."""
+class References:
+    table: str
+    columns: list[str]
+
+
+@dataclass
+class ForeignKey:
+    """The columns that point to the row of the parent: the table of the object
+    that a row's object lies in."""
 
     columns: list[str]
-    required: bool
+    references: References
+    object_path: str | None = None
+    """In a shared table, where its objects are below the object of this parent."""
+
+
+@dataclass
+class Choice:
+    """Columns that hold alternatives of one value, such as a date or the reason it
+    is missing: at most one is set, or exactly one when the value is not nullable."""
+
+    columns: list[str]
+    nullable: bool = True
 
 
 @dataclass
@@ -59,38 +75,43 @@ class Point:
 
 
 @dataclass
-class Place:
-    """Where the object of a table occurs: at `at` below the object of a row of
-    `parent` (the root table: at "" with no parent). `parent_key` are the table's
-    columns that point to that row."""
-
-    at: str
-    parent: str | None = None
-    parent_key: list[str] = field(default_factory=list)
-
-
-@dataclass
 class Table:
     name: str
-    places: list[Place]
-    key: list[str]
+    object_path: str | None = None
+    """Where the table's objects are below the object of its parent. None for the
+    first table, and for a shared table: each of its foreign keys says it."""
+    description: str = ""
+    columns: list[Column] = field(default_factory=list)
+    primary_key: list[str] = field(default_factory=list)
     """`object_hash`, then the index of each list the table lies in, outermost first:
     a row of an electrode is (object_hash, monitoring_tube_index, geo_ohm_cable_index,
     electrode_index). A table of an object held once per row of its parent has
     its parent's key."""
-    index: str | None = None
-    """The table's own index: its position in the list it is, counting from 1 in
-    each row of its parent; for a shared table, in the document. None for an
-    object held once per row of its parent."""
-    description: str = ""
-    columns: list[Column] = field(default_factory=list)
-    one_of: list[OneOf] = field(default_factory=list)
+    foreign_keys: list[ForeignKey] = field(default_factory=list)
+    choice: list[Choice] = field(default_factory=list)
     points: list[Point] = field(default_factory=list)
 
     @property
     def shared(self) -> bool:
         """The same object in several places: each row points to one of them."""
-        return len(self.places) > 1
+        return len(self.foreign_keys) > 1
+
+    @property
+    def index(self) -> str | None:
+        """The table's own index: its position in the list it is, counting from 1 in
+        each row of its parent; for a shared table, in the document. None for an
+        object held once per row of its parent."""
+        if not self.foreign_keys:
+            return None
+        last = self.primary_key[-1]
+        if self.shared or last not in self.foreign_keys[0].columns:
+            return last
+        return None
+
+    @property
+    def value_columns(self) -> list[Column]:
+        """The columns that hold a value of the object."""
+        return [c for c in self.columns if c.object_path is not None]
 
     @property
     def parent_columns(self) -> list[str]:
@@ -98,69 +119,141 @@ class Table:
         once; null where they do not apply."""
         return list(
             dict.fromkeys(
-                n
-                for place in self.places
-                for n in place.parent_key
-                if n not in self.key
+                name
+                for foreign_key in self.foreign_keys
+                for name in foreign_key.columns
+                if name not in self.primary_key
             )
         )
 
-    def pointers(self, place: Place) -> tuple[list[str], list[str]]:
-        """The pointer columns of a shared table that are set when a row lies in
-        `place`, and those that are null then."""
-        own = [n for n in place.parent_key if n not in self.key]
+    def object_path_in(self, foreign_key: ForeignKey) -> str:
+        """Where the table's objects are below the object of one of its parents."""
+        return foreign_key.object_path if self.shared else self.object_path
+
+    def pointers(self, foreign_key: ForeignKey) -> tuple[list[str], list[str]]:
+        """The pointer columns of a shared table that are set when a row points to
+        this one parent, and those that are null then."""
+        own = [n for n in foreign_key.columns if n not in self.primary_key]
         return own, [n for n in self.parent_columns if n not in own]
 
 
 @dataclass
 class RelationalSchema:
-    type: str
-    object_hash_type: str
-    """The type of `object_hash`, the first column of every key."""
-    index_type: str
-    """The type of every index in a key, and of a shared table's pointers."""
+    name: str
     source: dict
+    """What the object schema was generated from: its `bedrock:source`."""
     tables: list[Table]
     omitted: dict[str, str]
+    """The object path of each value that is in no table, with the reason."""
 
     def to_json(self) -> dict:
-        return asdict(self)
+        return {
+            "name": self.name,
+            "source": self.source,
+            "tables": [written(table) for table in self.tables],
+            "omitted": [
+                {"objectPath": path, "reason": reason}
+                for path, reason in self.omitted.items()
+            ],
+        }
 
     @classmethod
     def from_json(cls, data: dict) -> RelationalSchema:
         """The relational schema that `to_json` gave `data`."""
-        tables = [
-            Table(
-                **{
-                    **table,
-                    "places": [Place(**p) for p in table["places"]],
-                    "columns": [Column(**c) for c in table["columns"]],
-                    "one_of": [OneOf(**o) for o in table["one_of"]],
-                    "points": [Point(**p) for p in table["points"]],
-                }
-            )
-            for table in data["tables"]
-        ]
-        return cls(**{**data, "tables": tables})
+        return cls(
+            name=data["name"],
+            source=data["source"],
+            tables=[read_as(Table, table) for table in data["tables"]],
+            omitted={o["objectPath"]: o["reason"] for o in data["omitted"]},
+        )
 
     def table(self, name: str) -> Table:
         return next(t for t in self.tables if t.name == name)
 
     def paths(self, table: Table) -> list[str]:
         """Every path in the document where the object of a table occurs."""
+        if not table.foreign_keys:
+            return [""]
         return [
-            join(above, place.at)
-            for place in table.places
-            for above in (
-                self.paths(self.table(place.parent)) if place.parent else [""]
-            )
+            above + table.object_path_in(foreign_key)
+            for foreign_key in table.foreign_keys
+            for above in self.paths(self.table(foreign_key.references.table))
         ]
 
     def cells(self) -> dict[str, tuple[str, str]]:
         """The (table, column) that holds each value path of the document."""
         return {
-            join(path, column.field): (table.name, column.name)
+            path + column.object_path: (table.name, column.name)
             for table in self.tables
             for path in self.paths(table)
-            for column in table.columns
+            for column in table.value_columns
         }
+
+
+PARTS = {
+    "columns": Column,
+    "references": References,
+    "foreign_keys": ForeignKey,
+    "choice": Choice,
+    "points": Point,
+}
+"""The class of each key that holds objects."""
+
+
+def default_of(f) -> object:
+    if f.default_factory is not MISSING:
+        return f.default_factory()
+    return f.default
+
+
+def written(item) -> dict:
+    """An object of this module as it is in the file."""
+
+    def json_value(value):
+        if isinstance(value, list):
+            return [json_value(v) for v in value]
+        return written(value) if hasattr(value, "__dataclass_fields__") else value
+
+    return {
+        re.sub(r"_(\w)", lambda m: m[1].upper(), f.name): json_value(value)
+        for f in fields(item)
+        if (value := getattr(item, f.name)) != default_of(f)
+    }
+
+
+def read_as(cls: type, data: dict):
+    """The object of `cls` that `written` gave `data`."""
+
+    def value_of(name: str, value):
+        part = PARTS.get(name)
+        if part and isinstance(value, dict):
+            return read_as(part, value)
+        if part and value and isinstance(value[0], dict):
+            return [read_as(part, v) for v in value]
+        return value
+
+    names = {re.sub(r"[A-Z]", lambda m: f"_{m[0].lower()}", key): key for key in data}
+    return cls(**{name: value_of(name, data[key]) for name, key in names.items()})
+
+
+def to_text(data: dict) -> str:
+    """The file: JSON with each column, key, point and omitted path on one line."""
+
+    def one_line(value) -> str:
+        return json.dumps(value, ensure_ascii=False)
+
+    def members(item: dict, indent: str) -> str:
+        lines = []
+        for key, value in item.items():
+            if key == "tables":
+                tables = [f"    {{\n{members(t, ' ' * 6)}\n    }}" for t in value]
+                text = "[\n" + ",\n".join(tables) + f"\n{indent}]"
+            elif isinstance(value, list) and value and isinstance(value[0], dict):
+                items = [f"{indent}  {one_line(v)}" for v in value]
+                text = "[\n" + ",\n".join(items) + f"\n{indent}]"
+            else:
+                text = one_line(value)
+            lines.append(f"{indent}{one_line(key)}: {text}")
+        return ",\n".join(lines)
+
+    return "{\n" + members(data, "  ") + "\n}\n"

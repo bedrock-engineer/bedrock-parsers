@@ -20,11 +20,7 @@ import hashlib
 import json
 
 from bro_xml_schemagen.relational_schemas import model
-from bro_xml_schemagen.relational_schemas.model import (
-    OBJECT_HASH,
-    OBJECT_HASH_TYPE,
-    RelationalSchema,
-)
+from bro_xml_schemagen.relational_schemas.model import OBJECT_HASH, RelationalSchema
 from sqlalchemy import (
     CHAR,
     Boolean,
@@ -47,23 +43,29 @@ from sqlalchemy import (
 from sqlalchemy.types import TypeEngine
 
 TYPES: dict[str, TypeEngine] = {
-    "text": Text(),
-    "boolean": Boolean(),
-    "float": Double(),
-    "integer": Integer(),
+    "string": Text(),
+    "bool": Boolean(),
+    "float64": Double(),
+    "int32": Integer(),
 }
+"""The SQL type of each Arrow type of the relational schema."""
 
 NAMING = {"ix": "ix_%(table_name)s_%(column_0_N_name)s"}
 """Names for the indexes: a database shortens a name that is too long for it."""
 
 
-def sql_type(kind: str) -> TypeEngine:
-    """A type of the relational schema. `char(64)` is CHAR(64), but TEXT in SQLite,
-    which has no text of a fixed length (and a GeoPackage allows no CHAR)."""
-    if kind.startswith("char("):
-        length = int(kind.removeprefix("char(").removesuffix(")"))
-        return CHAR(length).with_variant(Text(), "sqlite")
-    return TYPES[kind]
+def sql_type(column: model.Column) -> TypeEngine:
+    """The type of a column. Text of a fixed length, such as `object_hash`, is
+    CHAR, because some databases (MySQL, Oracle) cannot key on text of any length;
+    but TEXT in SQLite, which has no text of a fixed length (and a GeoPackage
+    allows no CHAR)."""
+    if column.type == "string" and column.min_length == column.max_length is not None:
+        return fixed_text(column.max_length)
+    return TYPES[column.type]
+
+
+def fixed_text(length: int) -> TypeEngine:
+    return CHAR(length).with_variant(Text(), "sqlite")
 
 
 def comment(column: model.Column) -> str | None:
@@ -87,62 +89,44 @@ def metadata(
 ) -> MetaData:
     """The tables of `relational_schema`, in the database schema `schema` if any."""
     meta = MetaData(schema=schema, naming_convention=NAMING)
-    index = sql_type(relational_schema.index_type)
     for table in relational_schema.tables:
         columns = [
-            Column(
-                OBJECT_HASH,
-                sql_type(relational_schema.object_hash_type),
-                nullable=False,
-            ),
-            *(Column(name, index, nullable=False) for name in table.key[1:]),
-            # a shared table's row points to one of its parents
-            *(Column(name, index) for name in table.parent_columns),
-            *(
-                Column(
-                    c.name, sql_type(c.type), nullable=c.nullable, comment=comment(c)
-                )
-                for c in table.columns
-            ),
+            Column(c.name, sql_type(c), nullable=c.nullable, comment=comment(c))
+            for c in table.columns
         ]
         sql = Table(
             table.name,
             meta,
             *columns,
-            PrimaryKeyConstraint(*table.key),
+            PrimaryKeyConstraint(*table.primary_key),
             comment=table.description or None,
         )
-        for place in table.places:
-            if place.parent is None:
-                continue
-            parent = meta.tables[_key(meta, place.parent)]
+        for foreign_key in table.foreign_keys:
+            parent = meta.tables[_key(meta, foreign_key.references.table)]
             sql.append_constraint(
                 ForeignKeyConstraint(
-                    place.parent_key,
-                    [
-                        parent.c[name]
-                        for name in relational_schema.table(place.parent).key
-                    ],
+                    foreign_key.columns,
+                    [parent.c[name] for name in foreign_key.references.columns],
                     ondelete="CASCADE",
                 )
             )
-            if place.parent_key != table.key[: len(place.parent_key)]:
-                Index(None, *(sql.c[name] for name in place.parent_key))
-        for one_of in table.one_of:
-            given = count(sql.c[name].is_not(None) for name in one_of.columns)
+            if foreign_key.columns != table.primary_key[: len(foreign_key.columns)]:
+                Index(None, *(sql.c[name] for name in foreign_key.columns))
+        for choice in table.choice:
+            given = count(sql.c[name].is_not(None) for name in choice.columns)
             sql.append_constraint(
-                CheckConstraint(given == 1 if one_of.required else given <= 1)
+                CheckConstraint(given <= 1 if choice.nullable else given == 1)
             )
         if table.shared:
-            # a row lies in exactly one of its places
-            lies_in = count(
+            # a row points to exactly one of its parents
+            points_to = count(
                 and_(
                     *(sql.c[name].is_not(None) for name in set_),
                     *(sql.c[name].is_(None) for name in unset),
                 )
-                for set_, unset in map(table.pointers, table.places)
+                for set_, unset in map(table.pointers, table.foreign_keys)
             )
-            sql.append_constraint(CheckConstraint(lies_in == 1))
+            sql.append_constraint(CheckConstraint(points_to == 1))
     return meta
 
 
@@ -152,7 +136,7 @@ def _key(meta: MetaData, name: str) -> str:
 
 def source_file_tables(meta: MetaData) -> tuple[Table, Table]:
     """`source_file` and `source_file_warning`, for every type."""
-    sha256 = sql_type(OBJECT_HASH_TYPE)
+    sha256 = fixed_text(64)
     source_file = Table(
         "source_file",
         meta,
@@ -207,9 +191,7 @@ def relational_schema_hash(relational_schema: RelationalSchema) -> str:
 def relational_schema_row(relational_schema: RelationalSchema) -> dict:
     """The row of `relational_schema` that says which relational schema the tables follow."""
     return {
-        "type": relational_schema.type,
+        "type": relational_schema.name,
         "sha256": relational_schema_hash(relational_schema),
-        "object_schema": json.dumps(
-            relational_schema.source["objectSchema"], sort_keys=True
-        ),
+        "object_schema": json.dumps(relational_schema.source, sort_keys=True),
     }

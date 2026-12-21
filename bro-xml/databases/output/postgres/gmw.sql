@@ -369,4 +369,4 @@ CREATE TABLE gmw.survey (
 	CHECK (CASE WHEN (borehole_research IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (geotechnical_cpt_survey IS NOT NULL) THEN 1 ELSE 0 END = 1)
 );
 
-INSERT INTO gmw.relational_schema (type, sha256, object_schema) VALUES ('gmw', '86c21e1b0c5bea33f611fc828537867f8db1dfe23b04c28ed46237957adc0037', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');
+INSERT INTO gmw.relational_schema (type, sha256, object_schema) VALUES ('gmw', '27dfe68703e5e98b47964e66944576d2906d8688dd5d80e1d71cb05f62af78a3', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');

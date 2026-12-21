@@ -94,7 +94,7 @@ def test_a_geopackage_has_a_layer_of_each_point_in_each_crs(loaded):
     if path.suffix != ".gpkg":
         pytest.skip("not a GeoPackage")
     assert query(path, "pragma application_id")[0][0] == geopackage.APPLICATION_ID
-    crs = object_schema(relational_schema.type).get("bedrock:crs", {})
+    crs = object_schema(relational_schema.name).get("bedrock:crs", {})
     expected = {}
     for table in relational_schema.tables:
         for point in table.points:

@@ -30,9 +30,8 @@ def names(name: str) -> set[str]:
         for table in relational_schema["tables"]
         for found in [
             table["name"],
-            *table["key"],
             *(c["name"] for c in table["columns"]),
-            *(p["name"] for p in table["points"]),
+            *(p["name"] for p in table.get("points", [])),
         ]
     }
 

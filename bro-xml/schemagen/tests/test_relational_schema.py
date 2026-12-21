@@ -17,6 +17,7 @@ from bro_xml_schemagen.relational_schemas.generator import (
     relational_schema_of,
     snake,
 )
+from bro_xml_schemagen.relational_schemas.model import to_text
 from jsonschema import Draft202012Validator
 
 TYPES = types()
@@ -59,15 +60,18 @@ def test_a_field_with_a_dot_in_its_name_keeps_it_in_its_path():
     }
     schema = {"properties": {"broId": {"type": "string"}, "sieve": fractions}}
     relational_schema = relational_schema_of("x", schema, {"root": "x"})
-    (column,) = relational_schema.table("sieve").columns
+    (column,) = relational_schema.table("sieve").value_columns
     # paths join field names with /, which an XML name cannot hold
-    assert (column.name, column.field) == ("fraction0to0_2um", "fraction0to0.2um")
+    assert (column.name, column.object_path) == (
+        "fraction0to0_2um",
+        "/fraction0to0.2um",
+    )
 
 
 @pytest.mark.parametrize("name", TYPES)
 def test_the_committed_relational_schema_is_what_the_generator_writes(name):
-    generated = json.loads(json.dumps(build(name).to_json()))
-    assert committed(name) == generated
+    path = RELATIONAL_SCHEMAS / f"{name}{RELATIONAL_SCHEMA_SUFFIX}"
+    assert path.read_text(encoding="utf-8") == to_text(build(name).to_json())
     # and what a loader reads from it is the same relational schema
     assert read(name) == build(name)
 
@@ -83,6 +87,76 @@ def test_the_committed_relational_schema_is_valid_against_its_schema(name):
     assert not errors, "\n".join(errors)
 
 
+@pytest.mark.parametrize("name", TYPES)
+def test_every_key_names_columns_and_tables_that_are_there(name):
+    earlier: dict[str, dict] = {}
+    for table in committed(name)["tables"]:
+        columns = {c["name"]: c for c in table["columns"]}
+        assert len(columns) == len(table["columns"]), table["name"]
+        assert table["name"] not in earlier
+        foreign_keys = table.get("foreignKeys", [])
+        for foreign_key in foreign_keys:
+            # a table comes after the ones it points to, by their primary key
+            parent = earlier[foreign_key["references"]["table"]]
+            assert foreign_key["references"]["columns"] == parent["primaryKey"]
+            assert len(foreign_key["columns"]) == len(parent["primaryKey"])
+        assert all(columns[c]["nullable"] is False for c in table["primaryKey"])
+        for group in [*table.get("choice", []), *foreign_keys]:
+            assert set(group["columns"]) <= set(columns)
+        for point in table.get("points", []):
+            assert {point["x"], point["y"], point["epsg"]} <= set(columns)
+        # a column says where its value is in the object, or is part of a key
+        in_keys = {c for k in foreign_keys for c in k["columns"]}
+        in_keys |= set(table["primaryKey"])
+        without_path = {n for n, c in columns.items() if "objectPath" not in c}
+        assert without_path == in_keys, table["name"]
+        earlier[table["name"]] = table
+
+
+def test_the_file_leaves_out_what_is_empty_and_has_a_line_per_column():
+    text = {"type": ["string", "null"]}
+    depth = {"type": "number", "bedrock:decode": "quantity", "bedrock:unit": "m"}
+    layer = {"type": "array", "items": {"properties": {"depth": depth, "note": text}}}
+    schema = {"properties": {"broId": {"type": "string"}, "layer": layer}}
+    relational_schema = relational_schema_of(
+        "x", schema, {"root": "x", "omit": {"layer/note": "why"}}
+    )
+    assert (
+        to_text(relational_schema.to_json())
+        == """{
+  "name": "x",
+  "source": {},
+  "tables": [
+    {
+      "name": "x",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"}
+      ],
+      "primaryKey": ["object_hash"]
+    },
+    {
+      "name": "layer",
+      "objectPath": "/layer",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "layer_index", "type": "int32", "nullable": false},
+        {"name": "depth", "type": "float64", "nullable": false, "unit": "m", "objectPath": "/depth"}
+      ],
+      "primaryKey": ["object_hash", "layer_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "x", "columns": ["object_hash"]}}
+      ]
+    }
+  ],
+  "omitted": [
+    {"objectPath": "/layer/note", "reason": "why"}
+  ]
+}
+"""
+    )
+
+
 def test_an_object_held_once_is_part_of_its_table_and_one_that_can_be_absent_a_table():
     relational_schema = build("cpt")
     names = {t.name for t in relational_schema.tables}
@@ -93,17 +167,17 @@ def test_an_object_held_once_is_part_of_its_table_and_one_that_can_be_absent_a_t
     assert "trajectory" not in names
     survey = relational_schema.table("geotechnical_cpt_survey")
     final_depth = next(c for c in survey.columns if c.name == "final_depth")
-    assert final_depth.field == "conePenetrometerSurvey/trajectory/finalDepth"
+    assert final_depth.object_path == "/conePenetrometerSurvey/trajectory/finalDepth"
     # parameters is held once too, but the choices make it a table.
     assert "parameters" in names
 
 
 def test_a_wrapped_value_is_a_column_named_after_its_wrapper():
     test = build("cpt").table("dissipation_test")
-    first = test.columns[0]
-    assert (first.name, first.field) == (
+    first = test.value_columns[0]
+    assert (first.name, first.object_path) == (
         "phenomenon_time",
-        "phenomenonTime/timePosition",
+        "/phenomenonTime/timePosition",
     )
 
 
@@ -128,19 +202,19 @@ def small_relational_schema(choices: dict) -> list:
 
 def test_an_inlined_optional_object_gives_nullable_columns_named_after_it_on_a_clash():
     (root,) = small_relational_schema({"inline": {"a": "why", "b": "why"}})
-    columns = {c.name: (c.field, c.nullable) for c in root.columns}
+    columns = {c.name: (c.object_path, c.nullable) for c in root.value_columns}
     # Both have `location` and `note`: each gets its object's name in front, but
     # not twice (`a_location`, not `a_location_location`).
     assert columns == {
-        "bro_id": ("broId", False),
-        "a_location_x": ("a/location/x", True),
-        "a_location_y": ("a/location/y", True),
-        "a_location_epsg": ("a/location/epsg", True),
-        "a_note": ("a/note", True),
-        "b_location_x": ("b/location/x", True),
-        "b_location_y": ("b/location/y", True),
-        "b_location_epsg": ("b/location/epsg", True),
-        "b_note": ("b/note", True),
+        "bro_id": ("/broId", False),
+        "a_location_x": ("/a/location/x", True),
+        "a_location_y": ("/a/location/y", True),
+        "a_location_epsg": ("/a/location/epsg", True),
+        "a_note": ("/a/note", True),
+        "b_location_x": ("/b/location/x", True),
+        "b_location_y": ("/b/location/y", True),
+        "b_location_epsg": ("/b/location/epsg", True),
+        "b_note": ("/b/note", True),
     }
 
 
@@ -165,12 +239,12 @@ def test_a_bro_id_is_an_ordinary_column_and_the_key_is_the_object_hash():
         }
     }
     relational_schema = relational_schema_of("x", schema, {"root": "x"})
-    assert [c.name for c in relational_schema.table("x").columns] == ["bro_id"]
+    assert [c.name for c in relational_schema.table("x").value_columns] == ["bro_id"]
     monitoring_tube = relational_schema.table("monitoring_tube")
-    assert monitoring_tube.key == ["object_hash", "monitoring_tube_index"]
-    assert [(c.name, c.field) for c in monitoring_tube.columns] == [
-        ("bro_id", "broId"),
-        ("tube_number", "tubeNumber"),
+    assert monitoring_tube.primary_key == ["object_hash", "monitoring_tube_index"]
+    assert [(c.name, c.object_path) for c in monitoring_tube.value_columns] == [
+        ("bro_id", "/broId"),
+        ("tube_number", "/tubeNumber"),
     ]
 
 
@@ -181,22 +255,27 @@ def test_a_choice_that_says_what_the_rule_says_already_is_refused():
 
 def test_a_row_is_keyed_by_its_position_in_each_list_it_lies_in():
     relational_schema = build("cpt")
-    assert relational_schema.table("geotechnical_cpt_survey").key == ["object_hash"]
+    assert relational_schema.table("geotechnical_cpt_survey").primary_key == [
+        "object_hash"
+    ]
     # held once per survey: the survey's key
-    assert relational_schema.table("zero_load_measurement").key == ["object_hash"]
-    assert relational_schema.table("dissipation_test").key == [
+    assert relational_schema.table("zero_load_measurement").primary_key == [
+        "object_hash"
+    ]
+    assert relational_schema.table("dissipation_test").primary_key == [
         "object_hash",
         "dissipation_test_index",
     ]
     result = relational_schema.table("dissipation_test_result")
-    assert result.key == [
+    assert result.primary_key == [
         "object_hash",
         "dissipation_test_index",
         "dissipation_test_result_index",
     ]
     # the parent's key is the start of the key, and the foreign key
-    (place,) = result.places
-    assert place.parent_key == ["object_hash", "dissipation_test_index"]
+    (foreign_key,) = result.foreign_keys
+    assert foreign_key.references.table == "dissipation_test"
+    assert foreign_key.columns == ["object_hash", "dissipation_test_index"]
 
 
 def test_a_list_of_values_is_a_table_with_a_row_per_value():
@@ -209,13 +288,15 @@ def test_a_list_of_values_is_a_table_with_a_row_per_value():
         }
     }
     relational_schema = relational_schema_of("x", schema, {"root": "x"})
-    assert [c.name for c in relational_schema.table("x").columns] == ["bro_id"]
+    assert [c.name for c in relational_schema.table("x").value_columns] == ["bro_id"]
     method = relational_schema.table("method")
     # its index is named after its one column, which reads the value itself
-    assert method.key == ["object_hash", "method_index"]
-    assert [(c.name, c.type, c.field, c.nullable) for c in method.columns] == [
-        ("method", "text", "", False),
-        ("method_code_space", "text", "codeSpace", False),
+    assert method.primary_key == ["object_hash", "method_index"]
+    assert [
+        (c.name, c.type, c.object_path, c.nullable) for c in method.value_columns
+    ] == [
+        ("method", "string", "", False),
+        ("method_code_space", "string", "/codeSpace", False),
     ]
 
 
@@ -246,37 +327,41 @@ def layers(choices: dict | None = None, types=("t:Soil", "t:Soil")):
     return relational_schema_of("x", schema, {"root": "x", **(choices or {})})
 
 
+def parents(table) -> list[str]:
+    return [k.references.table for k in table.foreign_keys]
+
+
 def test_the_same_object_in_several_places_is_one_table_pointing_to_one_of_them():
     relational_schema = layers()
     soil = relational_schema.table("soil")
-    assert [(p.parent, p.at) for p in soil.places] == [
-        ("layer", "soil"),
-        ("component", "soil"),
+    assert [(k.references.table, k.object_path) for k in soil.foreign_keys] == [
+        ("layer", "/soil"),
+        ("component", "/soil"),
     ]
     # a soil is held once in a component, but has the table it has in a layer
-    assert relational_schema.table("component").columns == []
+    assert relational_schema.table("component").value_columns == []
     # it points to a layer by the layer's key, to a component by the component's,
     # which starts with the layer's
-    assert soil.key == ["object_hash", "soil_index"]
+    assert soil.primary_key == ["object_hash", "soil_index"]
     assert soil.parent_columns == ["layer_index", "component_index"]
     # a row lies in a layer when only the layer's key is set
-    assert soil.pointers(soil.places[0]) == (["layer_index"], ["component_index"])
+    assert soil.pointers(soil.foreign_keys[0]) == (["layer_index"], ["component_index"])
 
 
 def test_an_object_kept_apart_follows_the_rule_in_each_place():
     relational_schema = layers({"separate": {"layer/component/soil": "why"}})
-    assert [p.parent for p in relational_schema.table("soil").places] == ["layer"]
+    assert parents(relational_schema.table("soil")) == ["layer"]
     # held once in a component: its fields are columns there
-    fields = [c.field for c in relational_schema.table("component").columns]
-    assert fields == ["soil/name", "soil/colour"]
+    columns = relational_schema.table("component").value_columns
+    assert [c.object_path for c in columns] == ["/soil/name", "/soil/colour"]
 
 
 def test_objects_with_the_same_fields_but_different_xsd_types_are_not_shared():
     relational_schema = layers(types=("t:Soil", "t:SoilArchive"))
-    assert [p.parent for p in relational_schema.table("soil").places] == ["layer"]
+    assert parents(relational_schema.table("soil")) == ["layer"]
     # held once in a component: its fields are columns there
-    fields = [c.field for c in relational_schema.table("component").columns]
-    assert fields == ["soil/name", "soil/colour"]
+    columns = relational_schema.table("component").value_columns
+    assert [c.object_path for c in columns] == ["/soil/name", "/soil/colour"]
 
 
 def test_table_names_that_clash_or_are_reserved_grow_their_path_until_unique():
@@ -329,14 +414,14 @@ def test_a_choice_holds_one_value_and_one_that_can_be_absent_is_part_of_its_tabl
     # an absent operator is both numbers null: no table of its own, and its
     # columns carry its name
     root = relational_schema.table("x")
-    assert [c.name for c in root.columns] == [
+    assert [c.name for c in root.value_columns] == [
         "bro_id",
         "boring_operator_chamber_of_commerce_number",
         "boring_operator_european_number",
     ]
-    assert [(o.columns[0], o.required) for o in root.one_of] == [
-        ("boring_operator_chamber_of_commerce_number", False)
+    assert [(c.columns[0], c.nullable) for c in root.choice] == [
+        ("boring_operator_chamber_of_commerce_number", True)
     ]
     # each survey is one of the two
-    (one_of,) = relational_schema.table("survey").one_of
-    assert (one_of.columns, one_of.required) == (["cpt", "borehole_research"], True)
+    (choice,) = relational_schema.table("survey").choice
+    assert (choice.columns, choice.nullable) == (["cpt", "borehole_research"], False)

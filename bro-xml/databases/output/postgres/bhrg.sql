@@ -2979,4 +2979,4 @@ Tijdens de uitvoering kunnen er bijzonderheden worden geconstateerd die extra in
 
 COMMENT ON COLUMN bhrg.volumetric_mass_density_solids_material_irregularity.material_irregularity IS '[urn:bro:bhrg:MaterialIrregularity]';
 
-INSERT INTO bhrg.relational_schema (type, sha256, object_schema) VALUES ('bhrg', '1ebe871cf0b93b070299ea02c18ed1de8ffcbf05688be23911d37058a5bf29ac', '{"version": "3.2.0", "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd"}');
+INSERT INTO bhrg.relational_schema (type, sha256, object_schema) VALUES ('bhrg', '960585dcde05b780e42d0cd90cb49e2af9a21353378b34544d1d3c50cd2d3e6b', '{"version": "3.2.0", "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd"}');

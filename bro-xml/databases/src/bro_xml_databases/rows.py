@@ -2,11 +2,11 @@
 
 The projection needs nothing but the parsed object and the relational schema, as
 `bro_xml_schemagen.relational_schemas.read` gives it: each table reads the instances of its
-object below each row of its parent, at each of its places (one, or one per list
+object below each row of its parent, at its object path (one, or one per list
 item or CSV row), keys each by its parent's key and its position in the list it
 is (a shared table: in the document, pointing to the row it was found in), and
-reads each column from its field. A code is read as its code. A table of a list of
-values has a row per value, whose column reads the value itself (field "").
+reads each column from its object path. A code is read as its code. A table of a list of
+values has a row per value, whose column reads the value itself (object path "").
 """
 
 from __future__ import annotations
@@ -14,6 +14,11 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 from bro_xml_schemagen.relational_schemas.model import Column, RelationalSchema
+
+
+def names(object_path: str) -> list[str]:
+    """The names of the fields on the way to `object_path`."""
+    return [name for name in object_path.split("/") if name]
 
 
 def instances(node, path: list[str]) -> Iterator[dict]:
@@ -45,7 +50,7 @@ def document_order(node, order: dict[int, int] | None = None) -> dict[int, int]:
 
 def value(instance: dict, column: Column):
     node = instance
-    for name in [n for n in column.field.split("/") if n]:
+    for name in names(column.object_path):
         if not isinstance(node, dict):
             return None
         node = node.get(name)
@@ -58,9 +63,9 @@ def value(instance: dict, column: Column):
             # a void date: its reason has a column of its own
             return None
         raise ValueError(
-            f"{column.field}: a {sorted(node)} object for a {column.type} column"
+            f"{column.object_path}: a {sorted(node)} object for a {column.type} column"
         )
-    if column.type == "text":
+    if column.type == "string":
         return str(node)
     return node
 
@@ -76,14 +81,12 @@ def project(
         str, dict[int, tuple]
     ] = {}  # per table: object id → key after object_hash
     for table in relational_schema.tables:
-        objects = []  # (object, its place, the object of the row it lies in)
-        for place in table.places:
-            if place.parent is None:
-                objects.append((parsed, place, None))
-                continue
-            at = [p for p in place.at.split("/") if p]
-            for owner in found[place.parent]:
-                objects += [(o, place, owner) for o in instances(owner, at)]
+        # (object, the foreign key to its parent, the object of the row it lies in)
+        objects = [] if table.foreign_keys else [(parsed, None, None)]
+        for foreign_key in table.foreign_keys:
+            path = names(table.object_path_in(foreign_key))
+            for owner in found[foreign_key.references.table]:
+                objects += [(o, foreign_key, owner) for o in instances(owner, path)]
         # a text in a list of values is no object: it takes its owner's place,
         # and the stable sort keeps it in its list's order
         objects.sort(
@@ -95,8 +98,8 @@ def project(
         keys[table.name] = {}
         positions: dict[int, int] = {}  # per row of the parent: items so far
         table_rows = []
-        for number, (instance, place, owner) in enumerate(objects, 1):
-            above = keys[place.parent][id(owner)] if place.parent else ()
+        for number, (instance, foreign_key, owner) in enumerate(objects, 1):
+            above = keys[foreign_key.references.table][id(owner)] if foreign_key else ()
             if table.shared:
                 key = (number,)
             elif table.index:
@@ -107,14 +110,14 @@ def project(
             keys[table.name][id(instance)] = key
             # the key starts with the object hash (`object_hash`)
             row = {
-                table.key[0]: object_hash,
-                **dict(zip(table.key[1:], key, strict=True)),
+                table.primary_key[0]: object_hash,
+                **dict(zip(table.primary_key[1:], key, strict=True)),
             }
             for name in table.parent_columns:
                 row[name] = None
             if table.shared:
-                row.update(zip(place.parent_key[1:], above, strict=True))
-            for column in table.columns:
+                row.update(zip(foreign_key.columns[1:], above, strict=True))
+            for column in table.value_columns:
                 row[column.name] = value(instance, column)
             table_rows.append(row)
         rows[table.name] = table_rows

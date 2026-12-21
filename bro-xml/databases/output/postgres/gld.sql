@@ -290,4 +290,4 @@ CREATE TABLE gld.value (
 	FOREIGN KEY(object_hash, observation_index, point_index, qualifier_index) REFERENCES gld.qualifier_constraint (object_hash, observation_index, point_index, qualifier_index) ON DELETE CASCADE
 );
 
-INSERT INTO gld.relational_schema (type, sha256, object_schema) VALUES ('gld', 'fcbdbe546d2b539dae1815b658bd045fa1c3240cec0c2cc5f067a6acb67d6301', '{"version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd"}');
+INSERT INTO gld.relational_schema (type, sha256, object_schema) VALUES ('gld', '62bad9f9f9345c07fd273e45015d11084c4b76fd570b442ad7efb4bb8172c239', '{"version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd"}');

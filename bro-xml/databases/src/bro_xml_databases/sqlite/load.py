@@ -58,7 +58,7 @@ class Sqlite:
     def prepare(self, relational_schema: RelationalSchema) -> bool:
         self.relational_schema = relational_schema
         self.meta = tables(relational_schema, self.geopackage)
-        self.crs = object_schema(relational_schema.type).get("bedrock:crs", {})
+        self.crs = object_schema(relational_schema.name).get("bedrock:crs", {})
         connection = self.connection
         if self.geopackage:
             geopackage.initialize(connection, self.crs)
@@ -70,11 +70,11 @@ class Sqlite:
                 self.relational_schema_table.c.sha256,
             )
         ).all()
-        others = {t for t, _ in current} - {relational_schema.type}
+        others = {t for t, _ in current} - {relational_schema.name}
         if others:
             raise ValueError(
                 f"The file holds the tables of {', '.join(sorted(others))}, "
-                f"not {relational_schema.type}: a file holds one type"
+                f"not {relational_schema.name}: a file holds one type"
             )
         if [s for _, s in current] == [relational_schema_hash(relational_schema)]:
             connection.commit()

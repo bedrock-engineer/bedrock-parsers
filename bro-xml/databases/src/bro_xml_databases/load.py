@@ -96,7 +96,7 @@ def projected(
 def rebuild(database: Database, relational_schema: RelationalSchema, parser: Parser):
     """Refill the tables from the files of this type stored in `source_file`."""
     objects = {}
-    for content in database.stored(relational_schema.type):
+    for content in database.stored(relational_schema.name):
         parsed = parser.parse(content).object
         objects.setdefault(object_hash(parsed), parsed)
     database.write([], [], projected(relational_schema, objects))
@@ -143,7 +143,7 @@ def load(
             source_files.append(
                 {
                     "file_hash": file_hash,
-                    "type": relational_schema.type,
+                    "type": relational_schema.name,
                     OBJECT_HASH: hash_,
                     "file_name": Path(file_name).name,
                     "content": xml,

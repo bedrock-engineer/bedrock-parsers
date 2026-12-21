@@ -1,523 +1,108 @@
 {
-  "type": "gmn",
-  "object_hash_type": "char(64)",
-  "index_type": "integer",
-  "source": {
-    "objectSchema": {
-      "xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd",
-      "version": "1.0.3"
-    }
-  },
+  "name": "gmn",
+  "source": {"xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd", "version": "1.0.3"},
   "tables": [
     {
       "name": "groundwater_monitoring_net",
-      "places": [
-        {
-          "at": "",
-          "parent": null,
-          "parent_key": []
-        }
-      ],
-      "key": [
-        "object_hash"
-      ],
-      "index": null,
-      "description": "",
       "columns": [
-        {
-          "name": "registration_object",
-          "type": "text",
-          "field": "registrationObject",
-          "description": "The name of the element in the BRO-XML file that held the BRO entry.",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "bro_id",
-          "type": "text",
-          "field": "broId",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "delivery_accountable_party",
-          "type": "text",
-          "field": "deliveryAccountableParty",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "object_id_accountable_party",
-          "type": "text",
-          "field": "objectIdAccountableParty",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "delivery_responsible_party",
-          "type": "text",
-          "field": "deliveryResponsibleParty",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "quality_regime",
-          "type": "text",
-          "field": "qualityRegime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "name",
-          "type": "text",
-          "field": "name",
-          "description": "De naam waaronder het monitoringnet bekend is.\n\nDit is een naam die binnen het werkveld herkenbaar is. De identificatie die de bronhouder in zijn eigen administratie gebruikt, voordat het grondwatermonitoringnet was geregistreerd in de basisregistratie ondergrond, ligt vast in object-ID bronhouder.",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "delivery_context",
-          "type": "text",
-          "field": "deliveryContext",
-          "description": "De rechtsgrond op basis waarvan, of bij afwezigheid daarvan, de activiteit naar aanleiding waarvan, het betreffende gegeven is aangeleverd aan de basisregistratie ondergrond.\n\nDe wetgever stipuleert dat het gegeven moet zijn vastgelegd om inzicht te geven in de relatie met de taken van een bestuursorgaan. Het gegeven geeft inzicht in de maatschappelijke betekenis van de informatie. Het betreft hier de huidige rechtsgrond op basis waarvan de monitoring plaatsvindt. Aangezien de wetgeving kan veranderen gedurende de periode van monitoren, terwijl het monitoringdoel gelijk kan blijven, geldt dat de rechtsgrond gedurende de levensduur van het grondwatermonitoringnet kan veranderen. Het kader aanlevering van een grondwatermonitoringnet kan anders zijn dan het kader aanlevering van een grondwatermonitoringput waarnaar vanuit een meetpunt in het grondwatermonitoringnet wordt verwezen.",
-          "unit": "",
-          "code_list": "urn:bro:gmn:DeliveryContext",
-          "nullable": false
-        },
-        {
-          "name": "monitoring_purpose",
-          "type": "text",
-          "field": "monitoringPurpose",
-          "description": "Het doel waarvoor de monitoring in het grondwatermonitoringnet plaatsvindt.\n\nVoor de aspecten kwaliteit en kwantiteit zijn er verschillende monitoringdoelen. In het geval dat er in het kader van het grondwatermonitoringnet metingen aan zowel de kwaliteit als de kwantiteit worden gedaan, wordt het monitoringdoel bij het primaire, meest belangrijke aspect vastgelegd.",
-          "unit": "",
-          "code_list": "urn:bro:gmn:MonitoringPurpose",
-          "nullable": false
-        },
-        {
-          "name": "groundwater_aspect",
-          "type": "text",
-          "field": "groundwaterAspect",
-          "description": "Het aspect van grondwater dat wordt gemonitord in het grondwatermonitoringnet.\n\nIn het geval dat er in het kader van het grondwatermonitoringnet metingen aan zowel de kwaliteit als de kwantiteit worden gedaan, wordt in dit attribuut het primaire, meest belangrijke aspect vastgelegd.",
-          "unit": "",
-          "code_list": "urn:bro:gmn:GroundwaterAspect",
-          "nullable": false
-        },
-        {
-          "name": "start_date_monitoring",
-          "type": "text",
-          "field": "monitoringNetHistory/startDateMonitoring",
-          "description": "De datum die het begin aangeeft van de periode waarin het monitoren van het grondwater plaatsvindt.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "start_date_monitoring_void_reason",
-          "type": "text",
-          "field": "monitoringNetHistory/startDateMonitoring/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "end_date_monitoring",
-          "type": "text",
-          "field": "monitoringNetHistory/endDateMonitoring",
-          "description": "De datum die het einde aangeeft van de periode waarin de grondwatermonitoring plaatsvindt.\n\nDe bronhouder geeft de einddatum op wanneer het monitoren in het kader van het monitoringnet eindigt. Tot die tijd blijft de einddatum leeg.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "end_date_monitoring_void_reason",
-          "type": "text",
-          "field": "monitoringNetHistory/endDateMonitoring/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "object_registration_time",
-          "type": "text",
-          "field": "registrationHistory/objectRegistrationTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "registration_status",
-          "type": "text",
-          "field": "registrationHistory/registrationStatus",
-          "description": "",
-          "unit": "",
-          "code_list": "urn:bro:RegistrationStatus",
-          "nullable": false
-        },
-        {
-          "name": "latest_addition_time",
-          "type": "text",
-          "field": "registrationHistory/latestAdditionTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "registration_completion_time",
-          "type": "text",
-          "field": "registrationHistory/registrationCompletionTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "corrected",
-          "type": "boolean",
-          "field": "registrationHistory/corrected",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "latest_correction_time",
-          "type": "text",
-          "field": "registrationHistory/latestCorrectionTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "under_review",
-          "type": "boolean",
-          "field": "registrationHistory/underReview",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "under_review_time",
-          "type": "text",
-          "field": "registrationHistory/underReviewTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "deregistered",
-          "type": "boolean",
-          "field": "registrationHistory/deregistered",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "deregistration_time",
-          "type": "text",
-          "field": "registrationHistory/deregistrationTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "reregistered",
-          "type": "boolean",
-          "field": "registrationHistory/reregistered",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "reregistration_time",
-          "type": "text",
-          "field": "registrationHistory/reregistrationTime",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
+        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
+        {"name": "delivery_accountable_party", "type": "string", "objectPath": "/deliveryAccountableParty"},
+        {"name": "object_id_accountable_party", "type": "string", "objectPath": "/objectIdAccountableParty"},
+        {"name": "delivery_responsible_party", "type": "string", "objectPath": "/deliveryResponsibleParty"},
+        {"name": "quality_regime", "type": "string", "nullable": false, "objectPath": "/qualityRegime"},
+        {"name": "name", "type": "string", "nullable": false, "objectPath": "/name", "description": "De naam waaronder het monitoringnet bekend is.\n\nDit is een naam die binnen het werkveld herkenbaar is. De identificatie die de bronhouder in zijn eigen administratie gebruikt, voordat het grondwatermonitoringnet was geregistreerd in de basisregistratie ondergrond, ligt vast in object-ID bronhouder."},
+        {"name": "delivery_context", "type": "string", "nullable": false, "codeList": "urn:bro:gmn:DeliveryContext", "objectPath": "/deliveryContext", "description": "De rechtsgrond op basis waarvan, of bij afwezigheid daarvan, de activiteit naar aanleiding waarvan, het betreffende gegeven is aangeleverd aan de basisregistratie ondergrond.\n\nDe wetgever stipuleert dat het gegeven moet zijn vastgelegd om inzicht te geven in de relatie met de taken van een bestuursorgaan. Het gegeven geeft inzicht in de maatschappelijke betekenis van de informatie. Het betreft hier de huidige rechtsgrond op basis waarvan de monitoring plaatsvindt. Aangezien de wetgeving kan veranderen gedurende de periode van monitoren, terwijl het monitoringdoel gelijk kan blijven, geldt dat de rechtsgrond gedurende de levensduur van het grondwatermonitoringnet kan veranderen. Het kader aanlevering van een grondwatermonitoringnet kan anders zijn dan het kader aanlevering van een grondwatermonitoringput waarnaar vanuit een meetpunt in het grondwatermonitoringnet wordt verwezen."},
+        {"name": "monitoring_purpose", "type": "string", "nullable": false, "codeList": "urn:bro:gmn:MonitoringPurpose", "objectPath": "/monitoringPurpose", "description": "Het doel waarvoor de monitoring in het grondwatermonitoringnet plaatsvindt.\n\nVoor de aspecten kwaliteit en kwantiteit zijn er verschillende monitoringdoelen. In het geval dat er in het kader van het grondwatermonitoringnet metingen aan zowel de kwaliteit als de kwantiteit worden gedaan, wordt het monitoringdoel bij het primaire, meest belangrijke aspect vastgelegd."},
+        {"name": "groundwater_aspect", "type": "string", "nullable": false, "codeList": "urn:bro:gmn:GroundwaterAspect", "objectPath": "/groundwaterAspect", "description": "Het aspect van grondwater dat wordt gemonitord in het grondwatermonitoringnet.\n\nIn het geval dat er in het kader van het grondwatermonitoringnet metingen aan zowel de kwaliteit als de kwantiteit worden gedaan, wordt in dit attribuut het primaire, meest belangrijke aspect vastgelegd."},
+        {"name": "start_date_monitoring", "type": "string", "objectPath": "/monitoringNetHistory/startDateMonitoring", "description": "De datum die het begin aangeeft van de periode waarin het monitoren van het grondwater plaatsvindt."},
+        {"name": "start_date_monitoring_void_reason", "type": "string", "objectPath": "/monitoringNetHistory/startDateMonitoring/voidReason"},
+        {"name": "end_date_monitoring", "type": "string", "objectPath": "/monitoringNetHistory/endDateMonitoring", "description": "De datum die het einde aangeeft van de periode waarin de grondwatermonitoring plaatsvindt.\n\nDe bronhouder geeft de einddatum op wanneer het monitoren in het kader van het monitoringnet eindigt. Tot die tijd blijft de einddatum leeg."},
+        {"name": "end_date_monitoring_void_reason", "type": "string", "objectPath": "/monitoringNetHistory/endDateMonitoring/voidReason"},
+        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
+        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
+        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
+        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
+        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
+        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
+        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
+        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
+        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
+        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
+        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
+        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"}
       ],
-      "one_of": [
-        {
-          "columns": [
-            "start_date_monitoring",
-            "start_date_monitoring_void_reason"
-          ],
-          "required": true
-        },
-        {
-          "columns": [
-            "end_date_monitoring",
-            "end_date_monitoring_void_reason"
-          ],
-          "required": false
-        }
-      ],
-      "points": []
+      "primaryKey": ["object_hash"],
+      "choice": [
+        {"columns": ["start_date_monitoring", "start_date_monitoring_void_reason"], "nullable": false},
+        {"columns": ["end_date_monitoring", "end_date_monitoring_void_reason"]}
+      ]
     },
     {
       "name": "intermediate_event",
-      "places": [
-        {
-          "at": "monitoringNetHistory/intermediateEvent",
-          "parent": "groundwater_monitoring_net",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "intermediate_event_index"
-      ],
-      "index": "intermediate_event_index",
+      "objectPath": "/monitoringNetHistory/intermediateEvent",
       "description": "Een gebeurtenis die na het starten van het grondwatermonitoringnet maar voor het beëindigen ervan heeft plaatsgevonden.",
       "columns": [
-        {
-          "name": "event_name",
-          "type": "text",
-          "field": "eventName",
-          "description": "De benaming van de tussentijdse gebeurtenis.\n\nHet gegeven staat niet in een brondocument. In de basisregistratie ondergrond wordt het gegeven afgeleid op het moment dat het betreffende brondocument (voor het toevoegen van een meetpunt, het beëindigen van een meetpunt of het vervangen van de verwijzing naar een monitoringbuis) wordt aangeleverd.",
-          "unit": "",
-          "code_list": "urn:bro:gmn:EventName",
-          "nullable": false
-        },
-        {
-          "name": "event_date",
-          "type": "text",
-          "field": "eventDate",
-          "description": "De datum waarop de tussentijdse gebeurtenis heeft plaatsgevonden.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "event_date_void_reason",
-          "type": "text",
-          "field": "eventDate/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "measuring_point_code",
-          "type": "text",
-          "field": "measuringPointCode",
-          "description": "Het door de bronhouder aangeleverde identificerend gegeven van het meetpunt.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "intermediate_event_index", "type": "int32", "nullable": false},
+        {"name": "event_name", "type": "string", "nullable": false, "codeList": "urn:bro:gmn:EventName", "objectPath": "/eventName", "description": "De benaming van de tussentijdse gebeurtenis.\n\nHet gegeven staat niet in een brondocument. In de basisregistratie ondergrond wordt het gegeven afgeleid op het moment dat het betreffende brondocument (voor het toevoegen van een meetpunt, het beëindigen van een meetpunt of het vervangen van de verwijzing naar een monitoringbuis) wordt aangeleverd."},
+        {"name": "event_date", "type": "string", "objectPath": "/eventDate", "description": "De datum waarop de tussentijdse gebeurtenis heeft plaatsgevonden."},
+        {"name": "event_date_void_reason", "type": "string", "objectPath": "/eventDate/voidReason"},
+        {"name": "measuring_point_code", "type": "string", "objectPath": "/measuringPointCode", "description": "Het door de bronhouder aangeleverde identificerend gegeven van het meetpunt."}
       ],
-      "one_of": [
-        {
-          "columns": [
-            "event_date",
-            "event_date_void_reason"
-          ],
-          "required": true
-        }
+      "primaryKey": ["object_hash", "intermediate_event_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "groundwater_monitoring_net", "columns": ["object_hash"]}}
       ],
-      "points": []
+      "choice": [
+        {"columns": ["event_date", "event_date_void_reason"], "nullable": false}
+      ]
     },
     {
       "name": "measuring_point",
-      "places": [
-        {
-          "at": "measuringPoint",
-          "parent": "groundwater_monitoring_net",
-          "parent_key": [
-            "object_hash"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "measuring_point_index"
-      ],
-      "index": "measuring_point_index",
-      "description": "",
+      "objectPath": "/measuringPoint",
       "columns": [
-        {
-          "name": "measuring_point_code",
-          "type": "text",
-          "field": "measuringPointCode",
-          "description": "Het door de bronhouder aangeleverde identificerend gegeven van het meetpunt.",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "start_date",
-          "type": "text",
-          "field": "startDate",
-          "description": "De datum waarop het meetpunt als onderdeel van het grondwatermonitoringnet is gestart.\n\nDe startdatum van de meetpunten die gelijk worden geregistreerd met het starten van het registratie object, wordt afgeleid van de begindatum monitoring van de entiteit Monitoringnetgeschiedenis. Wanneer een meetpunt na het starten van de registratie wordt geregistreerd, wordt de startdatum van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis meetpuntToevoegen.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "start_date_void_reason",
-          "type": "text",
-          "field": "startDate/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "end_date",
-          "type": "text",
-          "field": "endDate",
-          "description": "De datum waarop het meetpunt als onderdeel van het grondwatermonitoringnet is beëindigd.\n\nWanneer het grondwatermonitoringnet wordt beëindigd, blijft de einddatum van alle nog actieve meetpunten afwezig. Wanneer het meetpunt voor de beëindiging van het meetnet wordt beëindigd, wordt de einddatum van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis meetpuntBeeindigen.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "end_date_void_reason",
-          "type": "text",
-          "field": "endDate/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "measuring_point_index", "type": "int32", "nullable": false},
+        {"name": "measuring_point_code", "type": "string", "nullable": false, "objectPath": "/measuringPointCode", "description": "Het door de bronhouder aangeleverde identificerend gegeven van het meetpunt."},
+        {"name": "start_date", "type": "string", "objectPath": "/startDate", "description": "De datum waarop het meetpunt als onderdeel van het grondwatermonitoringnet is gestart.\n\nDe startdatum van de meetpunten die gelijk worden geregistreerd met het starten van het registratie object, wordt afgeleid van de begindatum monitoring van de entiteit Monitoringnetgeschiedenis. Wanneer een meetpunt na het starten van de registratie wordt geregistreerd, wordt de startdatum van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis meetpuntToevoegen."},
+        {"name": "start_date_void_reason", "type": "string", "objectPath": "/startDate/voidReason"},
+        {"name": "end_date", "type": "string", "objectPath": "/endDate", "description": "De datum waarop het meetpunt als onderdeel van het grondwatermonitoringnet is beëindigd.\n\nWanneer het grondwatermonitoringnet wordt beëindigd, blijft de einddatum van alle nog actieve meetpunten afwezig. Wanneer het meetpunt voor de beëindiging van het meetnet wordt beëindigd, wordt de einddatum van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis meetpuntBeeindigen."},
+        {"name": "end_date_void_reason", "type": "string", "objectPath": "/endDate/voidReason"}
       ],
-      "one_of": [
-        {
-          "columns": [
-            "start_date",
-            "start_date_void_reason"
-          ],
-          "required": true
-        },
-        {
-          "columns": [
-            "end_date",
-            "end_date_void_reason"
-          ],
-          "required": false
-        }
+      "primaryKey": ["object_hash", "measuring_point_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "groundwater_monitoring_net", "columns": ["object_hash"]}}
       ],
-      "points": []
+      "choice": [
+        {"columns": ["start_date", "start_date_void_reason"], "nullable": false},
+        {"columns": ["end_date", "end_date_void_reason"]}
+      ]
     },
     {
       "name": "monitoring_tube",
-      "places": [
-        {
-          "at": "monitoringTube",
-          "parent": "measuring_point",
-          "parent_key": [
-            "object_hash",
-            "measuring_point_index"
-          ]
-        }
-      ],
-      "key": [
-        "object_hash",
-        "measuring_point_index",
-        "monitoring_tube_index"
-      ],
-      "index": "monitoring_tube_index",
-      "description": "",
+      "objectPath": "/monitoringTube",
       "columns": [
-        {
-          "name": "bro_id",
-          "type": "text",
-          "field": "broId",
-          "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond.",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "tube_number",
-          "type": "integer",
-          "field": "tubeNumber",
-          "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond.",
-          "unit": "",
-          "code_list": "",
-          "nullable": false
-        },
-        {
-          "name": "start_date",
-          "type": "text",
-          "field": "startDate",
-          "description": "De datum waarop de monitoringbuis in de grondwatermonitoringput als meetpunt in het grondwatermonitoringnet is gestart.\n\nDe startdatum van de buisverwijzing van de meetpunten die gelijk worden geregistreerd met het starten van het registratie object, wordt afgeleid van de begindatum monitoring van de entiteit Monitoringnetgeschiedenis. Wanneer een meetpunt na het starten van de registratie wordt geregistreerd, wordt de startdatum van de buisverwijzing van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis meetpuntToevoegen. Wanneer de verwijzing naar de monitoringbuis (en put) van een actief meetpunt tussentijds wijzigt, wordt de startdatum van de buisverwijzing van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis monitoringbuisVervangen.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "start_date_void_reason",
-          "type": "text",
-          "field": "startDate/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "end_date",
-          "type": "text",
-          "field": "endDate",
-          "description": "De datum waarop de monitoringbuis in de grondwatermonitoringput als meetpunt in het grondwatermonitoringnet is beëindigd.\n\nWanneer het grondwatermonitoringnet wordt beëindigd, blijft de einddatum buisverwijzing afwezig van alle, nog aan actieve meetpunten gekoppelde, monitoringbuizen. Wanneer het meetpunt voor de beëindiging van het meetnet wordt beëindigd, blijft de einddatum buisverwijzing afwezig van de, aan het meetpunt gekoppelde monitoringbuis. Wanneer de verwijzing naar de monitoringbuis (en put) van een actief meetpunt tussentijds wijzigt, wordt de einddatum van de buisverwijzing van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis monitoringbuisVervangen.",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        },
-        {
-          "name": "end_date_void_reason",
-          "type": "text",
-          "field": "endDate/voidReason",
-          "description": "",
-          "unit": "",
-          "code_list": "",
-          "nullable": true
-        }
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "measuring_point_index", "type": "int32", "nullable": false},
+        {"name": "monitoring_tube_index", "type": "int32", "nullable": false},
+        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId", "description": "De identificatie van de grondwatermonitoringput in de basisregistratie ondergrond."},
+        {"name": "tube_number", "type": "int32", "nullable": false, "objectPath": "/tubeNumber", "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond."},
+        {"name": "start_date", "type": "string", "objectPath": "/startDate", "description": "De datum waarop de monitoringbuis in de grondwatermonitoringput als meetpunt in het grondwatermonitoringnet is gestart.\n\nDe startdatum van de buisverwijzing van de meetpunten die gelijk worden geregistreerd met het starten van het registratie object, wordt afgeleid van de begindatum monitoring van de entiteit Monitoringnetgeschiedenis. Wanneer een meetpunt na het starten van de registratie wordt geregistreerd, wordt de startdatum van de buisverwijzing van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis meetpuntToevoegen. Wanneer de verwijzing naar de monitoringbuis (en put) van een actief meetpunt tussentijds wijzigt, wordt de startdatum van de buisverwijzing van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis monitoringbuisVervangen."},
+        {"name": "start_date_void_reason", "type": "string", "objectPath": "/startDate/voidReason"},
+        {"name": "end_date", "type": "string", "objectPath": "/endDate", "description": "De datum waarop de monitoringbuis in de grondwatermonitoringput als meetpunt in het grondwatermonitoringnet is beëindigd.\n\nWanneer het grondwatermonitoringnet wordt beëindigd, blijft de einddatum buisverwijzing afwezig van alle, nog aan actieve meetpunten gekoppelde, monitoringbuizen. Wanneer het meetpunt voor de beëindiging van het meetnet wordt beëindigd, blijft de einddatum buisverwijzing afwezig van de, aan het meetpunt gekoppelde monitoringbuis. Wanneer de verwijzing naar de monitoringbuis (en put) van een actief meetpunt tussentijds wijzigt, wordt de einddatum van de buisverwijzing van het meetpunt afgeleid van de datum gebeurtenis van de tussentijdse gebeurtenis monitoringbuisVervangen."},
+        {"name": "end_date_void_reason", "type": "string", "objectPath": "/endDate/voidReason"}
       ],
-      "one_of": [
-        {
-          "columns": [
-            "start_date",
-            "start_date_void_reason"
-          ],
-          "required": true
-        },
-        {
-          "columns": [
-            "end_date",
-            "end_date_void_reason"
-          ],
-          "required": false
-        }
+      "primaryKey": ["object_hash", "measuring_point_index", "monitoring_tube_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "measuring_point_index"], "references": {"table": "measuring_point", "columns": ["object_hash", "measuring_point_index"]}}
       ],
-      "points": []
+      "choice": [
+        {"columns": ["start_date", "start_date_void_reason"], "nullable": false},
+        {"columns": ["end_date", "end_date_void_reason"]}
+      ]
     }
   ],
-  "omitted": {}
+  "omitted": []
 }

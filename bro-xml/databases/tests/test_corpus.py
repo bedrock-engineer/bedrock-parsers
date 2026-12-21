@@ -14,7 +14,7 @@ from bro_xml_databases.rows import project
 from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
 from bro_xml_schemagen.paths import BRO_XML
 from bro_xml_schemagen.relational_schemas import read, types
-from bro_xml_schemagen.relational_schemas.model import RelationalSchema, join
+from bro_xml_schemagen.relational_schemas.model import RelationalSchema
 
 # Does every value the parser produces land in exactly one cell?
 #
@@ -34,13 +34,13 @@ def leaves(node, path: str = "") -> Iterator[str]:
             yield from leaves(item, path)
     elif isinstance(node, dict):
         if set(node) == {"voidReason"}:
-            yield join(path, "voidReason")
+            yield f"{path}/voidReason"
         elif set(node) == {"code", "codeSpace"}:
             yield path
-            yield join(path, "codeSpace")
+            yield f"{path}/codeSpace"
         else:
             for key, value in node.items():
-                yield from leaves(value, join(path, key))
+                yield from leaves(value, f"{path}/{key}")
     elif node is not None:
         yield path
 
@@ -50,11 +50,11 @@ def produced(parsed: dict) -> Counter:
 
 
 def stored(relational_schema: RelationalSchema, rows: dict[str, list[dict]]) -> Counter:
-    """Filled cells per (table, column)."""
+    """Filled cells per (table, column), without the columns of the keys."""
     counts: Counter = Counter()
     for table in relational_schema.tables:
         for row in rows.get(table.name, []):
-            for column in table.columns:
+            for column in table.value_columns:
                 if row.get(column.name) is not None:
                     counts[table.name, column.name] += 1
     return counts
@@ -67,7 +67,7 @@ def differences(
     (table, column) that should hold a value, or by its path if none does."""
     cells = relational_schema.cells()
     code_lists = {
-        join(path, "codeSpace")
+        f"{path}/codeSpace"
         for path, (table, column) in cells.items()
         if next(
             c for c in relational_schema.table(table).columns if c.name == column
@@ -134,10 +134,10 @@ def test_the_rows_fit_their_arrow_schema_and_break_no_constraint(corpus):
                 for column in table.columns:
                     if not column.nullable and row[column.name] is None:
                         broken.add((table.name, column.name, "not null"))
-                for one_of in table.one_of:
-                    filled = sum(row[c] is not None for c in one_of.columns)
-                    if filled > 1 or (one_of.required and not filled):
-                        broken.add((table.name, ", ".join(one_of.columns), "one of"))
+                for choice in table.choice:
+                    filled = sum(row[c] is not None for c in choice.columns)
+                    if filled > 1 or (not choice.nullable and not filled):
+                        broken.add((table.name, ", ".join(choice.columns), "choice"))
     assert broken == set()
 
 

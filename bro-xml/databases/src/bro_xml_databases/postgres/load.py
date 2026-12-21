@@ -61,7 +61,7 @@ class Postgres:
 
     def prepare(self, relational_schema: RelationalSchema) -> bool:
         self.relational_schema = relational_schema
-        postgres_schema = relational_schema.type
+        postgres_schema = relational_schema.name
         self.execute(bookkeeping(postgres_schema, self.keeps_files))
         current = self.column(f"select sha256 from {postgres_schema}.relational_schema")
         if current == [relational_schema_hash(relational_schema)]:
@@ -92,7 +92,7 @@ class Postgres:
         if not hashes:
             return set()
         relational_schema = self.relational_schema
-        root = f"{relational_schema.type}.{relational_schema.tables[0].name}"
+        root = f"{relational_schema.name}.{relational_schema.tables[0].name}"
         return set(
             self.column(
                 f"select {OBJECT_HASH} from {root} where {OBJECT_HASH} = any($1)",
@@ -120,7 +120,7 @@ class Postgres:
                         name,
                         data,
                         mode="append",
-                        db_schema_name=relational_schema.type,
+                        db_schema_name=relational_schema.name,
                     )
         self.connection.commit()
 

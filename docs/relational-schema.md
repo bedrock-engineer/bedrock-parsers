@@ -44,8 +44,8 @@ would add a join for very little.
 
 **The primary key** of every table starts with `object_hash`: a hash of the object that the row
 comes from (see [The object hash](#the-object-hash)). The same data always gets the same hash, so
-loading it twice changes nothing. It is always 64 characters, so its type is `char(64)`: a fixed
-length, which every database can use in a key. Some, such as MySQL and Oracle, cannot use text of
+loading it twice changes nothing. It is always 64 characters (`minLength` and `maxLength` 64), so
+in a database it is `char(64)`: a fixed length, which every database can use in a key. Some, such as MySQL and Oracle, cannot use text of
 any length. An ID in the data, such as a BRO-ID, is an ordinary column. It
 may be missing, and objects with different data may have the same one.
 
@@ -65,6 +65,42 @@ enough: you also need to know of which log. These are two rows of `layer`, from 
 
 **A foreign key** points to the parent: the table the object sits in. For `cpt_result` that
 is `cpt`, and for `layer` it is `descriptive_borehole_log`.
+
+## The relational schema file
+
+Each type has one relational schema, such as `cpt-relational-schema.json`. It is JSON in a format of our
+own, which `bro-xml/schemagen/relational-schema.schema.json` defines. This is `dissipation_test`, with some
+columns left out:
+
+```json
+{
+  "name": "dissipation_test",
+  "objectPath": "/conePenetrometerSurvey/dissipationTest",
+  "columns": [
+    {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+    {"name": "dissipation_test_index", "type": "int32", "nullable": false},
+    {"name": "penetration_length", "type": "float64", "nullable": false, "unit": "m", "objectPath": "/penetrationLength"}
+  ],
+  "primaryKey": ["object_hash", "dissipation_test_index"],
+  "foreignKeys": [
+    {"columns": ["object_hash"], "references": {"table": "geotechnical_cpt_survey", "columns": ["object_hash"]}}
+  ]
+}
+```
+
+- **`objectPath`** says where something is in the object. That of a table starts at the object of its parent, and
+  that of a column at the object of the table. So `penetration_length` is at
+  `/conePenetrometerSurvey/dissipationTest/penetrationLength` in the CPT object. A column without one is only
+  part of a key.
+- **`type`** is an Arrow type: `string`, `bool`, `int32` or `float64`. Every database has a type for each.
+- **`nullable`** is only there when it is `false`: then every row has a value.
+- **`choice`** lists columns of which at most one has a value, such as a date and the reason why it is missing. With
+  `"nullable": false`, exactly one has a value.
+- **`points`** lists the columns that together are a location.
+- **`omitted`**, next to the tables, lists what is in the object but in no table, with the reason.
+- **A table in several places** has an `objectPath` in each foreign key, instead of one of its own. See the next section.
+
+A key that would be empty is left out.
 
 ## An object in several places
 
@@ -89,7 +125,8 @@ takes it without quotes. SQLite takes all of them. The lists are in `bro-xml/sch
 A reserved name gets something in front, like a taken one: GLD's `procedure` becomes `observation_procedure`.
 
 A path names a field: the names of the fields from the object down, joined by `/`, such as
-`trajectory/finalDepth`. Not by `.`, because an XML name can hold a `.` but never a `/`.
+`trajectory/finalDepth`. Not by `.`, because an XML name can hold a `.` but never a `/`. An `objectPath` in the
+relational schema starts with a `/`, like a JSON Pointer.
 
 | | In the object | In the tables |
 |---|---|---|
