@@ -40,7 +40,7 @@
       "pattern": "^[\\w.-]+:[\\w.-]+$"
     },
     "bedrock:choice": {
-      "description": "Objects: the XSD type's content is a choice, so exactly one of the fields is there (GMW's survey: a CPT or a borehole research). The fields are still each nullable, as any absent field. A parser ignores it.",
+      "description": "Objects: the XSD type's content is a choice, so exactly one of the object properties is there (GMW's survey: a CPT or a borehole research). The object properties are still each nullable, as any absent object property. A parser ignores it.",
       "const": true
     },
     "bedrock:at": {

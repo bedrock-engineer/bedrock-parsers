@@ -48,7 +48,7 @@ IGNORED_ATTRIBUTES = {
     # `decode` patch says the same.
     f"{{{XSI}}}type",
     # Why an ISO element is empty: GLD's gmd:identificationInfo, whose content BRO's
-    # profile comments out, so the schema has no field for it.
+    # profile comments out, so the schema has no object property for it.
     f"{{{GCO}}}nilReason",
     # ISO 19139's code list value (gmd:CI_RoleCode): codeListValue repeats the
     # text, and codeList names the ISO 19115 list the element is.

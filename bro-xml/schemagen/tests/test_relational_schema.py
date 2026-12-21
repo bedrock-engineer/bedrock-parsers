@@ -51,7 +51,7 @@ def test_a_name_reserved_too_long_or_with_another_character_is_refused():
         check_name("fraction0to0.2um", "bhrg")
 
 
-def test_a_field_with_a_dot_in_its_name_keeps_it_in_its_path():
+def test_an_object_property_with_a_dot_in_its_name_keeps_it_in_its_path():
     fractions = {
         "type": "array",
         "items": {
@@ -63,7 +63,7 @@ def test_a_field_with_a_dot_in_its_name_keeps_it_in_its_path():
     schema = {"properties": {"broId": {"type": "string"}, "sieve": fractions}}
     relational_schema = relational_schema_of("x", schema, {})
     (column,) = relational_schema.table("x_sieve").value_columns
-    # paths join field names with /, which an XML name cannot hold
+    # paths join object property names with /, which an XML name cannot hold
     assert (column.name, column.object_path) == (
         "fraction0to0_2um",
         "/fraction0to0.2um",
@@ -131,7 +131,7 @@ def test_a_view_has_the_columns_of_all_bro_types_together():
         together("x", [one, [Column("c", "string")]])
 
 
-def test_a_view_has_the_bro_types_that_have_its_fields():
+def test_a_view_has_the_bro_types_that_have_its_object_properties():
     assert set(VIEWS["bro_registration_history"].sources) == set(types())
     # a GMN names its wells, so it has no location of its own
     assert set(VIEWS["bro_location"].sources) == {"bhrg", "bhrgt", "cpt", "gmw"}
@@ -155,7 +155,7 @@ def test_the_location_view_says_where_an_object_is_and_at_what_level():
         assert set(sources) == columns, bro_type
 
 
-def test_the_ground_level_has_one_name_in_the_view_and_the_name_of_its_field_in_the_tables():
+def test_the_ground_level_has_one_name_in_the_view_and_the_name_of_its_object_property_in_the_tables():
     sources = VIEWS["bro_location"].sources
     levels = {b: columns["ground_level_position"] for b, columns in sources.items()}
     offset = "delivered_vertical_position_offset"
@@ -170,9 +170,14 @@ def test_the_ground_level_has_one_name_in_the_view_and_the_name_of_its_field_in_
     assert offset not in sources["gmw"].values()
 
 
-def test_a_decision_for_a_view_that_matches_no_field_is_an_error():
-    decision = {"fields": ["deliveredLocation"], "columns": {"depth": ["a/b"]}}
-    with pytest.raises(ValueError, match="x: a decision matches no field: a/b"):
+def test_a_decision_for_a_view_that_matches_no_object_property_is_an_error():
+    decision = {
+        "objectProperties": ["deliveredLocation"],
+        "columns": {"depth": ["a/b"]},
+    }
+    with pytest.raises(
+        ValueError, match="x: a decision matches no object property: a/b"
+    ):
         view("x", decision, [read("cpt")])
 
 
@@ -225,7 +230,7 @@ def test_an_object_held_once_is_part_of_its_table_and_one_that_can_be_absent_a_t
     # Lists (dissipationTest), CSV blocks, and objects that can be absent.
     assert {"cpt_dissipation_test", "cpt_result"} <= names
     assert {"cpt_additional_investigation", "cpt_zero_load_measurement"} <= names
-    # trajectory is held once: its fields are columns of the survey.
+    # trajectory is held once: its object properties are columns of the survey.
     assert "cpt_trajectory" not in names
     survey = relational_schema.table("cpt")
     final_depth = next(c for c in survey.columns if c.name == "final_depth")
@@ -243,7 +248,7 @@ def test_a_wrapped_value_is_a_column_named_after_its_wrapper():
     )
 
 
-def test_a_field_the_schema_requires_and_does_not_let_be_nil_is_not_null():
+def test_an_object_property_the_schema_requires_and_does_not_let_be_nil_is_not_null():
     survey = build("cpt").table("cpt")
     columns = {c.name: c.nullable for c in survey.columns}
     # finalDepth is 1..1; predrilledDepth is 1..1 but nillable.
@@ -297,7 +302,7 @@ def test_a_point_has_the_crs_that_the_object_schema_fixes():
 
 def test_a_bro_id_is_an_ordinary_column_and_the_key_is_the_object_hash():
     # GMN's measuring points list monitoring tubes, each a well's BRO-ID: a column
-    # named after its field, like the network's own
+    # named after its object property, like the network's own
     tube = {
         "properties": {"broId": {"type": "string"}, "tubeNumber": {"type": "integer"}}
     }
@@ -375,10 +380,10 @@ def test_a_list_of_numbers_is_refused():
 
 def layers(decisions: dict | None = None, types=("t:Soil", "t:Soil")):
     """Layers, each with a soil that can be absent and components that always have
-    one: the same object (XSD type), with the same fields, in two places."""
-    fields = {"name": {"type": "string"}, "colour": {"type": "string"}}
+    one: the same object (XSD type), with the same object properties, in two places."""
+    properties = {"name": {"type": "string"}, "colour": {"type": "string"}}
     layer_soil, component_soil = (
-        {"bedrock:type": t, "properties": fields} for t in types
+        {"bedrock:type": t, "properties": properties} for t in types
     )
     schema = {
         "properties": {
@@ -426,22 +431,22 @@ def test_the_same_object_in_several_places_is_one_table_pointing_to_one_of_them(
 def test_an_object_kept_apart_follows_the_rule_in_each_place():
     relational_schema = layers({"separate": {"layer/component/soil": "why"}})
     assert parents(relational_schema.table("x_soil")) == ["x_layer"]
-    # held once in a component: its fields are columns there
+    # held once in a component: its object properties are columns there
     columns = relational_schema.table("x_component").value_columns
     assert [c.object_path for c in columns] == ["/soil/name", "/soil/colour"]
 
 
-def test_objects_with_the_same_fields_but_different_xsd_types_are_not_shared():
+def test_objects_with_the_same_object_properties_but_different_xsd_types_are_not_shared():
     relational_schema = layers(types=("t:Soil", "t:SoilArchive"))
     assert parents(relational_schema.table("x_soil")) == ["x_layer"]
-    # held once in a component: its fields are columns there
+    # held once in a component: its object properties are columns there
     columns = relational_schema.table("x_component").value_columns
     assert [c.object_path for c in columns] == ["/soil/name", "/soil/colour"]
 
 
 def test_table_names_that_clash_grow_their_path_until_unique():
-    def listed(*fields, **lists):
-        properties = {f: {"type": "string"} for f in fields}
+    def listed(*names, **lists):
+        properties = {name: {"type": "string"} for name in names}
         return {"type": "array", "items": {"properties": {**properties, **lists}}}
 
     schema = {

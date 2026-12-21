@@ -14,7 +14,7 @@ from collections.abc import Iterator
 
 
 def names(object_path: str) -> list[str]:
-    """The names of the fields on the way to `object_path`."""
+    """The names of the object properties on the way to `object_path`."""
     return [name for name in object_path.split("/") if name]
 
 

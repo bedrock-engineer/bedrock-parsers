@@ -1,6 +1,6 @@
 """Reference: an element that can only carry a link is read as its `xlink:href`.
 
-That is `gml:ReferenceType` (empty content), a property of `gml:AbstractFeature`
+That is `gml:ReferenceType` (empty content), a GML property of `gml:AbstractFeature`
 (which any feature type may stand in for, so its content cannot be described),
 and a link to open content (`xs:any`, like O&M's `procedure`).
 """

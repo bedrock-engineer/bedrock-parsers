@@ -4,7 +4,7 @@ loader reads from there (`RelationalSchema.from_json`). Its format is
 `schemagen/relational-schema.schema.json`. The keys in the file are these names in
 camelCase, and a key with its default is left out.
 
-An `object_path` says where something is in the object: the names of the fields
+An `object_path` says where something is in the object: the names of the object properties
 from the object down, each after a `/`
 (`/conePenetrometerSurvey/trajectory/finalDepth`). It is a JSON Pointer, except that
 it says nothing about the items of a list.

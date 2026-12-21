@@ -7,10 +7,10 @@ A parser that understands these keywords can read every BRO type, without knowin
 CPTs or monitoring wells. [schemagen](bro-schemagen.md) generates the schemas.
 
 We use JSON Schema because it is a standard, so existing tools can check an object against it and
-generate types from it. The `bedrock:` and `bro:` keywords are in the same file, so everything about a field is in
+generate types from it. The `bedrock:` and `bro:` keywords are in the same file, so everything about an object property is in
 one place.
 
-## One field, from the XML to the object
+## One object property, from the XML to the object
 
 The final depth of a CPT in the XML:
 
@@ -18,7 +18,7 @@ The final depth of a CPT in the XML:
 <cptcommon:finalDepth uom="m">20.062</cptcommon:finalDepth>
 ```
 
-The same field in the object schema:
+The same object property in the object schema:
 
 ```json
 "finalDepth": {
@@ -62,8 +62,8 @@ cpt object                             the object for one CPT
     └── …
 ```
 
-- **Every field is always there.** A field that the file does not have is `null`, or an empty list. So
-  all objects of a BRO type have the same fields, whatever is in the file.
+- **Every object property is always there.** An object property that the file does not have is `null`, or an empty list. So
+  all objects of a BRO type have the same object properties, whatever is in the file.
 - `registrationObject` is the name of the XML element that holds the BRO entry, which BRO's XSD calls a
   registration object. For a GMW or GMN it says whether you have the current data, see
   [BRO data quirks](bro-data-quirks.md#a-gmw-or-gmn-comes-as-it-is-now-or-as-it-was-first-delivered).
@@ -84,7 +84,7 @@ This holds for every BRO type, unless a point names one.
 
 - **What is around the BRO entry in the file**, such as the time of the download. It is about the request, see
   [BRO data quirks](bro-data-quirks.md#a-file-holds-more-than-the-bro-entry).
-- **Fields that BRO says a BRO type does not use**, such as `observedProperty` in a CPT. They come from O&M. So far
+- **Object properties that BRO says a BRO type does not use**, such as `observedProperty` in a CPT. They come from O&M. So far
   only the [supplement](bro-schemagen.md#the-input) of CPT names any. If one has text anyway, the parser warns.
 - **The structure of open content**, where the XSD allows any XML. It is read as one text, unless the supplement
   says which element it holds. In a CPT, open content only occurs inside lists that are empty in every test

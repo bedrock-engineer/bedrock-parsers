@@ -6,7 +6,7 @@
       "description": "BRO publishes a SWE DataRecord for each of the six CSV blocks of the lab analysis next to the XSD, and documents name each block's record (swe:elementType/@name, @xlink:href). The XSD types all six as one bhrgtcom:DataArrayType.",
       "url": "https://schema.broservices.nl/xsd/bhrgtcommon/2.1/"
     },
-    "fields": {
+    "objectProperties": {
       "boreholeSampleAnalysis.investigatedInterval.settlementCharacteristicsDetermination.determinationStep.heightChangeDuringSettlement": {
         "href": "https://schema.broservices.nl/xsd/bhrgtcommon/2.1/HeightAtSpecificState.xml",
         "name": "HeightAtSpecificState"

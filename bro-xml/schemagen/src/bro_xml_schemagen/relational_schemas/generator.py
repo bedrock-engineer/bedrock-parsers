@@ -2,9 +2,9 @@
 
 - The registration object is a table, and so is each list of objects and each
   CSV block.
-- An object held once (1..1) is part of the table it sits in: its fields are
+- An object held once (1..1) is part of the table it sits in: its object properties are
   columns there. An object that can be absent (0..1) is a table of its own, so an
-  absent object is told apart from one whose fields are all empty. The decisions
+  absent object is told apart from one whose object properties are all empty. The decisions
   can turn either way round, with the reason.
 - An object that only wraps one value (GML's `phenomenonTime/timePosition`) is
   that value: a column named after the object.
@@ -23,7 +23,7 @@
   numbered in the document (`soil_index`), and each row points to the one row it
   lies in by that row's key, the other pointers null. The decisions can keep such
   an object apart (`separate`).
-- A table is named after its object, a column after its field, in snake_case,
+- A table is named after its object, a column after its object property, in snake_case,
   with any other character an underscore (BHR-G's `fraction0to0.2um` is
   `fraction0to0_2um`). Table names that clash each get one more part of
   their path in front until none do (GMW's `survey` and `event_data_survey`).
@@ -33,7 +33,7 @@
   Columns of one table that would share a name, or whose name a database reserves (`reserved.py`),
   get the name of the object they sit in in front (`delivered_location`,
   `standardized_location`, `delivered_vertical_position_offset`).
-- Its type follows the field's decode: text, codes and BRO's partial dates and
+- Its type follows the object property's decode: text, codes and BRO's partial dates and
   times are `string` (so `onbekend` and `2004` keep their meaning), numbers are
   `float64` or `int32`. The types are Arrow's: `sql/generator.py` has
   the type of each database.
@@ -47,7 +47,7 @@
   value with alternatives: exactly one of its columns is set, or at most one when
   it can be absent. So a choice that can be absent is part of its table (an
   operator: a KvK or a European company number), not a table of its own.
-- A field whose schema does not allow null is `not null`, unless it sits in an
+- An object property whose schema does not allow null is `not null`, unless it sits in an
   optional object that is part of its table; an absent object with a table of
   its own has no row, so its table needs no exception.
   The schema's description and unit become the column's comment.
@@ -55,8 +55,8 @@
 The decisions (`schemagen/input/<bro type>-table-decisions.json`) are ours, what the schema cannot
 decide: objects that are part of their table (`inline`) or a
 table of their own (`table`) against the rule, objects kept apart (`separate`),
-tables and columns to rename, and fields to leave out with the reason.
-A path in the decisions names a field by the names of the fields from the object down,
+tables and columns to rename, and object properties to leave out with the reason.
+A path in the decisions names an object property by the names from the object down,
 joined by `/` (`conePenetrometerSurvey/trajectory/finalDepth`). Not by `.`, which an
 XML name can hold (`fraction0to0.2um`) and `/` cannot.
 """
@@ -98,7 +98,7 @@ MAX_NAME = 63
 
 
 def join(*parts: str) -> str:
-    """The path of the fields `parts`, leaving out empty ones (the root)."""
+    """The path of the object properties `parts`, leaving out empty ones (the root)."""
     return "/".join(p for p in parts if p)
 
 
@@ -145,14 +145,14 @@ class Walk:
         self.separate: dict[str, str] = decisions.get("separate", {})
         self.tables: list[Table] = []
         self.omitted: dict[str, str] = {}
-        # per column: the path of its field, and the object it sits in within
+        # per column: the path of its object property, and the object it sits in within
         # its table (None at the table's own level), for naming it at the end
         self.sources: dict[int, tuple[str, str | None]] = {}
-        # per column: what follows the name of its field (`_uom`, `_void_reason`)
+        # per column: what follows the name of its object property (`_uom`, `_void_reason`)
         self.suffixes: dict[int, str] = {}
         self.objects: set[str] = set()
         # per table: the path of its object where it was first met, which its
-        # columns' fields and its places below it are relative to
+        # columns' object properties and its places below it are relative to
         self.base: dict[int, str] = {}
         self.many: dict[int, bool] = {}
         self.listed: dict[int, bool] = {}
@@ -201,8 +201,8 @@ class Walk:
         return None
 
     def shape(self, raw: dict) -> tuple:
-        """What a field holds, whatever its own name and how often it occurs: two
-        objects with the same shape hold the same fields, alike."""
+        """What an object property holds, whatever its own name and how often it occurs: two
+        objects with the same shape hold the same object properties, alike."""
         kind, resolved = self.kind(raw)
         if kind == "csv":
             return ("csv", tuple(raw["bedrock:decoder"]["columns"]))
@@ -210,8 +210,12 @@ class Walk:
             return (
                 kind,
                 tuple(
-                    (name, nullable(field), self.shape(field))
-                    for name, field in resolved["properties"].items()
+                    (
+                        name,
+                        nullable(object_property_schema),
+                        self.shape(object_property_schema),
+                    )
+                    for name, object_property_schema in resolved["properties"].items()
                 ),
             )
         if kind == "values":
@@ -414,12 +418,10 @@ class Walk:
         number and `_uom`, a code whose code list the schema leaves open its code
         and `_code_space`, and a date that can be void its date and
         `_void_reason`: what the schema fixes is the column's metadata instead."""
-        field_of = path.removeprefix(self.base[id(table)]).strip("/")
+        object_property_path = path.removeprefix(self.base[id(table)]).strip("/")
 
-        def add(column_name, kind, field_, nullable, **metadata) -> Column:
-            column = Column(
-                column_name, kind, nullable, object_path=object_path(field_)
-            )
+        def add(column_name, kind, at, nullable, **metadata) -> Column:
+            column = Column(column_name, kind, nullable, object_path=object_path(at))
             for key, value in metadata.items():
                 setattr(column, key, value)
             table.columns.append(column)
@@ -434,7 +436,7 @@ class Walk:
             add(
                 name,
                 kind,
-                field_of,
+                object_property_path,
                 not required,
                 unit=cell.get("bedrock:unit", ""),
                 description=cell.get("description", ""),
@@ -449,18 +451,20 @@ class Walk:
             add(
                 name,
                 "float64",
-                join(field_of, "value"),
+                join(object_property_path, "value"),
                 not required,
                 description=description,
             )
-            add(f"{name}_uom", "string", join(field_of, "uom"), not required)
+            add(
+                f"{name}_uom", "string", join(object_property_path, "uom"), not required
+            )
             return
         if decode == "code":
             code_list = fixed(leaf, "codeSpace")
             add(
                 name,
                 text,
-                field_of,
+                object_property_path,
                 not required,
                 code_list=code_list,
                 description=description,
@@ -469,21 +473,30 @@ class Walk:
                 add(
                     f"{name}_code_space",
                     text,
-                    join(field_of, "codeSpace"),
+                    join(object_property_path, "codeSpace"),
                     not required,
                 )
             return
         if decode == "date" and "bro:voidReason" in leaf:
-            date = add(name, "string", field_of, True, description=description)
+            date = add(
+                name, "string", object_property_path, True, description=description
+            )
             reason = add(
-                f"{name}_void_reason", "string", join(field_of, "voidReason"), True
+                f"{name}_void_reason",
+                "string",
+                join(object_property_path, "voidReason"),
+                True,
             )
             self.alternatives.append((table, [date, reason], required))
             return
         if decode == "gmlLocation":
             # one column while the columns are named, three after (`locate`)
             location = add(
-                name, "location", field_of, not required, description=description
+                name,
+                "location",
+                object_property_path,
+                not required,
+                description=description,
             )
             self.locations.append(location)
             self.crs[id(location)] = fixed(leaf, "epsg")
@@ -491,7 +504,7 @@ class Walk:
         add(
             name,
             text if listed else TYPES[decode],
-            field_of,
+            object_property_path,
             not required,
             unit=leaf.get("bedrock:unit", ""),
             description=description,
@@ -601,7 +614,7 @@ class Walk:
         optional: bool = False,
         inside: str | None = None,
     ) -> None:
-        """The fields of `node` into `table`. `optional`: `node` is an object that
+        """The object properties of `node` into `table`. `optional`: `node` is an object that
         can be absent and is part of `table`; `inside`: the name of that object."""
         for name, raw in node["properties"].items():
             path = join(at, name)
@@ -732,17 +745,17 @@ def in_front(prefix: str, name: str) -> str:
 
 
 def fixed(raw: dict, name: str) -> str:
-    """What the schema fixes for the field `name` of a value, or "": the `codeSpace` of
+    """What the schema fixes for the object property `name` of a value, or "": the `codeSpace` of
     a code (its code list), or the `epsg` of a location."""
     for node in [raw, *raw.get("anyOf", [])]:
-        field = node.get("properties", {}).get(name, {})
-        if "const" in field:
-            return field["const"]
+        object_property_schema = node.get("properties", {}).get(name, {})
+        if "const" in object_property_schema:
+            return object_property_schema["const"]
     return ""
 
 
 def nullable(raw: dict) -> bool:
-    """The field's schema allows null."""
+    """The object property's schema allows null."""
     types = raw.get("type")
     if types == "null" or (isinstance(types, list) and "null" in types):
         return True
@@ -776,7 +789,9 @@ def relational_schema_of(name: str, schema: dict, decisions: dict) -> Relational
     stale |= {p for p in [*walk.inline, *walk.own_table] if p not in walk.objects}
     stale |= {p for p in walk.separate if p not in walk.separable}
     if stale:
-        raise ValueError(f"{name}: a decision matches no field: {sorted(stale)}")
+        raise ValueError(
+            f"{name}: a decision matches no object property: {sorted(stale)}"
+        )
     return RelationalSchema(
         name=name,
         source=schema.get("bedrock:source", {}),

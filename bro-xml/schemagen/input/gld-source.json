@@ -5,7 +5,7 @@
     "source": {
       "description": "BRO's GLD documents: each slot BRO's profiles leave open (an abstract head, xs:any, an untyped element) holds this element (bro-xml/testdata/gld, and GLD000000010000 from BRO's API)."
     },
-    "fields": {
+    "objectProperties": {
       "observation.metadata": "wml2:ObservationMetadata",
       "observation.phenomenonTime": "gml:TimePeriod",
       "observation.procedure": "wml2:ObservationProcess",
@@ -17,7 +17,7 @@
     "source": {
       "description": "BRO's GLD documents: BRO fills the untyped NamedValue values with coded values (bro-xml/testdata/gld)."
     },
-    "fields": {
+    "objectProperties": {
       "observation.metadata.parameter.value": "code",
       "observation.procedure.parameter.value": "code",
       "observation.parameter.value": "code"
@@ -28,7 +28,7 @@
       "description": "Catalogus Grondwaterstandonderzoek (GLD) §5.3.5.1 observatie ID, §5.3.8.1 observatieproces ID, §5.3.9.1 tijdmeetwaardereeks ID: each \"het door de bronhouder aangeleverde identificerend gegeven\", authentic and unique within the GLD; the gml:id carries it. BRO's API addresses an observation by it: /gm/gld/v1/objects/{broId}/observations/{observationId}.",
       "url": "https://docs.geostandaarden.nl/bro/gld/"
     },
-    "fields": [
+    "objectProperties": [
       "observation",
       "observation.procedure",
       "observation.result"

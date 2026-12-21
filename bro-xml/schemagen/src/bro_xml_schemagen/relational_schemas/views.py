@@ -1,8 +1,8 @@
 """The views that put BRO types together: `bro_location` and `bro_registration_history`.
 
-A view has the columns that the main tables of the BRO types have for some fields of the
-object, such as `deliveredLocation/location`. Which fields, and which of them mean the same in
-different BRO types, is in `schemagen/input/bro-table-decisions.json`. A column that a BRO
+A view has the columns that the main tables of the BRO types have for some object
+object properties, such as `deliveredLocation/location`. Which ones, and which of them mean the
+same in different BRO types, is in `schemagen/input/bro-table-decisions.json`. A column that a BRO
 type does not have is null in its rows.
 """
 
@@ -33,22 +33,22 @@ def views(schemas: list[RelationalSchema]) -> list[View]:
 
 
 def view(name: str, decision: dict, schemas: list[RelationalSchema]) -> View:
-    """One view. A decision has the `fields` whose columns it takes, and in `columns` the
-    names under which it takes the first of some fields that a BRO type has."""
+    """One view. A decision has the `objectProperties` whose columns it takes, and in `columns` the
+    names under which it takes the first of some object properties that a BRO type has."""
     check_paths(name, decision, schemas)
     tables: list[list[Column]] = []
     sources: dict[str, dict[str, str]] = {}
     for schema in schemas:
         main = schema.tables[0]
-        fields = list(decision["fields"])
+        properties = list(decision["objectProperties"])
         renamed: dict[str, str] = {}
         for new_name, paths in decision.get("columns", {}).items():
             first = next((path for path in paths if columns_at(main, [path])), None)
             if first:
                 (column,) = columns_at(main, [first])
-                fields.append(first)
+                properties.append(first)
                 renamed[column.name] = new_name
-        columns = columns_at(main, fields)
+        columns = columns_at(main, properties)
         if not columns:
             continue
         sources[schema.name] = {renamed.get(c.name, c.name): c.name for c in columns}
@@ -57,12 +57,12 @@ def view(name: str, decision: dict, schemas: list[RelationalSchema]) -> View:
 
 
 def check_paths(name: str, decision: dict, schemas: list[RelationalSchema]) -> None:
-    """Every path in a decision is a field of some BRO type."""
-    paths = list(decision["fields"])
+    """Every path in a decision is an object property of some BRO type."""
+    paths = list(decision["objectProperties"])
     paths += [path for one in decision.get("columns", {}).values() for path in one]
     for path in paths:
         if not any(columns_at(schema.tables[0], [path]) for schema in schemas):
-            raise ValueError(f"{name}: a decision matches no field: {path}")
+            raise ValueError(f"{name}: a decision matches no object property: {path}")
 
 
 def columns_at(table: Table, paths) -> list[Column]:

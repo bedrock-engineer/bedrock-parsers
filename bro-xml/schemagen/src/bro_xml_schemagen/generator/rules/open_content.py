@@ -1,4 +1,4 @@
-"""Open content: an element whose content the schema cannot describe as fields is
+"""Open content: an element whose content the schema cannot describe as object properties is
 read as its text. That is `xs:any` (like O&M's `result`, typed `xs:anyType`), an
 abstract element nothing in the loaded XSDs stands in for, and an element of a
 type it is itself nested in (the walk stops there rather than recurse forever).

@@ -45,8 +45,8 @@ def to_json(value, indent: str = "") -> str:
     if isinstance(value, dict) and any(
         isinstance(v, dict | list) for v in value.values()
     ):
-        fields = [f"{json.dumps(k)}: {to_json(v, inner)}" for k, v in value.items()]
-        return "{\n" + ",\n".join(inner + f for f in fields) + f"\n{indent}}}"
+        properties = [f"{json.dumps(k)}: {to_json(v, inner)}" for k, v in value.items()]
+        return "{\n" + ",\n".join(inner + p for p in properties) + f"\n{indent}}}"
     if isinstance(value, list) and value:
         items = [to_json(v, inner) for v in value]
         return "[\n" + ",\n".join(inner + i for i in items) + f"\n{indent}]"

@@ -84,7 +84,7 @@ def builtin_decode(element: Element) -> str:
     return "text"
 
 
-def field_name(element: Element) -> str:
+def object_property_name(element: Element) -> str:
     """The output key: the local name in camelCase, a leading acronym lowercased whole
     (`NITGCode` → `nitgCode`)."""
     local = re.sub(
@@ -175,10 +175,10 @@ class Emitter:
     def object(self, element: Element, *, null: bool) -> dict:
         properties: dict[str, dict] = {}
         for child in element.children:
-            key = field_name(child)
+            key = object_property_name(child)
             if key in properties:
                 raise ValueError(
-                    f"{element.clark}: two fields are named {key} ({child.clark})"
+                    f"{element.clark}: two object properties are named {key} ({child.clark})"
                 )
             properties[key] = self.node(child)
         return {
@@ -190,7 +190,7 @@ class Emitter:
                 if element.type_name
                 else {}
             ),
-            # The XSD's content is a choice: exactly one field is there.
+            # The XSD's content is a choice: exactly one object property is there.
             **({"bedrock:choice": True} if element.choice else {}),
             "properties": properties,
             "required": list(properties),
@@ -267,14 +267,14 @@ class Emitter:
         return {**value, **keywords}
 
     def with_id(self, schema: dict) -> dict:
-        """The object schema with an `id` field first, read from its `gml:id`."""
-        id_field = {
+        """The object schema with an `id` object property first, read from its `gml:id`."""
+        id_property = {
             "type": ["string", "null"],
             "bedrock:at": self.qualify(GML_ID),
             "bedrock:decode": "text",
         }
         return {
             **schema,
-            "properties": {"id": id_field, **schema["properties"]},
+            "properties": {"id": id_property, **schema["properties"]},
             "required": ["id", *schema["required"]],
         }

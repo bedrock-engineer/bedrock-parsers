@@ -92,7 +92,7 @@ def row_schema(name: str, columns: list[dict]) -> dict:
 def rule(element: Element) -> Element:
     record = element.record
     if record is not None and DATA_ARRAY not in element.type_ancestry:
-        # A property holding SWE's own DataArray: the block is the array inside.
+        # A GML property holding SWE's own DataArray: the block is the array inside.
         arrays = [c for c in element.children if DATA_ARRAY in c.type_ancestry]
         if len(element.children) == 1 and arrays:
             element = unwrap(element, arrays[0])

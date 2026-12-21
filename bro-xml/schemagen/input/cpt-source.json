@@ -6,7 +6,7 @@
       "description": "BRO publishes a SWE DataRecord for each CSV block next to the XSD, and every document links its block to one by swe:elementType/@name and @xlink:href. Documents link cptcommon/1.0, which BRO no longer serves; the records are the same in 1.1.",
       "url": "https://schema.broservices.nl/xsd/cptcommon/1.1/"
     },
-    "fields": {
+    "objectProperties": {
       "conePenetrometerSurvey.conePenetrationTest.cptResult": {
         "href": "https://schema.broservices.nl/xsd/cptcommon/1.1/cpttestresult_record.xml",
         "name": "ConePenetrationTestResultRecord"
@@ -21,7 +21,7 @@
     "source": {
       "description": "BRO's CPT documents: phenomenonTime, open in O&M, always holds a gml:TimeInstant."
     },
-    "fields": {
+    "objectProperties": {
       "conePenetrometerSurvey.conePenetrationTest.phenomenonTime": "gml:TimeInstant",
       "conePenetrometerSurvey.dissipationTest.phenomenonTime": "gml:TimeInstant"
     }
@@ -31,7 +31,7 @@
       "description": "Koppelvlakbeschrijving Uitgifteservice CPT, §10.1 OM_Observation: \"Alleen de volgende elementen worden gebruikt: phenomenonTime … resultTime … De overige elementen zijn optioneel en kunnen in een XML bericht weggelaten worden.\" procedure, featureOfInterest and observedProperty are always xsi:nil.",
       "url": "https://www.bro-productomgeving.nl/bpo/latest/bodem-en-grondonderzoek/geotechnisch-sondeeronderzoek-cpt/koppelvlakbeschrijving-uitgifteservice-cpt"
     },
-    "fields": [
+    "objectProperties": [
       "conePenetrometerSurvey.conePenetrationTest.type",
       "conePenetrometerSurvey.conePenetrationTest.metadata",
       "conePenetrometerSurvey.conePenetrationTest.relatedObservation",

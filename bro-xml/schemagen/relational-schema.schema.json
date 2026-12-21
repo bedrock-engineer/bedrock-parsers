@@ -53,7 +53,7 @@
       "items": { "$ref": "#/$defs/name" }
     },
     "objectPath": {
-      "description": "Where something is in the object: the names of the fields on the way to it, each after a /. A JSON Pointer, except that it says nothing about the items of a list.",
+      "description": "Where something is in the object: the names of the object properties on the way to it, each after a /. A JSON Pointer, except that it says nothing about the items of a list.",
       "type": "string",
       "pattern": "^(/[^/]+)+$"
     },
@@ -154,7 +154,7 @@
           "$ref": "#/$defs/objectPath"
         },
         "description": {
-          "description": "The field's description in the object schema.",
+          "description": "The object property's description in the object schema.",
           "type": "string",
           "minLength": 1
         }

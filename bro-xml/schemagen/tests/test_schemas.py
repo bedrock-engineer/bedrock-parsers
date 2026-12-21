@@ -53,24 +53,26 @@ def test_an_xsd_without_a_registration_object_is_an_error():
         registration_objects(messages('<xs:element name="dispatchDocument"/>'))
 
 
-def test_registration_objects_with_the_same_fields_share_a_schema():
-    fields = {"properties": {"broId": {"type": "string"}}}
-    schemas = {name: {"title": name, **fields} for name in ("GMW_PO", "GMW_PPO")}
+def test_registration_objects_with_the_same_object_properties_share_a_schema():
+    properties = {"properties": {"broId": {"type": "string"}}}
+    schemas = {name: {"title": name, **properties} for name in ("GMW_PO", "GMW_PPO")}
 
-    assert shared_object_schema(schemas) == fields
+    assert shared_object_schema(schemas) == properties
 
 
-def test_registration_objects_with_other_fields_are_an_error():
+def test_registration_objects_with_other_object_properties_are_an_error():
     schemas = {
         "GMW_PO": {"title": "GMW_PO", "properties": {}},
         "GMW_PPO": {"title": "GMW_PPO", "properties": {"history": {}}},
     }
 
-    with pytest.raises(ValueError, match="GMW_PPO: other fields than GMW_PO"):
+    with pytest.raises(
+        ValueError, match="GMW_PPO: other object properties than GMW_PO"
+    ):
         shared_object_schema(schemas)
 
 
-def test_the_first_field_is_the_name_of_the_registration_object():
+def test_the_first_object_property_is_the_name_of_the_registration_object():
     schema = with_registration_object(
         {"properties": {"broId": {}}, "required": ["broId"]}, ["GMW_PO", "GMW_PPO"]
     )
@@ -80,8 +82,10 @@ def test_the_first_field_is_the_name_of_the_registration_object():
     assert schema["properties"]["registrationObject"]["enum"] == ["GMW_PO", "GMW_PPO"]
 
 
-def test_an_xsd_with_a_field_of_that_name_is_an_error():
-    with pytest.raises(ValueError, match="a field registrationObject of its own"):
+def test_an_xsd_with_an_object_property_of_that_name_is_an_error():
+    with pytest.raises(
+        ValueError, match="an object property registrationObject of its own"
+    ):
         with_registration_object(
             {"properties": {"registrationObject": {}}, "required": []}, ["GMW_PO"]
         )

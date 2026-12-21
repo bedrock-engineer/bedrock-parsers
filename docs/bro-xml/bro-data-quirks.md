@@ -36,7 +36,7 @@ CPT (`researchOperator`) is empty in all 97 CPTs of the sample. An empty value h
 is wrong. The owner (*bronhouder*) itself is there, as `deliveryAccountableParty`.
 
 The BRO only gives these values to the owner and to the party that delivered the data, through another service
-that needs an authorization. They get the entry in another element, with the same fields: `CPT_O_DP` instead of
+that needs an authorization. They get the entry in another element, with the same object properties: `CPT_O_DP` instead of
 `CPT_O`. Every BRO type has such elements that end in `_DP`. The public API never returns one, so there is no
 test document with one.
 
@@ -48,7 +48,7 @@ The API still answers for such an entry, but only with its BRO-ID and when it wa
 ### A GMW or GMN comes as it is now, or as it was first delivered
 
 A monitoring well changes after it is built: a tube is shortened, or its top is measured again. BRO's API
-can give the same well in two ways, with the same fields but not the same values:
+can give the same well in two ways, with the same object properties but not the same values:
 
 | Request | `registrationObject` | Values |
 |---|---|---|
@@ -77,12 +77,12 @@ A date can also be only a year, such as the construction date `1957` of a monito
 
 ### Some yes/no values are text
 
-A field that can only be `ja` or `nee` becomes a boolean. A field that can also be `onbekend` stays
+An object property that can only be `ja` or `nee` becomes a boolean. One that can also be `onbekend` stays
 text, so `"nee"` counts as true in an `if`. Examples are `additionalInvestigationPerformed` (CPT),
 `rooted` (BHR-G) and `tubeInUse` (GMW).
 
 `onbekend` is common in data under IMBRO/A, the quality regime for older data. In the sample, the
-three fields about processing, such as `signalProcessingPerformed`, are `onbekend` for all 47 CPTs
+three object properties about processing, such as `signalProcessingPerformed`, are `onbekend` for all 47 CPTs
 under IMBRO/A, and for none of the 50 under IMBRO.
 
 ### Not every location is in RD, and not every height is in NAP

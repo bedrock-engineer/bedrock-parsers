@@ -81,7 +81,7 @@ class Element:
     record: Record | None = None
     """The SWE record of a DataArray (a CSV block): its columns."""
     read_id: bool = False
-    """Read the element's `gml:id` into an `id` field."""
+    """Read the element's `gml:id` into an `id` object property."""
 
     @property
     def clark(self) -> str:

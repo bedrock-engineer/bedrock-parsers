@@ -33,7 +33,12 @@ RECORD_URL = "https://example.org/test_record.xml"
 
 def supplement(records: dict) -> Supplement:
     return Supplement.from_json(
-        {"records": {"source": {"description": "a citation"}, "fields": records}},
+        {
+            "records": {
+                "source": {"description": "a citation"},
+                "objectProperties": records,
+            }
+        },
         fetch={RECORD_URL: RECORD}.get,
     )
 
@@ -105,7 +110,7 @@ def test_two_data_arrays_of_one_type_hold_the_records_the_supplement_names():
             {
                 "records": {
                     "source": {"description": "a citation"},
-                    "fields": {
+                    "objectProperties": {
                         "result": RESULT,
                         "other": {
                             "href": "https://example.org/other.xml",

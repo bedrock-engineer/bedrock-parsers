@@ -108,7 +108,7 @@ It does not check the rest, such as a `choice`.
 
 ## An object in several places
 
-Two objects are the same when they have the same name and the same fields. If such an object
+Two objects are the same when they have the same name and the same object properties. If such an object
 is always there in every place (`1..1`), it becomes columns, as usual. Otherwise all places
 share one table, which has:
 
@@ -132,7 +132,7 @@ A name is never a word that Postgres, DuckDB, MySQL, SQL Server or Oracle reserv
 takes it without quotes. SQLite takes all of them. The lists are in `bro-xml/schemagen/src/bro_xml_schemagen/relational_schemas/reserved.py`.
 A reserved name gets something in front, like a taken one: `offset` becomes `delivered_vertical_position_offset`.
 
-A path names a field: the names of the fields from the object down, joined by `/`, such as
+A path names an object property: the names from the object down, joined by `/`, such as
 `trajectory/finalDepth`. Not by `.`, because an XML name can hold a `.` but never a `/`. An `objectPath` in the
 relational schema starts with a `/`, like a JSON Pointer.
 
@@ -140,12 +140,12 @@ relational schema starts with a `/`, like a JSON Pointer.
 |---|---|---|
 | A table is named after its object or list | `dissipationTest` | `cpt_dissipation_test` |
 | Is that name taken? Then its parent goes in front | GMW: `eventData/survey` | `gmw_event_data_survey` |
-| A column is named after its field | `trajectory/finalDepth` | `final_depth` |
+| A column is named after its object property | `trajectory/finalDepth` | `final_depth` |
 | Is that name taken? Then its object goes in front | GLD: `monitoringPoint/broId` | `monitoring_point_bro_id` |
 | Can a column point to two parents with the same key? Then the parent goes in front | BHR-G: `soil_index` of a `shellFraction` | `shell_fraction_soil_index` |
 | An optional object with two values always goes in front | BHR-GT: `boringOperator/chamberOfCommerceNumber` | `boring_operator_chamber_of_commerce_number` |
 
-Because a taken name gets something in front, a new field in the source format can rename an
+Because a taken name gets something in front, a new object property in the source format can rename an
 existing table or column.
 
 ## Building the tables
@@ -157,14 +157,14 @@ them, so every program that builds tables follows them.
 
 To make the `object_hash` of an object:
 
-1. Leave out every field that is `null` or an empty list, at every level.
+1. Leave out every object property that is `null` or an empty list, at every level.
 2. Write the rest as JSON according to [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785). That
-   standard fixes the order of the fields and how numbers are written, so every programming language
+   standard fixes the order of the object properties and how numbers are written, so every programming language
    gives the same text.
 3. Take the SHA-256 hash of that text in UTF-8, as 64 hexadecimal digits in lower case.
 
-Empty fields are left out so that a new field in the object schema only changes the hash of objects
-that have a value for it. Those objects do get a new hash, and so does every object with a field
+Empty object properties are left out so that a new object property in the object schema only changes the hash of objects
+that have a value for it. Those objects do get a new hash, and so does every object with an object property
 that is renamed or read in another way.
 
 Files that differ only in something the parser doesn't return, such as their line breaks, have the

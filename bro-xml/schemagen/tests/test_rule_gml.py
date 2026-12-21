@@ -65,7 +65,7 @@ def test_a_bare_point_property_is_a_location_read_from_the_property():
     assert schema["properties"]["where"]["bedrock:at"] == "./t:where"
 
 
-def test_an_object_whose_only_field_is_a_location_stays_an_object():
+def test_an_object_whose_only_object_property_is_a_location_stays_an_object():
     schema = object_schema(
         gml_root(
             '<xs:element name="site" type="t:Site"/>',

@@ -27,7 +27,7 @@ from ..paths import (
 from ..paths import XSD_CACHE as CACHE
 
 REGISTRATION_OBJECT = "registrationObject"
-"""The field that says which registration object the parser read."""
+"""The object property that says which registration object the parser read."""
 
 
 def types() -> dict[str, dict]:
@@ -73,15 +73,19 @@ def shared_object_schema(schemas: dict[str, dict]) -> dict:
     first, *others = untitled
     different = [name for name in others if untitled[name] != untitled[first]]
     if different:
-        raise ValueError(f"{', '.join(different)}: other fields than {first}")
+        raise ValueError(
+            f"{', '.join(different)}: other object properties than {first}"
+        )
     return untitled[first]
 
 
 def with_registration_object(schema: dict, names: list[str]) -> dict:
-    """`schema` with a first field that says which of the elements `names` was read."""
+    """`schema` with a first object property that says which of the elements `names` was read."""
     if REGISTRATION_OBJECT in schema["properties"]:
-        raise ValueError(f"The XSD has a field {REGISTRATION_OBJECT} of its own")
-    field = {
+        raise ValueError(
+            f"The XSD has an object property {REGISTRATION_OBJECT} of its own"
+        )
+    registration_object = {
         "description": "The name of the element in the BRO-XML file that held the BRO entry.",
         "type": "string",
         "enum": names,
@@ -89,7 +93,10 @@ def with_registration_object(schema: dict, names: list[str]) -> dict:
     }
     return {
         **schema,
-        "properties": {REGISTRATION_OBJECT: field, **schema["properties"]},
+        "properties": {
+            REGISTRATION_OBJECT: registration_object,
+            **schema["properties"],
+        },
         "required": [REGISTRATION_OBJECT, *schema["required"]],
     }
 

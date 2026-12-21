@@ -68,14 +68,14 @@ becoming a boolean, are in the Python code.
 |---|---|---|
 | `<bro type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
 | `<bro type>-table-decisions.json` | Our decisions for the tables of a BRO type, see [Relational schema](../relational-schema.md) | Our decisions |
-| `bro-table-decisions.json` | Which fields go into the views, and which of them mean the same, see [BRO relational schema](bro-relational-schema.md#the-views-that-put-bro-types-together) | Our decisions |
+| `bro-table-decisions.json` | Which object properties go into the views, and which of them mean the same, see [BRO relational schema](bro-relational-schema.md#the-views-that-put-bro-types-together) | Our decisions |
 | `source-file-relational-schema.json` | The table [`source_file`](../relational-schema.md#the-source-files) | Our decisions |
 | `crs.json` | The CRSs of a location | Facts from BRO |
 | `keywords/*.meta.schema.json` | Which `bedrock:` and `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our decisions |
 
 **`<bro type>-source.json`** starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
 
-The rest of the file is the supplement. Each section is one kind of fact, names the fields it is
+The rest of the file is the supplement. Each section is one kind of fact, names the object properties it is
 about, and gives the `source` that says so:
 
 | Section | What it says |
@@ -83,11 +83,11 @@ about, and gives the `source` that says so:
 | `records` | The SWE record of each CSV block: its columns, with their types and units. The XSD only says that there is a block |
 | `elements` | Which element BRO puts in a place that the XSD leaves open, such as `gml:TimeInstant` |
 | `decodes` | How to read a value that has no type in the XSD |
-| `ids` | Which elements have a `gml:id` that BRO registers. It becomes an `id` field |
-| `required` | Fields that the XSD lets be absent, but that BRO requires, such as the location of a GMW. A parser refuses a file without one |
-| `notUsed` | Fields that the XSD allows, but that BRO says the BRO type does not use. They are left out |
+| `ids` | Which elements have a `gml:id` that BRO registers. It becomes an object property `id` |
+| `required` | Object properties that the XSD lets be absent, but that BRO requires, such as the location of a GMW. A parser refuses a file without one |
+| `notUsed` | Object properties that the XSD allows, but that BRO says the BRO type does not use. They are left out |
 
-Generating fails when a section has no `source`, or names a field that does not exist. So a
+Generating fails when a section has no `source`, or names an object property that does not exist. So a
 supplement that no longer fits a new XSD is noticed.
 
 **`crs.json`** lists the three CRSs that a BRO location can have, with the order
@@ -103,6 +103,6 @@ elements in the XSD's own namespace that stand in for `brocom:RegistrationObject
 group), directly or through another element. For CPT these are `CPT_O` and `CPT_O_DP`.
 [BRO data quirks](bro-data-quirks.md#the-public-api-leaves-things-out) says what the second one is.
 
-All elements of a BRO type have the same fields, so a BRO type has one object schema. Generating fails when
-their fields differ, or when the XSD has no such element. The schema lists the elements in
-`bro:registrationObjects`, and gets a first field `registrationObject` that says which one was read.
+All elements of a BRO type have the same object properties, so a BRO type has one object schema. Generating fails when
+their object properties differ, or when the XSD has no such element. The schema lists the elements in
+`bro:registrationObjects`, and gets a first object property `registrationObject` that says which one was read.

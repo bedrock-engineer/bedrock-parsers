@@ -6,7 +6,7 @@
       "description": "Catalogus Grondwatermonitoringput (GMW) §6.3.1.20 aangeleverde locatie, §6.3.1.21 aangeleverde verticale positie, §6.3.1.22 gestandaardiseerde locatie: each \"Kardinaliteit 1\". The XSD has minOccurs=\"0\".",
       "url": "https://docs.geostandaarden.nl/bro/gmw/"
     },
-    "fields": [
+    "objectProperties": [
       "deliveredLocation",
       "deliveredVerticalPosition",
       "standardizedLocation"

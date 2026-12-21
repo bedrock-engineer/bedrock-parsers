@@ -158,7 +158,7 @@ class NotTheRegistrationObject(UnreadableFile):
 
 
 class RequiredValueMissing(UnreadableFile):
-    """The file has no value for a field that the object schema requires, or one that
+    """The file has no value for an object property that the object schema requires, or one that
     could not be read. `warnings` says what could not be read."""
 
     def __init__(self, missing: list[str], warnings: list[str]):
@@ -206,7 +206,7 @@ class Parser:
         # What could not be read: how often, and the text and node of the first one, by
         # problem and path without positions.
         self.problems: dict[tuple[str, str], list] = {}
-        # The required fields without a value: how often, and the path of the first one, by
+        # The required object properties without a value: how often, and the path of the first one, by
         # path without positions.
         self.missing: dict[str, list] = {}
         # The elements of the file whose text was read, and those a schema node is at.
@@ -254,8 +254,8 @@ class Parser:
     # Required values
 
     def require(self, value, schema: dict, node, name: str) -> None:
-        """Record that a field has no value although its schema requires one: it is null,
-        or a list with too few items. `node` is the element that the field is in."""
+        """Record that an object property has no value although its schema requires one: it is null,
+        or a list with too few items. `node` is the element that the object property is in."""
         if isinstance(value, list):
             if len(value) >= schema.get("minItems", 0):
                 return
@@ -346,11 +346,11 @@ class Parser:
         return self.object(own, schema)
 
     def object(self, node, schema: dict) -> tuple[Any, bool]:
-        """Every property, read or not: one missing is null, or [] for an array."""
+        """Every object property, read or not: one missing is null, or [] for an array."""
         out = {}
-        for key, field in schema["properties"].items():
-            out[key], _ = self.run(node, field)
-            self.require(out[key], field, node, key)
+        for key, object_property_schema in schema["properties"].items():
+            out[key], _ = self.run(node, object_property_schema)
+            self.require(out[key], object_property_schema, node, key)
         return out, True
 
     def array(self, node, schema: dict) -> tuple[list, bool]:

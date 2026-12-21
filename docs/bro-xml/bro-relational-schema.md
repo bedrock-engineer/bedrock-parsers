@@ -46,7 +46,7 @@ A view is a saved query that you use like a table. It holds no data of its own. 
 `cpt`. A view is only in a database, not in the Arrow tables or in a relational schema. You choose whether to create
 the views, and for which BRO types, see [Fill a database](fill-a-database.md#the-views).
 
-We only decided which fields go into them, and which fields of different BRO types mean the same. The rest
+We only decided which object properties go into them, and which of them mean the same in different BRO types. The rest
 follows from the relational schemas. The decisions are in
 `bro-xml/schemagen/input/bro-table-decisions.json`.
 
@@ -63,7 +63,7 @@ Where every CPT, BHR-GT, BHR-G and GMW is, and at what level:
 
 - **Everything else about the location is in the main table**, such as how and when it was measured. Join it on
   `object_hash`.
-- **`ground_level_position` comes from different fields.** For a CPT or borehole it is
+- **`ground_level_position` comes from different object properties.** For a CPT or borehole it is
   `delivered_vertical_position_offset` in the main table, and for a GMW `ground_level_position`. The `offset` of a GMW is
   [always 0](https://docs.geostandaarden.nl/bro/gmw/), because it is the height of `NAP` itself.
 - **Under water it is the bottom of the water.** For a CPT or borehole, `local_vertical_reference_point` in the main table says
@@ -77,7 +77,7 @@ Where every CPT, BHR-GT, BHR-G and GMW is, and at what level:
 ### `bro_registration_history`
 
 When an entry was registered, and whether it was corrected or removed since. Every BRO type has this, with the same
-12 fields.
+12 object properties.
 
 ## How BRO's values become columns
 
@@ -86,7 +86,7 @@ When an entry was registered, and whether it was corrected or removed since. Eve
 | A point | Three columns named after its object. A delivered point keeps its CRS | `deliveredLocation/location` → `delivered_location_x`, `delivered_location_y`, `delivered_location_epsg` |
 | A date | Text, because it can be only a year | `2019` |
 | A date that can be missing for a reason | Two columns | `researchReportDate` → `research_report_date`, `research_report_date_void_reason` |
-| A time | Text, named after its object, because the field is always `timePosition` | `resultTime.timePosition` → `result_time` |
+| A time | Text, named after its object, because the object property is always `timePosition` | `resultTime.timePosition` → `result_time` |
 | A code with one possible code list | One column | `cptMethod` → `cpt_method` |
 | A code with several possible code lists | Two columns | `parameter.value` in GLD → `value`, `value_code_space` |
 | A list of codes | One column with a list | `boringProcedure` in BHR-GT → `boring_procedure` |

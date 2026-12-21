@@ -5,11 +5,11 @@ A rule takes one element and returns it, rewritten or not. The rules run on each
 element in this order, from the root down, so a rule sees its element's children
 as the walk made them and its parent as the rules left it.
 
-The supplement patches a field before the rules run on it (the element in an open
+The supplement patches an object property before the rules run on it (the element in an open
 slot, the decode of an untyped leaf, the record of a CSV block) and after (its
 `gml:id`).
 
-An element that can hold nothing is not a field: BRO's ISO 19139 profile comments
+An element that can hold nothing is not an object property: BRO's ISO 19139 profile comments
 out the content of `gmd:identificationInfo`, leaving only its `gco:nilReason`.
 """
 
@@ -18,7 +18,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from ..emit import field_name
+from ..emit import object_property_name
 from ..walk import Element
 from . import (
     code,
@@ -69,7 +69,9 @@ def apply_rules(
             children = []
             for child in element.children:
                 child_path = (
-                    f"{path}.{field_name(child)}" if path else field_name(child)
+                    f"{path}.{object_property_name(child)}"
+                    if path
+                    else object_property_name(child)
                 )
                 if supplement is None or supplement.is_used(child_path):
                     child = apply(child, child_path)

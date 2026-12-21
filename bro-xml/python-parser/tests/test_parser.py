@@ -1,5 +1,5 @@
 """The parser against small hand-written object schemas: the format version,
-missing and required fields, reading an attribute such as `gml:id`, locations, and what it warns about."""
+missing and required object properties, reading an attribute such as `gml:id`, locations, and what it warns about."""
 
 import pytest
 from bro_xml_parser import (
@@ -85,7 +85,7 @@ def test_the_object_says_which_registration_object_was_read(element):
     assert parser.parse(xml) == Parsed({"registrationObject": element}, [])
 
 
-def test_a_missing_optional_field_is_null():
+def test_a_missing_optional_object_property_is_null():
     parsed = Parser(schema({"name": text("./t:name")})).parse(document(""))
 
     assert parsed == Parsed({"name": None}, [])
@@ -106,7 +106,7 @@ def test_a_nil_object_is_null_like_a_missing_one():
     assert parsed.object["layer"] is None
 
 
-def test_an_object_has_every_key_even_when_its_fields_are_missing():
+def test_an_object_has_every_key_even_when_its_object_properties_are_missing():
     layer = LAYER
     parsed = Parser(schema({"layer": layer})).parse(document("<t:layer/>"))
 
@@ -138,7 +138,7 @@ def test_a_required_value_that_can_not_be_read_is_missing_and_says_why():
     assert error.warnings == ['Failed to parse date value: "late" at day']
 
 
-def test_a_required_object_that_is_missing_is_named_once_without_its_fields():
+def test_a_required_object_that_is_missing_is_named_once_without_its_object_properties():
     top = {"top": required("./t:top")}
     layer = {"type": "object", "bedrock:at": "./t:layer", "properties": top}
 

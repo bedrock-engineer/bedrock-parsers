@@ -1,4 +1,4 @@
-"""The supplement: what BRO publishes beside its XSD, by output field path."""
+"""The supplement: what BRO publishes beside its XSD, by output object property path."""
 
 import pytest
 from bro_xml_schemagen import Supplement, object_schema
@@ -18,11 +18,13 @@ def supplemented(xsd, data: dict) -> dict:
     return object_schema(xsd, "Root", supplement=Supplement.from_json(data))
 
 
-def cited(name: str, fields) -> dict:
-    return {name: {"source": {"description": "a citation"}, "fields": fields}}
+def cited(name: str, properties) -> dict:
+    return {
+        name: {"source": {"description": "a citation"}, "objectProperties": properties}
+    }
 
 
-def test_a_not_used_field_is_left_out():
+def test_a_not_used_object_property_is_left_out():
     schema = supplemented(
         root('<xs:element name="layer" type="t:Layer"/>', types=LAYER),
         cited("notUsed", ["layer.remark"]),
@@ -92,7 +94,7 @@ def test_an_id_reads_the_gml_id_first():
     assert result_time["required"][0] == "id"
 
 
-def test_a_required_field_can_not_be_null():
+def test_a_required_object_property_can_not_be_null():
     schema = supplemented(
         root('<xs:element name="layer" type="t:Layer" minOccurs="0"/>', types=LAYER),
         cited("required", ["layer", "layer.remark"]),
@@ -105,7 +107,7 @@ def test_a_required_field_can_not_be_null():
     )
 
 
-def test_a_field_that_the_xsd_requires_already_is_an_error():
+def test_an_object_property_that_the_xsd_requires_already_is_an_error():
     with pytest.raises(ValueError, match="layer.top: the XSD requires it already"):
         supplemented(
             root('<xs:element name="layer" type="t:Layer"/>', types=LAYER),
@@ -113,16 +115,16 @@ def test_a_field_that_the_xsd_requires_already_is_an_error():
         )
 
 
-def test_a_field_that_matches_no_field_is_an_error():
-    with pytest.raises(ValueError, match="matches no field: layer.bottom"):
+def test_an_object_property_that_matches_no_object_property_is_an_error():
+    with pytest.raises(ValueError, match="matches no object property: layer.bottom"):
         supplemented(
             root('<xs:element name="layer" type="t:Layer"/>', types=LAYER),
             cited("decodes", {"layer.bottom": "text"}),
         )
 
 
-def test_a_not_used_field_that_matches_no_field_is_an_error():
-    with pytest.raises(ValueError, match="matches no field: layer.bottom"):
+def test_a_not_used_object_property_that_matches_no_object_property_is_an_error():
+    with pytest.raises(ValueError, match="matches no object property: layer.bottom"):
         supplemented(
             root('<xs:element name="layer" type="t:Layer"/>', types=LAYER),
             cited("notUsed", ["layer.bottom"]),
@@ -143,10 +145,15 @@ def test_a_section_without_a_source_is_an_error():
     with pytest.raises(ValueError, match="decodes cites no source"):
         supplemented(
             root('<xs:element name="value" type="xs:anyType"/>'),
-            {"decodes": {"fields": {"value": "integer"}}},
+            {"decodes": {"objectProperties": {"value": "integer"}}},
         )
     with pytest.raises(ValueError, match="decodes cites no source"):
         supplemented(
             root('<xs:element name="value" type="xs:anyType"/>'),
-            {"decodes": {"source": "a bare string", "fields": {"value": "integer"}}},
+            {
+                "decodes": {
+                    "source": "a bare string",
+                    "objectProperties": {"value": "integer"},
+                }
+            },
         )

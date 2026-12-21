@@ -22,7 +22,7 @@ from bro_xml_schemagen.relational_schemas.model import RelationalSchema
 
 # Does every value the parser produces land in exactly one cell?
 #
-# For one parsed document, every non-null value is counted by its field path (list
+# For one parsed document, every non-null value is counted by its object property path (list
 # indices collapsed), under the (table, column) that the relational schema says holds that
 # path, and every non-null cell under its (table, column). A location is its x, y
 # and epsg; a code is its code and its codeSpace, a measure its value and uom, a void

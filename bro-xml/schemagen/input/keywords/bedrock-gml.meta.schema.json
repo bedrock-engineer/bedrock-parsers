@@ -6,7 +6,7 @@
   "description": "The bedrock: keywords for XML formats built on GML and SWE Common: the CRSs of GML locations, and SWE DataArray blocks read as CSV. With them come the decodes code (GML CodeType: text and @codeSpace), measure (GML MeasureType: a number and @uom), quantity (a MeasureType whose uom the XSD fixes: a number in bedrock:unit) and gmlLocation (a gml:Point in one of bedrock:crs). A vocabulary: a format's meta-schema combines it with others.",
   "properties": {
     "bedrock:crs": {
-      "description": "Root: the CRSs a location can be in, by EPSG code, each with what its gml:pos values are, in order. gmlLocation reads only these, and orders each point so x is the easting or longitude. A format's vocabulary may give each CRS more fields.",
+      "description": "Root: the CRSs a location can be in, by EPSG code, each with what its gml:pos values are, in order. gmlLocation reads only these, and orders each point so x is the easting or longitude. A format's vocabulary may give each CRS more keys.",
       "type": "object",
       "propertyNames": {
         "pattern": "^EPSG:\\d+$"

@@ -43,7 +43,7 @@ def test_other_documentation_is_the_description_whole():
     assert schema["properties"]["depth"]["description"] == "How deep it is."
 
 
-def test_two_fields_with_the_same_name_are_an_error():
+def test_two_object_properties_with_the_same_name_are_an_error():
     other = "urn:other"
     main = xsd(
         """
@@ -62,7 +62,7 @@ def test_two_fields_with_the_same_name_are_an_error():
   <xs:element name="depth" type="xs:string"/>
 </xs:schema>"""
 
-    with pytest.raises(ValueError, match="two fields are named depth"):
+    with pytest.raises(ValueError, match="two object properties are named depth"):
         object_schema([main, other_xsd], "Root")
 
 

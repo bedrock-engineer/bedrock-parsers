@@ -42,7 +42,7 @@ def test_bro_accepts_a_crs_with_its_name():
 @pytest.mark.parametrize(
     "entry",
     [{"pos": ["easting", "northing"]}, {**CRS["EPSG:28992"], "nmae": "RD"}],
-    ids=["without BRO's name", "with an unknown field"],
+    ids=["without BRO's name", "with an unknown key"],
 )
 def test_bro_rejects_a_crs(entry):
     with pytest.raises(ValidationError):

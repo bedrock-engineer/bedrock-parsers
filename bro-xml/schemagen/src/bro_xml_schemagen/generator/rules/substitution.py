@@ -1,5 +1,5 @@
 """Substitution groups: an abstract element never occurs itself; each element that
-may stand in for it does. Each becomes a field of its own, read from its own
+may stand in for it does. Each becomes an object property of its own, read from its own
 element name, and optional when there is more than one.
 """
 

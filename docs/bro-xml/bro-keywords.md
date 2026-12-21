@@ -72,7 +72,7 @@ one whose element is absent. CPT's `zeroLoadMeasurement` can be nil, for example
 
 ## Schema nodes
 
-Each property schema is one of four kinds, checked in this order:
+Each object property schema is one of four kinds, checked in this order:
 
 1. It has `bedrock:decoder`: a decoder (see [Columns](#columns)). It is read from the enclosing node and
    always counts as found.
@@ -84,9 +84,9 @@ A leaf or object with `bedrock:at` is read from the first node that `bedrock:at`
 it has the empty value and counts as not found. Without `bedrock:at` it is read from the enclosing node.
 The empty value is `[]` for an array and `null` for everything else.
 
-An **object** reads each of its `properties` in order and always has every key: a property that was
+An **object** reads each of its `properties` in order and always has every key: an object property that was
 not found has its empty value. An object counts as found. Its `bedrock:type`, the XSD type, and
-`bedrock:choice`, which says that exactly one of its fields is there, are not for reading: a parser ignores them.
+`bedrock:choice`, which says that exactly one of its object properties is there, are not for reading: a parser ignores them.
 
 An **array** selects its item nodes with `bedrock:each` and reads `items` from each. An item that is not
 found (a leaf without text) is skipped. The array counts as found when `bedrock:each` selected at least
@@ -110,7 +110,7 @@ found when their node exists.
 | `gmlLocation` | `{ x, y, epsg }` (see [Locations](#locations)) |
 | `elementName` | The local name of the node, such as `GMW_PO`. Only `registrationObject` has it, without `bedrock:at`, so it reads the element where the parser starts |
 
-A leaf whose `bedrock:at` selects an attribute reads that attribute, such as an `id` field at
+A leaf whose `bedrock:at` selects an attribute reads that attribute, such as an `id` object property at
 `./@gml:id`.
 
 What the value may be is plain JSON Schema, which a parser does not need: whether it can be `null`
@@ -184,15 +184,15 @@ read from the enclosing node.
 
 ## Required values
 
-An object always follows its schema. When a field that can't be `null` has no value, the parser refuses the file with an
-error that names the field. That goes for a value that is missing, and for one that can't be read:
+An object always follows its schema. When an object property that can't be `null` has no value, the parser refuses the file with an
+error that names the object property. That goes for a value that is missing, and for one that can't be read:
 
 ```
 Required value missing: qualityRegime, deliveredLocation
 Required value missing: observation[2]/resultTime/timePosition (3 times)
 ```
 
-The names are those of the fields. The path in front of a field has the names of the elements, as in a
+The names are those of the object properties. The path in front of an object property has the names of the elements, as in a
 [warning](#warnings).
 
 When you read many files with `to_arrow`, a file that is refused does not stop the rest. It gives a Python warning with the name of the
@@ -207,7 +207,7 @@ it is empty, except for a `NaN` or `INF` (see [Numbers](#numbers)).
 There are three kinds:
 
 - **A value that can't be read**, such as a date that is not a date, a number in another unit, or a point in
-  another CRS. The field becomes `null`. The sections above say when. If the field can't be `null`, the file is
+  another CRS. The object property becomes `null`. The sections above say when. If it can't be `null`, the file is
   [refused](#required-values).
 - **A CSV block that is not as expected**, such as a row with too few cells. [Columns](#columns) says when.
 - **Something in the file that was not read**: an element that is not in the schema, or that occurs more often

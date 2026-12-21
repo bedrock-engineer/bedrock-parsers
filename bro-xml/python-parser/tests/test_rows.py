@@ -6,7 +6,7 @@ from bro_xml_schemagen.relational_schemas import read
 from bro_xml_schemagen.relational_schemas.generator import relational_schema_of
 
 
-def test_a_field_with_a_dot_in_its_name_is_read_from_its_field():
+def test_an_object_property_with_a_dot_in_its_name_is_read_from_its_object_property():
     fractions = {
         "type": "array",
         "items": {
@@ -101,8 +101,8 @@ def test_a_list_of_values_is_one_cell_in_document_order():
 
 def test_a_shared_table_numbers_its_rows_in_the_document_and_points_to_one_parent():
     # a soil that can be absent in a layer, and always there in its components
-    fields = {"name": {"type": "string"}, "colour": {"type": "string"}}
-    soil = {"bedrock:type": "t:Soil", "properties": fields}
+    properties = {"name": {"type": "string"}, "colour": {"type": "string"}}
+    soil = {"bedrock:type": "t:Soil", "properties": properties}
     component = {"type": "array", "items": {"properties": {"soil": soil}}}
     layer = {
         "type": "array",
