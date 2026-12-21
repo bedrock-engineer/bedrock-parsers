@@ -16,12 +16,9 @@
         "deliveredVerticalPosition/groundLevelPosition",
         "deliveredVerticalPosition/offset"
       ],
-      "ground_level_positioning_date": [
-        "deliveredVerticalPosition/verticalPositioningDate"
-      ],
-      "ground_level_positioning_method": [
-        "deliveredVerticalPosition/groundLevelPositioningMethod",
-        "deliveredVerticalPosition/verticalPositioningMethod"
+      "vertical_positioning_method": [
+        "deliveredVerticalPosition/verticalPositioningMethod",
+        "deliveredVerticalPosition/groundLevelPositioningMethod"
       ]
     },
     "notInView": {

@@ -66,22 +66,21 @@ This view has a CPT, BHR-GT, BHR-G and GMW. They describe their location with ne
 | `ground_level_position` | The height where the ground starts, on land or under water, in m above the vertical datum |
 | `water_depth` | The depth of the water in m, only under water. Empty for a GMW |
 | `vertical_datum` | What that height is relative to: `NAP`, `MSL` or `LAT` |
-| `ground_level_positioning_date`, `…_void_reason` | When the height was measured, or why that date is missing. Empty for a GMW |
-| `ground_level_positioning_method` | How the height was measured |
+| `vertical_positioning_date`, `…_void_reason` | When the height was measured, or why that date is missing. Empty for a GMW |
+| `vertical_positioning_method` | How the height was measured |
 
-- **The ground level comes from different fields.** In the main table a column has the name of its field, so these
-  have another name there:
+- **Two columns come from different fields.** In the main table a column has the name of its field, so these
+  can have another name there:
 
   | In `bro_location` | In `cpt`, `bhrgt` and `bhrg` | In `gmw` |
   |---|---|---|
   | `ground_level_position` | `delivered_vertical_position_offset` | `ground_level_position` |
-  | `ground_level_positioning_date`, `…_void_reason` | `vertical_positioning_date`, `…_void_reason` | |
-  | `ground_level_positioning_method` | `vertical_positioning_method` | `ground_level_positioning_method` |
+  | `vertical_positioning_method` | `vertical_positioning_method` | `ground_level_positioning_method` |
 
 - **`offset` is the height of the reference point.** For a CPT or borehole that point is at the ground level. For a GMW it
   is `NAP` itself, so its `offset` is [always 0](https://docs.geostandaarden.nl/bro/gmw/) and not in the view.
 - **The ground level of a GMW can be empty**, only in an entry of the quality regime IMBRO/A. Its
-  `ground_level_positioning_method` is then `geen`.
+  `vertical_positioning_method` is then `geen`.
 - **Every object in the view has a point.** The BRO requires both locations, so the parser
   [refuses a file](bro-keywords.md#required-values) without one.
 - **A GMN, GLD, GAR or FRD is not in this view.** It names its monitoring wells, so its location is that of those

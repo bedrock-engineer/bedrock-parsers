@@ -151,11 +151,14 @@ def test_the_ground_level_has_one_name_in_the_view_and_the_name_of_its_field_in_
     for bro_type in ("bhrg", "bhrgt", "cpt"):
         assert location.sources[bro_type]["ground_level_position"] == offset
         assert path_of(bro_type, "ground_level_position") == f"{position}/offset"
-        assert path_of(bro_type, "ground_level_positioning_date_void_reason") == (
-            f"{position}/verticalPositioningDate/voidReason"
+        assert path_of(bro_type, "vertical_positioning_method") == (
+            f"{position}/verticalPositioningMethod"
         )
     gmw = path_of("gmw", "ground_level_position")
     assert gmw == f"{position}/groundLevelPosition"
+    assert path_of("gmw", "vertical_positioning_method") == (
+        f"{position}/groundLevelPositioningMethod"
+    )
     # a GMW's own offset is always 0, so it is only in its table
     assert offset in [c.name for c in build("gmw").table("gmw").columns]
     names = [c.name for c in location.columns]
@@ -163,6 +166,17 @@ def test_the_ground_level_has_one_name_in_the_view_and_the_name_of_its_field_in_
     assert offset not in location.sources["gmw"].values()
     # the operators are in the main table only
     assert [name for name in names if "operator" in name] == []
+
+
+def test_a_renamed_date_takes_the_reason_why_it_is_missing_along():
+    date = "deliveredVerticalPosition/verticalPositioningDate"
+    decision = {
+        "objects": ["deliveredVerticalPosition"],
+        "columns": {"measured": [date]},
+    }
+    sources = view("x", decision, [read("cpt")]).sources["cpt"]
+    assert sources["measured"] == "vertical_positioning_date"
+    assert sources["measured_void_reason"] == "vertical_positioning_date_void_reason"
 
 
 def test_a_decision_for_a_view_that_matches_no_field_is_an_error():
