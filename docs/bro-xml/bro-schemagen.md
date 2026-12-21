@@ -68,7 +68,7 @@ becoming a boolean, are in the Python code.
 |---|---|---|
 | `<bro type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
 | `<bro type>-table-decisions.json` | Our decisions for the tables of a BRO type, see [Relational schema](../relational-schema.md) | Our decisions |
-| `bro-table-decisions.json` | Which objects go into the views, and which of their fields mean the same, see [BRO relational schema](bro-relational-schema.md#the-views-that-put-bro-types-together) | Our decisions |
+| `bro-table-decisions.json` | Which fields go into the views, and which of them mean the same, see [BRO relational schema](bro-relational-schema.md#the-views-that-put-bro-types-together) | Our decisions |
 | `source-file-relational-schema.json` | The table [`source_file`](../relational-schema.md#the-source-files) | Our decisions |
 | `crs.json` | The CRSs of a location | Facts from BRO |
 | `keywords/*.meta.schema.json` | Which `bedrock:` and `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our decisions |

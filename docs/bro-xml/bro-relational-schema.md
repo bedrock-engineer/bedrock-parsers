@@ -42,51 +42,37 @@ Every BRO type has a registration history, and four of them have a location. Tho
 each BRO type, such as `cpt`. Two views put them together, so that "what is near this spot?" is one query for all
 BRO types: `bro_location` and `bro_registration_history`.
 
-A view holds no data of its own. It has a row for each object, with its `object_hash`, `bro_id` and `bro_type`, such as
+A view is a saved query that you use like a table. It holds no data of its own. It has a row for each object, with its `object_hash`, `bro_id` and `bro_type`, such as
 `cpt`. A view is only in a database, not in the Arrow tables or in a relational schema. You choose whether to create
 the views, and for which BRO types, see [Fill a database](fill-a-database.md#the-views).
 
-We only decided which objects go into them, and which fields of different BRO types mean the same. The rest
+We only decided which fields go into them, and which fields of different BRO types mean the same. The rest
 follows from the relational schemas. The decisions are in
 `bro-xml/schemagen/input/bro-table-decisions.json`.
 
 ### `bro_location`
 
-This view has a CPT, BHR-GT, BHR-G and GMW. They describe their location with nearly the same fields, in
-`standardizedLocation`, `deliveredLocation` and `deliveredVerticalPosition`.
+Where every CPT, BHR-GT, BHR-G and GMW is, and at what level:
 
 | Column | What it is |
 |---|---|
 | `standardized_location_x`, `…_y`, `…_epsg` | The point in ETRS89 (EPSG:4258), calculated by the BRO. The same CRS for every object, so use it for a map |
-| `coordinate_transformation` | How the BRO calculated that point |
 | `delivered_location_x`, `…_y`, `…_epsg` | The point as delivered, mostly in RD, with its CRS. Use it for distances in meters |
-| `horizontal_positioning_date`, `…_void_reason` | When the point was measured, or why that date is missing. Empty for a GMW |
-| `horizontal_positioning_method` | How the point was measured |
-| `local_vertical_reference_point` | Where depth 0 is: `maaiveld` (on land) or `waterbodem` (under water). `NAP` for a GMW |
 | `ground_level_position` | The height where the ground starts, on land or under water, in m above the vertical datum |
-| `water_depth` | The depth of the water in m, only under water. Empty for a GMW |
 | `vertical_datum` | What that height is relative to: `NAP`, `MSL` or `LAT` |
-| `vertical_positioning_date`, `…_void_reason` | When the height was measured, or why that date is missing. Empty for a GMW |
-| `vertical_positioning_method` | How the height was measured |
 
-- **Two columns come from different fields.** In the main table a column has the name of its field, so these
-  can have another name there:
-
-  | In `bro_location` | In `cpt`, `bhrgt` and `bhrg` | In `gmw` |
-  |---|---|---|
-  | `ground_level_position` | `delivered_vertical_position_offset` | `ground_level_position` |
-  | `vertical_positioning_method` | `vertical_positioning_method` | `ground_level_positioning_method` |
-
-- **`offset` is the height of the reference point.** For a CPT or borehole that point is at the ground level. For a GMW it
-  is `NAP` itself, so its `offset` is [always 0](https://docs.geostandaarden.nl/bro/gmw/) and not in the view.
-- **The ground level of a GMW can be empty**, only in an entry of the quality regime IMBRO/A. Its
-  `vertical_positioning_method` is then `geen`.
+- **Everything else about the location is in the main table**, such as how and when it was measured. Join it on
+  `object_hash`.
+- **`ground_level_position` comes from different fields.** For a CPT or borehole it is
+  `delivered_vertical_position_offset` in the main table, and for a GMW `ground_level_position`. The `offset` of a GMW is
+  [always 0](https://docs.geostandaarden.nl/bro/gmw/), because it is the height of `NAP` itself.
+- **Under water it is the bottom of the water.** For a CPT or borehole, `local_vertical_reference_point` in the main table says
+  which it is: `maaiveld` (on land) or `waterbodem` (under water).
+- **The ground level of a GMW can be empty**, only in an entry of the quality regime IMBRO/A.
 - **Every object in the view has a point.** The BRO requires both locations, so the parser
   [refuses a file](bro-keywords.md#required-values) without one.
 - **A GMN, GLD, GAR or FRD is not in this view.** It names its monitoring wells, so its location is that of those
   GMWs.
-- **The operators** who measured the position are only in the main table, because CPT and
-  the boreholes describe them differently.
 
 ### `bro_registration_history`
 

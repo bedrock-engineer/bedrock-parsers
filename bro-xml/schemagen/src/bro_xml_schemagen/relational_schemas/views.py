@@ -1,9 +1,9 @@
 """The views that put BRO types together: `bro_location` and `bro_registration_history`.
 
-A view has the columns that the main tables of the BRO types have for some objects at
-the top of the object, such as `deliveredLocation`. Which objects, and which of their
-fields mean the same in every BRO type, is in `schemagen/input/bro-table-decisions.json`. A column that a BRO type
-does not have is null in its rows.
+A view has the columns that the main tables of the BRO types have for some fields of the
+object, such as `deliveredLocation/location`. Which fields, and which of them mean the same in
+different BRO types, is in `schemagen/input/bro-table-decisions.json`. A column that a BRO
+type does not have is null in its rows.
 """
 
 from __future__ import annotations
@@ -33,28 +33,22 @@ def views(schemas: list[RelationalSchema]) -> list[View]:
 
 
 def view(name: str, decision: dict, schemas: list[RelationalSchema]) -> View:
-    """One view. A decision has the `objects` whose columns it takes, the fields that are
-    `notInView`, and in `columns` the names under which it takes the first of some fields that
-    a BRO type has."""
+    """One view. A decision has the `fields` whose columns it takes, and in `columns` the
+    names under which it takes the first of some fields that a BRO type has."""
     check_paths(name, decision, schemas)
     tables: list[list[Column]] = []
     sources: dict[str, dict[str, str]] = {}
     for schema in schemas:
         main = schema.tables[0]
-        skipped = set(decision.get("notInView", {}))
+        fields = list(decision["fields"])
         renamed: dict[str, str] = {}
         for new_name, paths in decision.get("columns", {}).items():
-            first, *others = [p for p in paths if columns_at(main, [p])] or [None]
-            skipped |= set(others)
+            first = next((path for path in paths if columns_at(main, [path])), None)
             if first:
-                # a date also has a column with the reason why it is missing
-                names = [column.name for column in columns_at(main, [first])]
-                renamed |= {n: n.replace(names[0], new_name, 1) for n in names}
-        columns = [
-            column
-            for column in columns_at(main, decision["objects"])
-            if not is_at(column, skipped)
-        ]
+                (column,) = columns_at(main, [first])
+                fields.append(first)
+                renamed[column.name] = new_name
+        columns = columns_at(main, fields)
         if not columns:
             continue
         sources[schema.name] = {renamed.get(c.name, c.name): c.name for c in columns}
@@ -64,7 +58,7 @@ def view(name: str, decision: dict, schemas: list[RelationalSchema]) -> View:
 
 def check_paths(name: str, decision: dict, schemas: list[RelationalSchema]) -> None:
     """Every path in a decision is a field of some BRO type."""
-    paths = [*decision["objects"], *decision.get("notInView", {})]
+    paths = list(decision["fields"])
     paths += [path for one in decision.get("columns", {}).values() for path in one]
     for path in paths:
         if not any(columns_at(schema.tables[0], [path]) for schema in schemas):
@@ -72,13 +66,12 @@ def check_paths(name: str, decision: dict, schemas: list[RelationalSchema]) -> N
 
 
 def columns_at(table: Table, paths) -> list[Column]:
-    return [column for column in table.columns if is_at(column, paths)]
-
-
-def is_at(column: Column, paths) -> bool:
-    """The value of a column is at one of these paths of the object, or below it."""
-    path = f"{column.object_path or ''}/"
-    return any(path.startswith(f"/{one}/") for one in paths)
+    """The columns whose value is at one of these paths of the object, or below it."""
+    return [
+        column
+        for column in table.columns
+        if any(f"{column.object_path or ''}/".startswith(f"/{path}/") for path in paths)
+    ]
 
 
 def together(name: str, tables: list[list[Column]]) -> list[Column]:

@@ -6,18 +6,9 @@ select
   delivered_location_x,
   delivered_location_y,
   delivered_location_epsg,
-  horizontal_positioning_date,
-  horizontal_positioning_date_void_reason,
-  horizontal_positioning_method,
-  local_vertical_reference_point,
   delivered_vertical_position_offset as ground_level_position,
-  water_depth,
   vertical_datum,
-  vertical_positioning_date,
-  vertical_positioning_date_void_reason,
-  vertical_positioning_method,
   standardized_location_x,
   standardized_location_y,
-  standardized_location_epsg,
-  coordinate_transformation
+  standardized_location_epsg
 from bhrg

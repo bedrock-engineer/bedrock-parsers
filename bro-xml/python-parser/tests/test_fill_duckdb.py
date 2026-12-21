@@ -91,10 +91,10 @@ def test_the_views_put_the_bro_types_together(example_tables):
     assert counts(connection, VIEWS)["bro_registration_history"] == rows
     wells = connection.execute("""
         select v.ground_level_position is not distinct from w.ground_level_position,
-          v.delivered_location_x = w.delivered_location_x, v.water_depth
+          v.delivered_location_x = w.delivered_location_x
         from bro_location v join gmw w using (object_hash)
     """).fetchall()
-    assert set(wells) == {(True, True, None)}
+    assert set(wells) == {(True, True)}
     cpts = connection.execute("""
         select distinct v.ground_level_position = c.delivered_vertical_position_offset
         from bro_location v join cpt c using (object_hash)

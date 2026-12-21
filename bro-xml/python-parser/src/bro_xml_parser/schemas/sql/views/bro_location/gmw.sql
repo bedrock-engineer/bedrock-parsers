@@ -6,18 +6,9 @@ select
   delivered_location_x,
   delivered_location_y,
   delivered_location_epsg,
-  cast(null as text) as horizontal_positioning_date,
-  cast(null as text) as horizontal_positioning_date_void_reason,
-  horizontal_positioning_method,
-  local_vertical_reference_point,
   ground_level_position,
-  cast(null as double precision) as water_depth,
   vertical_datum,
-  cast(null as text) as vertical_positioning_date,
-  cast(null as text) as vertical_positioning_date_void_reason,
-  ground_level_positioning_method as vertical_positioning_method,
   standardized_location_x,
   standardized_location_y,
-  standardized_location_epsg,
-  coordinate_transformation
+  standardized_location_epsg
 from gmw
