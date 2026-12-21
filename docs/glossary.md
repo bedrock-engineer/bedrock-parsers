@@ -8,6 +8,11 @@ The words we use for reading ground investigation files into objects and tables.
 What the parser returns for one file, with values nested inside it. A part of it that holds
 values of its own is an object too.
 
+**Field**:
+A named value in an object, such as `finalDepth`. The value can also be a list or another object.
+JSON Schema calls a field a property. Arrow uses "field" for a column of a table.
+_Avoid_: property (except in JSON Schema), column (that is in a table)
+
 **Object schema**:
 The JSON Schema of the object that the parser returns for one file.
 
@@ -15,6 +20,11 @@ The JSON Schema of the object that the parser returns for one file.
 The tables that the data of a ground investigation data format becomes, with their
 columns and keys.
 _Avoid_: table schema (that is one table), layout (too generic), data model (too generic)
+
+**Column**:
+A named value that every row of a table has, such as `final_depth`. Most columns get their value from
+a field.
+_Avoid_: field (that is in an object)
 
 **schemagen**:
 The program that generates the schemas.
