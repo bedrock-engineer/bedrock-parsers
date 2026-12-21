@@ -1,5 +1,5 @@
-"""Write bro-xml/schemagen/output/sql/<flavor>/<name>.sql for the relational schemas given, or
-all.
+"""Write bro-xml/schemagen/output/sql/<name>.sql for the relational schemas given, or all,
+and sql/location/ for `bro`.
 
 uv run python -m bro_xml_schemagen.sql [cpt ...]
 """

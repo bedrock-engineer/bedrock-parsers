@@ -55,12 +55,14 @@ def test_a_file_that_can_not_be_read_is_only_a_source_file(content, reason):
 
 def test_the_database_fills_in_when_a_file_was_loaded():
     assert "loaded_at" not in to_arrow("cpt", [])["source_file"].column_names
-    assert "loaded_at timestamptz not null default" in sql("cpt", "duckdb")
+    assert "loaded_at timestamptz not null default" in sql("cpt")
 
 
-def test_an_unknown_type_or_database_names_the_ones_there_are():
+def test_an_unknown_bro_type_or_database_names_the_ones_there_are():
     assert "cpt" in types()
     with pytest.raises(ValueError, match="No BRO type CPT, only bhrg, bhrgt, cpt"):
         to_arrow("CPT", [])
-    with pytest.raises(ValueError, match="No SQL for mysql, only for duckdb"):
+    with pytest.raises(
+        ValueError, match="No points for mysql, only for duckdb-spatial"
+    ):
         sql("cpt", "mysql")

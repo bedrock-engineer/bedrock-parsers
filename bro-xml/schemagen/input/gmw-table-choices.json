@@ -1,0 +1,13 @@
+{
+  "inline": {
+    "deliveredVerticalPosition": "Only its offset stays in the table of the GMW, the rest is in bro_location."
+  },
+  "shared": {
+    "bro_location": {
+      "ground_level_position": "deliveredVerticalPosition/groundLevelPosition",
+      "ground_level_positioning_method": "deliveredVerticalPosition/groundLevelPositioningMethod",
+      "ground_level_positioning_date": null,
+      "ground_level_positioning_date_void_reason": null
+    }
+  }
+}

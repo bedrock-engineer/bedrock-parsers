@@ -1,7 +1,7 @@
 # BRO relational schema
 
 The tables of every BRO type follow the general rules in [Relational schema](../relational-schema.md).
-This document covers what is special about BRO: the tables that all types share, how BRO's values
+This document covers what is special about BRO: the tables that all BRO types share, how BRO's values
 become columns, and the exceptions.
 
 ## The tables of a BRO type
@@ -23,7 +23,7 @@ cpt
 ### `object_hash` and `bro_id`
 
 Every table has `object_hash` as the first column of its key. The `bro_id` is only in the main table
-and in the tables that all types share. It is not a key, because the data of a BRO entry can change,
+and in the tables that all BRO types share. It is not a key, because the data of a BRO entry can change,
 and each version of it is an object of its own.
 
 - **Downloading an entry again gives the same `object_hash`**, unless its data changed. The time of
@@ -36,22 +36,22 @@ and each version of it is an object of its own.
 - **A GMN, GLD, GAR or FRD names its monitoring wells by BRO-ID**, so it joins on `bro_id`. There is no
   foreign key, because that `bro_id` can occur more than once.
 
-## The tables that all types share
+## The tables that all BRO types share
+
+Both have one row per object, with its `object_hash` as the key, its `bro_id` and its `bro_type`, such as `cpt`. The
+main table of a BRO type points to them with a foreign key, so an object always has a row there. The columns, and the
+fields that fill them, are in `bro-xml/schemagen/input/bro-relational-schema.json`.
 
 ### `bro_location`
 
-Every BRO type that has a location describes it with nearly the same fields. They go into one
-table with one row per object, so "what is near this spot?" is one query for all types.
+Every BRO type that has a location describes it with nearly the same fields. In one table, "what is near this
+spot?" is one query for all BRO types.
 
 | Column | What it is |
 |---|---|
-| `object_hash` | The object. The primary key |
-| `bro_id` | The BRO entry |
-| `bro_type` | `cpt`, `bhrgt`, `bhrg` or `gmw` |
-| `standardized_location` | The point in ETRS89 (EPSG:4258), calculated by the BRO. The same CRS for every entry, so use it for a map |
+| `standardized_location_x`, `…_y`, `…_epsg` | The point in ETRS89 (EPSG:4258), calculated by the BRO. The same CRS for every object, so use it for a map |
 | `coordinate_transformation` | How the BRO calculated that point |
-| `delivered_location` | The point as delivered, mostly in RD. Use it for distances in meters |
-| `delivered_location_epsg` | The CRS of the delivered point |
+| `delivered_location_x`, `…_y`, `…_epsg` | The point as delivered, mostly in RD, with its CRS. Use it for distances in meters |
 | `horizontal_positioning_date`, `…_void_reason` | When the point was measured, or why that date is missing |
 | `horizontal_positioning_method` | How the point was measured |
 | `local_vertical_reference_point` | Where depth 0 is: `maaiveld` (on land) or `waterbodem` (under water). `NAP` for a GMW |
@@ -62,22 +62,19 @@ table with one row per object, so "what is near this spot?" is one query for all
 | `water_depth` | The depth of the water in m, only under water |
 
 - **The ground level** is `offset` in the XML of a CPT or borehole, and `groundLevelPosition` in
-  that of a GMW. A GMW also has an `offset`, which is always 0. It gets no column, and building
-  the tables stops if it is ever something else.
+  that of a GMW. A GMW also has an `offset`, which should always be 0. It stays in `gmw`, as
+  `delivered_vertical_position_offset`.
 - **A GMN, GLD, GAR or FRD has no row.** It names its monitoring wells, so its location is that of those
   GMWs.
-- **A GMW may come without a location.** For a CPT or borehole the BRO requires one, and the table
-  does too.
-- **The operators** who measured the position stay in the tables of their own type, because CPT and
+- **A GMW may come without a location.** Its row is then empty. For a CPT or borehole the BRO requires a location, but
+  the table does not check that.
+- **The operators** who measured the position stay in the main table, such as `cpt`, because CPT and
   the boreholes describe them differently.
-- **There is no foreign key** between the tables of a type and `bro_location`, because a GMW may have no row there.
-  They join on `object_hash`.
 
 ### `bro_registration_history`
 
-When an entry was registered, and whether it was corrected or removed since. Every type has this,
-with the same 12 fields, so it is one table with `object_hash` as its key, and with the `bro_id`. The types
-without a location do have a row here.
+When an entry was registered, and whether it was corrected or removed since. Every BRO type has this, with the same
+12 fields.
 
 ## How BRO's values become columns
 

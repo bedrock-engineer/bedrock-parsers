@@ -100,10 +100,12 @@ def project(
         hash_column, *indexes = table["primaryKey"]
         foreign_keys = table.get("foreignKeys", [])
         # the same object in several places: each row points to one of its parents
-        shared = len(foreign_keys) > 1
+        shared = any("objectPath" in foreign_key for foreign_key in foreign_keys)
+        # one row for the whole object: the main table, and those all BRO types share
+        whole_object = "objectPath" not in table and not shared
         # (object, the foreign key to its parent, the object of the row it lies in)
-        objects = [] if foreign_keys else [(parsed, None, None)]
-        for foreign_key in foreign_keys:
+        objects = [(parsed, None, None)] if whole_object else []
+        for foreign_key in [] if whole_object else foreign_keys:
             path = names((foreign_key if shared else table)["objectPath"])
             for owner in found[foreign_key["references"]["table"]]:
                 objects += [(o, foreign_key, owner) for o in instances(owner, path)]
@@ -134,7 +136,9 @@ def project(
             if shared:
                 row.update(zip(foreign_key["columns"][1:], above, strict=True))
             for column in table["columns"]:
-                if "objectPath" in column:
+                if "const" in column:
+                    row[column["name"]] = column["const"]
+                elif "objectPath" in column:
                     row[column["name"]] = value(instance, column)
             table_rows.append(row)
         rows[name] = table_rows

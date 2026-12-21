@@ -143,7 +143,7 @@ def steps(node, start, *, positions: bool) -> str:
 
 
 class UnreadableFile(ValueError):
-    """The file is not a BRO-XML file with a BRO entry of the type that the parser reads."""
+    """The file is not a BRO-XML file with a BRO entry of the BRO type that the parser reads."""
 
 
 class NotTheRegistrationObject(UnreadableFile):

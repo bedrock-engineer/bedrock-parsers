@@ -1,9 +1,10 @@
-"""The SQL that creates the tables of a relational schema, for each database we test:
+"""The SQL that creates the tables of a relational schema, for DuckDB and Postgres alike.
 
-- `duckdb` and `postgres` have plain columns only.
+Only `bro_location` has points, so only its SQL differs per database:
+
+- `plain` has the `_x`, `_y` and `_epsg` columns only.
 - `duckdb-spatial` and `postgis` also have a point for each location, which the
-  database makes from its `_x`, `_y` and `_epsg` columns. They need the spatial extension
-  or PostGIS.
+  database makes from those columns. They need the spatial extension or PostGIS.
 
 No name has a database schema in front, so the tables go into the default one. Every
 statement can run again: what is already there stays.
@@ -14,88 +15,70 @@ choice, a length, a code list) are not in the SQL.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from collections.abc import Callable
 
 from ..relational_schemas.model import Column, Point, RelationalSchema, Table
 
-
-@dataclass
-class Database:
-    types: dict[str, str]
-    """The database's type for each type of the relational schema."""
-    on_delete: str = ""
-    """What happens to a row when the row it points to is deleted."""
-    indexes: bool = False
-    """The columns of a foreign key and the points need an index of their own.
-    DuckDB makes one for each foreign key, and cannot index a point that it makes
-    from other columns."""
-
-
-DUCKDB = Database(
-    types={
-        "string": "text",
-        "bool": "boolean",
-        "int32": "integer",
-        "float64": "double",
-        "binary": "blob",
-        "list<string>": "text[]",
-        "timestamp[us, tz=UTC]": "timestamptz",
-    }
-)
-POSTGRES = Database(
-    types={
-        "string": "text",
-        "bool": "boolean",
-        "int32": "integer",
-        "float64": "double precision",
-        "binary": "bytea",
-        "list<string>": "text[]",
-        "timestamp[us, tz=UTC]": "timestamptz",
-    },
-    on_delete=" on delete cascade",
-    indexes=True,
-)
+TYPES = {
+    "string": "text",
+    "bool": "boolean",
+    "int32": "integer",
+    "float64": "double precision",
+    "binary": "bytea",
+    "list<string>": "text[]",
+    "timestamp[us, tz=UTC]": "timestamptz",
+}
+"""The type in DuckDB and Postgres for each type of the relational schema."""
 
 
-def duckdb_point(point: Point) -> str:
-    """The geometry of a point. DuckDB keeps a CRS in the type of a column, so only a
-    point with a fixed CRS has one."""
+def duckdb_point(table: Table, point: Point) -> tuple[str, list[str]]:
+    """The column of a point, and no index: DuckDB cannot index a point that it makes
+    from other columns. It keeps a CRS in the type of a column, so only a point with a
+    fixed CRS has one."""
     made = f"st_point({point.x}, {point.y})"
     kind = "geometry"
     if point.crs:
         kind = f"geometry('{point.crs}')"
         made = f"st_setcrs({made}, '{point.crs}')"
-    return f"{point.name} {kind} generated always as ({made}) virtual"
+    return f"{point.name} {kind} generated always as ({made}) virtual", []
 
 
-def postgis_point(point: Point) -> str:
-    """The geometry of a point. PostGIS keeps the CRS of each value: its number in
-    `EPSG:28992`."""
+def postgis_point(table: Table, point: Point) -> tuple[str, list[str]]:
+    """The column of a point, and its index. PostGIS keeps the CRS of each value: its
+    number in `EPSG:28992`."""
     srid = f"split_part({point.epsg}, ':', 2)::integer"
     kind = "geometry(Point)"
     if point.crs:
         kind = f"geometry(Point, {point.crs.removeprefix('EPSG:')})"
     made = f"st_setsrid(st_makepoint({point.x}, {point.y}), {srid})"
-    return f"{point.name} {kind} generated always as ({made}) stored"
+    index = (
+        f"create index if not exists {table.name}_{point.name} "
+        f"on {table.name} using gist ({point.name});"
+    )
+    return f"{point.name} {kind} generated always as ({made}) stored", [index]
 
 
-FLAVORS = {
-    "duckdb": (DUCKDB, None),
-    "duckdb-spatial": (DUCKDB, duckdb_point),
-    "postgres": (POSTGRES, None),
-    "postgis": (POSTGRES, postgis_point),
+def no_point(table: Table, point: Point) -> None:
+    return None
+
+
+PointSql = Callable[[Table, Point], tuple[str, list[str]] | None]
+POINTS: dict[str, PointSql] = {
+    "plain": no_point,
+    "duckdb-spatial": duckdb_point,
+    "postgis": postgis_point,
 }
-"""The database of each flavor, and how it makes a point."""
+"""How each version of `bro_location` makes a point."""
 
 
 def quoted(text: str) -> str:
     return "'" + text.replace("'", "''") + "'"
 
 
-def column_sql(column: Column, database: Database) -> str:
+def column_sql(column: Column) -> str:
     not_null = "" if column.nullable else " not null"
     default = f" default {column.default}" if column.default else ""
-    return f"{column.name} {database.types[column.type]}{not_null}{default}"
+    return f"{column.name} {TYPES[column.type]}{not_null}{default}"
 
 
 def comment(column: Column) -> str:
@@ -105,50 +88,58 @@ def comment(column: Column) -> str:
     return " ".join(p for p in (unit, code_list, column.description) if p)
 
 
-def table_sql(table: Table, flavor: str) -> list[str]:
+def table_sql(table: Table, point_sql: PointSql = no_point) -> str:
     """The statements for one table."""
-    database, point_sql = FLAVORS[flavor]
-    points = table.points if point_sql else []
-    name = table.name
-    lines = [column_sql(column, database) for column in table.columns]
-    lines += [point_sql(point) for point in points]
+    points = [made for point in table.points if (made := point_sql(table, point))]
+    lines = [column_sql(column) for column in table.columns]
+    lines += [column for column, _ in points]
     lines.append(f"primary key ({', '.join(table.primary_key)})")
-    for foreign_key in table.foreign_keys:
-        parent = foreign_key.references
-        lines.append(
-            f"foreign key ({', '.join(foreign_key.columns)}) references "
-            f"{parent.table} ({', '.join(parent.columns)}){database.on_delete}"
-        )
+    lines += [
+        f"foreign key ({', '.join(foreign_key.columns)}) references "
+        f"{foreign_key.references.table} ({', '.join(foreign_key.references.columns)})"
+        for foreign_key in table.foreign_keys
+    ]
     body = ",\n  ".join(lines)
-    statements = [f"create table if not exists {name} (\n  {body}\n);"]
+    statements = [f"create table if not exists {table.name} (\n  {body}\n);"]
     if table.description:
-        statements.append(f"comment on table {name} is {quoted(table.description)};")
+        statements.append(
+            f"comment on table {table.name} is {quoted(table.description)};"
+        )
     statements += [
-        f"comment on column {name}.{column.name} is {quoted(comment(column))};"
+        f"comment on column {table.name}.{column.name} is {quoted(comment(column))};"
         for column in table.columns
         if comment(column)
     ]
-    if database.indexes:
-        statements += [
-            f"create index if not exists {name}_parent_{number} "
-            f"on {name} ({', '.join(foreign_key.columns)});"
-            for number, foreign_key in enumerate(table.foreign_keys, 1)
-            # the index of the primary key serves a foreign key that it starts with
-            if foreign_key.columns != table.primary_key[: len(foreign_key.columns)]
-        ]
-        statements += [
-            f"create index if not exists {name}_{point.name} "
-            f"on {name} using gist ({point.name});"
-            for point in points
-        ]
-    return statements
-
-
-def sql(relational_schema: RelationalSchema, flavor: str) -> str:
-    """The SQL that creates every table of a relational schema."""
-    statements = [
-        f"-- GENERATED by schemagen from {relational_schema.name}-relational-schema.json. Do not edit."
+    statements += [
+        f"create index if not exists {table.name}_parent_{number} "
+        f"on {table.name} ({', '.join(foreign_key.columns)});"
+        for number, foreign_key in enumerate(table.foreign_keys, 1)
+        # the index of the primary key serves a foreign key that it starts with
+        if foreign_key.columns != table.primary_key[: len(foreign_key.columns)]
     ]
-    for table in relational_schema.tables:
-        statements.append("\n".join(table_sql(table, flavor)))
-    return "\n\n".join(statements) + "\n"
+    statements += [index for _, indexes in points for index in indexes]
+    return "\n".join(statements)
+
+
+def sql_files(schema: RelationalSchema, shared: set[str]) -> dict[str, str]:
+    """The SQL files of a relational schema, by their path. The tables in `shared` are
+    in the SQL of the relational schema `bro`, not in that of each BRO type."""
+    own = [t for t in schema.tables if schema.name == "bro" or t.name not in shared]
+    located = [t for t in own if t.points]
+    if located and schema.name != "bro":
+        raise ValueError(f"{schema.name}: {located[0].name} has a point of its own")
+    header = (
+        f"-- GENERATED by schemagen from {schema.name}-relational-schema.json. "
+        "Do not edit."
+    )
+
+    def text(tables: list[Table], point_sql: PointSql = no_point) -> str:
+        return "\n\n".join([header, *(table_sql(t, point_sql) for t in tables)]) + "\n"
+
+    files = {f"{schema.name}.sql": text([t for t in own if not t.points])}
+    if located:
+        files |= {
+            f"location/{name}.sql": text(located, point_sql)
+            for name, point_sql in POINTS.items()
+        }
+    return files

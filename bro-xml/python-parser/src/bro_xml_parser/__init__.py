@@ -4,7 +4,7 @@ SQL that creates those tables in a database. `Parser` reads one file into an obj
 All of it follows the schemas in this package: `object_schema` and `relational_schema`."""
 
 from .arrow import to_arrow
-from .files import flavors, object_schema, relational_schema, sql, types
+from .files import object_schema, relational_schema, sql, types
 from .object_hash import object_hash
 from .parser import NotTheRegistrationObject, Parsed, Parser, UnreadableFile
 from .rows import project
@@ -14,7 +14,6 @@ __all__ = [
     "Parsed",
     "Parser",
     "UnreadableFile",
-    "flavors",
     "object_hash",
     "object_schema",
     "project",

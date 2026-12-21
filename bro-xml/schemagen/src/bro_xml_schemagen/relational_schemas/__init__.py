@@ -17,6 +17,7 @@ from ..paths import (
     SCHEMAS,
 )
 from .model import RelationalSchema, to_text
+from .shared_tables import BRO, without_object_paths
 
 
 def types() -> list[str]:
@@ -42,6 +43,8 @@ def names() -> list[str]:
 
 def generate(name: str) -> RelationalSchema:
     """The relational schema of a BRO type from its object schema, or a handwritten one."""
+    if name == BRO:
+        return without_object_paths()
     if name in handwritten():
         path = INPUT / f"{name}{RELATIONAL_SCHEMA_SUFFIX}"
         return RelationalSchema.from_json(json.loads(path.read_text(encoding="utf-8")))

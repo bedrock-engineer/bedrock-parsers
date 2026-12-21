@@ -63,7 +63,7 @@ cpt object                             the object for one CPT
 ```
 
 - **Every field is always there.** A field that the file does not have is `null`, or an empty list. So
-  all objects of a type have the same fields, whatever is in the file.
+  all objects of a BRO type have the same fields, whatever is in the file.
 - `registrationObject` is the name of the XML element that holds the BRO entry, which BRO's XSD calls a
   registration object. For a GMW or GMN it says whether you have the current data, see
   [BRO data quirks](bro-data-quirks.md#a-gmw-or-gmn-comes-as-it-is-now-or-as-it-was-first-delivered).
@@ -84,7 +84,7 @@ This holds for every BRO type, unless a point names one.
 
 - **What is around the BRO entry in the file**, such as the time of the download. It is about the request, see
   [BRO data quirks](bro-data-quirks.md#a-file-holds-more-than-the-bro-entry).
-- **Fields that BRO says a type does not use**, such as `observedProperty` in a CPT. They come from O&M. So far
+- **Fields that BRO says a BRO type does not use**, such as `observedProperty` in a CPT. They come from O&M. So far
   only the [supplement](bro-schemagen.md#the-input) of CPT names any. If one has text anyway, the parser warns.
 - **The structure of open content**, where the XSD allows any XML. It is read as one text, unless the supplement
   says which element it holds. In a CPT, open content only occurs inside lists that are empty in every test

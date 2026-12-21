@@ -26,10 +26,11 @@ OBJECT_SCHEMA_SUFFIX = "-object.schema.json"
 """`cpt-object.schema.json`: one file per BRO type, in `SCHEMAS`."""
 RELATIONAL_SCHEMAS = OUTPUT / "relational-schemas"
 RELATIONAL_SCHEMA_SUFFIX = "-relational-schema.json"
-"""`cpt-relational-schema.json`: one file per BRO type with choices, in `RELATIONAL_SCHEMAS`.
-One in `INPUT` is written by hand, for a table that does not come from an object schema."""
+"""`cpt-relational-schema.json`: one file per BRO type, in `RELATIONAL_SCHEMAS`.
+One in `INPUT` is written by hand: `source-file` and `bro`, for the tables that all BRO types share."""
 SQL = OUTPUT / "sql"
-"""The SQL that creates the tables: `duckdb/cpt.sql`, a folder per flavor."""
+"""The SQL that creates the tables: `cpt.sql`, and `location/` for `bro_location`, which
+differs per database."""
 REFCODES = OUTPUT / "refcodes"
 
 PARSER_SCHEMAS = [BRO_XML / "python-parser" / "src" / "bro_xml_parser" / "schemas"]

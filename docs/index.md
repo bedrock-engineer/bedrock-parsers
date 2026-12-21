@@ -68,7 +68,7 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 | Part | Status |
 |---|---|
 | Object schemas | Work |
-| Relational schemas | Work. The tables that all BRO types share, `bro_location` and `bro_registration_history`, are not there yet |
+| Relational schemas | Work |
 | SQL | Works, for DuckDB and Postgres |
 | Parse | Works, in a first version in Python |
 | Build tables | Works, in Python: `to_arrow` gives Arrow tables. The notebook still has its own rules, and puts its own tables in DuckDB |

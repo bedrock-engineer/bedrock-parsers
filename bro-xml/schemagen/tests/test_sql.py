@@ -5,25 +5,29 @@ import re
 import pytest
 from bro_xml_schemagen.copy_to_parsers import copied, files
 from bro_xml_schemagen.paths import PARSER_SCHEMAS, SQL
-from bro_xml_schemagen.relational_schemas import names, read
-from bro_xml_schemagen.sql.generator import FLAVORS, sql
+from bro_xml_schemagen.relational_schemas import names
+from bro_xml_schemagen.sql import generate
+
+GENERATED = {path: text for name in names() for path, text in generate(name).items()}
 
 
-@pytest.mark.parametrize("flavor", FLAVORS)
-@pytest.mark.parametrize("name", names())
-def test_the_committed_sql_is_what_the_relational_schema_gives(name, flavor):
-    committed = (SQL / flavor / f"{name}.sql").read_text(encoding="utf-8")
-    assert committed == sql(read(name), flavor)
+def test_the_committed_sql_is_what_the_relational_schemas_give():
+    committed = {path: text.decode() for path, text in files(SQL).items()}
+    assert sorted(committed) == sorted(GENERATED)
+    assert [path for path in GENERATED if committed[path] != GENERATED[path]] == []
 
 
-@pytest.mark.parametrize("name", names())
-def test_every_index_has_a_name_of_its_own_that_postgres_does_not_cut_off(name):
-    created = re.findall(
-        r"^create index if not exists (\w+)", sql(read(name), "postgis"), re.MULTILINE
-    )
-    tables = [table.name for table in read(name).tables]
-    assert len(set(created + tables)) == len(created + tables)
-    assert [index for index in created if len(index) > 63] == []
+def test_every_table_and_index_has_a_name_of_its_own_that_postgres_does_not_cut_off():
+    created = [
+        name
+        for path, text in GENERATED.items()
+        if path not in ("location/plain.sql", "location/duckdb-spatial.sql")
+        for name in re.findall(
+            r"^create (?:table|index) if not exists (\w+)", text, re.MULTILINE
+        )
+    ]
+    assert len(set(created)) == len(created)
+    assert [name for name in created if len(name) > 63] == []
 
 
 @pytest.mark.parametrize("parser", PARSER_SCHEMAS, ids=lambda p: p.parent.name)

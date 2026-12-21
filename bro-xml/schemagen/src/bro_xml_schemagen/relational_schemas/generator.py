@@ -43,6 +43,8 @@
   the object schema fixes the CRS (`standardizedLocation`), the point has it too.
 - The columns of the keys come first: `object_hash` is a `string` of 64
   characters, and each index is an `int32`.
+- The tables that all BRO types share (`shared_tables.py`) take the location and the registration
+  history. The main table points to them.
 - A choice (`bedrock:choice`: GMW's survey is a CPT or a borehole research) holds one
   value with alternatives: exactly one of its columns is set, or at most one when
   it can be absent. So a choice that can be absent is part of its table (an
@@ -55,7 +57,8 @@
 The choices (`schemagen/input/<type>-table-choices.json`) are ours, what the schema cannot
 decide: objects that are part of their table (`inline`) or a
 table of their own (`table`) against the rule, objects kept apart (`separate`),
-tables and columns to rename, and fields to leave out with the reason.
+tables and columns to rename, fields to leave out with the reason, and the fields that
+fill a shared table when they are not the usual ones (`shared`).
 A path in the choices names a field by the names of the fields from the object down,
 joined by `/` (`conePenetrometerSurvey/trajectory/finalDepth`). Not by `.`, which an
 XML name can hold (`fraction0to0.2um`) and `/` cannot.
@@ -79,6 +82,7 @@ from .model import (
     Table,
 )
 from .reserved import RESERVED
+from .shared_tables import SharedTables
 
 LEAF_DEFS = {"Coded", "Location", "VoidReason", "Measure"}
 TYPES = {
@@ -139,6 +143,9 @@ class Walk:
 
     def __init__(self, name: str, schema: dict, choices: dict):
         self.name = name
+        self.for_shared_tables = SharedTables(name, choices.get("shared", {}))
+        # their values, as one table until they are divided over the shared tables
+        self.shared_values = Table(name="shared")
         self.defs = schema.get("$defs", {})
         self.choices = choices
         self.omit: dict[str, str] = choices.get("omit", {})
@@ -153,7 +160,7 @@ class Walk:
         self.objects: set[str] = set()
         # per table: the path of its object where it was first met, which its
         # columns' fields and its places below it are relative to
-        self.base: dict[int, str] = {}
+        self.base: dict[int, str] = {id(self.shared_values): ""}
         self.many: dict[int, bool] = {}
         self.listed: dict[int, bool] = {}
         self.placements: dict[int, list[tuple[str, Table | None]]] = {}
@@ -238,7 +245,7 @@ class Walk:
         def visit(node: dict, at: str) -> None:
             for name, raw in node["properties"].items():
                 path = join(at, name)
-                if path in self.omit:
+                if path in self.omit or self.all_shared(path, raw):
                     continue
                 kind, resolved = self.kind(raw)
                 if kind == "object" and self.wrapped(resolved):
@@ -572,6 +579,25 @@ class Walk:
         if len(columns) > 1:
             self.alternatives.append((table, columns, required))
 
+    def all_shared(self, path: str, raw: dict) -> bool:
+        """A value that a shared table holds, or an object with only such values."""
+        kind, resolved = self.kind(raw)
+        if kind == "leaf":
+            return self.for_shared_tables.holds(object_path(path))
+        return kind == "object" and all(
+            self.all_shared(join(path, name), field)
+            for name, field in resolved["properties"].items()
+        )
+
+    def share(self, path: str, name: str, raw: dict) -> None:
+        """The values at `path` into the shared tables."""
+        kind, resolved = self.kind(raw)
+        if kind == "leaf":
+            self.column(self.shared_values, path, snake(name), raw, not nullable(raw))
+            return
+        for field_name, field in resolved["properties"].items():
+            self.share(join(path, field_name), field_name, field)
+
     def table_for(
         self, name: str, raw: dict, path: str, parent: Table, listed: bool
     ) -> Table | None:
@@ -603,6 +629,9 @@ class Walk:
             path = join(at, name)
             if path in self.omit:
                 self.omitted[path] = self.omit[path]
+                continue
+            if self.all_shared(path, raw):
+                self.share(path, name, raw)
                 continue
             kind, resolved = self.kind(raw)
             if kind == "csv":
@@ -759,6 +788,7 @@ def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSc
     walk.tables = parents_first(walk)
     walk.key_tables()
     walk.put_type_in_front()
+    tables = shared_tables_of(walk, root) + walk.tables
     stale = set(walk.omit) - set(walk.omitted)
     known = set(walk.base.values()) | {path for path, _ in walk.sources.values()}
     stale |= {
@@ -776,9 +806,21 @@ def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSc
     return RelationalSchema(
         name=name,
         source=schema.get("bedrock:source", {}),
-        tables=walk.tables,
+        tables=tables,
         omitted={object_path(p): reason for p, reason in walk.omitted.items()},
     )
+
+
+def shared_tables_of(walk: Walk, root: Table) -> list[Table]:
+    """The tables that all BRO types share, as this BRO type fills them. The main table
+    points to them, so that each object has a row in them."""
+    # the shared tables have names of their own, so any that differ will do here
+    for number, column in enumerate(walk.shared_values.columns):
+        column.name = f"value_{number}"
+    walk.locate(walk.shared_values)
+    tables = walk.for_shared_tables.filled(walk.shared_values, root)
+    root.foreign_keys = [foreign_key(t.primary_key, t) for t in tables]
+    return tables
 
 
 def parents_first(walk: Walk) -> list[Table]:

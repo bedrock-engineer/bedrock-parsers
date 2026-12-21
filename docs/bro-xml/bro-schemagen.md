@@ -8,7 +8,8 @@ bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
 │   ├── cpt-source.json                 and one for each other BRO type
 │   ├── cpt-table-choices.json          and one for each other BRO type that needs choices
-│   ├── source-file-relational-schema.json   the table source_file, which all types share
+│   ├── bro-relational-schema.json      the tables that all BRO types share, by hand
+│   ├── source-file-relational-schema.json   the table of the files themselves, by hand
 │   ├── crs.json
 │   └── keywords/                       the meta-schemas
 ├── relational-schema.schema.json       the format of a relational schema
@@ -26,10 +27,10 @@ bro-xml/schemagen/
 │   ├── relational-schemas/
 │   │   └── cpt-relational-schema.json  and one for each other BRO type
 │   ├── sql/
-│   │   ├── duckdb/cpt.sql              and one for each other BRO type, and source-file.sql
-│   │   ├── duckdb-spatial/             the same, with a point for each location
-│   │   ├── postgres/
-│   │   └── postgis/                    the same, with a point for each location
+│   │   ├── cpt.sql                     and one for each other BRO type
+│   │   ├── bro.sql                     bro_registration_history
+│   │   ├── location/                   bro_location: plain, duckdb-spatial and postgis
+│   │   └── source-file.sql
 │   └── refcodes/                       one file per code list
 └── tests/
 ```
@@ -60,17 +61,19 @@ fails when a copy is not the same.
 
 ## The input
 
-The input is in `bro-xml/schemagen/input/`. The rules that hold for every type, such as `ja`/`nee`
+The input is in `bro-xml/schemagen/input/`. The rules that hold for every BRO type, such as `ja`/`nee`
 becoming a boolean, are in the Python code.
 
 | File | What it holds | Whose |
 |---|---|---|
-| `<type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
-| `<type>-table-choices.json` | Our choices for the tables of a type, see [Relational schema](../relational-schema.md) | Our choices |
+| `<bro type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
+| `<bro type>-table-choices.json` | Our choices for the tables of a BRO type, see [Relational schema](../relational-schema.md) | Our choices |
+| `bro-relational-schema.json` | The tables that all BRO types share, and which field fills each column, see [BRO relational schema](bro-relational-schema.md#the-tables-that-all-bro-types-share) | Our choices |
+| `source-file-relational-schema.json` | The table [`source_file`](../relational-schema.md#the-source-files) | Our choices |
 | `crs.json` | The CRSs of a location | Facts from BRO |
 | `keywords/*.meta.schema.json` | Which `bedrock:` and `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our choices |
 
-**`<type>-source.json`** starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
+**`<bro type>-source.json`** starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
 
 The rest of the file is the supplement. Each section is one kind of fact, names the fields it is
 about, and gives the `source` that says so:
@@ -81,7 +84,7 @@ about, and gives the `source` that says so:
 | `elements` | Which element BRO puts in a place that the XSD leaves open, such as `gml:TimeInstant` |
 | `decodes` | How to read a value that has no type in the XSD |
 | `ids` | Which elements have a `gml:id` that BRO registers. It becomes an `id` field |
-| `notUsed` | Fields that the XSD allows, but that BRO says the type does not use. They are left out |
+| `notUsed` | Fields that the XSD allows, but that BRO says the BRO type does not use. They are left out |
 
 Generating fails when a section has no `source`, or names a field that does not exist. So a
 supplement that no longer fits a new XSD is noticed.
@@ -99,6 +102,6 @@ elements in the XSD's own namespace that stand in for `brocom:RegistrationObject
 group), directly or through another element. For CPT these are `CPT_O` and `CPT_O_DP`.
 [BRO data quirks](bro-data-quirks.md#the-public-api-leaves-things-out) says what the second one is.
 
-All elements of a type have the same fields, so a type has one object schema. Generating fails when
+All elements of a BRO type have the same fields, so a BRO type has one object schema. Generating fails when
 their fields differ, or when the XSD has no such element. The schema lists the elements in
 `bro:registrationObjects`, and gets a first field `registrationObject` that says which one was read.

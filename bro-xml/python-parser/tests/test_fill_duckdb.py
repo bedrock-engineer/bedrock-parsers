@@ -11,9 +11,9 @@ def fill(connection, tables) -> None:
         connection.execute(f"insert or ignore into {name} by name select * from rows")
 
 
-def connect(flavor: str):
+def connect(points: str | None):
     connection = duckdb.connect()
-    if flavor == "duckdb-spatial":
+    if points == "duckdb-spatial":
         connection.execute("install spatial; load spatial")
     return connection
 
@@ -25,15 +25,15 @@ def counts(connection, tables) -> dict[str, int]:
     }
 
 
-@pytest.mark.parametrize("flavor", ["duckdb", "duckdb-spatial"])
+@pytest.mark.parametrize("points", [None, "duckdb-spatial"])
 @pytest.mark.parametrize("bro_type", types())
 def test_the_database_holds_every_row_and_loading_again_adds_none(
-    bro_type, flavor, example_tables
+    bro_type, points, example_tables
 ):
     tables = example_tables(bro_type)
-    connection = connect(flavor)
+    connection = connect(points)
     for _ in range(2):
-        connection.execute(sql(bro_type, flavor))
+        connection.execute(sql(bro_type, points))
         fill(connection, tables)
         assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
     for name, rows in tables.items():
@@ -48,8 +48,8 @@ def test_the_database_holds_every_row_and_loading_again_adds_none(
 def test_the_corpus_fits(corpus_type, documents):
     """Its CPTs have cases that the examples do not have."""
     tables = to_arrow(corpus_type, documents(corpus_type))
-    connection = connect("duckdb")
-    connection.execute(sql(corpus_type, "duckdb"))
+    connection = connect(None)
+    connection.execute(sql(corpus_type))
     fill(connection, tables)
     assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
 
@@ -79,6 +79,36 @@ def test_each_location_is_a_point_and_a_fixed_crs_is_in_its_type(cpts):
         select typeof(standardized_location), typeof(delivered_location),
           st_x(standardized_location) = standardized_location_x,
           st_y(delivered_location) = delivered_location_y
-        from cpt
+        from bro_location
     """).fetchall()
     assert set(rows) == {("GEOMETRY('EPSG:4258')", "GEOMETRY", True, True)}
+
+
+def test_the_bro_types_share_one_database(example_tables):
+    connection = connect(None)
+    for bro_type in ("cpt", "gmw", "gmn"):
+        connection.execute(sql(bro_type))
+        fill(connection, example_tables(bro_type))
+    found = {
+        table: {
+            row[0]
+            for row in connection.execute(f"select bro_type from {table}").fetchall()
+        }
+        for table in ("bro_registration_history", "bro_location")
+    }
+    assert found == {
+        "bro_registration_history": {"cpt", "gmw", "gmn"},
+        "bro_location": {"cpt", "gmw"},
+    }
+
+
+def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
+    cpts, example_tables
+):
+    tables = example_tables("cpt")
+    object_hash = tables["cpt"]["object_hash"][0].as_py()
+    del tables["source_file"]
+    for name in reversed(tables):
+        cpts.execute(f"delete from {name} where object_hash = ?", [object_hash])
+    left = counts(cpts, tables)
+    assert left["cpt"] == left["bro_location"] == tables["cpt"].num_rows - 1

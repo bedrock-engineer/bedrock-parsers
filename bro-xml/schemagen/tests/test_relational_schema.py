@@ -1,5 +1,5 @@
 """The rules that turn an object schema into tables, on small cases, and the
-committed relational schema of each type against what the generator writes. What
+committed relational schema of each BRO type against what the generator writes. What
 the rows look like is in bro-xml/python-parser/tests/test_rows.py."""
 
 import json
@@ -109,14 +109,51 @@ def test_every_key_names_columns_and_tables_that_are_there(name):
         in_keys = {c for k in foreign_keys for c in k["columns"]}
         in_keys |= set(table["primaryKey"])
         without_path = {n for n, c in columns.items() if "objectPath" not in c}
-        # source_file is about the file, not about an object
-        assert without_path == in_keys or name == "source-file", table["name"]
+        # source_file is about the file, not about an object, and in a shared table
+        # not every BRO type fills every column
+        if name != "source-file" and not table["name"].startswith("bro_"):
+            assert without_path == in_keys, table["name"]
         earlier[table["name"]] = table
 
 
 def test_no_two_relational_schemas_have_a_table_with_the_same_name():
+    shared = {table["name"] for table in committed("bro")["tables"]}
     tables = [table["name"] for name in NAMES for table in committed(name)["tables"]]
-    assert len(tables) == len(set(tables))
+    own = [table for table in tables if table not in shared]
+    assert len(own) == len(set(own))
+
+
+@pytest.mark.parametrize("name", sorted(set(NAMES) - {"bro", "source-file"}))
+def test_a_shared_table_is_the_same_in_every_bro_type(name):
+    def same(table: dict) -> dict:
+        """Without what differs: where the values are, and their code lists."""
+        differs = ("objectPath", "const", "codeList")
+        columns = [
+            {key: value for key, value in column.items() if key not in differs}
+            for column in table["columns"]
+        ]
+        return {**table, "columns": columns}
+
+    shared = {t["name"]: same(t) for t in committed("bro")["tables"]}
+    tables = {t["name"]: t for t in committed(name)["tables"]}
+    # the main table points to each of them, so that every object has a row there
+    pointed_to = [k["references"]["table"] for k in tables[name]["foreignKeys"]]
+    assert pointed_to == [table for table in tables if table in shared]
+    for table in pointed_to:
+        assert same(tables[table]) == shared[table]
+        (bro_type,) = [c for c in tables[table]["columns"] if c["name"] == "bro_type"]
+        assert bro_type["const"] == name
+
+
+def test_a_shared_table_is_filled_from_the_fields_of_each_bro_type():
+    def ground_level(name: str) -> str:
+        columns = build(name).table("bro_location").columns
+        return next(c.object_path for c in columns if c.name == "ground_level_position")
+
+    assert ground_level("cpt") == "/deliveredVerticalPosition/offset"
+    assert ground_level("gmw") == "/deliveredVerticalPosition/groundLevelPosition"
+    # a GMN names its wells, so it has no location of its own
+    assert "bro_location" not in [t.name for t in build("gmn").tables]
 
 
 def test_the_file_leaves_out_what_is_empty_and_has_a_line_per_column():
@@ -232,8 +269,8 @@ def test_a_location_is_three_columns_that_the_table_names_a_point():
 
 
 def test_a_point_has_the_crs_that_the_object_schema_fixes():
-    survey = build("cpt").table("cpt")
-    assert [(p.name, p.crs) for p in survey.points] == [
+    location = build("cpt").table("bro_location")
+    assert [(p.name, p.crs) for p in location.points] == [
         ("standardized_location", "EPSG:4258"),
         ("delivered_location", ""),
     ]
@@ -395,7 +432,7 @@ def test_table_names_that_clash_grow_their_path_until_unique():
             # to whichever comes first
             "event": listed("a", survey=listed("c", "d")),
             "survey": listed("a", "b"),
-            # GLD: `constraint` is reserved, but with the type in front it is not
+            # GLD: `constraint` is reserved, but with the BRO type in front it is not
             "qualifier": listed("a", constraint=listed("e", "f")),
         }
     }

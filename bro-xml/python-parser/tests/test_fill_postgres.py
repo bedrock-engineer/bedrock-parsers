@@ -54,14 +54,14 @@ def connection():
         run(connection, drop)
 
 
-@pytest.mark.parametrize("flavor", ["postgres", "postgis"])
+@pytest.mark.parametrize("points", [None, "postgis"])
 @pytest.mark.parametrize("bro_type", types())
 def test_the_database_holds_every_row_and_loading_again_adds_none(
-    bro_type, flavor, example_tables, connection
+    bro_type, points, example_tables, connection
 ):
     tables = example_tables(bro_type)
     for _ in range(2):
-        run(connection, sql(bro_type, flavor))
+        run(connection, sql(bro_type, points))
         fill(connection, tables)
         for name, rows in tables.items():
             ((count,),) = query(connection, f"select count(*) from {name}")
@@ -78,18 +78,25 @@ def test_the_database_holds_every_row_and_loading_again_adds_none(
             cursor.execute("drop table new_rows")
 
 
-def test_deleting_an_object_deletes_its_rows_and_each_location_is_a_point(
+def test_each_location_is_a_point_and_an_object_can_be_deleted(
     example_tables, connection
 ):
     run(connection, sql("cpt", "postgis"))
-    fill(connection, example_tables("cpt"))
+    tables = example_tables("cpt")
+    fill(connection, tables)
     points = query(
         connection,
         "select distinct st_srid(standardized_location), "
         "'EPSG:' || st_srid(delivered_location) = delivered_location_epsg, "
         "st_x(delivered_location) = delivered_location_x "
-        "from cpt",
+        "from bro_location",
     )
     assert points == [(4258, True, True)]
-    run(connection, "delete from cpt;")
-    assert query(connection, "select count(*) from cpt_result") == [(0,)]
+    object_hash = tables["cpt"]["object_hash"][0].as_py()
+    # from the last table to the first, as each comes after the ones it points to
+    names = [name for name in reversed(tables) if name != "source_file"]
+    for name in names:
+        run(connection, f"delete from {name} where object_hash = '{object_hash}';")
+    for name in ("cpt", "bro_location"):
+        ((count,),) = query(connection, f"select count(*) from {name}")
+        assert count == tables[name].num_rows - 1

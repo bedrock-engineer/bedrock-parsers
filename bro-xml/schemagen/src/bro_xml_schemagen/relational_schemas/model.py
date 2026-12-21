@@ -33,9 +33,11 @@ class Column:
     """The code list the schema fixes for every code (its `codeSpace`)."""
     default: str = ""
     """What the database fills in, in SQL. The parser leaves such a column out."""
+    const: str = ""
+    """The one value that every row has."""
     object_path: str | None = None
     """The path of the value below the object of the table. None for a column that
-    is only part of a key."""
+    is only part of a key, or that an object of this BRO type never fills."""
     description: str = ""
 
 
@@ -53,7 +55,7 @@ class ForeignKey:
     columns: list[str]
     references: References
     object_path: str | None = None
-    """In a shared table, where its objects are below the object of this parent."""
+    """In a table in several places, where its objects are below the object of this parent."""
 
 
 @dataclass
@@ -98,7 +100,13 @@ class Table:
     @property
     def shared(self) -> bool:
         """The same object in several places: each row points to one of them."""
-        return len(self.foreign_keys) > 1
+        return any(k.object_path is not None for k in self.foreign_keys)
+
+    @property
+    def whole_object(self) -> bool:
+        """One row for the whole object: the main table, and the tables that all BRO
+        types share."""
+        return self.object_path is None and not self.shared
 
     @property
     def index(self) -> str | None:
@@ -180,7 +188,7 @@ class RelationalSchema:
 
     def paths(self, table: Table) -> list[str]:
         """Every path in the document where the object of a table occurs."""
-        if not table.foreign_keys:
+        if table.whole_object:
             return [""]
         return [
             above + table.object_path_in(foreign_key)
@@ -188,14 +196,17 @@ class RelationalSchema:
             for above in self.paths(self.table(foreign_key.references.table))
         ]
 
-    def cells(self) -> dict[str, tuple[str, str]]:
-        """The (table, column) that holds each value path of the document."""
-        return {
-            path + column.object_path: (table.name, column.name)
-            for table in self.tables
-            for path in self.paths(table)
-            for column in table.value_columns
-        }
+    def cells(self) -> dict[str, list[tuple[str, str]]]:
+        """The (table, column) that holds each value path of the document: one, except
+        that the BRO-ID is also in the tables that all BRO types share."""
+        cells: dict[str, list[tuple[str, str]]] = {}
+        for table in self.tables:
+            for path in self.paths(table):
+                for column in table.value_columns:
+                    cells.setdefault(path + column.object_path, []).append(
+                        (table.name, column.name)
+                    )
+        return cells
 
 
 PARTS = {

@@ -3,6 +3,28 @@
   "source": {"xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd", "version": "1.0.0"},
   "tables": [
     {
+      "name": "bro_registration_history",
+      "description": "When the entry of an object was registered, and whether it was corrected or removed since. One row per object of every BRO type.",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64, "description": "The object. The main table of each BRO type points to it."},
+        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId", "description": "The BRO entry, such as CPT000000099543. Each version of an entry is an object of its own."},
+        {"name": "bro_type", "type": "string", "nullable": false, "const": "frd", "description": "The BRO type of the object, such as cpt."},
+        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime", "description": "When the entry was registered."},
+        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus", "description": "How far the registration is, such as voltooid."},
+        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime", "description": "When data was last added."},
+        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime", "description": "When the registration was completed."},
+        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected", "description": "Whether the data was corrected."},
+        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime", "description": "When the data was last corrected."},
+        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview", "description": "Whether someone doubts the data and it is being checked."},
+        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime", "description": "When that check started."},
+        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered", "description": "Whether the entry was removed from the registration."},
+        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime", "description": "When it was removed."},
+        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered", "description": "Whether the entry was put back after it was removed."},
+        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime", "description": "When it was put back."}
+      ],
+      "primaryKey": ["object_hash"]
+    },
+    {
       "name": "frd",
       "columns": [
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
@@ -15,22 +37,13 @@
         {"name": "determination_type", "type": "string", "codeList": "urn:bro:frd:DeterminationType", "objectPath": "/determinationType", "description": "Het soort bepaling dat is uitgevoerd."},
         {"name": "research_first_date", "type": "string", "objectPath": "/researchFirstDate", "description": "De datum waarop de eerste meting van het formatieweerstandonderzoek is uitgevoerd.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid van de oudste datum meting van de entiteit Elektromagnetische meting of Geo-ohmkabel meting"},
         {"name": "research_last_date", "type": "string", "objectPath": "/researchLastDate", "description": "De datum van de recentste meting die beschikbaar is van het formatieweerstandonderzoek.\n\nHet gegeven staat niet in een brondocument, maar wordt automatisch door de basisregistratie ondergrond afgeleid uit recentste datum meting van de entiteit Elektromagnetische meting of Geo-ohmkabel meting"},
-        {"name": "object_registration_time", "type": "string", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
-        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
-        {"name": "latest_addition_time", "type": "string", "objectPath": "/registrationHistory/latestAdditionTime"},
-        {"name": "registration_completion_time", "type": "string", "objectPath": "/registrationHistory/registrationCompletionTime"},
-        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
-        {"name": "latest_correction_time", "type": "string", "objectPath": "/registrationHistory/latestCorrectionTime"},
-        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
-        {"name": "under_review_time", "type": "string", "objectPath": "/registrationHistory/underReviewTime"},
-        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
-        {"name": "deregistration_time", "type": "string", "objectPath": "/registrationHistory/deregistrationTime"},
-        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
-        {"name": "reregistration_time", "type": "string", "objectPath": "/registrationHistory/reregistrationTime"},
         {"name": "groundwater_monitoring_tube_bro_id", "type": "string", "nullable": false, "objectPath": "/groundwaterMonitoringTube/broId", "description": "De identificatie van de grondwatermonitoringbuis in de basisregistratie ondergrond."},
         {"name": "tube_number", "type": "int32", "nullable": false, "objectPath": "/groundwaterMonitoringTube/tubeNumber", "description": "Het identificerende nummer van de monitoringbuis in de grondwatermonitoringput in de basisregistratie ondergrond."}
       ],
-      "primaryKey": ["object_hash"]
+      "primaryKey": ["object_hash"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "bro_registration_history", "columns": ["object_hash"]}}
+      ]
     },
     {
       "name": "frd_groundwater_monitoring_net",

@@ -6,15 +6,10 @@ package does that.
 
 - `to_arrow("cpt", files)` gives every table by its name in the database, such as `cpt_dissipation_test`. A
   table comes after the ones it points to, so you can load them in this order.
-- `sql("cpt", "duckdb")` gives the SQL that creates those tables. Tables that are already there stay.
-  They go into the default database schema.
-
-There is SQL for four databases:
-
-| Name | What you get |
-|---|---|
-| `duckdb`, `postgres` | The tables, with their keys |
-| `duckdb-spatial`, `postgis` | The same, with a point for each location. Needs DuckDB's spatial extension, or PostGIS |
+- `sql("cpt")` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
+  The tables go into the default database schema.
+- `sql("cpt", points="duckdb-spatial")` and `sql("cpt", points="postgis")` give the same, but then `bro_location` also
+  has its locations as points. They need DuckDB's spatial extension, or PostGIS.
 
 The examples below load CPTs and BHR-GTs. Loading the same file again adds nothing.
 
@@ -34,7 +29,7 @@ files = {
 connection = duckdb.connect("ground_investigation.duckdb")
 connection.execute("install spatial; load spatial")
 for bro_type, paths in files.items():
-    connection.execute(sql(bro_type, "duckdb-spatial"))
+    connection.execute(sql(bro_type, points="duckdb-spatial"))
     for name, rows in to_arrow(bro_type, paths).items():
         connection.register("rows", rows)
         connection.execute(f"insert or ignore into {name} by name select * from rows")
@@ -62,7 +57,7 @@ files = {
 with postgres.connect("postgresql://…") as connection, connection.cursor() as cursor:
     cursor.execute("create extension if not exists postgis")
     for bro_type, paths in files.items():
-        cursor.executescript(sql(bro_type, "postgis"))
+        cursor.executescript(sql(bro_type, points="postgis"))
         for name, rows in to_arrow(bro_type, paths).items():
             columns = ", ".join(rows.column_names)
             cursor.adbc_ingest("new_rows", rows, mode="create", temporary=True)
@@ -79,4 +74,24 @@ with postgres.connect("postgresql://…") as connection, connection.cursor() as 
 The first table, `source_file`, holds every file, with what the parser could not read in it. See
 [Relational schema](../relational-schema.md#the-source-files). To leave it out, skip `source_file` in the loop.
 
-To delete a CPT from Postgres, delete its row in `cpt`: its rows in the other CPT tables go with it. DuckDB can't do that, so there you delete the rows of each table, starting with the last one.
+## Queries
+
+Every CPT within 100 m of a spot in RD, in DuckDB with the spatial extension:
+
+```sql
+select bro_id, bro_type
+from bro_location
+where delivered_location_epsg = 'EPSG:28992'
+  and st_dwithin(delivered_location, st_point(121500, 487000), 100)
+```
+
+## Delete an object
+
+Delete its rows from the last table to the first, because each table comes after the ones it points to. Leave out
+`source_file`, which has a row per file:
+
+```python
+tables = [name for name in to_arrow("cpt", []) if name != "source_file"]
+for name in reversed(tables):
+    connection.execute(f"delete from {name} where object_hash = ?", [object_hash])
+```

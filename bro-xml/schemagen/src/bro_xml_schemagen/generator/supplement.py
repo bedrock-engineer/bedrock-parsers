@@ -16,7 +16,7 @@ their path of output field names in the parsed object
 - `decodes`: the `bedrock:decode` of an untyped leaf.
 - `ids`: elements whose `gml:id` BRO registers as an identifier, read into an `id`
   field. Most `gml:id`s are document-local labels.
-- `notUsed`: fields the XSD allows but BRO says the type does not use; they are left
+- `notUsed`: fields the XSD allows but BRO says the BRO type does not use; they are left
   out.
 
 A path that matches no field, or a section without a source, is an error, so the

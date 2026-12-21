@@ -1,4 +1,4 @@
-"""The tables against the corpus of real documents (bro-xml/testdata/<type>/corpus.tar.zst):
+"""The tables against the corpus of real documents (bro-xml/testdata/<bro type>/corpus.tar.zst):
 every value lands in exactly one cell, the rows fit their Arrow schema and no
 rule of the relational schema is broken, and what the relational schema leaves out
 never holds a value."""
@@ -73,9 +73,11 @@ def differences(
     """Where produced and stored counts differ, as (produced, stored): by the
     (table, column) that should hold a value, or by its path if none does."""
     cells = relational_schema.cells()
+    # only the BRO-ID is in several tables
+    assert {path for path, found in cells.items() if len(found) > 1} == {"/broId"}
     code_lists = {
         f"{path}/codeSpace"
-        for path, (table, column) in cells.items()
+        for path, ((table, column), *_) in cells.items()
         if next(
             c for c in relational_schema.table(table).columns if c.name == column
         ).code_list
@@ -83,7 +85,8 @@ def differences(
     have: Counter = Counter()
     for path, count in produced(parsed).items():
         if path not in code_lists:
-            have[cells.get(path, path)] += count
+            for cell in cells.get(path, [path]):
+                have[cell] += count
     put = stored(relational_schema, rows)
     return {
         key: (have.get(key, 0), put.get(key, 0))
@@ -153,8 +156,8 @@ def test_no_document_parses_with_warnings(corpus):
     assert [b for b, w in warnings.items() if w] == []
 
 
-# Every type with choices, against the parser's examples (bro-xml/testdata/<type>/),
-# until it has a corpus: few documents, but the only ones most types have.
+# Every BRO type against the parser's examples (bro-xml/testdata/<bro type>/), until it
+# has a corpus: few documents, but the only ones most BRO types have.
 EXAMPLES = sorted((BRO_XML / "testdata").glob("*/*.expected.json"))
 
 

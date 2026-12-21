@@ -1,7 +1,7 @@
-"""The files the tests read, in bro-xml/testdata/<type>/: a few examples per type, and for
-some types a corpus of real documents. That is a zstd-compressed tar, corpus.tar.zst,
-beside its manifest (corpus.json). A test that takes `corpus_type` runs once per type that
-has one."""
+"""The files the tests read, in bro-xml/testdata/<bro type>/: a few examples per BRO type, and for
+some a corpus of real documents. That is a zstd-compressed tar, corpus.tar.zst,
+beside its manifest (corpus.json). A test that takes `corpus_type` runs once per BRO
+type that has one."""
 
 import io
 import tarfile
@@ -37,13 +37,13 @@ def read_corpus(name: str) -> list[tuple[str, bytes]]:
 
 @pytest.fixture(scope="session")
 def documents():
-    """The corpus documents of a type, as (BRO-ID, XML)."""
+    """The corpus documents of a BRO type, as (BRO-ID, XML)."""
     return read_corpus
 
 
 @pytest.fixture(scope="session")
 def examples():
-    """The paths of the example documents of a type."""
+    """The paths of the example documents of a BRO type."""
     return lambda name: sorted((TESTDATA / name).glob("*.xml"))
 
 
@@ -54,5 +54,5 @@ def tables_of_examples(name: str) -> dict:
 
 @pytest.fixture(scope="session")
 def example_tables():
-    """The Arrow tables of the example documents of a type, read once."""
+    """The Arrow tables of the example documents of a BRO type, read once."""
     return tables_of_examples

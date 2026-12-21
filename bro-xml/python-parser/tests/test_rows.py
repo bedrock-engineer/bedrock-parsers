@@ -131,3 +131,17 @@ def test_a_shared_table_numbers_its_rows_in_the_document_and_points_to_one_paren
         (2, "sand", 1, 1),
         (3, "peat", 2, 1),
     ]
+
+
+def test_a_shared_table_has_a_row_per_object_with_its_bro_type():
+    parsed = {
+        "broId": "GMW1",
+        "deliveredVerticalPosition": {"offset": 0.0, "groundLevelPosition": 1.5},
+    }
+    rows = project(read("gmw").to_json(), parsed, "hash")
+    (location,) = rows["bro_location"]
+    assert (location["object_hash"], location["bro_id"]) == ("hash", "GMW1")
+    assert (location["bro_type"], location["ground_level_position"]) == ("gmw", 1.5)
+    # a GMW may come without a location: the row is there, without one
+    assert location["delivered_location_x"] is None
+    assert [row["bro_type"] for row in rows["bro_registration_history"]] == ["gmw"]

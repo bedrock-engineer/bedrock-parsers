@@ -4,7 +4,7 @@ A relational schema says which tables the data of a ground investigation data fo
 becomes, with their columns and keys.
 
 For a format with nested objects, such as BRO-XML, it follows from the object schema by
-the rules below, never from the data. So every object of a type gives the same tables,
+the rules below, never from the data. So every object of a BRO type gives the same tables,
 whether or not its optional parts are filled in. A format whose files already hold
 tables, such as AGS, brings its own tables and keys, so these rules don't apply to it.
 
@@ -32,7 +32,7 @@ What an object becomes depends on how often it can occur. `0..1` means at most o
 
 A location becomes three columns: `_x`, `_y` and `_epsg`, the CRS its file gives, such as
 `EPSG:28992`. The table names the three a point (`points`), so a database with geometry can
-make one of them. DuckDB and PostGIS do: `standardized_location` is a point, made from
+make one of them. DuckDB and PostGIS do: `standardized_location` in `bro_location` is a point, made from
 `standardized_location_x` and `standardized_location_y`.
 
 An object that can be absent gets its own table so that a missing row means a missing
@@ -47,7 +47,7 @@ loading it twice changes nothing. It is always 64 characters. An ID in the data,
 may be missing, and objects with different data may have the same one.
 
 A row that comes from a list also has its position in that list. Positions are integers, start
-at 1 and are named after their table, without the type in front. A row of `cpt_dissipation_test` has the key
+at 1 and are named after their table, without the BRO type in front. A row of `cpt_dissipation_test` has the key
 `object_hash`, `dissipation_test_index`.
 
 When a list sits inside another list, the key has a position for each of them. A BHR-GT, for
@@ -60,12 +60,13 @@ enough: you also need to know of which log. These are two rows of `bhrgt_layer`,
 | d515… | 1 | 3 | Log 1, layer 3 |
 | d515… | 2 | 3 | Log 2, layer 3 |
 
-**A foreign key** points to the parent: the table the object sits in. For `cpt_dissipation_test`
+**A foreign key** points to the parent: the table the object sits in. The main table points to the
+[tables that all BRO types share](bro-xml/bro-relational-schema.md#the-tables-that-all-bro-types-share). For `cpt_dissipation_test`
 that is `cpt`, and for `bhrgt_layer` it is `bhrgt_descriptive_borehole_log`.
 
 ## The relational schema file
 
-Each type has one relational schema, such as `cpt-relational-schema.json`. It is JSON in a format of our
+Each BRO type has one relational schema, such as `cpt-relational-schema.json`. It is JSON in a format of our
 own, which `bro-xml/schemagen/relational-schema.schema.json` defines. This is `cpt_dissipation_test`, with some
 columns left out:
 
@@ -88,8 +89,9 @@ columns left out:
 - **`objectPath`** says where something is in the object. That of a table starts at the object of its parent, and
   that of a column at the object of the table. So `penetration_length` is at
   `/conePenetrometerSurvey/dissipationTest/penetrationLength` in the CPT object. A column without one is only
-  part of a key.
+  part of a key, or is never filled for this BRO type.
 - **`type`** is an Arrow type, such as `string`, `bool`, `int32`, `float64` or `list<string>`.
+- **`const`** is the value that every row has, such as the `bro_type` of `bro_location`.
 - **`nullable`** is only there when it is `false`: then every row has a value.
 - **`choice`** lists columns of which at most one has a value, such as a date and the reason why it is missing. With
   `"nullable": false`, exactly one has a value.
@@ -100,7 +102,7 @@ columns left out:
 
 A key that would be empty is left out.
 
-schemagen also makes the SQL that creates the tables. A database checks the primary and foreign keys, and `nullable`.
+schemagen also makes the SQL that creates the tables. DuckDB and Postgres take the same SQL, except for the points. A database checks the primary and foreign keys, and `nullable`.
 It does not check the rest, such as a `choice`.
 
 ## An object in several places
@@ -121,9 +123,9 @@ Names are in snake_case, and every other character becomes `_`: BHR-G's `fractio
 is `fraction0to0_2um`. A name is at most 63 characters, the least of the common databases
 (Postgres). A longer name is renamed in the choices.
 
-The main table has the name of the type, such as `cpt`. Every other table has the type in front, such as
-`cpt_dissipation_test`, because types can have an object with the same name: BHR-G and BHR-GT both have a `layer`.
-So the tables of all types fit in one database, without a database schema for each type.
+The main table has the name of the BRO type, such as `cpt`. Every other table has the BRO type in front, such as
+`cpt_dissipation_test`, because BRO types can have an object with the same name: BHR-G and BHR-GT both have a `layer`.
+So the tables of all BRO types fit in one database, without a database schema for each BRO type.
 
 A name is never a word that Postgres, DuckDB, MySQL, SQL Server or Oracle reserve, so every database
 takes it without quotes. SQLite takes all of them. The lists are in `bro-xml/schemagen/src/bro_xml_schemagen/relational_schemas/reserved.py`.
@@ -177,7 +179,7 @@ parser improves, every file can be parsed again.
 | `file_hash` | The SHA-256 hash of the file. The primary key |
 | `file_name` | The name of the file |
 | `content` | The file itself, byte for byte |
-| `type` | The type the file was read as, such as `cpt` |
+| `type` | The BRO type the file was read as, such as `cpt` |
 | `object_hash` | The object the parser made from the file. Empty when it could not make one |
 | `warnings` | What the parser could not read in the file, or why it could not read the file at all |
 | `loaded_at` | When the row was added. The database fills it in |
