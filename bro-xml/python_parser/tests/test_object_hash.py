@@ -3,7 +3,7 @@
 import hashlib
 import re
 
-from bro_xml_tables.object_hash import object_hash
+from bro_xml_parser import object_hash
 
 
 def test_the_order_of_the_fields_does_not_matter():

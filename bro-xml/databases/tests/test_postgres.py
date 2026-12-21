@@ -1,6 +1,6 @@
 """Loading the corpus into a real Postgres with PostGIS.
 
-Runs when BRO_TABLES_POSTGRES holds the URI of a database the tests may drop and
+Runs when BRO_DATABASES_POSTGRES holds the URI of a database the tests may drop and
 create each type's schema in; skipped otherwise.
 """
 
@@ -10,16 +10,14 @@ from pathlib import Path
 
 import adbc_driver_postgresql.dbapi as adbc
 import pytest
-from bro_xml_parser import NotTheRegistrationObject, Parser
+from bro_xml_databases.paths import object_schema
+from bro_xml_databases.postgres.ddl import SOURCE_FILE
+from bro_xml_databases.postgres.load import files, load
+from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash, project
 from bro_xml_schemagen.relational import read
-from bro_xml_tables.object_hash import object_hash
-from bro_xml_tables.paths import object_schema
-from bro_xml_tables.postgres.ddl import SOURCE_FILE
-from bro_xml_tables.postgres.load import files, load
-from bro_xml_tables.project import project
 
-URI = os.environ.get("BRO_TABLES_POSTGRES")
-pytestmark = pytest.mark.skipif(not URI, reason="BRO_TABLES_POSTGRES is not set")
+URI = os.environ.get("BRO_DATABASES_POSTGRES")
+pytestmark = pytest.mark.skipif(not URI, reason="BRO_DATABASES_POSTGRES is not set")
 
 
 def query(sql: str) -> list[tuple]:

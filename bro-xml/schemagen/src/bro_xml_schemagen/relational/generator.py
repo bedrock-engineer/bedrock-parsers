@@ -13,7 +13,7 @@
   the schema fixes leaves only the codes. Its index is named after its column
   (`removed_material_index`), not after the table, whose name can be long.
 - A row is keyed by the `object_hash` of the object it comes from
-  (`bro_xml_tables/object_hash.py`) and its position in each list it lies in, counting from 1
+  (`bro_xml_parser/object_hash.py`) and its position in each list it lies in, counting from 1
   within its parent's row: an electrode is (object_hash, monitoring_tube_index,
   geo_ohm_cable_index, electrode_index). A table of an object held once per row of
   its parent has its parent's key. The key of the parent is the start of the key,
@@ -36,7 +36,7 @@
 - Its type follows the field's decode: text, codes and BRO's partial dates and
   times are `text` (so `onbekend` and `2004` keep their meaning), numbers are
   `float` or `integer`. The types are no database's: each database's DDL maps
-  them (`bro_xml_tables/postgres/ddl.py`).
+  them (`bro_xml_databases/postgres/ddl.py`).
 - A location is three columns, `_x`, `_y` and `_epsg`, as in the object schema:
   every database can hold those, and the table names them a point (`points`), so
   a database with geometry can make one. Each keeps the CRS its document gives.

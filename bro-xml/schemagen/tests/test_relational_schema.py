@@ -1,6 +1,6 @@
 """The rules that turn an object schema into tables, on small cases, and the
 committed relational schema of each type against what the generator writes. What
-the rows look like is in bro-xml/tables/tests/test_project.py."""
+the rows look like is in bro-xml/python_parser/tests/test_rows.py."""
 
 import json
 

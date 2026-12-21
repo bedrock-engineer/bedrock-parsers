@@ -1,6 +1,6 @@
 """Load BRO-XML files into Postgres, through Arrow and ADBC.
 
-    bro-tables load <type> <postgres URI> <file or directory>…
+    bro-databases load <type> <postgres URI> <file or directory>…
 
 Per batch of files, in one transaction:
 
@@ -27,13 +27,12 @@ from pathlib import Path
 
 import adbc_driver_postgresql.dbapi as adbc
 import pyarrow as pa
-from bro_xml_parser import NotTheRegistrationObject, Parser
+from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash, project
 from bro_xml_schemagen.relational import read
 from bro_xml_schemagen.relational.model import OBJECT_HASH, RelationalSchema
 
-from ..object_hash import object_hash
+from ..arrow import arrow
 from ..paths import object_schema
-from ..project import arrow, project
 from .ddl import (
     SOURCE_FILE,
     drop_tables_ddl,

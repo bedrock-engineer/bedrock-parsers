@@ -1,6 +1,7 @@
-"""A parsed document as rows of its type's tables, in Arrow.
+"""A parsed object as the rows of its type's tables.
 
-The projection needs nothing but the relational schema: each table reads the instances of its
+The projection needs nothing but the relational schema, as
+`bro_xml_schemagen.relational.read` gives it: each table reads the instances of its
 object below each row of its parent, at each of its places (one, or one per list
 item or CSV row), keys each by its parent's key and its position in the list it
 is (a shared table: in the document, pointing to the row it was found in), and
@@ -11,30 +12,11 @@ values has a row per value, whose column reads the value itself (field "").
 from __future__ import annotations
 
 from collections.abc import Iterator
+from typing import TYPE_CHECKING
 
-import pyarrow as pa
-from bro_xml_schemagen.relational.model import (
-    OBJECT_HASH,
-    Column,
-    RelationalSchema,
-    Table,
-)
-
-ARROW = {
-    "text": pa.string(),
-    "boolean": pa.bool_(),
-    "float": pa.float64(),
-    "integer": pa.int32(),
-}
-
-
-def arrow_of(kind: str) -> pa.DataType:
-    """A type of the relational schema in Arrow: `char(64)` is a string."""
-    return pa.string() if kind.startswith("char(") else ARROW[kind]
-
-
-def arrow_type(column: Column) -> pa.DataType:
-    return arrow_of(column.type)
+if TYPE_CHECKING:
+    # only its shape: the parser does not need schemagen to run
+    from bro_xml_schemagen.relational.model import Column, RelationalSchema
 
 
 def instances(node, path: list[str]) -> Iterator[dict]:
@@ -126,8 +108,9 @@ def project(
             else:
                 key = above
             keys[table.name][id(instance)] = key
+            # the key starts with the object hash (`object_hash`)
             row = {
-                OBJECT_HASH: object_hash,
+                table.key[0]: object_hash,
                 **dict(zip(table.key[1:], key, strict=True)),
             }
             for name in table.parent_columns:
@@ -139,31 +122,3 @@ def project(
             table_rows.append(row)
         rows[table.name] = table_rows
     return rows
-
-
-def arrow_schema(relational_schema: RelationalSchema, table: Table) -> pa.Schema:
-    index = arrow_of(relational_schema.index_type)
-    fields = [
-        pa.field(
-            OBJECT_HASH, arrow_of(relational_schema.object_hash_type), nullable=False
-        )
-    ]
-    fields += [pa.field(name, index, nullable=False) for name in table.key[1:]]
-    # a shared table's row points to one of its parents
-    fields += [pa.field(name, index) for name in table.parent_columns]
-    fields += [
-        pa.field(c.name, arrow_type(c), nullable=c.nullable) for c in table.columns
-    ]
-    return pa.schema(fields)
-
-
-def arrow(
-    relational_schema: RelationalSchema, rows: dict[str, list[dict]]
-) -> dict[str, pa.Table]:
-    """Rows per table (of one or many documents) as Arrow tables."""
-    return {
-        table.name: pa.Table.from_pylist(
-            rows.get(table.name, []), schema=arrow_schema(relational_schema, table)
-        )
-        for table in relational_schema.tables
-    }

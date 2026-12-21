@@ -1,18 +1,9 @@
 """What the rows of a parsed object look like, on small cases of the rules in
-bro-xml/schemagen/tests/test_relational_schema.py, and the committed DDL of each type
-against what its relational schema gives."""
+bro-xml/schemagen/tests/test_relational_schema.py."""
 
-import pytest
-from bro_xml_schemagen.relational import read, types
+from bro_xml_parser import project
+from bro_xml_schemagen.relational import read
 from bro_xml_schemagen.relational.generator import relational_schema_of
-from bro_xml_tables.paths import DDL
-from bro_xml_tables.postgres.ddl import ddl
-from bro_xml_tables.project import project
-
-
-@pytest.mark.parametrize("name", types())
-def test_the_committed_ddl_is_what_the_relational_schema_gives(name):
-    assert (DDL / f"{name}.sql").read_text(encoding="utf-8") == ddl(read(name))
 
 
 def test_a_field_with_a_dot_in_its_name_is_read_from_its_field():

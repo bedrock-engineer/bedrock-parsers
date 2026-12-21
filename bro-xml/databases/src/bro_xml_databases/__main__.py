@@ -1,8 +1,8 @@
-"""bro-tables ddl [types…]
+"""bro-databases ddl [types…]
     write the Postgres DDL of each type's relational schema (default: every type
-    with one) to bro-xml/tables/output/ddl/
+    with one) to bro-xml/databases/output/ddl/
 
-bro-tables load <type> <postgres URI> <file or directory>…
+bro-databases load <type> <postgres URI> <file or directory>…
 
 The relational schemas themselves are schemagen's:
 `uv run python -m bro_xml_schemagen.relational`.

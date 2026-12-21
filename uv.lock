@@ -4,16 +4,16 @@ requires-python = ">=3.12"
 
 [manifest]
 members = [
+    "bro-xml-databases",
     "bro-xml-parser",
     "bro-xml-schemagen",
-    "bro-xml-tables",
 ]
 
 [manifest.dependency-groups]
 dev = [
+    { name = "bro-xml-databases", editable = "bro-xml/databases" },
     { name = "bro-xml-parser", editable = "bro-xml/python_parser" },
     { name = "bro-xml-schemagen", editable = "bro-xml/schemagen" },
-    { name = "bro-xml-tables", editable = "bro-xml/tables" },
     { name = "jsonschema", specifier = ">=4.25" },
     { name = "pytest", specifier = ">=9" },
     { name = "ruff", specifier = ">=0.14" },
@@ -93,15 +93,42 @@ wheels = [
 ]
 
 [[package]]
+name = "bro-xml-databases"
+version = "0.1.0"
+source = { editable = "bro-xml/databases" }
+dependencies = [
+    { name = "adbc-driver-postgresql" },
+    { name = "bro-xml-parser" },
+    { name = "bro-xml-schemagen" },
+    { name = "lxml" },
+    { name = "pyarrow" },
+    { name = "zstandard" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "adbc-driver-postgresql", specifier = ">=1.8" },
+    { name = "bro-xml-parser", editable = "bro-xml/python_parser" },
+    { name = "bro-xml-schemagen", editable = "bro-xml/schemagen" },
+    { name = "lxml", specifier = ">=5" },
+    { name = "pyarrow", specifier = ">=21" },
+    { name = "zstandard", specifier = ">=0.25" },
+]
+
+[[package]]
 name = "bro-xml-parser"
 version = "0.1.0"
 source = { editable = "bro-xml/python_parser" }
 dependencies = [
     { name = "lxml" },
+    { name = "rfc8785" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "lxml", specifier = ">=5" }]
+requires-dist = [
+    { name = "lxml", specifier = ">=5" },
+    { name = "rfc8785", specifier = ">=0.1.4" },
+]
 
 [[package]]
 name = "bro-xml-schemagen"
@@ -118,31 +145,6 @@ requires-dist = [
     { name = "jsonschema", specifier = ">=4.25" },
     { name = "lxml", specifier = ">=5" },
     { name = "xmlschema", specifier = ">=4" },
-]
-
-[[package]]
-name = "bro-xml-tables"
-version = "0.1.0"
-source = { editable = "bro-xml/tables" }
-dependencies = [
-    { name = "adbc-driver-postgresql" },
-    { name = "bro-xml-parser" },
-    { name = "bro-xml-schemagen" },
-    { name = "lxml" },
-    { name = "pyarrow" },
-    { name = "rfc8785" },
-    { name = "zstandard" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "adbc-driver-postgresql", specifier = ">=1.8" },
-    { name = "bro-xml-parser", editable = "bro-xml/python_parser" },
-    { name = "bro-xml-schemagen", editable = "bro-xml/schemagen" },
-    { name = "lxml", specifier = ">=5" },
-    { name = "pyarrow", specifier = ">=21" },
-    { name = "rfc8785", specifier = ">=0.1.4" },
-    { name = "zstandard", specifier = ">=0.25" },
 ]
 
 [[package]]
