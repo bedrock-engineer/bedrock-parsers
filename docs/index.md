@@ -43,7 +43,7 @@ To parse BRO-XML, for example, they say how to read a location, which is in
 Objects come before tables because they keep the structure of the file. Tables are easier to
 query across many files.
 
-The object schemas are committed to the repo, so the diff shows what a change does to the
+The schemas are committed to the repo, so the diff shows what a change does to the
 output.
 
 Not every format needs all of this. An AGS file already holds related tables, so the parser

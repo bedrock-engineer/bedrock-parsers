@@ -53,7 +53,7 @@ cpt-source.json ──► XSD ──► walk ──► rules ──► emit ─�
 - **emit** writes the tree as JSON Schema with `bedrock:` and `bro:` keywords. Descriptions come from the XSD, in
   Dutch. The XSD of CPT has none, and those of GMW and GLD have few
   ([issue 1](https://github.com/bedrock-engineer/bedrock-parsers/issues/1)). The result is checked
-  against the meta-schema `bro.meta.schema.json`, which rejects an unknown `bedrock:` or `bro:` keyword.
+  against the [meta-schema](bro-keywords.md#the-meta-schemas) `bro.meta.schema.json`, which rejects an unknown `bedrock:` or `bro:` keyword.
 
 `just schemas` runs all of this, makes the relational schemas and the SQL from the object schemas, and copies
 the result to each parser. A parser has a copy of its own so that its package works without schemagen. A test

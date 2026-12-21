@@ -9,12 +9,25 @@ This document says how to parse a BRO-XML file with an [object schema](bro-objec
 
 It is the specification of format 2.0, and every parser follows it.
 
-Which keywords exist, and what each may hold, is in the meta-schemas in
-`bro-xml/schemagen/input/keywords/`. A `bedrock:` keyword holds for any XML format, or for any format that uses GML and
-SWE. A `bro:` keyword holds only for BRO-XML.
-
 All XPaths in a schema are XPath 1.0, relative to the node they are evaluated from, and use the
 prefixes in the root's `bedrock:namespaces`.
+
+## The meta-schemas
+
+Which keywords exist, and what each may hold, is in the meta-schemas in `bro-xml/schemagen/input/keywords/`:
+
+| File | Keywords | Holds for |
+|---|---|---|
+| `bedrock-xml.meta.schema.json` | `bedrock:format`, `source`, `namespaces`, `type`, `choice`, `at`, `each`, `decode` and `unit` | Any XML format |
+| `bedrock-gml.meta.schema.json` | `bedrock:crs`, `nil` and `decoder` | XML formats that use GML and SWE |
+| `bro.meta.schema.json` | `bro:registrationObjects` and `bro:voidReason` | BRO-XML |
+
+So the prefix says who a keyword is for. Another XML format, such as DOV-XML or DIGGS, could use the `bedrock:` keywords
+too. The prefix also keeps our keywords apart from JSON Schema's own, such as `bedrock:type` and `type`.
+
+`bro.meta.schema.json` is the format of our object schemas. It combines JSON Schema with the other two files, lists the
+values of `bedrock:decode` that a parser must know, and adds BRO's name to each CRS. schemagen checks every object
+schema against it, and an unknown `bedrock:` or `bro:` keyword is an error.
 
 ## Format version
 
