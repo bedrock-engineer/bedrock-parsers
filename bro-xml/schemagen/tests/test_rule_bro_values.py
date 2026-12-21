@@ -33,7 +33,7 @@ def test_a_yes_no_indication_is_a_boolean():
         root('<xs:element name="removed" type="t:YesNo"/>', types=INDICATIONS), "Root"
     )
 
-    assert schema["properties"]["removed"]["bro:decode"] == "boolean"
+    assert schema["properties"]["removed"]["bedrock:decode"] == "boolean"
     assert schema["properties"]["removed"]["type"] == "boolean"
 
 
@@ -43,7 +43,7 @@ def test_a_yes_no_unknown_indication_stays_text():
         "Root",
     )
 
-    assert schema["properties"]["stable"]["bro:decode"] == "text"
+    assert schema["properties"]["stable"]["bedrock:decode"] == "text"
 
 
 def test_a_partial_date_is_a_date_or_the_reason_it_is_unknown():
@@ -57,8 +57,8 @@ def test_a_partial_date_is_a_date_or_the_reason_it_is_unknown():
             {"type": "string", "format": "bro-date"},
             {"$ref": "#/$defs/VoidReason"},
         ],
-        "bro:at": "./t:started",
-        "bro:decode": "date",
+        "bedrock:at": "./t:started",
+        "bedrock:decode": "date",
         "bro:voidReason": "./t:voidReason",
     }
     assert schema["$defs"]["VoidReason"] == {
@@ -88,5 +88,5 @@ def test_a_partial_date_extended_with_an_attribute_is_still_a_partial_date():
         "Root",
     )
 
-    assert schema["properties"]["started"]["bro:decode"] == "date"
+    assert schema["properties"]["started"]["bedrock:decode"] == "date"
     assert schema["properties"]["started"]["bro:voidReason"] == "./t:voidReason"

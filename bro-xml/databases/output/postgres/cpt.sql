@@ -397,4 +397,4 @@ create table cpt.parameters (
   foreign key (object_hash) references cpt.geotechnical_cpt_survey (object_hash) on delete cascade
 );
 
-insert into cpt.relational_schema (sha256, object_schema) values ('e0d756ff577e9f9dd9073a344d57c52a5e4fe6272c1bf6f1a59d60be012ff37d', '{"registrationObjects": ["CPT_O", "CPT_O_DP"], "version": "1.1.1", "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"}');
+insert into cpt.relational_schema (sha256, object_schema) values ('22d399ed3a2c76b54402c4afdf92b846250af9d44aedda41d2ce2e676e3c7100', '{"version": "1.1.1", "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd"}');

@@ -5,11 +5,7 @@
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsbhrg/3/dsbhr-g-messages.xsd",
-      "version": "3.2.0",
-      "registrationObjects": [
-        "BHR_G_O",
-        "BHR_G_O_DP"
-      ]
+      "version": "3.2.0"
     }
   },
   "tables": [

@@ -6,8 +6,8 @@ of it (BHR-GT uses one type for all six of its blocks), or SWE's own, held in a
 the XSD says what the columns are, and only the documents link a block to its
 record. So the supplement names the record of each block (`records`), and
 the record's columns become the row schema in `$defs`: each column a property of
-its cell type, with its unit (`bro:unit`) and the texts that stand for no value
-(`bro:nil`). `bro:decoder` keeps the column order and where the separators are,
+its cell type, with its unit (`bedrock:unit`) and the texts that stand for no value
+(`bedrock:nil`). `bedrock:decoder` keeps the column order and where the separators are,
 so a parser needs nothing else.
 """
 
@@ -79,8 +79,8 @@ def row_schema(name: str, columns: list[dict]) -> dict:
         "properties": {
             c["name"]: {
                 "type": [c["type"], "null"] if "nil" in c else c["type"],
-                **({"bro:unit": c["unit"]} if "unit" in c else {}),
-                **({"bro:nil": c["nil"]} if "nil" in c else {}),
+                **({"bedrock:unit": c["unit"]} if "unit" in c else {}),
+                **({"bedrock:nil": c["nil"]} if "nil" in c else {}),
             }
             for c in columns
         },

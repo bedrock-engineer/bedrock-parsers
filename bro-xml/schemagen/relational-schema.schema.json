@@ -27,7 +27,7 @@
       "additionalProperties": false,
       "properties": {
         "objectSchema": {
-          "description": "The object schema's bro:source: BRO's XSD, its version and the registration object.",
+          "description": "The object schema's bedrock:source: the XSD and its version.",
           "type": "object"
         }
       }
@@ -144,7 +144,7 @@
           "type": "string"
         },
         "unit": {
-          "description": "The unit the object schema fixes for every value (bro:unit); \"\" when none.",
+          "description": "The unit the object schema fixes for every value (bedrock:unit); \"\" when none.",
           "type": "string"
         },
         "code_list": {

@@ -32,7 +32,7 @@ class Column:
     field: str
     description: str = ""
     unit: str = ""
-    """The unit the schema fixes for every value (`bro:unit`)."""
+    """The unit the schema fixes for every value (`bedrock:unit`)."""
     code_list: str = ""
     """The code list the schema fixes for every code (its `codeSpace`)."""
     nullable: bool = True

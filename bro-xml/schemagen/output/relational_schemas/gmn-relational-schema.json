@@ -5,13 +5,7 @@
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsgmn/1.0/dsgmn-messages.xsd",
-      "version": "1.0.3",
-      "registrationObjects": [
-        "GMN_PO",
-        "GMN_PO_DP",
-        "GMN_PPO",
-        "GMN_PPO_DP"
-      ]
+      "version": "1.0.3"
     }
   },
   "tables": [

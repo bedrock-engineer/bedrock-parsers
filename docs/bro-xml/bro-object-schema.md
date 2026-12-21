@@ -1,7 +1,7 @@
 # BRO object schema
 
 Each BRO type has one object schema, in `bro-xml/schemagen/output/schemas/<type>-object.schema.json`.
-It is a JSON Schema (2020-12) of the object a parser returns, plus `bro:` keywords that say
+It is a JSON Schema (2020-12) of the object a parser returns, plus `bedrock:` and `bro:` keywords that say
 where each value sits in the XML and how to read it. A parser that understands these keywords
 can read every BRO type, without knowing anything about CPTs or monitoring wells.
 
@@ -61,8 +61,10 @@ bro-xml/schemagen/
 │   ├── crs.json
 │   ├── cpt-source.json                 and one for each other BRO type
 │   ├── cpt-table-choices.json          our choices for the tables, see relational-schema.md
-│   └── keywords/
-│       └── bro.meta.schema.json        the bro: keywords, see "The meta-schema"
+│   └── keywords/                       the meta-schemas, see "The meta-schema"
+│       ├── bedrock-xml.meta.schema.json   the bedrock: keywords for XML in general
+│       ├── bedrock-gml.meta.schema.json   the bedrock: keywords for GML and SWE Common
+│       └── bro.meta.schema.json        BRO-XML's format: both, plus the bro: keywords
 ├── relational-schema.schema.json       the format of a relational schema
 ├── src/bro_xml_schemagen/
 │   ├── generator/                      from XSD to object schema: walk, supplement and emit
@@ -92,9 +94,9 @@ cpt-source.json ──► XSD ──► walk ──► rules ──► emit ─�
 - **rules** rewrite the constructions that BRO and the OGC standards use, one module each. For
   example, a `gml:Point` becomes `{x, y, epsg}`, and `ja`/`nee` becomes a boolean.
 - **supplement** adds what BRO publishes outside the XSD.
-- **emit** writes the tree as JSON Schema with `bro:` keywords. Descriptions come from the XSD, in
+- **emit** writes the tree as JSON Schema with `bedrock:` and `bro:` keywords. Descriptions come from the XSD, in
   Dutch. The result is checked against the meta-schema `bro.meta.schema.json`, which rejects an
-  unknown `bro:` keyword.
+  unknown `bedrock:` or `bro:` keyword.
 
 ### The input
 
@@ -104,7 +106,7 @@ becoming a boolean, are in the Python code.
 | File | What it holds | Whose |
 |---|---|---|
 | `<type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
-| `keywords/bro.meta.schema.json` | The format of an object schema: which `bro:` keywords exist, and what each may hold | Ours |
+| `keywords/*.meta.schema.json` | The format of an object schema: which `bedrock:` and `bro:` keywords exist, and what each may hold | Ours |
 | `crs.json` | The CRSs of a location | Facts from BRO |
 
 **`<type>-source.json`** is where the generator starts for a BRO type. It starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
@@ -131,10 +133,31 @@ and WGS84 (EPSG:4326). BRO's catalogue lists them in
 ### The meta-schema
 
 `bro-xml/schemagen/input/keywords/bro.meta.schema.json` is the format of the object schemas: JSON Schema
-2020-12 plus every `bro:` keyword, with what each may hold. The generator writes this format and
-checks every schema it writes against it, so an unknown `bro:` keyword is an error; a parser reads
+2020-12 plus every `bedrock:` and `bro:` keyword, with what each may hold. The generator writes this format and
+checks every schema it writes against it, so an unknown `bedrock:` or `bro:` keyword is an error; a parser reads
 the format. It is JSON Schema rather than Python, so JSON Schema tools and parsers in other languages
 can use it.
+
+The prefix says who a keyword holds for. A `bedrock:` keyword holds for XML in general, or for GML and
+SWE Common: another XML format, such as DOV-XML or DIGGS, would use it too. A `bro:` keyword holds only
+for BRO-XML: `bro:registrationObjects` and `bro:voidReason`. The prefix also keeps our keywords apart
+from JSON Schema's own (`bedrock:format` beside `format`, `bedrock:type` beside `type`).
+
+The keywords come in vocabularies, one meta-schema each, and `bro.meta.schema.json` combines them:
+
+| File | Keywords | Holds for |
+|---|---|---|
+| `bedrock-xml.meta.schema.json` | `format`, `source`, `namespaces`, `type`, `choice`, `at`, `each`, `decode`, `unit` | Any XML format |
+| `bedrock-gml.meta.schema.json` | `crs`, `nil`, `decoder`, and the decodes `code`, `measure`, `quantity` and `gmlLocation` | XML formats built on GML and SWE Common |
+| `bro.meta.schema.json` | `bro:registrationObjects`, `bro:voidReason`; BRO's `name` for each CRS | BRO-XML |
+
+A vocabulary only says what each of its keywords may hold. The format's meta-schema, here
+`bro.meta.schema.json`, decides the rest: which decodes its parser implements (`bedrock:decode` is
+any string in a vocabulary), what it adds to a vocabulary's keyword (BRO's `name` in a CRS), and
+which keywords exist at all, so that an unknown one is an error. A format for DOV-XML would combine
+`bedrock-xml` with a vocabulary of its own and leave out `bedrock-gml`. The keywords of every
+vocabulary apply in every subschema: each meta-schema has `$dynamicAnchor: meta`, as JSON Schema's
+own vocabularies do.
 
 ### The elements that can hold a BRO entry
 
@@ -158,7 +181,7 @@ delivered it. The public API never returns them, so there is no test document wi
 
 All elements of a type have the same fields, so a type has one object schema. Generating fails when
 their fields differ, or when the XSD has no such element. The schema lists the elements in
-`bro:source.registrationObjects`, and gets a first field `registrationObject` that says which one was read.
+`bro:registrationObjects`, and gets a first field `registrationObject` that says which one was read.
 
 ### What gets lost
 
@@ -174,23 +197,23 @@ December 15, 2026. So no test document covers that part of the schema.
 
 ## How a parser uses a schema
 
-This part is the specification of the `bro:` keywords, format 2.0. The Python parser,
+This part is the specification of the `bedrock:` and `bro:` keywords, format 2.0. The Python parser,
 `bro-xml/python_parser/src/bro_xml_parser/parser.py`, is the reference. A parser in another
 language is right when it gives the same output for every document in `bro-xml/testdata/`.
 
 All XPaths in a schema are XPath 1.0, relative to the node they are evaluated from, and use the
-prefixes in the root's `bro:namespaces`.
+prefixes in the root's `bedrock:namespaces`.
 
 ### Format version
 
-The root's `bro:format` is the version of the object schema format, `major.minor`. It is not the
-version of BRO's XSD, which is `bro:source.version`. A parser implements one major version and
+The root's `bedrock:format` is the version of the object schema format, `major.minor`. It is not the
+version of BRO's XSD, which is `bedrock:source.version`. A parser implements one major version and
 refuses a schema with another, or with none. A new minor version only adds things that a parser may
 ignore.
 
 ### Namespaces
 
-The root's `bro:namespaces` maps prefixes to namespace URIs. BRO publishes one XSD under several
+The root's `bedrock:namespaces` maps prefixes to namespace URIs. BRO publishes one XSD under several
 version suffixes (`.../dsbhrg/3`, `.../dsbhrg/3.1`). So before reading, point each prefix at the URI
 that the document declares for the same family. The family of a URI is the URI with `https://` read
 as `http://`, and without a final `/<major>` or `/<major>.<minor>`. The declared URIs are the
@@ -201,7 +224,7 @@ as `http://`, and without a final `/<major>` or `/<major>.<minor>`. The declared
 Start at the first child element of the element whose local name is `dispatchDocument`. Read it with
 the root of the schema, which is an object.
 
-When its local name is not in `bro:source.registrationObjects`, the document holds something else, and
+When its local name is not in `bro:registrationObjects`, the document holds something else, and
 the parser fails. For example, BRO answers with `brocom:BRO_DO` (a BRO-ID, `deregistered` and
 `deregistrationTime`) for an entry it took out of registration.
 
@@ -217,22 +240,22 @@ one whose element is absent. CPT's `zeroLoadMeasurement` can be nil, for example
 
 Each property schema is one of four kinds, checked in this order:
 
-1. It has `bro:decoder`: a decoder (see [Columns](#columns)). It is read from the enclosing node and
+1. It has `bedrock:decoder`: a decoder (see [Columns](#columns)). It is read from the enclosing node and
    always counts as found.
-2. It has `bro:decode`: a leaf.
+2. It has `bedrock:decode`: a leaf.
 3. Its `type` is `"array"`: an array.
 4. Otherwise: an object.
 
-A leaf or object with `bro:at` is read from the first node that `bro:at` selects. If there is none,
-it has the empty value and counts as not found. Without `bro:at` it is read from the enclosing node.
+A leaf or object with `bedrock:at` is read from the first node that `bedrock:at` selects. If there is none,
+it has the empty value and counts as not found. Without `bedrock:at` it is read from the enclosing node.
 The empty value is `[]` for an array and `null` for everything else.
 
 An **object** reads each of its `properties` in order and always has every key: a property that was
-not found has its empty value. An object counts as found. Its `bro:type`, the XSD type, and
-`bro:choice`, which says exactly one of its fields is there, are not for reading: a parser ignores them.
+not found has its empty value. An object counts as found. Its `bedrock:type`, the XSD type, and
+`bedrock:choice`, which says exactly one of its fields is there, are not for reading: a parser ignores them.
 
-An **array** selects its item nodes with `bro:each` and reads `items` from each. An item that is not
-found (a leaf without text) is skipped. The array counts as found when `bro:each` selected at least
+An **array** selects its item nodes with `bedrock:each` and reads `items` from each. An item that is not
+found (a leaf without text) is skipped. The array counts as found when `bedrock:each` selected at least
 one node, even if every item was skipped.
 
 ### Leaves
@@ -240,7 +263,7 @@ one node, even if every item was skipped.
 A leaf counts as found when its node has text, except a location and an `elementName`, which count as
 found when their node exists.
 
-| `bro:decode` | Value |
+| `bedrock:decode` | Value |
 |---|---|
 | `text` | The text |
 | `date` | The text if it is `YYYY`, `YYYY-MM`, `YYYY-MM-DD` or an `xs:dateTime`, unchanged. Other text warns and gives `null`. With `bro:voidReason`, see [Partial dates](#partial-dates) |
@@ -249,11 +272,11 @@ found when their node exists.
 | `boolean` | `true` for `ja`/`true`/`1`, `false` for `nee`/`false`/`0` (upper or lower case). Other text warns and gives `null` |
 | `code` | `{ code, codeSpace }`: the text and the `@codeSpace` attribute. No codeSpace warns and gives `null` |
 | `measure` | `{ value, uom }`: a number and the `@uom` attribute. No uom warns and gives `null` |
-| `quantity` | A number in the unit `bro:unit`. A `@uom` other than `bro:unit` warns and gives `null` |
+| `quantity` | A number in the unit `bedrock:unit`. A `@uom` other than `bedrock:unit` warns and gives `null` |
 | `gmlLocation` | `{ x, y, epsg }` (see [Locations](#locations)) |
-| `elementName` | The local name of the node, such as `GMW_PO`. Only `registrationObject` has it, without `bro:at`, so it reads the element where the parser starts |
+| `elementName` | The local name of the node, such as `GMW_PO`. Only `registrationObject` has it, without `bedrock:at`, so it reads the element where the parser starts |
 
-A leaf whose `bro:at` selects an attribute reads that attribute, such as an `id` field at
+A leaf whose `bedrock:at` selects an attribute reads that attribute, such as an `id` field at
 `./@gml:id`.
 
 What the value may be is plain JSON Schema, which a parser does not need: whether it can be `null`
@@ -288,24 +311,24 @@ The node is a GML point property. The CRS comes from `@srsName` on the node, or 
 - URL: `http://www.opengis.net/def/crs/EPSG/<version>/<code>`, such as
   `http://www.opengis.net/def/crs/EPSG/0/28992`
 
-Either becomes `EPSG:<code>`, which must be a key of the root's `bro:crs`. The coordinates are the
-first two numbers, separated by whitespace, of the first `.//gml:pos`. `bro:crs` says what each one is
+Either becomes `EPSG:<code>`, which must be a key of the root's `bedrock:crs`. The coordinates are the
+first two numbers, separated by whitespace, of the first `.//gml:pos`. `bedrock:crs` says what each one is
 (`pos`): `x` is the easting or longitude, `y` the northing or latitude. So for ETRS89 and WGS84, which
 give latitude first, the two are swapped.
 
 The value is `null`, with a warning, when there is no srsName, when it has another form or names a CRS
-that `bro:crs` does not list, or when there are no two coordinates. A third coordinate is left out, with
+that `bedrock:crs` does not list, or when there are no two coordinates. A third coordinate is left out, with
 a warning. Without a `gml:pos` the value is `null`.
 
 ### Columns
 
-`bro:decoder` with `name: "columns"` reads BRO's blocks of CSV inside the XML (SWE `DataArray`s). It is
+`bedrock:decoder` with `name: "columns"` reads BRO's blocks of CSV inside the XML (SWE `DataArray`s). It is
 read from the enclosing node.
 
 - **Record**: the columns are those of the SWE `DataRecord` that BRO publishes for the block
   (`record.href`). The array's `items` is the schema of one row (a `$ref` to `$defs`). Each column is one of
   its properties, with the type of its cells (`number`, `integer`, `string` or `boolean`), the texts that
-  stand for no value (`bro:nil`) and its unit (`bro:unit`). `columns` lists the names in the order of the
+  stand for no value (`bedrock:nil`) and its unit (`bedrock:unit`). `columns` lists the names in the order of the
   CSV. When the document names another record (the text at `record.at`) than `record.name`, warn.
 - **Text**: the text at `values`. No text gives `[]`.
 - **Separators**: `rowSeparator`, `colSeparator` and `decimalSeparator` read the attribute at `attr`.
@@ -318,7 +341,7 @@ read from the enclosing node.
 - **Rows**: split the trimmed text into rows, skip the empty ones, and split each row into cells. A row with
   fewer cells than there are columns is left out, with a warning. Cells after the last column are left out too, with a
   warning if they are not empty. Each column reads the cell at its position, trimmed.
-- **Cells**: a cell is `null` when its text is one of the column's `bro:nil` values or, in a numeric column,
+- **Cells**: a cell is `null` when its text is one of the column's `bedrock:nil` values or, in a numeric column,
   a number equal to one. Otherwise it is read by its type. A number must match the whole text as in
   [Numbers](#numbers), but `-999999` has no special meaning here, and other text than its type allows
   warns and gives `null`. An empty cell is `null` without a warning.

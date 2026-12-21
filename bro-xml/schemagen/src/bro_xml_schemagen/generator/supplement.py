@@ -13,7 +13,7 @@ their path of output field names in the parsed object
 - `elements`: the concrete element (`prefix:Name`) BRO puts in a slot the XSD leaves
   open (an abstract head, `xs:any`, an untyped element). The field is read as that
   element, like a GML property is read as the object it wraps.
-- `decodes`: the `bro:decode` of an untyped leaf.
+- `decodes`: the `bedrock:decode` of an untyped leaf.
 - `ids`: elements whose `gml:id` BRO registers as an identifier, read into an `id`
   field. Most `gml:id`s are document-local labels.
 - `notUsed`: fields the XSD allows but BRO says the type does not use; they are left

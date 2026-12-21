@@ -11,15 +11,15 @@ GML = "http://www.opengis.net/gml/3.2"
 
 def schema(properties: dict, *, version: str = "2.0") -> dict:
     return {
-        "bro:format": version,
-        "bro:namespaces": {"t": NS, "gml": GML},
+        "bedrock:format": version,
+        "bedrock:namespaces": {"t": NS, "gml": GML},
         "type": "object",
         "properties": properties,
     }
 
 
 def text(at: str, **keywords) -> dict:
-    return {"bro:at": at, "bro:decode": "text", **keywords}
+    return {"bedrock:at": at, "bedrock:decode": "text", **keywords}
 
 
 def document(body: str) -> bytes:
@@ -35,7 +35,7 @@ def test_a_schema_of_another_major_format_is_refused():
 
 def test_a_schema_without_a_format_is_refused():
     with pytest.raises(ValueError, match="format unknown"):
-        Parser({"bro:namespaces": {}, "properties": {}})
+        Parser({"bedrock:namespaces": {}, "properties": {}})
 
 
 def test_a_newer_minor_format_is_read():
@@ -46,9 +46,7 @@ def test_a_document_that_holds_no_registration_object_is_refused():
     deregistered = b"""<dispatchDocument xmlns:brocom="urn:brocom">
       <brocom:BRO_DO><brocom:broId>CPT1</brocom:broId></brocom:BRO_DO>
     </dispatchDocument>"""
-    parser = Parser(
-        {**schema({}), "bro:source": {"registrationObjects": ["Root", "Root_DP"]}}
-    )
+    parser = Parser({**schema({}), "bro:registrationObjects": ["Root", "Root_DP"]})
     with pytest.raises(
         NotTheRegistrationObject, match="holds BRO_DO, not Root or Root_DP"
     ):
@@ -60,8 +58,8 @@ def test_a_document_that_holds_no_registration_object_is_refused():
 def test_the_object_says_which_registration_object_was_read(element):
     parser = Parser(
         {
-            **schema({"registrationObject": {"bro:decode": "elementName"}}),
-            "bro:source": {"registrationObjects": ["Root", "Root_DP"]},
+            **schema({"registrationObject": {"bedrock:decode": "elementName"}}),
+            "bro:registrationObjects": ["Root", "Root_DP"],
         }
     )
     xml = document("").replace(b"t:Root", f"t:{element}".encode())
@@ -76,14 +74,14 @@ def test_a_missing_optional_field_is_null():
 
 
 def test_a_missing_object_is_null():
-    layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
     parsed = Parser(schema({"layer": layer})).parse(document(""))
 
     assert parsed.object["layer"] is None
 
 
 def test_a_nil_object_is_null_like_a_missing_one():
-    layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
     nil = '<t:layer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"/>'
     parsed = Parser(schema({"layer": layer})).parse(document(nil))
 
@@ -91,7 +89,7 @@ def test_a_nil_object_is_null_like_a_missing_one():
 
 
 def test_an_object_has_every_key_even_when_its_fields_are_missing():
-    layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
     parsed = Parser(schema({"layer": layer})).parse(document("<t:layer/>"))
 
     assert parsed.object["layer"] == {"top": None}
@@ -99,7 +97,7 @@ def test_an_object_has_every_key_even_when_its_fields_are_missing():
 
 def test_an_id_is_read_from_the_gml_id_attribute():
     layer = {
-        "bro:at": "./t:layer",
+        "bedrock:at": "./t:layer",
         "properties": {"id": text("./@gml:id"), "top": text("./t:top")},
     }
     parsed = Parser(schema({"layer": layer})).parse(
@@ -118,8 +116,10 @@ CRS = {
 def location(srs_name: str, pos: str) -> Parsed:
     parser = Parser(
         {
-            **schema({"where": {"bro:at": "./t:where", "bro:decode": "gmlLocation"}}),
-            "bro:crs": CRS,
+            **schema(
+                {"where": {"bedrock:at": "./t:where", "bedrock:decode": "gmlLocation"}}
+            ),
+            "bedrock:crs": CRS,
         }
     )
     return parser.parse(
@@ -191,7 +191,9 @@ def test_a_location_without_a_crs_warns():
 
 @pytest.mark.parametrize("decode", ["boolean", "date"])
 def test_a_value_of_another_type_is_null_with_a_warning(decode):
-    parser = Parser(schema({"value": {"bro:at": "./t:value", "bro:decode": decode}}))
+    parser = Parser(
+        schema({"value": {"bedrock:at": "./t:value", "bedrock:decode": decode}})
+    )
 
     assert parser.parse(document("<t:value>maybe</t:value>")) == Parsed(
         {"value": None}, [f'Failed to parse {decode} value: "maybe" at value']
@@ -200,7 +202,7 @@ def test_a_value_of_another_type_is_null_with_a_warning(decode):
 
 
 def test_an_element_that_is_not_in_the_schema_warns_once():
-    layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
     parsed = Parser(schema({"layer": layer})).parse(
         document(
             "<t:layer><t:top>2</t:top><t:soil><t:name>clay</t:name><t:color>gray</t:color></t:soil></t:layer>"
@@ -223,7 +225,7 @@ def test_elements_after_the_first_warn_when_the_schema_has_one():
 
 
 def test_text_beside_the_elements_of_an_object_warns():
-    layer = {"bro:at": "./t:layer", "properties": {"top": text("./t:top")}}
+    layer = {"bedrock:at": "./t:layer", "properties": {"top": text("./t:top")}}
     parsed = Parser(schema({"layer": layer})).parse(
         document("<t:layer>wet<t:top>2</t:top></t:layer>")
     )
@@ -274,12 +276,12 @@ def test_each_csv_cell_and_row_that_cannot_be_read_is_a_problem():
 
 LAYERS = {
     "type": "array",
-    "bro:each": "./t:layer",
+    "bedrock:each": "./t:layer",
     "items": {
         "properties": {
-            "top": {"bro:at": "./t:top", "bro:decode": "date"},
-            "color": {"bro:at": "./t:color", "bro:decode": "code"},
-            "rooted": {"bro:at": "./@rooted", "bro:decode": "boolean"},
+            "top": {"bedrock:at": "./t:top", "bedrock:decode": "date"},
+            "color": {"bedrock:at": "./t:color", "bedrock:decode": "code"},
+            "rooted": {"bedrock:at": "./@rooted", "bedrock:decode": "boolean"},
         }
     },
 }
@@ -317,7 +319,7 @@ def test_text_directly_in_the_bro_entry_has_the_name_of_its_element_as_path():
 
 def test_a_warning_about_a_csv_block_says_which_block():
     result = {
-        "bro:decoder": {
+        "bedrock:decoder": {
             "name": "columns",
             "record": {"at": "./t:record", "name": "Result"},
             "columns": ["depth"],
@@ -329,7 +331,7 @@ def test_a_warning_about_a_csv_block_says_which_block():
     }
     tests = {
         "type": "array",
-        "bro:each": "./t:test",
+        "bedrock:each": "./t:test",
         "items": {"properties": {"result": result}},
     }
     parsed = Parser(schema({"tests": tests})).parse(

@@ -5,11 +5,7 @@
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsgar/1.0/dsgar-messages.xsd",
-      "version": "1.0.0",
-      "registrationObjects": [
-        "GAR_O",
-        "GAR_O_DP"
-      ]
+      "version": "1.0.0"
     }
   },
   "tables": [

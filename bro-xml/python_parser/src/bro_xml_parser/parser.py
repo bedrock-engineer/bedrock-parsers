@@ -1,7 +1,7 @@
 """A BRO-XML parser driven only by an object schema (bro-xml/schemagen/output/schemas/<type>-object.schema.json).
 
 It knows nothing about CPT, BHR-GT or any other BRO type: it interprets the JSON
-Schema plus the `bro:` keywords, so everything type-specific is in the schema.
+Schema plus the `bedrock:` and `bro:` keywords, so everything type-specific is in the schema.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from lxml import etree
 
 FORMAT_MAJOR = 2
-"""The major version of the object schema format (`bro:format`) this parser reads."""
+"""The major version of the object schema format (`bedrock:format`) this parser reads."""
 SENTINEL = -999999
 DECIMAL = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
 INTEGER = re.compile(r"[+-]?\d+")
@@ -153,7 +153,7 @@ def steps(node, start, *, positions: bool) -> str:
 
 
 class NotTheRegistrationObject(ValueError):
-    """The file holds none of the elements in the schema's `registrationObjects`, but
+    """The file holds none of the elements in the schema's `bro:registrationObjects`, but
     `BRO_DO` for a BRO entry that was taken out of registration, which holds only
     its BRO-ID and when it was deregistered."""
 
@@ -177,14 +177,14 @@ class Parser:
     """Parses the BRO-XML files of one BRO type with that type's object schema."""
 
     def __init__(self, schema: dict):
-        version = schema.get("bro:format", "")
+        version = schema.get("bedrock:format", "")
         if version.split(".")[0] != str(FORMAT_MAJOR):
             raise ValueError(
                 f"Object schema format {version or 'unknown'}: this parser reads {FORMAT_MAJOR}.x"
             )
         self.schema = schema
-        self.crs: dict[str, dict] = schema.get("bro:crs", {})
-        self.namespaces: dict[str, str] = dict(schema["bro:namespaces"])
+        self.crs: dict[str, dict] = schema.get("bedrock:crs", {})
+        self.namespaces: dict[str, str] = dict(schema["bedrock:namespaces"])
         # The element that holds the BRO entry. Paths in warnings start below it.
         self.start: Any = None
         # What could not be read: how often, and the text and node of the first one, by
@@ -200,12 +200,12 @@ class Parser:
         declared = {namespace_family(uri): uri for uri in root.nsmap.values()}
         self.namespaces = {
             prefix: declared.get(namespace_family(uri), uri)
-            for prefix, uri in self.schema["bro:namespaces"].items()
+            for prefix, uri in self.schema["bedrock:namespaces"].items()
         }
         start = root.xpath("//*[local-name()='dispatchDocument']/*")
         if not start:
             raise ValueError("Root element not found: dispatchDocument")
-        expected = self.schema.get("bro:source", {}).get("registrationObjects")
+        expected = self.schema.get("bro:registrationObjects")
         found = etree.QName(start[0]).localname
         if expected and found not in expected:
             raise NotTheRegistrationObject(found, expected)
@@ -275,9 +275,9 @@ class Parser:
 
     def run(self, node, schema: dict) -> tuple[Any, bool]:
         """One schema node against its enclosing node: (value, found)."""
-        if "bro:decoder" in schema:
-            return self.columns(node, schema["bro:decoder"], schema["items"]), True
-        at = schema.get("bro:at")
+        if "bedrock:decoder" in schema:
+            return self.columns(node, schema["bedrock:decoder"], schema["items"]), True
+        at = schema.get("bedrock:at")
         own = self.first(node, at) if at else node
         if own is None:
             return ([] if schema.get("type") == "array" else None), False
@@ -285,7 +285,7 @@ class Parser:
             self.reached.add(own)
         if is_nil(own) and "properties" in schema:
             return None, True
-        if "bro:decode" in schema:
+        if "bedrock:decode" in schema:
             return self.leaf(own, schema)
         if schema.get("type") == "array":
             return self.array(own, schema)
@@ -299,7 +299,7 @@ class Parser:
         return out, True
 
     def array(self, node, schema: dict) -> tuple[list, bool]:
-        items = self.all(node, schema["bro:each"])
+        items = self.all(node, schema["bedrock:each"])
         item = schema["items"]
         out = []
         for item_node in items:
@@ -309,7 +309,7 @@ class Parser:
         return out, len(items) > 0
 
     def leaf(self, node, schema: dict) -> tuple[Any, bool]:
-        decode = schema["bro:decode"]
+        decode = schema["bedrock:decode"]
         if decode == "gmlLocation":
             return self.location(node), True
         if decode == "elementName":
@@ -354,7 +354,7 @@ class Parser:
                     self.warn("Number without a uom attribute", quoted(raw), node)
                     return None, found
                 return {"value": value, "uom": uom}, found
-            unit = schema["bro:unit"]
+            unit = schema["bedrock:unit"]
             if uom != unit:
                 found_unit = "no unit" if uom is None else f'unit "{uom}"'
                 problem = f'Number with {found_unit} instead of "{unit}"'
@@ -461,7 +461,7 @@ def column(name: str, cell: dict) -> dict:
     """A CSV column from its cell's schema: its name, type and nil texts."""
     types = cell["type"] if isinstance(cell["type"], list) else [cell["type"]]
     kind = next(t for t in types if t != "null")
-    return {"name": name, "type": kind, "nil": cell.get("bro:nil", [])}
+    return {"name": name, "type": kind, "nil": cell.get("bedrock:nil", [])}
 
 
 def decode_rows(

@@ -2,14 +2,14 @@
 
     uv run python -m bro_xml_schemagen.refcodes
 
-Every code a schema reads (`bro:decode: code`) fixes its codeSpace to its code
+Every code a schema reads (`bedrock:decode: code`) fixes its codeSpace to its code
 list (`urn:bro:cpt:QualityClass`). This fetches exactly those from BRO's
 refcodes API, through the cache in `.cache/bro-refcodes`, and writes
 `bro-xml/schemagen/output/refcodes/<domain>.json`, where <domain> is the URN without `urn:bro:` and
 with `:` as `.` (`cpt.QualityClass`).
 
 A code list of a BRO type comes in versions; the one taken is the newest at or
-below the release the type's schema was generated from (`bro:source.version`), so
+below the release the type's schema was generated from (`bedrock:source.version`), so
 the code lists follow the schemas.
 """
 
@@ -30,7 +30,7 @@ def domain_file(uri: str) -> str:
 
 
 def release(schema: dict) -> tuple[int, int]:
-    major, minor, *_ = (int(p) for p in schema["bro:source"]["version"].split("."))
+    major, minor, *_ = (int(p) for p in schema["bedrock:source"]["version"].split("."))
     return major, minor
 
 

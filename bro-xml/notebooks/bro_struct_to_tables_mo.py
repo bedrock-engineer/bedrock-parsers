@@ -1427,7 +1427,7 @@ def _():
 
     def value_kind(schema_node):
         """How a single value is decoded, or None for an object or a list."""
-        decode = schema_node.get("bro:decode")
+        decode = schema_node.get("bedrock:decode")
         if decode == "date" and "bro:voidReason" in schema_node:
             return "date or voidReason"
         if decode or is_list(schema_node) or "properties" in schema_node:

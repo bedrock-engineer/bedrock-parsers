@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bedrock:meta-schema:gml",
+  "$dynamicAnchor": "meta",
+  "title": "GML and SWE Common keywords",
+  "description": "The bedrock: keywords for XML formats built on GML and SWE Common: the CRSs of GML locations, and SWE DataArray blocks read as CSV. With them come the decodes code (GML CodeType: text and @codeSpace), measure (GML MeasureType: a number and @uom), quantity (a MeasureType whose uom the XSD fixes: a number in bedrock:unit) and gmlLocation (a gml:Point in one of bedrock:crs). A vocabulary: a format's meta-schema combines it with others.",
+  "properties": {
+    "bedrock:crs": {
+      "description": "Root: the CRSs a location can be in, by EPSG code, each with what its gml:pos values are, in order. gmlLocation reads only these, and orders each point so x is the easting or longitude. A format's vocabulary may give each CRS more fields.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^EPSG:\\d+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "pos"
+        ],
+        "properties": {
+          "pos": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/axis"
+              },
+              {
+                "$ref": "#/$defs/axis"
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          }
+        }
+      }
+    },
+    "bedrock:nil": {
+      "description": "CSV cells: the texts that stand for no value (the SWE record's nilValues).",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bedrock:decoder": {
+      "description": "A decoder for a subtree the leaf decodes cannot express. Only columns exists: a SWE Common DataArray's values as CSV text, whose elementType is a DataRecord given by reference. The array's items are the row schema, whose properties are the cells.",
+      "type": "object",
+      "required": [
+        "name",
+        "values",
+        "record",
+        "columns"
+      ],
+      "properties": {
+        "name": {
+          "const": "columns"
+        },
+        "values": {
+          "description": "XPath of the CSV text.",
+          "type": "string"
+        },
+        "record": {
+          "description": "The DataRecord the DataArray's elementType refers to (xlink:href), and its name. at is the document's own swe:elementType/@name; a parser warns when it is not name.",
+          "type": "object",
+          "required": [
+            "href",
+            "name",
+            "at"
+          ],
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "at": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "rowSeparator": {
+          "$ref": "#/$defs/separator"
+        },
+        "colSeparator": {
+          "$ref": "#/$defs/separator"
+        },
+        "decimalSeparator": {
+          "$ref": "#/$defs/separator"
+        },
+        "count": {
+          "description": "XPath of the row count the document states.",
+          "type": "string"
+        },
+        "columns": {
+          "description": "The row schema's properties, in CSV order.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "axis": {
+      "enum": [
+        "easting",
+        "northing",
+        "longitude",
+        "latitude"
+      ]
+    },
+    "separator": {
+      "description": "A separator read from an attribute, with a fallback.",
+      "type": "object",
+      "required": [
+        "default"
+      ],
+      "properties": {
+        "attr": {
+          "type": "string"
+        },
+        "default": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -53,7 +53,7 @@ def test_a_field_with_a_dot_in_its_name_keeps_it_in_its_path():
         "type": "array",
         "items": {
             "properties": {
-                "fraction0to0.2um": {"type": "number", "bro:decode": "number"}
+                "fraction0to0.2um": {"type": "number", "bedrock:decode": "number"}
             }
         },
     }
@@ -117,7 +117,7 @@ def test_a_field_the_schema_requires_and_does_not_let_be_nil_is_not_null():
 def small_relational_schema(choices: dict) -> list:
     """A registration object holding two optional objects, `a` and `b`, which both
     have a required `location`."""
-    point = {"type": "object", "bro:decode": "gmlLocation"}
+    point = {"type": "object", "bedrock:decode": "gmlLocation"}
     optional = {
         "type": ["object", "null"],
         "properties": {"location": point, "note": {"type": "string"}},
@@ -200,7 +200,7 @@ def test_a_row_is_keyed_by_its_position_in_each_list_it_lies_in():
 
 
 def test_a_list_of_values_is_a_table_with_a_row_per_value():
-    code = {"$ref": "#/$defs/Coded", "bro:decode": "code"}
+    code = {"$ref": "#/$defs/Coded", "bedrock:decode": "code"}
     schema = {
         "properties": {
             "broId": {"type": "string"},
@@ -223,7 +223,9 @@ def layers(choices: dict | None = None, types=("t:Soil", "t:Soil")):
     """Layers, each with a soil that can be absent and components that always have
     one: the same object (XSD type), with the same fields, in two places."""
     fields = {"name": {"type": "string"}, "colour": {"type": "string"}}
-    layer_soil, component_soil = ({"bro:type": t, "properties": fields} for t in types)
+    layer_soil, component_soil = (
+        {"bedrock:type": t, "properties": fields} for t in types
+    )
     schema = {
         "properties": {
             "broId": {"type": "string"},
@@ -308,14 +310,14 @@ def test_table_names_that_clash_or_are_reserved_grow_their_path_until_unique():
 
 def test_a_choice_holds_one_value_and_one_that_can_be_absent_is_part_of_its_table():
     def number():
-        return {"type": ["string", "null"], "bro:decode": "text"}
+        return {"type": ["string", "null"], "bedrock:decode": "text"}
 
     operator = {
-        "bro:choice": True,
+        "bedrock:choice": True,
         "properties": {"chamberOfCommerceNumber": number(), "europeanNumber": number()},
     }
     survey = {
-        "bro:choice": True,
+        "bedrock:choice": True,
         "properties": {"cpt": number(), "boreholeResearch": number()},
     }
     schema = {

@@ -1,4 +1,4 @@
-"""BRO XSD → object schema: JSON Schema 2020-12 with `bro:` keywords.
+"""BRO XSD → object schema: JSON Schema 2020-12 with `bedrock:` and `bro:` keywords.
 
 - `generator`: the XSD → object schema itself, with no files or network.
 - `schemas`: each BRO type with a file in `schemagen/input/` through the generator

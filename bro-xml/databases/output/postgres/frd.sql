@@ -269,4 +269,4 @@ comment on table frd.measure is 'De meetwaarde is de gemeten weerstand over een 
 
 comment on column frd.measure.resistance is '[Ohm] De weerstand is de gemeten weerstand over een meetpaar.';
 
-insert into frd.relational_schema (sha256, object_schema) values ('48b66271358ec4ddf8e08cc6a6622bdf15ea8615d47987ab2885bac33eee4c43', '{"registrationObjects": ["FRD_O", "FRD_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd"}');
+insert into frd.relational_schema (sha256, object_schema) values ('dfeaedeb210e8fe0082d482498e2afd1861684d88273a11d6e0ceef70299c2f9', '{"version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd"}');

@@ -5,11 +5,7 @@
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dscpt/1.1/dscpt-messages.xsd",
-      "version": "1.1.1",
-      "registrationObjects": [
-        "CPT_O",
-        "CPT_O_DP"
-      ]
+      "version": "1.1.1"
     }
   },
   "tables": [

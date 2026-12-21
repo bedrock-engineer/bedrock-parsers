@@ -19,5 +19,5 @@ def rule(element: Element) -> Element:
         return element
     element.decode = "code"
     if code_space.fixed:
-        element.keywords["bro:domain"] = code_space.fixed
+        element.keywords["bedrock:domain"] = code_space.fixed
     return element

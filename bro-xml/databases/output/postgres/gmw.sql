@@ -373,4 +373,4 @@ create table gmw.survey (
   check (num_nonnulls(borehole_research, geotechnical_cpt_survey) = 1)
 );
 
-insert into gmw.relational_schema (sha256, object_schema) values ('bb078128d4d3b1be65478d555ed21193da3e1b3dbb3ffa926af5c843b9598157', '{"registrationObjects": ["GMW_PO", "GMW_PO_DP", "GMW_PPO", "GMW_PPO_DP"], "version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');
+insert into gmw.relational_schema (sha256, object_schema) values ('9d75fcc467d7da54d46bf7aa894a7a2024fb7ec2b014332e04e8bc276d09a7ce', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');

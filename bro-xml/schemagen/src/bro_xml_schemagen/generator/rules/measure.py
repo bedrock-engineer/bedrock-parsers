@@ -1,7 +1,7 @@
 """Measure: a number with a `uom` attribute, as GML's `MeasureType`.
 
 BRO fixes the `uom` of every measure in its own XSDs, so the value is a bare
-number in that unit (`quantity`, with `bro:unit`). Where the unit is open, the
+number in that unit (`quantity`, with `bedrock:unit`). Where the unit is open, the
 value carries it (`measure`: `{value, uom}`).
 """
 
@@ -16,7 +16,7 @@ def rule(element: Element) -> Element:
         return element
     if uom.fixed:
         element.decode = "quantity"
-        element.keywords["bro:unit"] = uom.fixed
+        element.keywords["bedrock:unit"] = uom.fixed
     else:
         element.decode = "measure"
     return element

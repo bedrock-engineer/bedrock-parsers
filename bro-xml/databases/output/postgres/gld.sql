@@ -272,4 +272,4 @@ create table gld.value (
   foreign key (object_hash, observation_index, point_index, qualifier_index) references gld.qualifier_constraint (object_hash, observation_index, point_index, qualifier_index) on delete cascade
 );
 
-insert into gld.relational_schema (sha256, object_schema) values ('ab7e0212b3b29fdc7b826bf60df55c8dfdf445a7eb945f81f8ace1dc2ffbcaa9', '{"registrationObjects": ["GLD_O", "GLD_O_DP"], "version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd"}');
+insert into gld.relational_schema (sha256, object_schema) values ('fcbdbe546d2b539dae1815b658bd045fa1c3240cec0c2cc5f067a6acb67d6301', '{"version": "1.0.0", "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd"}');

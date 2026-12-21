@@ -19,10 +19,10 @@ def test_a_gml_point_is_a_location():
 
     assert schema["properties"]["location"] == {
         "$ref": "#/$defs/Location",
-        "bro:at": "./t:location",
-        "bro:decode": "gmlLocation",
+        "bedrock:at": "./t:location",
+        "bedrock:decode": "gmlLocation",
     }
-    assert schema["bro:crs"] == CRS
+    assert schema["bedrock:crs"] == CRS
     assert schema["$defs"]["Location"]["properties"]["epsg"] == {
         "enum": ["EPSG:28992", "EPSG:4258"]
     }
@@ -42,8 +42,8 @@ def test_a_point_property_is_a_location_read_from_the_property():
         crs=CRS,
     )
 
-    assert schema["properties"]["where"]["bro:decode"] == "gmlLocation"
-    assert schema["properties"]["where"]["bro:at"] == "./t:where"
+    assert schema["properties"]["where"]["bedrock:decode"] == "gmlLocation"
+    assert schema["properties"]["where"]["bedrock:at"] == "./t:where"
 
 
 def test_a_bare_point_property_is_a_location_read_from_the_property():
@@ -61,8 +61,8 @@ def test_a_bare_point_property_is_a_location_read_from_the_property():
         crs=CRS,
     )
 
-    assert schema["properties"]["where"]["bro:decode"] == "gmlLocation"
-    assert schema["properties"]["where"]["bro:at"] == "./t:where"
+    assert schema["properties"]["where"]["bedrock:decode"] == "gmlLocation"
+    assert schema["properties"]["where"]["bedrock:at"] == "./t:where"
 
 
 def test_an_object_whose_only_field_is_a_location_stays_an_object():
@@ -79,7 +79,7 @@ def test_an_object_whose_only_field_is_a_location_stays_an_object():
     )
 
     site = schema["properties"]["site"]
-    assert site["properties"]["location"]["bro:decode"] == "gmlLocation"
+    assert site["properties"]["location"]["bedrock:decode"] == "gmlLocation"
 
 
 def test_a_property_element_is_read_as_the_object_it_wraps():
@@ -90,13 +90,13 @@ def test_a_property_element_is_read_as_the_object_it_wraps():
     )
 
     result_time = schema["properties"]["resultTime"]
-    assert result_time["bro:at"] == "./t:resultTime/gml:TimeInstant"
+    assert result_time["bedrock:at"] == "./t:resultTime/gml:TimeInstant"
     assert result_time["properties"] == {
         "timePosition": {
             "type": "string",
             "format": "bro-date",
-            "bro:at": "./gml:timePosition",
-            "bro:decode": "date",
+            "bedrock:at": "./gml:timePosition",
+            "bedrock:decode": "date",
         }
     }
 
@@ -123,7 +123,7 @@ def test_a_wrapper_without_attributes_around_one_global_object_is_a_property():
     )
 
     point = schema["properties"]["point"]
-    assert point["bro:each"] == "./t:point/t:Pair"
+    assert point["bedrock:each"] == "./t:point/t:Pair"
     assert list(point["items"]["properties"]) == ["time", "value"]
 
 
@@ -158,9 +158,12 @@ def test_an_abstract_element_is_each_element_that_may_stand_in_for_it():
     )
 
     phenomenon_time = schema["properties"]["phenomenonTime"]
-    assert phenomenon_time["bro:at"] == "./t:phenomenonTime"
+    assert phenomenon_time["bedrock:at"] == "./t:phenomenonTime"
     assert list(phenomenon_time["properties"]) == ["timeInstant", "timePeriod"]
-    assert phenomenon_time["properties"]["timeInstant"]["bro:at"] == "./gml:TimeInstant"
+    assert (
+        phenomenon_time["properties"]["timeInstant"]["bedrock:at"]
+        == "./gml:TimeInstant"
+    )
     # Only one of the elements that may stand in is there: each can be null.
     assert phenomenon_time["properties"]["timeInstant"]["type"] == ["object", "null"]
     assert list(phenomenon_time["properties"]["timePeriod"]["properties"]) == [
@@ -191,7 +194,7 @@ def test_the_elements_standing_in_for_an_abstract_member_stand_in_for_its_head()
 
     info = schema["properties"]["info"]["properties"]
     assert list(info) == ["memo", "note"]
-    assert info["note"]["bro:at"] == "./t:Note"
+    assert info["note"]["bedrock:at"] == "./t:Note"
 
 
 def test_a_reference_or_a_property_of_an_abstract_feature_is_its_link():
@@ -208,11 +211,11 @@ def test_a_reference_or_a_property_of_an_abstract_feature_is_its_link():
 
     assert schema["properties"]["observedProperty"] == {
         "type": ["string", "null"],
-        "bro:at": "./t:observedProperty/@xlink:href",
-        "bro:decode": "text",
+        "bedrock:at": "./t:observedProperty/@xlink:href",
+        "bedrock:decode": "text",
     }
     assert (
-        schema["properties"]["featureOfInterest"]["bro:at"]
+        schema["properties"]["featureOfInterest"]["bedrock:at"]
         == "./t:featureOfInterest/@xlink:href"
     )
 
@@ -232,8 +235,8 @@ def test_an_abstract_element_nothing_stands_in_for_is_read_as_its_text():
         crs=CRS,
     )
 
-    assert schema["properties"]["info"]["bro:decode"] == "text"
-    assert schema["properties"]["info"]["bro:at"] == "./t:info"
+    assert schema["properties"]["info"]["bedrock:decode"] == "text"
+    assert schema["properties"]["info"]["bedrock:at"] == "./t:info"
 
 
 def test_an_element_of_a_type_it_is_nested_in_is_read_as_its_text():
@@ -253,8 +256,8 @@ def test_an_element_of_a_type_it_is_nested_in_is_read_as_its_text():
     )
 
     inner = schema["properties"]["part"]["properties"]["part"]
-    assert inner["bro:decode"] == "text"
-    assert inner["bro:at"] == "./t:part"
+    assert inner["bedrock:decode"] == "text"
+    assert inner["bedrock:at"] == "./t:part"
 
 
 def test_open_content_is_read_as_its_text():
@@ -264,6 +267,6 @@ def test_open_content_is_read_as_its_text():
 
     assert schema["properties"]["result"] == {
         "type": "string",
-        "bro:at": "./t:result",
-        "bro:decode": "text",
+        "bedrock:at": "./t:result",
+        "bedrock:decode": "text",
     }

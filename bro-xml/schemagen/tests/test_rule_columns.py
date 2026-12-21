@@ -54,7 +54,7 @@ def test_a_data_array_is_decoded_as_rows_of_the_columns_its_record_defines():
     assert schema["properties"]["result"] == {
         "type": "array",
         "items": {"$ref": "#/$defs/TestResultRecord"},
-        "bro:decoder": {
+        "bedrock:decoder": {
             "name": "columns",
             "values": "./t:result/swe:values | ./t:result/t:values",
             "record": {
@@ -79,8 +79,8 @@ def test_a_data_array_is_decoded_as_rows_of_the_columns_its_record_defines():
             # Null only where the record names a text that stands for no value.
             "depth": {
                 "type": ["number", "null"],
-                "bro:unit": "m",
-                "bro:nil": ["-999999"],
+                "bedrock:unit": "m",
+                "bedrock:nil": ["-999999"],
             },
             "layers": {"type": "integer"},
             "soil": {"type": "string"},
@@ -133,7 +133,7 @@ def test_a_property_holding_swe_s_own_data_array_is_decoded_as_its_rows():
 
     result = schema["properties"]["result"]
     assert result["items"] == {"$ref": "#/$defs/TestResultRecord"}
-    assert result["bro:decoder"]["record"]["at"] == (
+    assert result["bedrock:decoder"]["record"]["at"] == (
         "./t:result/swe:DataArray/swe:elementType/@name"
     )
 

@@ -9,7 +9,7 @@ def test_the_root_is_an_object_that_names_its_namespaces():
     schema = object_schema(root('<xs:element name="name" type="xs:string"/>'), "Root")
 
     assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
-    assert schema["bro:namespaces"] == {"t": "urn:test"}
+    assert schema["bedrock:namespaces"] == {"t": "urn:test"}
     assert schema["type"] == "object"
     assert schema["required"] == ["name"]
     assert schema["additionalProperties"] is False
@@ -32,30 +32,38 @@ def test_each_builtin_type_has_its_decode_and_is_null_only_when_it_may_be_missin
     )
 
     assert schema["properties"] == {
-        "name": {"type": "string", "bro:at": "./t:name", "bro:decode": "text"},
+        "name": {"type": "string", "bedrock:at": "./t:name", "bedrock:decode": "text"},
         "count": {
             "type": ["integer", "null"],
-            "bro:at": "./t:count",
-            "bro:decode": "integer",
+            "bedrock:at": "./t:count",
+            "bedrock:decode": "integer",
         },
-        "depth": {"type": "number", "bro:at": "./t:depth", "bro:decode": "number"},
+        "depth": {
+            "type": "number",
+            "bedrock:at": "./t:depth",
+            "bedrock:decode": "number",
+        },
         "ratio": {
             "type": ["number", "null"],
-            "bro:at": "./t:ratio",
-            "bro:decode": "number",
+            "bedrock:at": "./t:ratio",
+            "bedrock:decode": "number",
         },
-        "done": {"type": "boolean", "bro:at": "./t:done", "bro:decode": "boolean"},
+        "done": {
+            "type": "boolean",
+            "bedrock:at": "./t:done",
+            "bedrock:decode": "boolean",
+        },
         "day": {
             "type": "string",
             "format": "bro-date",
-            "bro:at": "./t:day",
-            "bro:decode": "date",
+            "bedrock:at": "./t:day",
+            "bedrock:decode": "date",
         },
         "moment": {
             "type": ["string", "null"],
             "format": "bro-date",
-            "bro:at": "./t:moment",
-            "bro:decode": "date",
+            "bedrock:at": "./t:moment",
+            "bedrock:decode": "date",
         },
     }
 
@@ -72,4 +80,4 @@ def test_a_restricted_simple_type_decodes_as_its_builtin_base():
         "Root",
     )
 
-    assert schema["properties"]["code"]["bro:decode"] == "text"
+    assert schema["properties"]["code"]["bedrock:decode"] == "text"

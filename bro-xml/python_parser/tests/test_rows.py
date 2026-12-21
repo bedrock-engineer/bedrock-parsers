@@ -11,7 +11,7 @@ def test_a_field_with_a_dot_in_its_name_is_read_from_its_field():
         "type": "array",
         "items": {
             "properties": {
-                "fraction0to0.2um": {"type": "number", "bro:decode": "number"}
+                "fraction0to0.2um": {"type": "number", "bedrock:decode": "number"}
             }
         },
     }
@@ -25,7 +25,11 @@ def test_a_field_with_a_dot_in_its_name_is_read_from_its_field():
 def test_a_location_is_its_x_y_and_epsg():
     relational_schema = relational_schema_of(
         "x",
-        {"properties": {"location": {"type": "object", "bro:decode": "gmlLocation"}}},
+        {
+            "properties": {
+                "location": {"type": "object", "bedrock:decode": "gmlLocation"}
+            }
+        },
         {"root": "x"},
     )
     parsed = {"location": {"x": 4.9, "y": 52.4, "epsg": "EPSG:4258"}}
@@ -65,7 +69,7 @@ def test_rows_are_numbered_in_document_order_within_their_parent():
 
 
 def test_a_list_of_values_is_a_row_per_value_in_document_order():
-    code = {"$ref": "#/$defs/Coded", "bro:decode": "code"}
+    code = {"$ref": "#/$defs/Coded", "bedrock:decode": "code"}
     schema = {
         "properties": {
             "broId": {"type": "string"},
@@ -93,7 +97,7 @@ def test_a_list_of_values_is_a_row_per_value_in_document_order():
 def test_a_shared_table_numbers_its_rows_in_the_document_and_points_to_one_parent():
     # a soil that can be absent in a layer, and always there in its components
     fields = {"name": {"type": "string"}, "colour": {"type": "string"}}
-    soil = {"bro:type": "t:Soil", "properties": fields}
+    soil = {"bedrock:type": "t:Soil", "properties": fields}
     component = {"type": "array", "items": {"properties": {"soil": soil}}}
     layer = {
         "type": "array",

@@ -20,7 +20,7 @@
   and the foreign key. A BRO-ID is an ordinary column: it can be missing, and the
   versions of a BRO entry share it.
 - An object that occurs in several places with the same name and XSD type
-  (`bro:type`), and is a table in at least one of them, is one table for all of
+  (`bedrock:type`), and is a table in at least one of them, is one table for all of
   them (BHR-G's `soil`, in a layer, a layer component and a thin stratum). It is
   numbered in the document (`soil_index`), and each row points to the one row it
   lies in by that row's key, the other pointers null. The choices can keep such
@@ -42,7 +42,7 @@
   a database with geometry can make one. Each keeps the CRS its document gives.
   The key's types are stated too: `object_hash` is `char(64)`, a fixed length
   that every database can key on, and each index is an `integer`.
-- A choice (`bro:choice`: GMW's survey is a CPT or a borehole research) holds one
+- A choice (`bedrock:choice`: GMW's survey is a CPT or a borehole research) holds one
   value with alternatives: exactly one of its columns is set, or at most one when
   it can be absent. So a choice that can be absent is part of its table (an
   operator: a KvK or a European company number), not a table of its own.
@@ -172,7 +172,7 @@ class Walk:
     def kind(self, raw: dict) -> tuple[str, dict]:
         """`csv`, `list` (of objects), `values` (a list of values), `object` or
         `leaf`, with the resolved schema."""
-        if "bro:decoder" in raw:
+        if "bedrock:decoder" in raw:
             return "csv", raw
         resolved = self.resolve(raw)
         if isinstance(resolved.get("items"), dict):
@@ -194,7 +194,7 @@ class Walk:
         objects with the same shape hold the same fields, alike."""
         kind, resolved = self.kind(raw)
         if kind == "csv":
-            return ("csv", tuple(raw["bro:decoder"]["columns"]))
+            return ("csv", tuple(raw["bedrock:decoder"]["columns"]))
         if kind in ("list", "object"):
             return (
                 kind,
@@ -206,17 +206,17 @@ class Walk:
         if kind == "values":
             return ("values", self.shape(self.resolve(raw)["items"]))
         code_space = raw.get("properties", {}).get("codeSpace", {}).get("const")
-        return ("leaf", raw.get("bro:decode"), code_space)
+        return ("leaf", raw.get("bedrock:decode"), code_space)
 
     def same(self, name: str, raw: dict) -> tuple:
         """What makes objects in different places the same object: the same name
-        and XSD type (`bro:type`), or for a CSV block the same SWE record. For an
+        and XSD type (`bedrock:type`), or for a CSV block the same SWE record. For an
         anonymous type, the same name and shape."""
         kind, resolved = self.kind(raw)
         if kind == "csv":
-            return (name, raw["bro:decoder"]["record"]["href"])
-        if "bro:type" in resolved:
-            return (name, resolved["bro:type"])
+            return (name, raw["bedrock:decoder"]["record"]["href"])
+        if "bedrock:type" in resolved:
+            return (name, resolved["bedrock:type"])
         return (name, self.shape(raw))
 
     def repeated_objects(self, schema: dict) -> set[tuple]:
@@ -411,11 +411,11 @@ class Walk:
                 kind,
                 field_of,
                 not required,
-                unit=cell.get("bro:unit", ""),
+                unit=cell.get("bedrock:unit", ""),
                 description=cell.get("description", ""),
             )
             return
-        decode = leaf.get("bro:decode", "text")
+        decode = leaf.get("bedrock:decode", "text")
         description = leaf.get("description", "")
         if decode == "measure":
             add(
@@ -463,7 +463,7 @@ class Walk:
             TYPES[decode],
             field_of,
             not required,
-            unit=leaf.get("bro:unit", ""),
+            unit=leaf.get("bedrock:unit", ""),
             description=description,
         )
 
@@ -503,7 +503,7 @@ class Walk:
         table, and so is a choice that can be absent: it is there when one of its
         alternatives is. The choices turn that round, never to what the rule
         already says."""
-        rule = nullable(raw) and not self.resolve(raw).get("bro:choice")
+        rule = nullable(raw) and not self.resolve(raw).get("bedrock:choice")
         if path in self.inline:
             if not rule:
                 raise ValueError(f"{self.name}: {path} is part of its table already")
@@ -517,9 +517,9 @@ class Walk:
     def choose(
         self, node: dict, path: str, table: Table, start: int, required: bool
     ) -> None:
-        """A choice (`bro:choice`): the columns its alternatives became, from
+        """A choice (`bedrock:choice`): the columns its alternatives became, from
         `start` in `table`, hold one value with alternatives."""
-        if not node.get("bro:choice"):
+        if not node.get("bedrock:choice"):
             return
         columns = []
         for name in node["properties"]:
@@ -579,7 +579,7 @@ class Walk:
                 if rows is None:
                     continue
                 cells = self.resolve(raw["items"])["properties"]
-                for column in raw["bro:decoder"]["columns"]:
+                for column in raw["bedrock:decoder"]["columns"]:
                     self.column(
                         rows,
                         join(path, column),
@@ -720,7 +720,7 @@ def relational_schema_of(name: str, schema: dict, choices: dict) -> RelationalSc
         type=name,
         object_hash_type=OBJECT_HASH_TYPE,
         index_type=INDEX_TYPE,
-        source={"objectSchema": schema.get("bro:source", {})},
+        source={"objectSchema": schema.get("bedrock:source", {})},
         tables=walk.tables,
         omitted=walk.omitted,
     )

@@ -5,11 +5,7 @@
   "source": {
     "objectSchema": {
       "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd",
-      "version": "1.0.0",
-      "registrationObjects": [
-        "GLD_O",
-        "GLD_O_DP"
-      ]
+      "version": "1.0.0"
     }
   },
   "tables": [
