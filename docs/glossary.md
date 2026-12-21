@@ -99,7 +99,8 @@ values, such as the CSV tables in a CPT.
 **Supplement**:
 What BRO publishes outside the XSD and schemagen needs, in one file per BRO type.
 
-**`bro:` keywords**:
+**`bedrock:` and `bro:` keywords**:
 What our object schemas add to JSON Schema that allows us to parse BRO-XML: where a value
-sits in the XML and how to read it. Plain JSON Schema says what the value may be.
+sits in the XML and how to read it. Plain JSON Schema says what the value may be. `bedrock:`
+keywords hold for any XML format, `bro:` keywords only for BRO-XML.
 _Avoid_: vocabulary, dialect, extension
