@@ -7,6 +7,7 @@ from bro_xml_schemagen.object_schemas import (
     registration_objects,
     shared_object_schema,
     with_registration_object,
+    with_standardized_crs,
 )
 
 from .xsd import xsd
@@ -89,3 +90,20 @@ def test_an_xsd_with_an_object_property_of_that_name_is_an_error():
         with_registration_object(
             {"properties": {"registrationObject": {}}, "required": []}, ["GMW_PO"]
         )
+
+
+def test_a_standardized_location_is_always_in_etrs89():
+    schema = with_standardized_crs(
+        {
+            "properties": {
+                "standardizedLocation": {
+                    "properties": {"location": {"$ref": "#/$defs/Location"}}
+                }
+            }
+        }
+    )
+    location = schema["properties"]["standardizedLocation"]["properties"]["location"]
+    assert location == {
+        "$ref": "#/$defs/Location",
+        "properties": {"epsg": {"const": "EPSG:4258"}},
+    }

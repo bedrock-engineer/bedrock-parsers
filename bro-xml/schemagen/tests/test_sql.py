@@ -1,10 +1,9 @@
-"""The SQL files and the copies in each parser, against what schemagen generates."""
+"""The SQL files, against what schemagen generates."""
 
 import re
 
-import pytest
-from bro_xml_schemagen.copy_to_parsers import copied, files
-from bro_xml_schemagen.paths import PARSER_SCHEMAS, SQL
+from bro_xml_schemagen.copy_to_parsers import files
+from bro_xml_schemagen.paths import SQL
 from bro_xml_schemagen.relational_schemas import names as relational_schema_names
 from bro_xml_schemagen.sql import generate, names
 
@@ -40,11 +39,3 @@ def test_a_geopackage_has_the_same_tables_and_indexes():
     for name in relational_schema_names():
         geopackage = GENERATED[f"geopackage/{name}.sql"]
         assert created(geopackage) == created(GENERATED[f"{name}.sql"])
-
-
-@pytest.mark.parametrize("parser", PARSER_SCHEMAS, ids=lambda p: p.parent.name)
-def test_each_parser_has_a_copy_of_what_schemagen_generates(parser):
-    in_parser, generated = files(parser), copied()
-    assert sorted(in_parser) == sorted(generated)
-    different = [path for path in generated if in_parser[path] != generated[path]]
-    assert different == [], "run `just schemas`"

@@ -117,3 +117,13 @@ the rod is not vertical.
   ready.
 - `timePosition` is only a date in the 47 CPTs under IMBRO/A, and a date with a time in the 50 under
   IMBRO.
+
+## GMW
+
+### The XSD says a well can have no location
+
+In the XSD of the GMW messages, `deliveredLocation`, `deliveredVerticalPosition` and `standardizedLocation` are
+optional: `dsgmw:GMW_PO_DPType`, which every GMW message extends, makes them `minOccurs="0"` without saying why.
+BRO's catalogue requires all three, and so do BRO's own model of a well in `gmwcommon.xsd` and the XSDs of CPT,
+BHR-GT and BHR-G. Every GMW we have has all three. So `gmw-source.json` makes them
+[required](bro-keywords.md#required-values), and a GMW without one is refused.
