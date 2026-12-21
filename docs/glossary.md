@@ -42,9 +42,7 @@ Netherlands. Dutch public authorities have to deliver their data to it.
 _Dutch_: Basisregistratie Ondergrond
 
 **BRO-XML**:
-The XML format of the BRO, with an XSD for each BRO type. One file in this format is a
-"BRO-XML file".
-_Dutch_: IMBRO/XML
+The XML format of the BRO, with an XSD for each BRO type. One file in this format is a "BRO-XML file".
 _Avoid_: IMBRO (also the name of a quality regime), a BRO-XML (say: a BRO-XML file)
 
 **BRO entry**:
