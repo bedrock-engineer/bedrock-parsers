@@ -4,7 +4,7 @@ which ADBC loads into a database."""
 from __future__ import annotations
 
 import pyarrow as pa
-from bro_xml_schemagen.relational.model import (
+from bro_xml_schemagen.relational_schemas.model import (
     OBJECT_HASH,
     Column,
     RelationalSchema,

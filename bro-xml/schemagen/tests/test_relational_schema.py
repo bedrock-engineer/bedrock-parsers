@@ -1,6 +1,6 @@
 """The rules that turn an object schema into tables, on small cases, and the
 committed relational schema of each type against what the generator writes. What
-the rows look like is in bro-xml/python_parser/tests/test_rows.py."""
+the rows look like is in bro-xml/python-parser/tests/test_rows.py."""
 
 import json
 
@@ -10,8 +10,8 @@ from bro_xml_schemagen.paths import (
     RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
 )
-from bro_xml_schemagen.relational import read, types
-from bro_xml_schemagen.relational.generator import (
+from bro_xml_schemagen.relational_schemas import read, types
+from bro_xml_schemagen.relational_schemas.generator import (
     build,
     check_name,
     relational_schema_of,

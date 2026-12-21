@@ -1,4 +1,4 @@
-"""A BRO-XML parser driven only by an object schema (bro-xml/schemagen/output/schemas/<type>-object.schema.json).
+"""A BRO-XML parser driven only by an object schema (bro-xml/schemagen/output/object-schemas/<type>-object.schema.json).
 
 It knows nothing about CPT, BHR-GT or any other BRO type: it interprets the JSON
 Schema plus the `bedrock:` and `bro:` keywords, so everything type-specific is in the schema.

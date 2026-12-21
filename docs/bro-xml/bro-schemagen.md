@@ -14,13 +14,13 @@ bro-xml/schemagen/
 ├── src/bro_xml_schemagen/
 │   ├── generator/                      from XSD to object schema: walk, supplement and emit
 │   │   └── rules/                      one module per rule, such as yes_no.py
-│   ├── schemas/                        runs the generator for each BRO type
-│   ├── relational/                     from object schema to relational schema
+│   ├── object_schemas/                 runs the generator for each BRO type
+│   ├── relational_schemas/             from object schema to relational schema
 │   └── refcodes/                       downloads the code lists
 ├── output/                             generated, so don't edit it
-│   ├── schemas/
+│   ├── object-schemas/
 │   │   └── cpt-object.schema.json      and one for each other BRO type
-│   ├── relational_schemas/
+│   ├── relational-schemas/
 │   │   └── cpt-relational-schema.json  and one for each other BRO type
 │   └── refcodes/                       one file per code list
 └── tests/

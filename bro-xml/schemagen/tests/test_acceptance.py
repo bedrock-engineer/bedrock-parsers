@@ -6,7 +6,7 @@
   and no attribute but those in IGNORED_ATTRIBUTES;
 - what the parser produces is valid against the object schema;
 - the object schema is valid JSON Schema 2020-12 with the bedrock: and bro: keywords;
-- bro-xml/schemagen/output/schemas/<type>-object.schema.json is what the generator writes.
+- bro-xml/schemagen/output/object-schemas/<type>-object.schema.json is what the generator writes.
 """
 
 from __future__ import annotations
@@ -19,8 +19,8 @@ import pytest
 from bro_xml_parser import Parser
 from bro_xml_parser.parser import namespace_family
 from bro_xml_schemagen.download import load_xsd
+from bro_xml_schemagen.object_schemas import generate, object_schema_validator, types
 from bro_xml_schemagen.paths import BRO_XML, OBJECT_SCHEMA_SUFFIX, SCHEMAS
-from bro_xml_schemagen.schemas import generate, object_schema_validator, types
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import ValidationError
 from lxml import etree

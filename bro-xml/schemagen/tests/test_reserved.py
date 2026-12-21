@@ -7,8 +7,8 @@ import sqlite3
 
 import pytest
 from bro_xml_schemagen.paths import RELATIONAL_SCHEMA_SUFFIX, RELATIONAL_SCHEMAS
-from bro_xml_schemagen.relational import types
-from bro_xml_schemagen.relational.reserved import (
+from bro_xml_schemagen.relational_schemas import types
+from bro_xml_schemagen.relational_schemas.reserved import (
     DUCKDB,
     MYSQL,
     ORACLE,

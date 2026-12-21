@@ -1,6 +1,6 @@
 # BRO object schema
 
-Each BRO type has one object schema, in `bro-xml/schemagen/output/schemas/<type>-object.schema.json`.
+Each BRO type has one object schema, in `bro-xml/schemagen/output/object-schemas/<type>-object.schema.json`.
 It is a JSON Schema (2020-12) of the object a parser returns, plus
 [`bedrock:` and `bro:` keywords](bro-keywords.md) that say where each value sits in the XML and how to read it.
 A parser that understands these keywords can read every BRO type, without knowing anything about

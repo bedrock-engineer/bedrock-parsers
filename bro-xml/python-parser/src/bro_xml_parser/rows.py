@@ -1,7 +1,7 @@
 """A parsed object as the rows of its type's tables.
 
 The projection needs nothing but the relational schema, as
-`bro_xml_schemagen.relational.read` gives it: each table reads the instances of its
+`bro_xml_schemagen.relational_schemas.read` gives it: each table reads the instances of its
 object below each row of its parent, at each of its places (one, or one per list
 item or CSV row), keys each by its parent's key and its position in the list it
 is (a shared table: in the document, pointing to the row it was found in), and
@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     # only its shape: the parser does not need schemagen to run
-    from bro_xml_schemagen.relational.model import Column, RelationalSchema
+    from bro_xml_schemagen.relational_schemas.model import Column, RelationalSchema
 
 
 def instances(node, path: list[str]) -> Iterator[dict]:

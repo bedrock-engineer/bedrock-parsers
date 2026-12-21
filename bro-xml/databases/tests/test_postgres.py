@@ -14,7 +14,7 @@ from bro_xml_databases.paths import object_schema
 from bro_xml_databases.postgres.ddl import SOURCE_FILE
 from bro_xml_databases.postgres.load import files, load
 from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash, project
-from bro_xml_schemagen.relational import read
+from bro_xml_schemagen.relational_schemas import read
 
 URI = os.environ.get("BRO_DATABASES_POSTGRES")
 pytestmark = pytest.mark.skipif(not URI, reason="BRO_DATABASES_POSTGRES is not set")

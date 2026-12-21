@@ -3,7 +3,7 @@ one object schema they share."""
 
 import pytest
 import xmlschema
-from bro_xml_schemagen.schemas import (
+from bro_xml_schemagen.object_schemas import (
     registration_objects,
     shared_object_schema,
     with_registration_object,

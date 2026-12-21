@@ -3,7 +3,7 @@
 import pytest
 from bro_xml_databases.paths import POSTGRES_DDL
 from bro_xml_databases.postgres.ddl import ddl
-from bro_xml_schemagen.relational import read, types
+from bro_xml_schemagen.relational_schemas import read, types
 
 
 @pytest.mark.parametrize("name", types())

@@ -12,7 +12,7 @@ members = [
 [manifest.dependency-groups]
 dev = [
     { name = "bro-xml-databases", editable = "bro-xml/databases" },
-    { name = "bro-xml-parser", editable = "bro-xml/python_parser" },
+    { name = "bro-xml-parser", editable = "bro-xml/python-parser" },
     { name = "bro-xml-schemagen", editable = "bro-xml/schemagen" },
     { name = "jsonschema", specifier = ">=4.25" },
     { name = "pytest", specifier = ">=9" },
@@ -108,7 +108,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "adbc-driver-postgresql", specifier = ">=1.8" },
-    { name = "bro-xml-parser", editable = "bro-xml/python_parser" },
+    { name = "bro-xml-parser", editable = "bro-xml/python-parser" },
     { name = "bro-xml-schemagen", editable = "bro-xml/schemagen" },
     { name = "lxml", specifier = ">=5" },
     { name = "pyarrow", specifier = ">=21" },
@@ -118,7 +118,7 @@ requires-dist = [
 [[package]]
 name = "bro-xml-parser"
 version = "0.1.0"
-source = { editable = "bro-xml/python_parser" }
+source = { editable = "bro-xml/python-parser" }
 dependencies = [
     { name = "lxml" },
     { name = "rfc8785" },

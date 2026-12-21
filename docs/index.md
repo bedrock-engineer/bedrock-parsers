@@ -67,7 +67,7 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 | Part | Status |
 |---|---|
 | Object schemas | Work |
-| Relational schemas | Work, in `bro-xml/schemagen/output/relational_schemas/` |
+| Relational schemas | Work, in `bro-xml/schemagen/output/relational-schemas/` |
 | Parse | Works, in a first version in Python |
 | Build tables | Rows in Python (`bro_xml_parser.project`), which `bro-xml/databases` loads into Postgres. The notebook puts its own tables in DuckDB |
 | Codegen | Planned |

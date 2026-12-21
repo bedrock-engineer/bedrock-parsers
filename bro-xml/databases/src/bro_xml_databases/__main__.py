@@ -5,14 +5,14 @@
 bro-databases load <type> <postgres URI> <file or directory>…
 
 The relational schemas themselves are schemagen's:
-`uv run python -m bro_xml_schemagen.relational`.
+`uv run python -m bro_xml_schemagen.relational_schemas`.
 """
 
 from __future__ import annotations
 
 import sys
 
-from bro_xml_schemagen.relational import read, types
+from bro_xml_schemagen.relational_schemas import read, types
 
 from .paths import POSTGRES_DDL
 from .postgres import load

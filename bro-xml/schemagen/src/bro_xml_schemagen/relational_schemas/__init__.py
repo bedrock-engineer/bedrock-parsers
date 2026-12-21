@@ -1,6 +1,6 @@
 """The relational schema of each BRO type with a `schemagen/input/<type>-table-choices.json`:
 the tables its object schema becomes, with our choices (`generator.py`), written to
-`schemagen/output/relational_schemas/`. A loader reads the written file with `read`,
+`schemagen/output/relational-schemas/`. A loader reads the written file with `read`,
 and never needs the generator."""
 
 from __future__ import annotations
