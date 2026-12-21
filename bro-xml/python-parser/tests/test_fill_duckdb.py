@@ -39,7 +39,7 @@ def test_the_database_holds_every_row_and_loading_again_adds_none(
 
 def test_the_corpus_fits(corpus_type, documents):
     """Its CPTs have cases that the examples do not have."""
-    tables = to_arrow(corpus_type, documents(corpus_type))
+    tables = to_arrow(documents(corpus_type))
     connection = duckdb.connect()
     connection.execute(sql(corpus_type))
     fill(connection, tables)

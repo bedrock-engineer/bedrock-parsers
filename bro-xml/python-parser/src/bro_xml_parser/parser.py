@@ -167,6 +167,18 @@ class RequiredValueMissing(UnreadableFile):
         self.warnings = warnings
 
 
+def dispatch_document(xml: bytes):
+    """The element `dispatchDocument` of a BRO-XML file, which holds the BRO entry."""
+    try:
+        root = etree.fromstring(xml)
+    except etree.XMLSyntaxError as error:
+        raise UnreadableFile(f"The file is not XML: {error}") from error
+    found = root.xpath("//*[local-name()='dispatchDocument']")
+    if not found:
+        raise UnreadableFile("Root element not found: dispatchDocument")
+    return found[0]
+
+
 @dataclass
 class Parsed:
     """What a parser returns for one BRO-XML file: the object, which the object schema
@@ -204,10 +216,8 @@ class Parser:
     def parse(self, xml: bytes) -> Parsed:
         """The BRO entry in one BRO-XML file as an object, with the warnings. The object
         always follows the schema: a file without a required value is an error."""
-        try:
-            root = etree.fromstring(xml)
-        except etree.XMLSyntaxError as error:
-            raise UnreadableFile(f"The file is not XML: {error}") from error
+        document = dispatch_document(xml)
+        root = document.getroottree().getroot()
         declared = {namespace_family(uri): uri for uri in root.nsmap.values()}
         self.namespaces = {
             prefix: declared.get(namespace_family(uri), uri)
@@ -215,7 +225,7 @@ class Parser:
         }
         start = root.xpath("//*[local-name()='dispatchDocument']/*")
         if not start:
-            raise UnreadableFile("Root element not found: dispatchDocument")
+            raise UnreadableFile("dispatchDocument is empty")
         expected = self.schema.get("bro:registrationObjects")
         found = etree.QName(start[0]).localname
         if expected and found not in expected:

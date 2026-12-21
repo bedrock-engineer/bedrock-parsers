@@ -181,7 +181,7 @@ parser improves, every file can be parsed again.
 | `file_hash` | The SHA-256 hash of the file. The primary key |
 | `file_name` | The name of the file |
 | `content` | The file itself, byte for byte |
-| `type` | The BRO type the file was read as, such as `cpt` |
+| `type` | The BRO type of the file, such as `cpt`. Empty when the parser could not find one |
 | `object_hash` | The object the parser made from the file. Empty when it could not make one |
 | `warnings` | What the parser could not read in the file, or why it could not read the file at all |
 | `loaded_at` | When the row was added. The database fills it in |

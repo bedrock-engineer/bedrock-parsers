@@ -49,7 +49,7 @@ def examples():
 
 @cache
 def tables_of_examples(name: str) -> dict:
-    return to_arrow(name, (TESTDATA / name).glob("*.xml"))
+    return to_arrow((TESTDATA / name).glob("*.xml"))
 
 
 @pytest.fixture(scope="session")

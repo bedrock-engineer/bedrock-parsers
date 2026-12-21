@@ -4,11 +4,18 @@ import re
 import warnings
 
 import pytest
-from bro_xml_parser import relational_schema, sql, to_arrow, types, views_sql
+from bro_xml_parser import (
+    geopackage_sql,
+    relational_schema,
+    sql,
+    to_arrow,
+    types,
+    views_sql,
+)
 
 
 def test_the_tables_come_parents_first_with_the_source_files_in_front(examples):
-    tables = to_arrow("cpt", examples("cpt"))
+    tables = to_arrow(examples("cpt"))
     schema = relational_schema("cpt")
     assert list(tables) == [
         "source_file",
@@ -22,9 +29,51 @@ def test_the_tables_come_parents_first_with_the_source_files_in_front(examples):
 
 def test_a_file_can_be_a_path_or_a_name_with_its_content(examples):
     file, *_ = examples("cpt")
-    from_path = to_arrow("cpt", file)
-    assert from_path == to_arrow("cpt", str(file))
-    assert from_path == to_arrow("cpt", [(file.name, file.read_bytes())])
+    from_path = to_arrow(file)
+    assert from_path == to_arrow(str(file))
+    assert from_path == to_arrow([(file.name, file.read_bytes())])
+
+
+def test_files_of_every_bro_type_can_be_read_together(examples, example_tables):
+    # the BRO types mixed, and not in the order of the tables
+    files = [file for bro_type in types() for file in examples(bro_type)]
+    tables = to_arrow(sorted(files, key=lambda file: file.name, reverse=True))
+    found = {row["file_name"]: row["type"] for row in tables["source_file"].to_pylist()}
+    assert found == {file.name: file.parent.name for file in files}
+    names = ["source_file"]
+    for bro_type in types():
+        for name, rows in example_tables(bro_type).items():
+            if name != "source_file":
+                names.append(name)
+                order = [
+                    (column, "ascending") for column in primary_key(bro_type, name)
+                ]
+                assert tables[name].sort_by(order) == rows.sort_by(order), name
+    assert list(tables) == names
+
+
+def primary_key(bro_type: str, name: str) -> list[str]:
+    for table in relational_schema(bro_type)["tables"]:
+        if table["name"] == name:
+            return table["primaryKey"]
+    raise KeyError(name)
+
+
+def test_the_sql_of_several_bro_types_has_the_tables_of_each_once():
+    def created(statements: str) -> list[str]:
+        return re.findall(
+            r"^create table if not exists (\w+)", statements, re.MULTILINE
+        )
+
+    for function in sql, geopackage_sql:
+        both = created(function(["cpt", "bhrgt", "cpt"]))
+        assert len(both) == len(set(both))
+        assert set(both) == {*created(function("cpt")), *created(function("bhrgt"))}
+
+
+def dispatch_document(namespace: str, content: bytes) -> bytes:
+    uri = f"http://www.broservices.nl/xsd/{namespace}".encode()
+    return b'<dispatchDocument xmlns="%s">%s</dispatchDocument>' % (uri, content)
 
 
 def test_files_with_the_same_data_give_one_object(examples):
@@ -32,7 +81,7 @@ def test_files_with_the_same_data_give_one_object(examples):
     content = file.read_bytes()
     # the second is the same file, the third another file with the same data
     files = [("a.xml", content), ("b.xml", content), ("c.xml", content + b"\n")]
-    tables = to_arrow("cpt", files)
+    tables = to_arrow(files)
     source_file = tables["source_file"]
     assert source_file["file_name"].to_pylist() == ["a.xml", "c.xml"]
     assert len(set(source_file["object_hash"].to_pylist())) == 1
@@ -40,20 +89,27 @@ def test_files_with_the_same_data_give_one_object(examples):
 
 
 @pytest.mark.parametrize(
-    ("content", "reason"),
+    ("content", "bro_type", "reason"),
     [
-        (b"not xml", "The file is not XML"),
-        (b"<other/>", "Root element not found"),
-        (b"<dispatchDocument><BRO_DO/></dispatchDocument>", "holds BRO_DO"),
+        (b"not xml", None, "The file is not XML"),
+        (b"<other/>", None, "Root element not found"),
+        (b"<dispatchDocument/>", None, "namespace of dispatchDocument: none"),
+        (dispatch_document("dssfr/2.0", b"<SFR_O/>"), None, "xsd/dssfr/2.0"),
+        (dispatch_document("dscpt/1.1", b"<BRO_DO/>"), "cpt", "holds BRO_DO"),
+        (dispatch_document("dsgmw/1.1", b"<BRO_DO/>"), "gmw", "holds BRO_DO"),
+        (dispatch_document("dscpt/1.1", b""), "cpt", "dispatchDocument is empty"),
+        (dispatch_document("dscpt/1.1", b"<CPT_O>"), None, "The file is not XML"),
     ],
 )
-def test_a_file_that_can_not_be_read_is_only_a_source_file(content, reason):
+def test_a_file_that_can_not_be_read_is_only_a_source_file(content, bro_type, reason):
     with pytest.warns(
         UserWarning, match=f"x.xml is left out of the tables. .*{reason}"
     ):
-        tables = to_arrow("cpt", [("x.xml", content)])
+        tables = to_arrow([("x.xml", content)])
     (row,) = tables.pop("source_file").to_pylist()
     assert (row["content"], row["object_hash"]) == (content, None)
+    assert row["type"] == bro_type
+    assert (bro_type in tables) if bro_type else not tables
     (warning,) = row["warnings"]
     assert reason in warning
     assert all(table.num_rows == 0 for table in tables.values())
@@ -84,9 +140,7 @@ def test_a_file_without_a_required_value_is_left_out_and_the_others_are_not(
     file = examples(bro_type)[0]
     incomplete = without(file.read_bytes(), element)
     with pytest.warns(UserWarning, match="x.xml is left out of the tables"):
-        tables = to_arrow(
-            bro_type, [("x.xml", incomplete), (file.name, file.read_bytes())]
-        )
+        tables = to_arrow([("x.xml", incomplete), (file.name, file.read_bytes())])
     assert tables[bro_type].num_rows == 1
     left_out, loaded = tables["source_file"].to_pylist()
     assert left_out["warnings"] == [f"Required value missing: {element}"]
@@ -97,28 +151,30 @@ def test_a_file_without_a_required_value_is_left_out_and_the_others_are_not(
 def test_no_example_misses_a_required_value(bro_type, examples):
     with warnings.catch_warnings():
         warnings.simplefilter("error")
-        to_arrow(bro_type, examples(bro_type))
+        to_arrow(examples(bro_type))
 
 
 @pytest.mark.parametrize("bro_type", types())
-def test_the_sql_creates_the_tables_that_to_arrow_gives_and_no_other(bro_type):
+def test_the_sql_creates_the_tables_that_to_arrow_gives_and_no_other(
+    bro_type, example_tables
+):
     created = re.findall(
         r"^create table if not exists (\w+)", sql(bro_type), re.MULTILINE
     )
-    assert created == list(to_arrow(bro_type, []))
+    assert created == list(example_tables(bro_type))
 
 
 def test_the_database_fills_in_when_a_file_was_loaded():
-    assert "loaded_at" not in to_arrow("cpt", [])["source_file"].column_names
+    assert "loaded_at" not in to_arrow([])["source_file"].column_names
     assert "loaded_at timestamptz not null default" in sql("cpt")
 
 
 def test_an_unknown_bro_type_names_the_ones_there_are():
     assert "cpt" in types()
     with pytest.raises(ValueError, match="No BRO type CPT, only bhrg, bhrgt, cpt"):
-        to_arrow("CPT", [])
-    with pytest.raises(ValueError, match="No BRO type CPT"):
         sql("CPT")
+    with pytest.raises(ValueError, match="No BRO type CPT"):
+        geopackage_sql(["cpt", "CPT"])
     with pytest.raises(ValueError, match="No BRO type CPT"):
         views_sql(["CPT"])
 

@@ -44,6 +44,15 @@ that the document declares for the same family. The family of a URI is the URI w
 as `http://`, and without a final `/<major>` or `/<major>.<minor>`. The declared URIs are the
 `xmlns` attributes on the document element.
 
+## The BRO type of a file
+
+To read files of different BRO types, first find the BRO type of each. It is the one whose object schema has the
+namespace of the element with the local name `dispatchDocument` in its `bedrock:namespaces`, when you compare the
+[families](#namespaces). When there is none, or no such element, the parser refuses the file.
+
+The element inside `dispatchDocument` does not say it: it is the same for every BRO type when
+[an entry was taken out of registration](bro-data-quirks.md#an-entry-that-was-taken-out-of-registration-has-no-data).
+
 ## Start
 
 Start at the first child element of the element whose local name is `dispatchDocument`. Read it with

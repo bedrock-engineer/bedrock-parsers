@@ -35,33 +35,34 @@ def relational_schema(name: str) -> dict:
     return read_json("relational-schemas", f"{name}-relational-schema.json")
 
 
-def sql(bro_type: str) -> str:
-    """The SQL that creates every table that `to_arrow` returns for a BRO type, in DuckDB
-    or Postgres. It leaves tables that are already there as they are."""
-    files = [SQL / f"{SOURCE_FILE}.sql", SQL / f"{check(bro_type)}.sql"]
+def sql(bro_types: str | Iterable[str]) -> str:
+    """The SQL that creates every table that `to_arrow` returns for one or more BRO types, in
+    DuckDB or Postgres. It leaves tables that are already there as they are."""
+    names = [SOURCE_FILE, *checked(bro_types)]
+    files = [SQL / f"{name}.sql" for name in names]
     return "\n".join(file.read_text(encoding="utf-8") for file in files)
 
 
-def geopackage_sql(bro_type: str) -> str:
-    """The SQL that creates every table that `to_arrow` returns for a BRO type in a
-    GeoPackage, or in an empty SQLite database, which it makes a GeoPackage. It leaves tables
-    that are already there as they are.
+def geopackage_sql(bro_types: str | Iterable[str]) -> str:
+    """The SQL that creates every table that `to_arrow` returns for one or more BRO types in
+    a GeoPackage, or in an empty SQLite database, which it makes a GeoPackage. It leaves
+    tables that are already there as they are.
 
     A main table with a location has a column `geom` for a point. It is empty until you
     fill it, because SQLite can not make a point."""
-    names = ["start", SOURCE_FILE, check(bro_type)]
+    names = ["start", SOURCE_FILE, *checked(bro_types)]
     files = [SQL / "geopackage" / f"{name}.sql" for name in names]
     return "\n".join(file.read_text(encoding="utf-8") for file in files)
 
 
-def views_sql(bro_types: Iterable[str]) -> str:
+def views_sql(bro_types: str | Iterable[str]) -> str:
     """The SQL that creates the views `bro_location` and `bro_registration_history`, which
     put these BRO types together. Create their tables first. To add a BRO type later, run it
     again with all of them.
 
     A BRO type without a location, such as `gld`, is not in `bro_location`. That view is
     left out when none of them has one."""
-    bro_types = [check(bro_type) for bro_type in dict.fromkeys(bro_types)]
+    bro_types = checked(bro_types)
     statements = []
     for view in sorted((SQL / "views").iterdir()):
         files = [view / f"{bro_type}.sql" for bro_type in bro_types]
@@ -70,6 +71,13 @@ def views_sql(bro_types: Iterable[str]) -> str:
             select = "union all\n".join(parts)
             statements.append(f"create or replace view {view.name} as\n{select};\n")
     return "\n".join(statements)
+
+
+def checked(bro_types: str | Iterable[str]) -> list[str]:
+    """One or more BRO types as a list, each once."""
+    if isinstance(bro_types, str):
+        bro_types = [bro_types]
+    return [check(bro_type) for bro_type in dict.fromkeys(bro_types)]
 
 
 def check(bro_type: str) -> str:

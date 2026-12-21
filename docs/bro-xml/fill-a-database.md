@@ -11,14 +11,15 @@ package does that. There is an example for each:
 | A database that several people use | [Postgres](#postgres) | `adbc-driver-postgresql` |
 | A SQLite database | [GeoPackage](#geopackage-and-sqlite), which is one | Nothing |
 
-- `to_arrow("cpt", files)` gives every table by its name in the database, such as `cpt_dissipation_test`. A
-  table comes after the ones it points to, so you can load them in this order.
-- `sql("cpt")` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
+- `to_arrow(files)` gives every table by its name in the database, such as `cpt_dissipation_test`. The files can be of
+  different BRO types. A table comes after the ones it points to, so you can load them in this order.
+- `sql(["cpt", "bhrgt"])` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
   The tables go into the default database schema.
-- `geopackage_sql("cpt")` gives the same for a GeoPackage.
+- `geopackage_sql(["cpt", "bhrgt"])` gives the same for a GeoPackage.
 - `views_sql(["cpt", "bhrgt"])` gives the SQL that creates [views](#the-views) over the tables of several BRO types.
 
-The examples below load CPTs and BHR-GTs. Loading the same file again adds nothing. A file
+The examples below load every file in the folder `bro-xml`, whatever its BRO type. The main table of a BRO type has the
+name of the BRO type, so `bro_types` is the list of those in the folder. Loading the same file again adds nothing. A file
 that can't be read, or that misses a [required value](bro-keywords.md#required-values), gives a Python warning and is left out.
 
 ## GeoPackage and SQLite
@@ -32,12 +33,7 @@ import sqlite3
 import struct
 from pathlib import Path
 
-from bro_xml_parser import geopackage_sql, to_arrow
-
-files = {
-    "cpt": Path("cpt").glob("*.xml"),
-    "bhrgt": Path("bhrgt").glob("*.xml"),
-}
+from bro_xml_parser import geopackage_sql, to_arrow, types
 
 
 def point(x, y):
@@ -45,22 +41,24 @@ def point(x, y):
     return struct.pack("<2sBBiBIdd", b"GP", 0, 1, 4258, 1, 1, x, y)
 
 
+tables = to_arrow(Path("bro-xml").glob("*.xml"))
+bro_types = [name for name in types() if name in tables]
+
 sqlite3.register_adapter(list, json.dumps)  # SQLite has no lists
 connection = sqlite3.connect("ground_investigation.gpkg")
 connection.create_function("point", 2, point)
-for bro_type, paths in files.items():
-    connection.executescript(geopackage_sql(bro_type))
-    for name, rows in to_arrow(bro_type, paths).items():
-        columns = rows.column_names
-        connection.executemany(
-            f"insert into {name} ({', '.join(columns)}) values (:{', :'.join(columns)}) "
-            "on conflict do nothing",
-            rows.to_pylist(),
+connection.executescript(geopackage_sql(bro_types))
+for name, rows in tables.items():
+    columns = rows.column_names
+    connection.executemany(
+        f"insert into {name} ({', '.join(columns)}) values (:{', :'.join(columns)}) "
+        "on conflict do nothing",
+        rows.to_pylist(),
+    )
+    if "standardized_location_x" in columns:
+        connection.execute(
+            f"update {name} set geom = point(standardized_location_x, standardized_location_y)"
         )
-        if "standardized_location_x" in columns:
-            connection.execute(
-                f"update {name} set geom = point(standardized_location_x, standardized_location_y)"
-            )
 connection.commit()
 connection.close()
 ```
@@ -82,20 +80,17 @@ Properties → Relations → Discover Relations**.
 from pathlib import Path
 
 import duckdb
-from bro_xml_parser import sql, to_arrow, views_sql
+from bro_xml_parser import sql, to_arrow, types, views_sql
 
-files = {
-    "cpt": Path("cpt").glob("*.xml"),
-    "bhrgt": Path("bhrgt").glob("*.xml"),
-}
+tables = to_arrow(Path("bro-xml").glob("*.xml"))
+bro_types = [name for name in types() if name in tables]
 
 connection = duckdb.connect("ground_investigation.duckdb")
-for bro_type, paths in files.items():
-    connection.execute(sql(bro_type))
-    for name, rows in to_arrow(bro_type, paths).items():
-        connection.register("rows", rows)
-        connection.execute(f"insert or ignore into {name} by name select * from rows")
-connection.execute(views_sql(files))
+connection.execute(sql(bro_types))
+for name, rows in tables.items():
+    connection.register("rows", rows)
+    connection.execute(f"insert or ignore into {name} by name select * from rows")
+connection.execute(views_sql(bro_types))
 ```
 
 ## Postgres
@@ -107,25 +102,22 @@ This uses [ADBC](https://arrow.apache.org/adbc/), which loads Arrow tables into 
 from pathlib import Path
 
 import adbc_driver_postgresql.dbapi as postgres
-from bro_xml_parser import sql, to_arrow, views_sql
+from bro_xml_parser import sql, to_arrow, types, views_sql
 
-files = {
-    "cpt": Path("cpt").glob("*.xml"),
-    "bhrgt": Path("bhrgt").glob("*.xml"),
-}
+tables = to_arrow(Path("bro-xml").glob("*.xml"))
+bro_types = [name for name in types() if name in tables]
 
 with postgres.connect("postgresql://…") as connection, connection.cursor() as cursor:
-    for bro_type, paths in files.items():
-        cursor.executescript(sql(bro_type))
-        for name, rows in to_arrow(bro_type, paths).items():
-            columns = ", ".join(rows.column_names)
-            cursor.adbc_ingest("new_rows", rows, mode="create", temporary=True)
-            cursor.execute(
-                f"insert into {name} ({columns}) select {columns} from new_rows "
-                "on conflict do nothing"
-            )
-            cursor.execute("drop table new_rows")
-    cursor.executescript(views_sql(files))
+    cursor.executescript(sql(bro_types))
+    for name, rows in tables.items():
+        columns = ", ".join(rows.column_names)
+        cursor.adbc_ingest("new_rows", rows, mode="create", temporary=True)
+        cursor.execute(
+            f"insert into {name} ({columns}) select {columns} from new_rows "
+            "on conflict do nothing"
+        )
+        cursor.execute("drop table new_rows")
+    cursor.executescript(views_sql(bro_types))
     connection.commit()
 ```
 
@@ -136,7 +128,8 @@ with postgres.connect("postgresql://…") as connection, connection.cursor() as 
 
 - **Leave them out** if you don't need them. The tables work without them.
 - **Create the tables first**, for each BRO type that you name.
-- **To add a BRO type later**, run `views_sql` again with all of them.
+- **To add files later**, run `views_sql` with every BRO type in the database, not only those of the new files. It replaces
+  the views.
 
 ## Points
 
@@ -174,7 +167,7 @@ from pathlib import Path
 import geopandas
 from bro_xml_parser import to_arrow
 
-cpt = to_arrow("cpt", Path("cpt").glob("*.xml"))["cpt"].to_pandas()
+cpt = to_arrow(Path("bro-xml").glob("*.xml"))["cpt"].to_pandas()
 points = geopandas.points_from_xy(
     cpt["standardized_location_x"], cpt["standardized_location_y"]
 )
@@ -199,11 +192,14 @@ where delivered_location_epsg = 'EPSG:28992'
 
 ## Delete an object
 
-Delete its rows from the last table to the first, because each table comes after the ones it points to. Leave out
-`source_file`, which has a row per file:
+Delete its rows from the last table to the first, because each table comes after the ones it points to.
+`source_file` is not one of them, because it has a row per file:
 
 ```python
-tables = [name for name in to_arrow("cpt", []) if name != "source_file"]
-for name in reversed(tables):
-    connection.execute(f"delete from {name} where object_hash = ?", [object_hash])
+from bro_xml_parser import relational_schema
+
+for table in reversed(relational_schema("cpt")["tables"]):
+    connection.execute(
+        f"delete from {table['name']} where object_hash = ?", [object_hash]
+    )
 ```
