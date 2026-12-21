@@ -6,7 +6,6 @@ CREATE TABLE IF NOT EXISTS public.source_file (
 	object_hash CHAR(64),
 	file_name TEXT NOT NULL,
 	content BYTEA NOT NULL,
-	warnings TEXT[] NOT NULL,
 	loaded_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
 	PRIMARY KEY (file_hash)
 );
@@ -15,27 +14,36 @@ COMMENT ON TABLE public.source_file IS 'Every loaded file itself, for every type
 
 COMMENT ON COLUMN public.source_file.file_hash IS 'SHA-256 of the file; loading a file whose hash is here already does nothing.';
 
-COMMENT ON COLUMN public.source_file.type IS 'The type the file was loaded as, such as cpt: the Postgres schema of its tables.';
+COMMENT ON COLUMN public.source_file.type IS 'The type the file was loaded as, such as cpt.';
 
 COMMENT ON COLUMN public.source_file.object_hash IS 'The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO).';
 
 COMMENT ON COLUMN public.source_file.content IS 'The file itself, byte for byte.';
 
-COMMENT ON COLUMN public.source_file.warnings IS 'What the parser could not read in the file.';
-
 CREATE INDEX IF NOT EXISTS source_file_object_hash ON public.source_file (object_hash);
 
 CREATE INDEX IF NOT EXISTS source_file_type ON public.source_file (type);
 
+CREATE TABLE IF NOT EXISTS public.source_file_warning (
+	file_hash CHAR(64) NOT NULL,
+	warning_index INTEGER NOT NULL,
+	warning TEXT NOT NULL,
+	PRIMARY KEY (file_hash, warning_index),
+	FOREIGN KEY(file_hash) REFERENCES public.source_file (file_hash) ON DELETE CASCADE
+);
+
+COMMENT ON TABLE public.source_file_warning IS 'What the parser could not read in a file, in the order it found it.';
+
 CREATE SCHEMA IF NOT EXISTS gmw;
 
 CREATE TABLE IF NOT EXISTS gmw.relational_schema (
+	type TEXT NOT NULL,
 	sha256 TEXT NOT NULL,
 	object_schema TEXT NOT NULL,
 	created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL
 );
 
-COMMENT ON TABLE gmw.relational_schema IS 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
+COMMENT ON TABLE gmw.relational_schema IS 'The relational schema the tables follow. A different relational schema means rebuilding them from source_file.';
 
 CREATE TABLE gmw.groundwater_monitoring_well (
 	object_hash CHAR(64) NOT NULL,
@@ -383,4 +391,4 @@ CREATE TABLE gmw.survey (
 	CHECK (CASE WHEN (borehole_research IS NOT NULL) THEN 1 ELSE 0 END + CASE WHEN (geotechnical_cpt_survey IS NOT NULL) THEN 1 ELSE 0 END = 1)
 );
 
-INSERT INTO gmw.relational_schema (sha256, object_schema) VALUES ('9d75fcc467d7da54d46bf7aa894a7a2024fb7ec2b014332e04e8bc276d09a7ce', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');
+INSERT INTO gmw.relational_schema (type, sha256, object_schema) VALUES ('gmw', '9d75fcc467d7da54d46bf7aa894a7a2024fb7ec2b014332e04e8bc276d09a7ce', '{"version": "1.1.4", "xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd"}');

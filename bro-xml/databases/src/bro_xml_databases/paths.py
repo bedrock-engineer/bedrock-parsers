@@ -11,6 +11,7 @@ from bro_xml_schemagen.paths import OBJECT_SCHEMA_SUFFIX, SCHEMAS
 DATABASES = Path(__file__).resolve().parents[2]
 POSTGRES_DDL = DATABASES / "output" / "postgres"
 """The Postgres DDL of each type, `cpt.sql`; each database has its own folder."""
+SQLITE_DDL = DATABASES / "output" / "sqlite"
 
 
 def object_schema(name: str) -> dict:

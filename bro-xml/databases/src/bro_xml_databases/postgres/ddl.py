@@ -1,33 +1,24 @@
 """Postgres/PostGIS DDL for a relational schema: its tables (`tables.metadata`) in
 the Postgres dialect, with what only Postgres has.
 
-`public.source_file` keeps every loaded file itself, for every type: the tables are
-read from it, so they can always be rebuilt from it. That is how a new relational
-schema is migrated (see `load.py`). Each BRO type gets its own Postgres schema,
-named after the type (`cpt`), holding:
-
-- `relational_schema`: which relational schema its tables follow.
-- the tables of the relational schema. The main table has no foreign key to
-  `source_file`: files with the same data have the same object. Each point of a
-  table (`_x`, `_y`, `_epsg`) is also a PostGIS geometry that Postgres makes from
-  those columns, with a spatial index.
+`public.source_file` and `public.source_file_warning` keep every loaded file, for
+every type. Each BRO type gets its own Postgres schema, named after the type (`cpt`),
+holding its `relational_schema` and the tables of the relational schema. The main
+table has no foreign key to `source_file`: files with the same data have the same
+object. Each point of a table (`_x`, `_y`, `_epsg`) is also a PostGIS geometry that
+Postgres makes from those columns, with a spatial index.
 """
 
 from __future__ import annotations
 
-import hashlib
-import json
-
-from bro_xml_schemagen.relational.model import OBJECT_HASH_TYPE, RelationalSchema
+from bro_xml_schemagen.relational.model import RelationalSchema
 from sqlalchemy import (
-    TIMESTAMP,
     Column,
     Computed,
     Index,
     Integer,
     MetaData,
     Table,
-    Text,
     cast,
     func,
     insert,
@@ -43,7 +34,12 @@ from sqlalchemy.schema import (
 )
 from sqlalchemy.types import UserDefinedType
 
-from ..tables import metadata, sql_type
+from ..tables import (
+    metadata,
+    relational_schema_row,
+    relational_schema_table,
+    source_file_tables,
+)
 
 DIALECT = postgresql.dialect()
 
@@ -64,43 +60,16 @@ def sql(element) -> str:
     return "\n".join(line.rstrip() for line in text.strip().splitlines())
 
 
-def relational_schema_hash(relational_schema: RelationalSchema) -> str:
-    return hashlib.sha256(
-        json.dumps(relational_schema.to_json(), sort_keys=True).encode()
-    ).hexdigest()
-
-
-SOURCE_FILE_TABLE = Table(
-    "source_file",
-    MetaData(schema="public"),
-    Column("file_hash", sql_type(OBJECT_HASH_TYPE), primary_key=True, comment="SHA-256 of the file; loading a file whose hash is here already does nothing."),
-    Column("type", Text, nullable=False, comment="The type the file was loaded as, such as cpt: the Postgres schema of its tables."),
-    Column("object_hash", sql_type(OBJECT_HASH_TYPE), comment="The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO)."),
-    Column("file_name", Text, nullable=False),
-    Column("content", postgresql.BYTEA, nullable=False, comment="The file itself, byte for byte."),
-    Column("warnings", postgresql.ARRAY(Text), nullable=False, comment="What the parser could not read in the file."),
-    Column("loaded_at", TIMESTAMP(timezone=True), nullable=False, server_default=func.now()),
-    Index("source_file_type", "type"),
-    Index("source_file_object_hash", "object_hash"),
-    comment="Every loaded file itself, for every type, also the ones the parser refused. The tables are read from it and can be rebuilt from it. Leave it out to share the tables without the files.",
-)  # fmt: skip
+SOURCE_FILE_TABLE, SOURCE_FILE_WARNING_TABLE = source_file_tables(
+    MetaData(schema="public")
+)
 SOURCE_FILE = SOURCE_FILE_TABLE.fullname
+SOURCE_FILE_WARNING = SOURCE_FILE_WARNING_TABLE.fullname
 
 
-def relational_schema_table(postgres_schema: str) -> Table:
-    return Table(
-        "relational_schema",
-        MetaData(schema=postgres_schema),
-        Column("sha256", Text, nullable=False),
-        Column("object_schema", Text, nullable=False),
-        Column(
-            "created_at",
-            TIMESTAMP(timezone=True),
-            nullable=False,
-            server_default=func.now(),
-        ),
-        comment="The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.",
-    )
+def type_table(postgres_schema: str) -> Table:
+    """The `relational_schema` of a type, in its Postgres schema."""
+    return relational_schema_table(MetaData(schema=postgres_schema))
 
 
 def created(table: Table, *, if_not_exists: bool = False) -> list[str]:
@@ -116,13 +85,15 @@ def created(table: Table, *, if_not_exists: bool = False) -> list[str]:
     return statements
 
 
-def bookkeeping(postgres_schema: str) -> list[str]:
-    """`source_file`, and the Postgres schema of a type with its `relational_schema`,
-    when they are not there yet."""
+def bookkeeping(postgres_schema: str, keeps_files: bool = True) -> list[str]:
+    """`source_file` and `source_file_warning` (unless `keeps_files` is false), and
+    the Postgres schema of a type with its `relational_schema`, when they are not
+    there yet."""
+    files = [SOURCE_FILE_TABLE, SOURCE_FILE_WARNING_TABLE] if keeps_files else []
     return [
-        *created(SOURCE_FILE_TABLE, if_not_exists=True),
+        *(s for table in files for s in created(table, if_not_exists=True)),
         sql(CreateSchema(postgres_schema, if_not_exists=True)),
-        *created(relational_schema_table(postgres_schema), if_not_exists=True),
+        *created(type_table(postgres_schema), if_not_exists=True),
     ]
 
 
@@ -160,11 +131,8 @@ def tables(relational_schema: RelationalSchema) -> list[str]:
     ]
     statements.append(
         sql(
-            insert(relational_schema_table(relational_schema.type)).values(
-                sha256=relational_schema_hash(relational_schema),
-                object_schema=json.dumps(
-                    relational_schema.source["objectSchema"], sort_keys=True
-                ),
+            insert(type_table(relational_schema.type)).values(
+                relational_schema_row(relational_schema)
             )
         )
     )

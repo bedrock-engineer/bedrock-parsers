@@ -10,9 +10,10 @@ from pathlib import Path
 
 import adbc_driver_postgresql.dbapi as adbc
 import pytest
+from bro_xml_databases.load import files
 from bro_xml_databases.paths import object_schema
-from bro_xml_databases.postgres.ddl import SOURCE_FILE
-from bro_xml_databases.postgres.load import files, load
+from bro_xml_databases.postgres.ddl import SOURCE_FILE, SOURCE_FILE_WARNING
+from bro_xml_databases.postgres.load import load
 from bro_xml_databases.rows import project
 from bro_xml_parser import NotTheRegistrationObject, Parser, object_hash
 from bro_xml_schemagen.relational import read
@@ -33,6 +34,7 @@ def loaded(corpus_type, documents):
     relational_schema = read(name)
     with adbc.connect(URI) as connection, connection.cursor() as cursor:
         cursor.execute(f"drop schema if exists {relational_schema.type} cascade")
+        cursor.execute(f"drop table if exists {SOURCE_FILE_WARNING}")
         cursor.execute(f"drop table if exists {SOURCE_FILE}")
         connection.commit()
     with tempfile.TemporaryDirectory() as directory:

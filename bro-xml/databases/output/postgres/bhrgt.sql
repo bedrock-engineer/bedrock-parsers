@@ -6,7 +6,6 @@ CREATE TABLE IF NOT EXISTS public.source_file (
 	object_hash CHAR(64),
 	file_name TEXT NOT NULL,
 	content BYTEA NOT NULL,
-	warnings TEXT[] NOT NULL,
 	loaded_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
 	PRIMARY KEY (file_hash)
 );
@@ -15,27 +14,36 @@ COMMENT ON TABLE public.source_file IS 'Every loaded file itself, for every type
 
 COMMENT ON COLUMN public.source_file.file_hash IS 'SHA-256 of the file; loading a file whose hash is here already does nothing.';
 
-COMMENT ON COLUMN public.source_file.type IS 'The type the file was loaded as, such as cpt: the Postgres schema of its tables.';
+COMMENT ON COLUMN public.source_file.type IS 'The type the file was loaded as, such as cpt.';
 
 COMMENT ON COLUMN public.source_file.object_hash IS 'The object the parser made from the file: join on it to find the rows. Several files can have the same one. Null when the parser made none, as for a BRO entry taken out of registration (BRO_DO).';
 
 COMMENT ON COLUMN public.source_file.content IS 'The file itself, byte for byte.';
 
-COMMENT ON COLUMN public.source_file.warnings IS 'What the parser could not read in the file.';
-
 CREATE INDEX IF NOT EXISTS source_file_object_hash ON public.source_file (object_hash);
 
 CREATE INDEX IF NOT EXISTS source_file_type ON public.source_file (type);
 
+CREATE TABLE IF NOT EXISTS public.source_file_warning (
+	file_hash CHAR(64) NOT NULL,
+	warning_index INTEGER NOT NULL,
+	warning TEXT NOT NULL,
+	PRIMARY KEY (file_hash, warning_index),
+	FOREIGN KEY(file_hash) REFERENCES public.source_file (file_hash) ON DELETE CASCADE
+);
+
+COMMENT ON TABLE public.source_file_warning IS 'What the parser could not read in a file, in the order it found it.';
+
 CREATE SCHEMA IF NOT EXISTS bhrgt;
 
 CREATE TABLE IF NOT EXISTS bhrgt.relational_schema (
+	type TEXT NOT NULL,
 	sha256 TEXT NOT NULL,
 	object_schema TEXT NOT NULL,
 	created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL
 );
 
-COMMENT ON TABLE bhrgt.relational_schema IS 'The relational schema the tables of this Postgres schema follow. A different relational schema means rebuilding them from source_file.';
+COMMENT ON TABLE bhrgt.relational_schema IS 'The relational schema the tables follow. A different relational schema means rebuilding them from source_file.';
 
 CREATE TABLE bhrgt.borehole_research (
 	object_hash CHAR(64) NOT NULL,
@@ -2388,4 +2396,4 @@ COMMENT ON COLUMN bhrgt.saturated_permeability_at_specific_load.saturated_permea
 
 Het gemiddelde van minimaal 4 metingen wordt vastgelegd. Het symbool voor de verzadigde waterdoorlatendheid is k. Vanwege de grote variatie in het bereik van de verzadigde waterdoorlatendheid, wordt de waarde in machten van tien vastgelegd.';
 
-INSERT INTO bhrgt.relational_schema (sha256, object_schema) VALUES ('1c491fad8502a434a038ca877ae0f469c9de3dd610d6b93f83d1e870192c7bf5', '{"version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');
+INSERT INTO bhrgt.relational_schema (type, sha256, object_schema) VALUES ('bhrgt', '1c491fad8502a434a038ca877ae0f469c9de3dd610d6b93f83d1e870192c7bf5', '{"version": "2.1.2", "xsd": "https://schema.broservices.nl/xsd/dsbhr-gt/2.1/dsbhr-gt-messages.xsd"}');
