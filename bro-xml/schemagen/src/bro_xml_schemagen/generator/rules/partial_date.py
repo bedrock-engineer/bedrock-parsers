@@ -1,14 +1,14 @@
 """Partial date: BRO's `PartialDateType`, a choice of a date, a year-month, a year,
 or the reason the date is unknown (`<brocom:voidReason>onbekend</brocom:voidReason>`).
 
-It is one date leaf: the date as given, or `{voidReason}`.
+It is one leaf: the date as given, or `{voidReason}`.
 """
 
 from __future__ import annotations
 
 from ..walk import Element
 
-DATE_TYPES = {"date", "dateTime", "gYear", "gYearMonth"}
+DATE_TYPES = {"date", "gYear", "gYearMonth"}
 
 
 def rule(element: Element) -> Element:
@@ -22,7 +22,7 @@ def rule(element: Element) -> Element:
     ):
         return element
     reason = reasons[0]
-    element.decode = "date"
+    element.decode = "partialDate"
     element.keywords["bro:voidReason"] = f"./{reason.clark}"
     element.defs["VoidReason"] = {
         "title": "VoidReason",

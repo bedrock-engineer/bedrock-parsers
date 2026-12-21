@@ -100,7 +100,9 @@ found when their node exists.
 | `bedrock:decode` | Value |
 |---|---|
 | `text` | The text |
-| `date` | The text if it is `YYYY`, `YYYY-MM`, `YYYY-MM-DD` or an `xs:dateTime`, unchanged. Other text warns and gives `null`. With `bro:voidReason`, see [Partial dates](#partial-dates) |
+| `date` | The text, unchanged, if it is a date that exists: `YYYY-MM-DD`. Other text warns and gives `null` |
+| `dateTime` | The text, unchanged, if it is a date with a time and an offset from UTC, such as `2020-05-15T14:50:56+02:00`. Other text warns and gives `null`, also when only the offset is missing |
+| `partialDate` | A date, a year and month, a year, or the reason why the date is unknown (see [Partial dates](#partial-dates)) |
 | `number` | A decimal number (see [Numbers](#numbers)) |
 | `integer` | An integer (see [Numbers](#numbers)) |
 | `boolean` | `true` for `ja`/`true`/`1`, `false` for `nee`/`false`/`0` (upper or lower case). Other text warns and gives `null` |
@@ -121,10 +123,10 @@ valid against the schema.
 ### Partial dates
 
 A partial date in the BRO is a date, a year and month, a year, or a reason why the date is unknown
-(`<brocom:voidReason>onbekend</brocom:voidReason>`). A `date` leaf with `bro:voidReason` first reads
-the XPath that keyword gives. When that has text, the value is `{ "voidReason": <text> }`. Otherwise
-it is the date, as above. Such a leaf counts as found when its node exists. The allowed reasons are
-in the schema's `$defs/VoidReason`.
+(`<brocom:voidReason>onbekend</brocom:voidReason>`). A `partialDate` leaf first reads
+the XPath that `bro:voidReason` gives. When that has text, the value is `{ "voidReason": <text> }`. Otherwise
+it is the text, unchanged, if that is `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. Other text warns and gives `null`.
+Such a leaf counts as found when its node exists. The allowed reasons are in the schema's `$defs/VoidReason`.
 
 ### Numbers
 

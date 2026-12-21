@@ -65,13 +65,15 @@
       "uniqueItems": true
     },
     "bro:voidReason": {
-      "description": "date leaves that are a BRO partial date: the XPath of the voidReason that may stand in for the date.",
+      "description": "partialDate leaves: the XPath of the voidReason that may stand in for the date.",
       "type": "string"
     },
     "bedrock:decode": {
       "enum": [
         "text",
         "date",
+        "dateTime",
+        "partialDate",
         "number",
         "integer",
         "boolean",

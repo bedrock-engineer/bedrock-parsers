@@ -54,11 +54,11 @@ def test_a_partial_date_is_a_date_or_the_reason_it_is_unknown():
 
     assert schema["properties"]["started"] == {
         "anyOf": [
-            {"type": "string", "format": "bro-date"},
+            {"type": "string", "format": "bro-partial-date"},
             {"$ref": "#/$defs/VoidReason"},
         ],
         "bedrock:at": "./t:started",
-        "bedrock:decode": "date",
+        "bedrock:decode": "partialDate",
         "bro:voidReason": "./t:voidReason",
     }
     assert schema["$defs"]["VoidReason"] == {
@@ -88,5 +88,5 @@ def test_a_partial_date_extended_with_an_attribute_is_still_a_partial_date():
         "Root",
     )
 
-    assert schema["properties"]["started"]["bedrock:decode"] == "date"
+    assert schema["properties"]["started"]["bedrock:decode"] == "partialDate"
     assert schema["properties"]["started"]["bro:voidReason"] == "./t:voidReason"

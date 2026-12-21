@@ -31,7 +31,7 @@ def test_a_vocabulary_holds_no_bro_keyword(path):
     assert all(name.startswith("bedrock:") for name in keywords(path))
 
 
-ROOT = {"bedrock:format": "2.0", "bedrock:namespaces": {}}
+ROOT = {"bedrock:format": "3.0", "bedrock:namespaces": {}}
 CRS = {"EPSG:28992": {"name": "RD", "pos": ["easting", "northing"]}}
 
 

@@ -91,7 +91,7 @@ columns left out:
   that of a column at the object of the table. So `penetration_length` is at
   `/conePenetrometerSurvey/dissipationTest/penetrationLength` in the CPT object. A column without one is only
   part of a key.
-- **`type`** is an Arrow type, such as `string`, `bool`, `int32`, `float64` or `list<string>`.
+- **`type`** is an Arrow type, such as `string`, `bool`, `int32`, `float64`, `date32` or `list<string>`.
 - **`nullable`** is only there when it is `false`: then every row has a value.
 - **`choice`** lists columns of which at most one has a value, such as a date and the reason why it is missing. With
   `"nullable": false`, exactly one has a value.

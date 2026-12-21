@@ -94,9 +94,9 @@ def test_a_property_element_is_read_as_the_object_it_wraps():
     assert result_time["properties"] == {
         "timePosition": {
             "type": "string",
-            "format": "bro-date",
+            "format": "date-time",
             "bedrock:at": "./gml:timePosition",
-            "bedrock:decode": "date",
+            "bedrock:decode": "dateTime",
         }
     }
 

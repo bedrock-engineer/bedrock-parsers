@@ -22,6 +22,7 @@ ARROW = {
     "int32": pa.int32(),
     "float64": pa.float64(),
     "binary": pa.binary(),
+    "date32": pa.date32(),
     "list<string>": pa.list_(pa.string()),
     "timestamp[us, tz=UTC]": pa.timestamp("us", tz="UTC"),
 }

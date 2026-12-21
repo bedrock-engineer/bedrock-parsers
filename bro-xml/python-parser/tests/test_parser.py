@@ -14,7 +14,7 @@ NS = "urn:test"
 GML = "http://www.opengis.net/gml/3.2"
 
 
-def schema(properties: dict, *, version: str = "2.0") -> dict:
+def schema(properties: dict, *, version: str = "3.0") -> dict:
     return {
         "bedrock:format": version,
         "bedrock:namespaces": {"t": NS, "gml": GML},
@@ -57,7 +57,7 @@ def test_a_schema_without_a_format_is_refused():
 
 
 def test_a_newer_minor_format_is_read():
-    Parser(schema({}, version="2.7"))
+    Parser(schema({}, version="3.7"))
 
 
 def test_a_document_that_holds_no_registration_object_is_refused():
@@ -303,6 +303,49 @@ def test_only_the_schema_says_which_numbers_stand_for_no_value():
     )
 
 
+DAY, MOMENT, PARTIAL = "date", "dateTime", "partialDate"
+
+
+def read_date(decode: str, value: str) -> Parsed:
+    keywords = {"bro:voidReason": "./t:voidReason"} if decode == PARTIAL else {}
+    when = text("./t:when", **{"bedrock:decode": decode, **keywords})
+    return Parser(schema({"when": when})).parse(document(f"<t:when>{value}</t:when>"))
+
+
+@pytest.mark.parametrize(
+    "decode, value",
+    [
+        (DAY, "2020-02-29"),
+        (MOMENT, "2020-05-15T14:50:56+02:00"),
+        (MOMENT, "2020-05-15T14:50:56.123Z"),
+        (PARTIAL, "2020"),
+        (PARTIAL, "2020-05"),
+        (PARTIAL, "2020-05-15"),
+    ],
+)
+def test_a_date_is_the_text_as_it_is(decode, value):
+    assert read_date(decode, value) == Parsed({"when": value}, [])
+
+
+@pytest.mark.parametrize(
+    "decode, value, problem",
+    [
+        (DAY, "2020", "Failed to parse date value"),
+        (DAY, "2019-02-29", "Failed to parse date value"),
+        (DAY, "2020-05-15T14:50:56Z", "Failed to parse date value"),
+        (MOMENT, "2020-05-15", "Failed to parse date-time value"),
+        (MOMENT, "2020-05-15T25:00:00Z", "Failed to parse date-time value"),
+        (MOMENT, "2020-05-15T14:50:56", "Date-time without an offset from UTC"),
+        (PARTIAL, "2020-13", "Failed to parse date value"),
+        (PARTIAL, "20", "Failed to parse date value"),
+    ],
+)
+def test_a_date_of_another_kind_or_that_does_not_exist_is_null(decode, value, problem):
+    assert read_date(decode, value) == Parsed(
+        {"when": None}, [f'{problem}: "{value}" at when']
+    )
+
+
 def test_an_element_that_is_not_in_the_schema_warns_once():
     layer = LAYER
     parsed = Parser(schema({"layer": layer})).parse(
@@ -395,7 +438,7 @@ def layers(body: str) -> list[str]:
 
 def test_a_warning_has_the_path_with_the_number_of_each_repeated_element():
     assert layers(
-        "<t:layer><t:top>2019</t:top></t:layer><t:layer><t:top>late</t:top></t:layer>"
+        "<t:layer><t:top>2019-01-01</t:top></t:layer><t:layer><t:top>late</t:top></t:layer>"
     ) == ['Failed to parse date value: "late" at layer[2]/top']
 
 

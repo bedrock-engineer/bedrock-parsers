@@ -55,15 +55,15 @@ def test_each_builtin_type_has_its_decode_and_is_null_only_when_it_may_be_missin
         },
         "day": {
             "type": "string",
-            "format": "bro-date",
+            "format": "date",
             "bedrock:at": "./t:day",
             "bedrock:decode": "date",
         },
         "moment": {
             "type": ["string", "null"],
-            "format": "bro-date",
+            "format": "date-time",
             "bedrock:at": "./t:moment",
-            "bedrock:decode": "date",
+            "bedrock:decode": "dateTime",
         },
     }
 

@@ -8,22 +8,21 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import date, datetime
 from typing import Any
 from urllib.parse import urlsplit
 
 from lxml import etree
 
-FORMAT_MAJOR = 2
+FORMAT_MAJOR = 3
 """The major version of the object schema format (`bedrock:format`) this parser reads."""
 DECIMAL = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
 INTEGER = re.compile(r"[+-]?\d+")
 WHITESPACE = re.compile(r"\s+")
-DATE_FORMATS = [
-    re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?"),
-    re.compile(r"\d{4}-\d{2}-\d{2}"),
-    re.compile(r"\d{4}-\d{2}"),
-    re.compile(r"\d{4}"),
-]
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+DATE_TIME = re.compile(
+    r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(Z|[+-]\d{2}:\d{2})?"
+)
 
 
 def to_float(text: str) -> float | None:
@@ -46,13 +45,28 @@ def parse_boolean(raw: str | None) -> bool | None:
     return None
 
 
-def parse_date(raw: str | None) -> str | None:
-    stripped = (raw or "").strip()
-    return (
-        stripped
-        if stripped and any(f.fullmatch(stripped) for f in DATE_FORMATS)
-        else None
-    )
+def is_date(text: str) -> bool:
+    """Whether the text is a day that exists, such as `2020-05-15`."""
+    return DATE.fullmatch(text) is not None and exists(date, text)
+
+
+def is_partial_date(text: str) -> bool:
+    """Whether the text is a day, a month (`2020-05`) or a year (`2020`)."""
+    first_day = {4: "-01-01", 7: "-01"}.get(len(text), "")
+    return is_date(text + first_day)
+
+
+def is_date_time(text: str) -> bool:
+    """Whether the text is a moment that exists, with or without an offset."""
+    return DATE_TIME.fullmatch(text) is not None and exists(datetime, text)
+
+
+def exists(kind: type[date], text: str) -> bool:
+    try:
+        kind.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
 
 
 CELLS = {
@@ -382,14 +396,18 @@ class Parser:
         if decode == "text":
             return raw, found
         if decode == "date":
-            if "bro:voidReason" in schema:
-                reason = self.text_at(node, schema["bro:voidReason"])
-                return (
-                    {"voidReason": reason}
-                    if reason is not None
-                    else self.date(raw, node)
-                ), True
-            return self.date(raw, node), found
+            return self.date(raw, is_date, "date", node), found
+        if decode == "partialDate":
+            reason = self.text_at(node, schema["bro:voidReason"])
+            if reason is not None:
+                return {"voidReason": reason}, True
+            return self.date(raw, is_partial_date, "date", node), True
+        if decode == "dateTime":
+            value = self.date(raw, is_date_time, "date-time", node)
+            if value is not None and DATE_TIME.fullmatch(value)[1] is None:
+                self.warn("Date-time without an offset from UTC", quoted(raw), node)
+                return None, found
+            return value, found
         if decode == "number":
             return self.number(raw, to_float, "float", node), found
         if decode == "integer":
@@ -434,11 +452,12 @@ class Parser:
             self.warn(f"Failed to parse {kind} value", quoted(raw), node)
         return value
 
-    def date(self, raw: str | None, node) -> str | None:
-        value = parse_date(raw)
-        if raw is not None and value is None:
-            self.warn("Failed to parse date value", quoted(raw), node)
-        return value
+    def date(self, raw: str | None, is_valid, kind: str, node) -> str | None:
+        """The text itself, when it is a date of the right kind."""
+        if raw is None or is_valid(raw):
+            return raw
+        self.warn(f"Failed to parse {kind} value", quoted(raw), node)
+        return None
 
     def location(self, node) -> dict | None:
         """GML point → {x, y, epsg}; x is the easting or longitude whatever the order

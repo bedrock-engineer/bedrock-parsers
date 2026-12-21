@@ -2,7 +2,9 @@
 
 import re
 import warnings
+from datetime import UTC, date, datetime
 
+import pyarrow as pa
 import pytest
 from bro_xml_parser import (
     geopackage_sql,
@@ -147,6 +149,26 @@ def test_a_file_without_a_required_value_is_left_out_and_the_others_are_not(
     left_out, loaded = tables["source_file"].to_pylist()
     assert left_out["warnings"] == [f"Required value missing: {element}"]
     assert (left_out["object_hash"], loaded["warnings"]) == (None, [])
+
+
+def test_a_date_with_a_time_is_in_utc_and_one_that_can_be_partial_is_text(examples):
+    tables = to_arrow(examples("cpt")[0])
+    cpt = tables["cpt"]
+
+    assert cpt.schema.field("object_registration_time").type == pa.timestamp(
+        "us", tz="UTC"
+    )
+    assert cpt["object_registration_time"][0].as_py() == datetime(
+        2017, 1, 13, 14, 22, 13, tzinfo=UTC
+    )
+    assert cpt.schema.field("research_report_date").type == pa.string()
+
+
+def test_a_date_that_is_always_whole_is_a_date(examples):
+    frd = to_arrow(examples("frd"))["frd"]
+
+    assert frd.schema.field("research_first_date").type == pa.date32()
+    assert date(1985, 1, 28) in frd["research_first_date"].to_pylist()
 
 
 def test_a_value_that_is_in_no_table_gives_a_warning(examples):

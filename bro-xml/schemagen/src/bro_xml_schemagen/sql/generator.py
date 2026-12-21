@@ -28,6 +28,7 @@ TYPES = {
     "int32": "integer",
     "float64": "double precision",
     "binary": "bytea",
+    "date32": "date",
     "list<string>": "text[]",
     "timestamp[us, tz=UTC]": "timestamptz",
 }

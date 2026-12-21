@@ -26,6 +26,7 @@ TYPES = {
     "int32": "MEDIUMINT",
     "float64": "DOUBLE",
     "binary": "BLOB",
+    "date32": "DATE",
     "list<string>": "TEXT",
     "timestamp[us, tz=UTC]": "DATETIME",
 }

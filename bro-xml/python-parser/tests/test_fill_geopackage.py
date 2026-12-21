@@ -3,11 +3,19 @@
 import json
 import sqlite3
 import struct
+from datetime import date, datetime
 
 import pytest
 from bro_xml_parser import geopackage_sql, relational_schema, types
 
-sqlite3.register_adapter(list, json.dumps)
+
+def in_utc(time: datetime) -> str:
+    return time.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+STORED_AS_TEXT = {list: json.dumps, date: date.isoformat, datetime: in_utc}
+for kind, to_text in STORED_AS_TEXT.items():
+    sqlite3.register_adapter(kind, to_text)
 
 
 def point(x: float, y: float) -> bytes:
@@ -52,7 +60,7 @@ def test_a_geopackage_holds_every_row_and_loading_again_adds_none(
         columns = rows.column_names
         found = connection.execute(f"select {', '.join(columns)} from {name}")
         expected = [
-            tuple(json.dumps(v) if isinstance(v, list) else v for v in row.values())
+            tuple(STORED_AS_TEXT.get(type(v), lambda v: v)(v) for v in row.values())
             for row in rows.to_pylist()
         ]
         assert found.fetchall() == expected, name

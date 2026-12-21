@@ -52,7 +52,7 @@
       "type": "string"
     },
     "bedrock:decode": {
-      "description": "Leaves: how the node becomes a value, from its text or, for elementName, from its name. The decodes here are text, date, number, integer, boolean and elementName; another vocabulary may add more, and the meta-schema of a format lists the decodes its parser implements.",
+      "description": "Leaves: how the node becomes a value, from its text or, for elementName, from its name. The decodes here are text, date, dateTime, number, integer, boolean and elementName; another vocabulary may add more, and the meta-schema of a format lists the decodes its parser implements.",
       "type": "string"
     },
     "bedrock:unit": {

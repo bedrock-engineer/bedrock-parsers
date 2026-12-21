@@ -26,7 +26,7 @@ INTEGER_TYPES = {
     "unsignedByte",
 }
 NUMBER_TYPES = {"decimal", "double", "float"}
-DATE_TYPES = {"date", "dateTime", "gYear", "gYearMonth"}
+DATE_TYPES = {"date", "dateTime"}
 
 LEAF_VALUES = {
     "text": {"type": "string"},
@@ -34,7 +34,8 @@ LEAF_VALUES = {
     "number": {"type": "number"},
     "quantity": {"type": "number"},
     "boolean": {"type": "boolean"},
-    "date": {"type": "string", "format": "bro-date"},
+    "date": {"type": "string", "format": "date"},
+    "dateTime": {"type": "string", "format": "date-time"},
     "code": {"$ref": "#/$defs/Coded"},
     "measure": {"$ref": "#/$defs/Measure"},
     "gmlLocation": {"$ref": "#/$defs/Location"},
@@ -80,7 +81,7 @@ def builtin_decode(element: Element) -> str:
     if element.simple == "boolean":
         return "boolean"
     if element.simple in DATE_TYPES:
-        return "date"
+        return element.simple
     return "text"
 
 
@@ -248,7 +249,7 @@ class Emitter:
         if "bro:voidReason" in keywords:
             value = {
                 "anyOf": [
-                    {"type": "string", "format": "bro-date"},
+                    {"type": "string", "format": "bro-partial-date"},
                     {"$ref": "#/$defs/VoidReason"},
                     *([{"type": "null"}] if null else []),
                 ]

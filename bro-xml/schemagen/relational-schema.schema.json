@@ -127,7 +127,7 @@
         "name": { "$ref": "#/$defs/name" },
         "type": {
           "description": "The Arrow type of the column. A database has its own type for each.",
-          "enum": ["string", "bool", "int32", "float64", "binary", "list<string>", "timestamp[us, tz=UTC]"]
+          "enum": ["string", "bool", "int32", "float64", "binary", "date32", "list<string>", "timestamp[us, tz=UTC]"]
         },
         "nullable": {
           "description": "Only there when it is false: then every row has a value.",

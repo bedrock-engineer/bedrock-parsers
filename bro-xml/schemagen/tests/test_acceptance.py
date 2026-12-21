@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 from bro_xml_parser import Parser
-from bro_xml_parser.parser import namespace_family
+from bro_xml_parser.parser import is_date_time, is_partial_date, namespace_family
 from bro_xml_schemagen.download import load_xsd
 from bro_xml_schemagen.object_schemas import generate, object_schema_validator, types
 from bro_xml_schemagen.paths import BRO_XML, OBJECT_SCHEMA_SUFFIX, SCHEMAS
@@ -197,6 +197,9 @@ def test_parsing_the_document_leaves_no_attribute_unread(name, path, object_sche
     assert unread_attributes(parser, xml) == []
 
 
+FORMATS = {"date-time": is_date_time, "bro-partial-date": is_partial_date}
+
+
 @pytest.mark.parametrize(("name", "path"), DOCUMENTS, ids=document_id)
 def test_what_the_parser_produces_is_valid_against_the_object_schema(
     name, path, object_schemas
@@ -206,7 +209,11 @@ def test_what_the_parser_produces_is_valid_against_the_object_schema(
     assert parsed.warnings == []
     produced = parsed.object
     formats = FormatChecker()
-    formats.checks("bro-date")(lambda value: True)
+    for format_name, is_valid in FORMATS.items():
+        # a format says nothing about a value that is not a text
+        formats.checks(format_name)(
+            lambda v, ok=is_valid: not isinstance(v, str) or ok(v)
+        )
     errors = [
         f"/{'/'.join(map(str, e.absolute_path))}: {e.message[:120]}"
         for e in Draft202012Validator(schema, format_checker=formats).iter_errors(

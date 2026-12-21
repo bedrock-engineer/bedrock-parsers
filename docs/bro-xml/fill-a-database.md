@@ -31,6 +31,7 @@ package:
 import json
 import sqlite3
 import struct
+from datetime import date, datetime
 from pathlib import Path
 
 from bro_xml_parser import geopackage_sql, to_arrow, types
@@ -41,10 +42,18 @@ def point(x, y):
     return struct.pack("<2sBBiBIdd", b"GP", 0, 1, 4258, 1, 1, x, y)
 
 
+def in_utc(time):
+    """A date with a time, as a GeoPackage stores it: `2020-05-15T12:50:56.000Z`."""
+    return time.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
 tables = to_arrow(Path("bro-xml").glob("*.xml"))
 bro_types = [name for name in types() if name in tables]
 
-sqlite3.register_adapter(list, json.dumps)  # SQLite has no lists
+# SQLite stores lists, dates and times as text
+sqlite3.register_adapter(list, json.dumps)
+sqlite3.register_adapter(date, date.isoformat)
+sqlite3.register_adapter(datetime, in_utc)
 connection = sqlite3.connect("ground_investigation.gpkg")
 connection.create_function("point", 2, point)
 connection.executescript(geopackage_sql(bro_types))

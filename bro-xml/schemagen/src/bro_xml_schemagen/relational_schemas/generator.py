@@ -33,9 +33,10 @@
   Columns of one table that would share a name, or whose name a database reserves (`reserved.py`),
   get the name of the object they sit in in front (`delivered_location`,
   `standardized_location`, `delivered_vertical_position_offset`).
-- Its type follows the object property's decode: text, codes and BRO's partial dates and
-  times are `string` (so `onbekend` and `2004` keep their meaning), numbers are
-  `float64` or `int32`. The types are Arrow's: `sql/generator.py` has
+- Its type follows the object property's decode: text, codes and BRO's partial dates
+  are `string` (so `2004` keeps its meaning), numbers are
+  `float64` or `int32`, a whole date is a `date32`, and a date with a time is a
+  timestamp in UTC. A GML time is `string`, as its XSD type allows any text. The types are Arrow's: `sql/generator.py` has
   the type of each database.
 - A location is three columns, `_x`, `_y` and `_epsg`, as in the object schema:
   every database can hold those, and the table names them a point (`points`), so
@@ -83,7 +84,8 @@ TYPES = {
     "text": "string",
     "code": "string",
     "elementName": "string",
-    "date": "string",
+    "date": "date32",
+    "dateTime": "timestamp[us, tz=UTC]",
     "boolean": "bool",
     "quantity": "float64",
     "number": "float64",
@@ -477,7 +479,7 @@ class Walk:
                     not required,
                 )
             return
-        if decode == "date" and "bro:voidReason" in leaf:
+        if decode == "partialDate":
             date = add(
                 name, "string", object_property_path, True, description=description
             )

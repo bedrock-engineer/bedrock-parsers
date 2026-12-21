@@ -11,6 +11,7 @@ one column with a list.
 from __future__ import annotations
 
 from collections.abc import Iterator
+from datetime import date, datetime
 
 
 def names(object_path: str) -> list[str]:
@@ -82,6 +83,10 @@ def value(instance: dict, column: dict):
         )
     if column["type"] == "string":
         return str(node)
+    if column["type"] == "date32":
+        return date.fromisoformat(node)
+    if column["type"].startswith("timestamp"):
+        return datetime.fromisoformat(node)
     return node
 
 
