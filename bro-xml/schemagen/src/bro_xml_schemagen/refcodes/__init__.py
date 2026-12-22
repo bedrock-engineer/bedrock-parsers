@@ -82,10 +82,10 @@ def write() -> None:
         for d in json.loads(fetch(f"{API}/domains", CACHE))["refDomains"]
         if d.get("uri")
     }
-    REFCODES.mkdir(exist_ok=True)
-    for old in REFCODES.glob("*.json"):
-        old.unlink()
-    written, missing, codes = 0, [], 0
+    # Fetch every code list before touching the directory, so a failed fetch
+    # leaves the existing files as they were.
+    listings: list[dict] = []
+    missing: list[str] = []
     for uri, target in sorted(referenced().items()):
         if uri not in known:
             missing.append(uri)
@@ -111,9 +111,13 @@ def write() -> None:
                 for c in version["refCodes"]
             ],
         }
-        (REFCODES / domain_file(uri)).write_text(
+        listings.append(listing)
+    REFCODES.mkdir(exist_ok=True)
+    for old in REFCODES.glob("*.json"):
+        old.unlink()
+    for listing in listings:
+        (REFCODES / domain_file(listing["uri"])).write_text(
             json.dumps(listing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-        written += 1
-        codes += len(listing["codes"])
-    print(f"{REFCODES}: {written} code lists, {codes} codes; not in the API: {missing}")
+    codes = sum(len(listing["codes"]) for listing in listings)
+    print(f"{REFCODES}: {len(listings)} code lists, {codes} codes; not in the API: {missing}")
