@@ -9,7 +9,7 @@ import pytest
 from bro_xml_parser import (
     geopackage_sql,
     relational_schema,
-    sql,
+    tables_sql,
     to_arrow,
     types,
     views_sql,
@@ -69,7 +69,7 @@ def test_the_sql_of_several_bro_types_has_the_tables_of_each_once():
             r"^create table if not exists (\w+)", statements, re.MULTILINE
         )
 
-    for function in sql, geopackage_sql:
+    for function in tables_sql, geopackage_sql:
         both = created(function(["cpt", "bhrgt", "cpt"]))
         assert len(both) == len(set(both))
         assert set(both) == {*created(function("cpt")), *created(function("bhrgt"))}
@@ -210,20 +210,20 @@ def test_the_sql_creates_the_tables_that_to_arrow_gives_and_no_other(
     bro_type, example_tables
 ):
     created = re.findall(
-        r"^create table if not exists (\w+)", sql(bro_type), re.MULTILINE
+        r"^create table if not exists (\w+)", tables_sql(bro_type), re.MULTILINE
     )
     assert created == list(example_tables(bro_type))
 
 
 def test_the_database_fills_in_when_a_file_was_loaded():
     assert "loaded_at" not in to_arrow([])["source_file"].column_names
-    assert "loaded_at timestamptz not null default" in sql("cpt")
+    assert "loaded_at timestamptz not null default" in tables_sql("cpt")
 
 
 def test_an_unknown_bro_type_names_the_ones_there_are():
     assert "cpt" in types()
     with pytest.raises(ValueError, match="No BRO type CPT, only bhrg, bhrgt, cpt"):
-        sql("CPT")
+        tables_sql("CPT")
     with pytest.raises(ValueError, match="No BRO type CPT"):
         geopackage_sql(["cpt", "CPT"])
     with pytest.raises(ValueError, match="No BRO type CPT"):

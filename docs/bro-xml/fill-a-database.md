@@ -13,7 +13,7 @@ package does that. There is an example for each:
 
 - `to_arrow(files)` gives every table by its name in the database, such as `cpt_dissipation_test`. The files can be of
   different BRO types. A table comes after the ones it points to, so you can load them in this order.
-- `sql(["cpt", "bhrgt"])` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
+- `tables_sql(["cpt", "bhrgt"])` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
   The tables go into the default database schema.
 - `geopackage_sql(["cpt", "bhrgt"])` gives the same for a GeoPackage.
 - `views_sql(["cpt", "bhrgt"])` gives the SQL that creates [views](#the-views) over the tables of several BRO types.
@@ -89,13 +89,13 @@ Properties → Relations → Discover Relations**.
 from pathlib import Path
 
 import duckdb
-from bro_xml_parser import sql, to_arrow, types, views_sql
+from bro_xml_parser import tables_sql, to_arrow, types, views_sql
 
 tables = to_arrow(Path("bro-xml").glob("*.xml"))
 bro_types = [name for name in types() if name in tables]
 
 connection = duckdb.connect("ground_investigation.duckdb")
-connection.execute(sql(bro_types))
+connection.execute(tables_sql(bro_types))
 for name, rows in tables.items():
     connection.register("rows", rows)
     connection.execute(f"insert or ignore into {name} by name select * from rows")
@@ -111,13 +111,13 @@ This uses [ADBC](https://arrow.apache.org/adbc/), which loads Arrow tables into 
 from pathlib import Path
 
 import adbc_driver_postgresql.dbapi as postgres
-from bro_xml_parser import sql, to_arrow, types, views_sql
+from bro_xml_parser import tables_sql, to_arrow, types, views_sql
 
 tables = to_arrow(Path("bro-xml").glob("*.xml"))
 bro_types = [name for name in types() if name in tables]
 
 with postgres.connect("postgresql://…") as connection, connection.cursor() as cursor:
-    cursor.executescript(sql(bro_types))
+    cursor.executescript(tables_sql(bro_types))
     for name, rows in tables.items():
         columns = ", ".join(rows.column_names)
         cursor.adbc_ingest("new_rows", rows, mode="create", temporary=True)

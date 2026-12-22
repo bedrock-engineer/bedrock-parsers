@@ -35,7 +35,7 @@ def relational_schema(name: str) -> dict:
     return read_json("relational-schemas", f"{name}-relational-schema.json")
 
 
-def sql(bro_types: str | Iterable[str]) -> str:
+def tables_sql(bro_types: str | Iterable[str]) -> str:
     """The SQL that creates every table that `to_arrow` returns for one or more BRO types, in
     DuckDB or Postgres. It leaves tables that are already there as they are."""
     names = [SOURCE_FILE, *checked(bro_types)]

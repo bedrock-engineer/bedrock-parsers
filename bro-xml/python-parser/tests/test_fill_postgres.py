@@ -9,7 +9,7 @@ import os
 
 import adbc_driver_postgresql.dbapi as postgres
 import pytest
-from bro_xml_parser import sql, types, views_sql
+from bro_xml_parser import tables_sql, types, views_sql
 
 URI = os.environ.get("BRO_XML_PARSER_POSTGRES")
 pytestmark = pytest.mark.skipif(not URI, reason="BRO_XML_PARSER_POSTGRES is not set")
@@ -60,7 +60,7 @@ def test_the_database_holds_every_row_and_loading_again_adds_none(
 ):
     tables = example_tables(bro_type)
     for _ in range(2):
-        run(connection, sql(bro_type))
+        run(connection, tables_sql(bro_type))
         fill(connection, tables)
         for name, rows in tables.items():
             ((count,),) = query(connection, f"select count(*) from {name}")
@@ -80,7 +80,7 @@ def test_the_database_holds_every_row_and_loading_again_adds_none(
 def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
     example_tables, connection
 ):
-    run(connection, sql("cpt"))
+    run(connection, tables_sql("cpt"))
     tables = example_tables("cpt")
     fill(connection, tables)
     object_hash = tables["cpt"]["object_hash"][0].as_py()
@@ -95,7 +95,7 @@ def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
 def test_the_views_put_the_bro_types_together(example_tables, connection):
     rows = 0
     for bro_type in types():
-        run(connection, sql(bro_type))
+        run(connection, tables_sql(bro_type))
         tables = example_tables(bro_type)
         fill(connection, tables)
         rows += tables[bro_type].num_rows

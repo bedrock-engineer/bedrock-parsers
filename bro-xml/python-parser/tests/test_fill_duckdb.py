@@ -2,7 +2,7 @@
 
 import duckdb
 import pytest
-from bro_xml_parser import sql, to_arrow, types, views_sql
+from bro_xml_parser import tables_sql, to_arrow, types, views_sql
 
 
 def fill(connection, tables) -> None:
@@ -25,7 +25,7 @@ def test_the_database_holds_every_row_and_loading_again_adds_none(
     tables = example_tables(bro_type)
     connection = duckdb.connect()
     for _ in range(2):
-        connection.execute(sql(bro_type))
+        connection.execute(tables_sql(bro_type))
         fill(connection, tables)
         assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
     for name, rows in tables.items():
@@ -41,7 +41,7 @@ def test_the_corpus_fits(corpus_type, documents):
     """Its CPTs have cases that the examples do not have."""
     tables = to_arrow(documents(corpus_type))
     connection = duckdb.connect()
-    connection.execute(sql(corpus_type))
+    connection.execute(tables_sql(corpus_type))
     fill(connection, tables)
     assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
 
@@ -49,7 +49,7 @@ def test_the_corpus_fits(corpus_type, documents):
 @pytest.fixture
 def cpts(example_tables):
     connection = duckdb.connect()
-    connection.execute(sql("cpt"))
+    connection.execute(tables_sql("cpt"))
     fill(connection, example_tables("cpt"))
     return connection
 
@@ -78,7 +78,7 @@ def test_the_views_put_the_bro_types_together(example_tables):
     connection = duckdb.connect()
     rows = 0
     for bro_type in types():
-        connection.execute(sql(bro_type))
+        connection.execute(tables_sql(bro_type))
         tables = example_tables(bro_type)
         fill(connection, tables)
         rows += tables[bro_type].num_rows
