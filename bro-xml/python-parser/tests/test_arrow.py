@@ -171,6 +171,13 @@ def test_a_date_that_is_always_whole_is_a_date(examples):
     assert date(1985, 1, 28) in frd["research_first_date"].to_pylist()
 
 
+def test_the_time_of_a_groundwater_level_is_a_timestamp(examples):
+    point = to_arrow(examples("gld"))["gld_point"]
+
+    assert point.schema.field("time").type == pa.timestamp("us", tz="UTC")
+    assert point["time"].null_count == 0
+
+
 def test_a_value_that_is_in_no_table_gives_a_warning(examples):
     file = examples("cpt")[0]
     start = b"<conePenetrometerSurvey"

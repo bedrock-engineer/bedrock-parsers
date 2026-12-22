@@ -149,7 +149,7 @@ create table if not exists gld_point (
   object_hash TEXT not null,
   observation_index MEDIUMINT not null,
   point_index MEDIUMINT not null,
-  time TEXT,
+  time DATETIME,
   value DOUBLE,
   value_uom TEXT,
   unique (object_hash, observation_index, point_index),

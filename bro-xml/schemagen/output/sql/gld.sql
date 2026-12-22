@@ -136,7 +136,7 @@ create table if not exists gld_point (
   object_hash text not null,
   observation_index integer not null,
   point_index integer not null,
-  time text,
+  time timestamptz,
   value double precision,
   value_uom text,
   primary key (object_hash, observation_index, point_index),

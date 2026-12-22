@@ -168,7 +168,7 @@
         {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
         {"name": "observation_index", "type": "int32", "nullable": false},
         {"name": "point_index", "type": "int32", "nullable": false},
-        {"name": "time", "type": "string", "objectPath": "/time", "description": "The time instant for the data point."},
+        {"name": "time", "type": "timestamp[us, tz=UTC]", "objectPath": "/time", "description": "The time instant for the data point."},
         {"name": "value", "type": "float64", "objectPath": "/value/value", "description": "The value of a measurement timeseries is a measure"},
         {"name": "value_uom", "type": "string", "objectPath": "/value/uom"}
       ],

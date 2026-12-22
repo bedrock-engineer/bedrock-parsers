@@ -71,7 +71,8 @@ cpt object                             the object for one CPT
   `parameters` says which it measured. The rows are in the order of the file, see
   [BRO data quirks](bro-data-quirks.md#the-measurements-are-not-in-order-of-penetration).
 - `timePosition` is text, not a date. GML also allows a URI and a number there. The same holds
-  for every other GML time, such as `beginPosition` and `endPosition` in GLD.
+  for every other GML time, such as `beginPosition` and `endPosition` in GLD. Only the `time` of each measurement
+  in GLD is a date with a time, because BRO's catalogue says so.
 - What the parser could not read in the file is not in the object. The parser returns those
   [warnings](bro-keywords.md#warnings) next to it.
 

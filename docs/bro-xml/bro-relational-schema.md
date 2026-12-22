@@ -87,7 +87,7 @@ When an entry was registered, and whether it was corrected or removed since. Eve
 | A date that is always a whole date | A date | `measurementDate` in FRD → `measurement_date` |
 | A date that can also be only a year, or a year and a month | Two columns with text: the date, and the reason why it is unknown | `researchReportDate` → `research_report_date`, `research_report_date_void_reason` |
 | A date with a time | A timestamp in UTC. The offset from UTC that BRO gives is only in the file | `objectRegistrationTime` → `object_registration_time` |
-| A GML time | Text, because GML allows any text there. Named after its object, because the object property is always `timePosition` | `resultTime.timePosition` → `result_time` |
+| A GML time | Text, because GML allows any text there. Named after its object, because the object property is always `timePosition`. The time of each measurement in GLD is a timestamp, because BRO's catalogue says it is always a date with a time | `resultTime.timePosition` → `result_time` |
 | A code with one possible code list | One column | `cptMethod` → `cpt_method` |
 | A code with several possible code lists | Two columns | `parameter.value` in GLD → `value`, `value_code_space` |
 | A list of codes | One column with a list | `boringProcedure` in BHR-GT → `boring_procedure` |
