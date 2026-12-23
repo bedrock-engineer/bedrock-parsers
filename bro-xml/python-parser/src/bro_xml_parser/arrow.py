@@ -91,7 +91,7 @@ def to_arrow(files: File | Iterable[File]) -> dict[str, pa.Table]:
 
 def contents(files: File | Iterable[File]) -> Iterator[tuple[str, bytes]]:
     """The name and content of each file."""
-    if isinstance(files, str | Path):
+    if isinstance(files, str | Path | tuple):
         files = [files]
     for file in files:
         if isinstance(file, tuple):
