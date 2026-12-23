@@ -81,6 +81,18 @@ def dispatch_document(namespace: str, content: bytes) -> bytes:
     return b'<dispatchDocument xmlns="%s">%s</dispatchDocument>' % (uri, content)
 
 
+def rejection(reason: bytes) -> bytes:
+    """BRO's answer to a request it rejects, with the reason."""
+    return (
+        b"""<dispatchCharacteristicsResponse
+        xmlns:brocom="http://www.broservices.nl/xsd/brocommon/3">
+      <brocom:responseType>rejection</brocom:responseType>
+      <brocom:rejectionReason>%s</brocom:rejectionReason>
+    </dispatchCharacteristicsResponse>"""
+        % reason
+    )
+
+
 def test_files_with_the_same_data_give_one_object(examples):
     file, *_ = examples("cpt")
     content = file.read_bytes()
@@ -98,6 +110,7 @@ def test_files_with_the_same_data_give_one_object(examples):
     [
         (b"not xml", None, "The file is not XML"),
         (b"<other/>", None, "Root element not found"),
+        (rejection(b"Te veel objecten"), None, "BRO rejected the request: Te veel"),
         (b"<dispatchDocument/>", None, "namespace of dispatchDocument: none"),
         (dispatch_document("dssfr/2.0", b"<SFR_O/>"), None, "xsd/dssfr/2.0"),
         (dispatch_document("dscpt/1.1", b"<BRO_DO/>"), "cpt", "holds BRO_DO"),

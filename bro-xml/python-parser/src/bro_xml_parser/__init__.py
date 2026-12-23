@@ -18,6 +18,7 @@ from .parser import (
     NotTheRegistrationObject,
     Parsed,
     Parser,
+    RejectedRequest,
     RequiredValueMissing,
     UnreadableFile,
 )
@@ -27,6 +28,7 @@ __all__ = [
     "NotTheRegistrationObject",
     "Parsed",
     "Parser",
+    "RejectedRequest",
     "RequiredValueMissing",
     "UnreadableFile",
     "geopackage_sql",

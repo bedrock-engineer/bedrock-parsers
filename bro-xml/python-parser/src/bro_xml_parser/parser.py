@@ -178,6 +178,19 @@ class NotTheRegistrationObject(UnreadableFile):
         self.expected = expected
 
 
+class RejectedRequest(UnreadableFile):
+    """The file is BRO's answer to a request that it rejected, such as one for a BRO-ID that
+    does not exist. It holds no BRO entry, only BRO's `reason`, which is empty when BRO gives
+    none, and, when the request itself was wrong, an error for each thing that was wrong with
+    it, in order: `errors`."""
+
+    def __init__(self, reason: str, errors: list[str]):
+        details = f" {'; '.join(errors)}" if errors else ""
+        super().__init__(f"BRO rejected the request: {reason or 'no reason given'}{details}")
+        self.reason = reason
+        self.errors = errors
+
+
 class RequiredValueMissing(UnreadableFile):
     """The file has no value for an object property that the object schema requires, or one that
     could not be read. `warnings` says what could not be read."""
@@ -196,6 +209,12 @@ def dispatch_document(xml: bytes):
         raise UnreadableFile(f"The file is not XML: {error}") from error
     found = root.xpath("//*[local-name()='dispatchDocument']")
     if not found:
+        if root.xpath("normalize-space(*[local-name()='responseType'])") == "rejection":
+            reason = root.xpath("normalize-space(*[local-name()='rejectionReason'])")
+            errors = root.xpath(
+                "*[local-name()='criterionError']/*[local-name()='specification']"
+            )
+            raise RejectedRequest(reason, [error.xpath("normalize-space()") for error in errors])
         raise UnreadableFile("Root element not found: dispatchDocument")
     return found[0]
 

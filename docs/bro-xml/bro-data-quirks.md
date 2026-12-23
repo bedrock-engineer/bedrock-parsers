@@ -45,6 +45,35 @@ test document with one.
 The API still answers for such an entry, but only with its BRO-ID and when it was deregistered, in a
 `BRO_DO` element. The parser raises `NotTheRegistrationObject`.
 
+### A rejected request still gives a file
+
+When the API rejects a request, it answers with HTTP status 400 and an XML file with no BRO entry in it. The file
+says why, in Dutch, in `rejectionReason`:
+
+| Request | `rejectionReason` |
+|---|---|
+| `…/objects/<BRO-ID>` for a BRO-ID that does not exist | `Registratieobject CPT999999999999 bestaat niet.` |
+| `…/characteristics/searches` for an area with more than 2000 entries | `Het aantal objecten is groter dan 2000. Pas de kenmerken van uw verzoek tot levering aan.` |
+| A request that is wrong itself, such as a BRO-ID of another BRO type or a radius over 10 km | `Er zijn één of meer fouten geconstateerd in de kenmerken verzameling.` |
+
+The last reason says only that something is wrong. What is wrong is in a `criterionError` for each mistake, in
+order, in its `specification`: `{BroDispatchDataRequest.broId} = BHR000000351618 heeft geen correct formaat: moet
+zijn CPTNNNNNNNNNNNN.`
+
+So a file that you saved without looking at the status can be a rejection. The parser raises `RejectedRequest`,
+with BRO's `reason` and, in `errors`, the `specification` of each `criterionError`.
+
+Look for `responseType` by its name, not by its namespace. In December 2026 all eight rejections we saw had the
+namespace `http://www.broservices.nl/xsd/brocommon/3`, while all 11,757 files with data of CPTs and BHR-GTs in
+Zeeland had `…/brocommon/3.0`. A program that looks for `responseType` in `…/3.0` doesn't find it in a
+rejection.
+
+### Status 200 does not mean that there is data
+
+A characteristics search with a body that is not JSON gets status 200, with JSON inside a `<string>` element:
+`"valid" : false`. A search without an area gets status 417 and JSON, not XML. The parser reads neither as a BRO
+entry. It says that `dispatchDocument` is missing, or that the file is not XML.
+
 ### A GMW or GMN comes as it is now, or as it was first delivered
 
 A monitoring well changes after it is built: a tube is shortened, or its top is measured again. BRO's API
