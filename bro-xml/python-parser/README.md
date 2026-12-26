@@ -64,7 +64,7 @@ connection.execute(views_sql(bro_types))
 
 `views_sql` adds the view `bro_location`, with the location of every CPT, borehole and monitoring well.
 
-[Fill a database or GeoPackage](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/bro-xml/fill-a-database.md)
+[Fill a database or GeoPackage](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/bro-xml/fill-a-database.md)
 has examples for Postgres and a GeoPackage for QGIS too.
 
 ## One file into an object
@@ -84,7 +84,7 @@ parsed.warnings
 
 ## More
 
-- [Documentation](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/index.md)
+- [Documentation](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/index.md)
 - [Questions and bugs](https://github.com/bedrock-engineer/bedrock-parsers/issues)
 
 Made by [Bedrock.engineer](https://bedrock.engineer). Apache 2.0 license.

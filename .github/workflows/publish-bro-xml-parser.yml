@@ -1,4 +1,4 @@
-# Publishes bro-xml/python-parser to PyPI when you push a tag such as bro-xml-parser-v0.1.0.
+# Publishes bro-xml/python-parser to PyPI when you push a tag such as bro-xml-parser-v0.1.0 on main.
 # It waits until someone approves it, in the environment pypi.
 name: Publish bro-xml-parser
 
@@ -16,6 +16,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Check that the tagged commit is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Check that the tag is the version of the package
         run: test "$GITHUB_REF_NAME" = "bro-xml-parser-v$(uv version --package bro-xml-parser --short)"

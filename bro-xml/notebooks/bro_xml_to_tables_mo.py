@@ -40,9 +40,9 @@ def _():
     mo.md("""
     # BRO-XML files as objects or related tables
 
-    `bro_xml_parser` parses [BRO-XML](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/glossary.md#bro-xml) files. It turns each file into a [nested Python `dict`](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/glossary.md#object), or many files together into Arrow tables that refer to each other with keys. Those tables fit in a relational database, such as DuckDB, Postgres (with PostGIS) or a GeoPackage, and the package has the SQL to create them there.
+    `bro_xml_parser` parses [BRO-XML](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#bro-xml) files. It turns each file into a [nested Python `dict`](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#object), or many files together into Arrow tables that refer to each other with keys. Those tables fit in a relational database, such as DuckDB, Postgres (with PostGIS) or a GeoPackage, and the package has the SQL to create them there.
 
-    This notebook starts with one CPT, first as an object and then as tables. After that it loads the test files of 8 [BRO types](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/glossary.md#bro-type) into one DuckDB database, and puts them on one map.
+    This notebook starts with one CPT, first as an object and then as tables. After that it loads the test files of 8 [BRO types](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#bro-type) into one DuckDB database, and puts them on one map.
     """)
 
 
@@ -149,7 +149,7 @@ def _():
     mo.md("""
     ## 1. One file as an object
 
-    These are the test files of this repo. Each file holds one [BRO entry](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/glossary.md#bro-entry), such as one CPT.
+    These are the test files of this repo. Each file holds one [BRO entry](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#bro-entry), such as one CPT.
     """)
 
 
@@ -168,7 +168,7 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md("""
-    A `Parser` reads the files of one BRO type. It needs the [object schema](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/glossary.md#object-schema) of that BRO type, which comes with the package. The object has the same structure as the XML, but with plain names, and with numbers and yes/no values instead of text.
+    A `Parser` reads the files of one BRO type. It needs the [object schema](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#object-schema) of that BRO type, which comes with the package. The object has the same structure as the XML, but with plain names, and with numbers and yes/no values instead of text.
     """)
 
 
@@ -203,14 +203,14 @@ def _():
     mo.md("""
     ### Why these tables?
 
-    The [relational schema](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/glossary.md#relational-schema) of the CPT decides which tables there are, not the file. So every CPT gives the same tables, and some can be empty, such as `cpt_removed_layer` here. The rules behind it, with examples from this CPT:
+    The [relational schema](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#relational-schema) of the CPT decides which tables there are, not the file. So every CPT gives the same tables, and some can be empty, such as `cpt_removed_layer` here. The rules behind it, with examples from this CPT:
 
     - **What is always there becomes columns.** Every CPT has one `trajectory`, so its `finalDepth` is the column `final_depth` in `cpt`.
     - **A list becomes a table of its own**, with a row for each item: `dissipationTest` became `cpt_dissipation_test`. So does most of what can be absent, such as `additionalInvestigation`.
     - **Keys connect the tables.** Every table has the `object_hash`, a hash of the whole object. A row from a list also has its position in that list, such as `dissipation_test_index`.
     - **Some values become several columns.** A location has an `x`, a `y` and a CRS (`epsg`). A date that can be unknown also has a column for the reason, such as `research_report_date_void_reason`.
 
-    All rules are in [Relational schema](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/relational-schema.md), and what is special about BRO-XML is in [BRO relational schema](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/bro-xml/bro-relational-schema.md).
+    All rules are in [Relational schema](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/relational-schema.md), and what is special about BRO-XML is in [BRO relational schema](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/bro-xml/bro-relational-schema.md).
     """)
 
 
@@ -263,7 +263,7 @@ def _():
     - **`bro_location`**: where every CPT, borehole and monitoring well is, and the height of the ground there.
     - **`bro_registration_history`**: when every entry was registered, and whether it was corrected or removed since.
 
-    This was DuckDB. For Postgres, SQLite or a GeoPackage, see [Fill a database or GeoPackage](https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/bro-xml/fill-a-database.md).
+    This was DuckDB. For Postgres, SQLite or a GeoPackage, see [Fill a database or GeoPackage](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/bro-xml/fill-a-database.md).
     """)
 
 

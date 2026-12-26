@@ -36,3 +36,14 @@ The URI is then `postgresql://postgres:test@localhost:55432/postgres`.
 When you change how something works, update its document in the same commit. Each document answers one
 question, and [docs/index.md](docs/index.md#documentation-table-of-contents) lists them. A document outside `docs/bro-xml/` only
 says things that hold for every format, and uses BRO as an example at most.
+
+## Release the Python parser
+
+Releases come from `main`:
+
+1. Set the new version in `bro-xml/python-parser/pyproject.toml`: `uv version --package bro-xml-parser 0.2.0`.
+2. Merge `dev` into `main` with a pull request.
+3. Tag the commit on `main` with that version, and push the tag: `bro-xml-parser-v0.2.0`.
+4. Approve the run in GitHub Actions, once its tests pass. It then publishes to PyPI.
+
+A version can be published only once, also when you delete it from PyPI.

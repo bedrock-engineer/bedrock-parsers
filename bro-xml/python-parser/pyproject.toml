@@ -27,7 +27,7 @@ dependencies = [
 ]
 
 [project.urls]
-Documentation = "https://github.com/bedrock-engineer/bedrock-parsers/blob/dev/docs/index.md"
+Documentation = "https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/index.md"
 Repository = "https://github.com/bedrock-engineer/bedrock-parsers"
 Issues = "https://github.com/bedrock-engineer/bedrock-parsers/issues"
 
