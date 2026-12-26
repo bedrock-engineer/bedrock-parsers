@@ -1,0 +1,68 @@
+{
+  "uri": "urn:bro:bhrg:StratumThicknessClass",
+  "name": "BHRG_Laagdikteklasse",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AStratumThicknessClass",
+  "codes": [
+    {
+      "code": "dikGelamineerd",
+      "description": "De dikte van de laagjes ligt tussen 6 en 20 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dikSBBarchief",
+      "description": "De dikte van de laagjes is groter dan 100 mm. Een klasse gebruikt onder de Standaard Boor Beschrijvingsmethode tot versie 6.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "dunGelaagd",
+      "description": "De dikte van de laagjes ligt tussen 60 en 200 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dunGelamineerd",
+      "description": "De dikte van de laagjes ligt tussen 2 en 6 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dunSBBarchief",
+      "description": "De dikte van de laagjes ligt tussen 10 en 100 mm. Een klasse gebruikt onder de Standaard Boor Beschrijvingsmethode tot versie 6.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "ergDunGelaagd",
+      "description": "De dikte van de laagjes ligt tussen 20 en 60 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ergDunGelamineerd",
+      "description": "De dikte van de laagjes is kleiner dan 2 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "De dikte van de laagjes is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "wisselend",
+      "description": "De dikte van de laagjes varieert.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerDunSBBarchief",
+      "description": "De dikte van de laagjes is kleiner dan 10 mm. Een klasse gebruikt onder de Standaard Boor Beschrijvingsmethode tot versie 6.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

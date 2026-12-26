@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:gar:PumpType",
+  "name": "GAR_Pomptype",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agar%3APumpType",
+  "codes": [
+    {
+      "code": "anders",
+      "description": "Een ander pomptype zoals dat is beschreven in de bemonsteringsprocedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het gegeven is onbekend. Dit kan het geval zijn bij historische gegevens (IMBRO/A kwaliteitsregime).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onderwaterpomp",
+      "description": "Een apparaat dat geheel in de te verpompen vloeistof wordt ondergedompeld en waarmee vloeistoffen door een slang worden geperst. Deze pomp wordt ook wel dompelpomp genoemd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "peristaltischePomp",
+      "description": "Een apparaat waarmee door het aanleggen van onderdruk vloeistoffen door een slang worden gepompt. Deze pomp wordt ook wel slangenpomp genoemd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vacuumpomp",
+      "description": "Een eenvoudige zuigpomp.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

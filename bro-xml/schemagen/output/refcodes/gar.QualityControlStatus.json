@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:gar:QualityControlStatus",
+  "name": "GAR_StatusKwaliteitscontrole",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agar%3AQualityControlStatus",
+  "codes": [
+    {
+      "code": "afgekeurd",
+      "description": "Er is reden om dit gegeven als onjuist te beschouwen. De waarde kon niet geverifieerd worden op basis van de gehanteerde beoordelingsprocedure. --Toelichting-- De beoordeling kan bij IMBRO/A gegevens tot stand gekomen zijn aan de hand van een niet volledig uitgevoerde beoordelingsprocedure omdat daarvoor gegevens ontbreken, of aan de hand van een onbekende beoordelingsprocedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "goedgekeurd",
+      "description": "Er is geen reden om aan de juistheid van dit gegeven te twijfelen op basis van de gehanteerde beoordelingsprocedure. --Toelichting-- Bij IMBRO/A gegevens kan het voorkomen dat de beoordelingsprocedure onbekend is of dat het niet mogelijk is de volledige procedure uit te voeren omdat daarvoor gegevens ontbreken. Desondanks is er geen reden om aan de juistheid van dit gegeven te twijfelen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Er is geen beoordeling gedaan van de kwaliteit, of het is onbekend of er een beoordeling is gedaan (IMBRO/A kwaliteitsregime).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbeslist",
+      "description": "Er zijn twijfels over de juistheid van dit gegeven, maar uitsluitsel kon niet gegeven worden op basis van de gehanteerde beoordelingsprocedure. --Toelichting-- De beoordeling kan bij IMBRO/A gegevens tot stand gekomen zijn aan de hand van een niet volledig uitgevoerde beoordelingsprocedure omdat daarvoor gegevens ontbreken, of aan de hand van een onbekende beoordelingsprocedure.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

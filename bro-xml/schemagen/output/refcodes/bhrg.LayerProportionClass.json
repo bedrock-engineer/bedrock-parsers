@@ -1,0 +1,62 @@
+{
+  "uri": "urn:bro:bhrg:LayerProportionClass",
+  "name": "BHRG_Laagaandeelklasse",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ALayerProportionClass",
+  "codes": [
+    {
+      "code": "aandeelOnbekend",
+      "description": "Laagjes zijn aanwezig, maar het aandeel in het volume is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bijnaVolledigTenminste99",
+      "description": "Er komt bijna volledig voor en dat betekent dat het aandeel in het volume minstens 99 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grotendeels90Tot99",
+      "description": "Er komt grotendeels voor en dat betekent dat het aandeel in het volume minimaal 90 en minder dan 99 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "merendeels70Tot90",
+      "description": "Er komt mnerendeels voor en dat betekent dat het aandeel in het volume minimaal 70 en minder dan 90 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "spoorTot1",
+      "description": "Er komt een spoor voor en dat betekent dat het aandeel in het volume minder dan 1 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstVeel50Tot70",
+      "description": "Er komt uiterst veel voor en dat betekent dat het aandeel in het volume minimaal 50 en minder dan 70 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "veel10Tot30",
+      "description": "Er komt veel voor en dat betekent dat het aandeel in het volume minimaal 10 en minder dan 30 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "weinig1Tot10",
+      "description": "Er komt weinig voor en dat betekent dat het aandeel in het volume minimaal 1 en minder dan 10 % is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerVeel30Tot50",
+      "description": "Er komt zeer veel voor en dat betekent dat het aandeel in het volume minimaal 30 en minder dan 50 % is.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

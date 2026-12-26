@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:gmw:ScreenProtection",
+  "name": "GMW_Filterbescherming",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3AScreenProtection",
+  "codes": [
+    {
+      "code": "dubbelwandigFilterMetFilterkous",
+      "description": "Het filter is dubbelwandig uitgevoerd, al dan niet opgevuld met filtergrind, en voorzien van een filterkous.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dubbelwandigFilterZonderFilterkous",
+      "description": "Het filter is dubbelwandig uitgevoerd, al dan niet opgevuld met filtergrind, en niet voorzien van een filterkous.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "filterkousMetOpvulling",
+      "description": "Het filter is voorzien van een filterkous, met filtergrind tussen filter en filterkous.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "filterkousZonderOpvulling",
+      "description": "Het filter is voorzien van een filterkous, zonder filtergrind tussen filter en filterkous.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Er is geen filterbescherming toegepast.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend of filterbescherming is toegepast.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

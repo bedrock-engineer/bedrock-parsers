@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:bhrg:DryingTemperature",
+  "name": "BHRG_Droogtemperatuur",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ADryingTemperature",
+  "codes": [
+    {
+      "code": "105graden",
+      "description": "Het materiaal is gedroogd bij een temperatuur van 105 °C.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "110graden",
+      "description": "Het materiaal is gedroogd bij een temperatuur van 110 °C.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

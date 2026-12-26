@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrg:SandMedianClass50to2000",
+  "name": "BHRG_Zandmediaanklasse50Tot2000",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ASandMedianClass50to2000",
+  "codes": [
+    {
+      "code": "grofTotZeerGrofVerbraeck",
+      "description": "De zandmediaan is gelijk aan of groter dan 420 μm en kleiner dan 2000 μm. Een klasse naar de indeling van Verbraeck.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigFijnVerbraeck",
+      "description": "De zandmediaan is gelijk aan of groter dan 150 μm en kleiner dan 210 μm. Een klasse naar de indeling van Verbraeck.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigGrofVerbraeck",
+      "description": "De zandmediaan is gelijk aan of groter dan 210 μm en kleiner dan 420 μm. Een klasse naar de indeling van Verbraeck.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "De mediaan van de zandfractie is niet bekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstFijnVerbraeck",
+      "description": "De zandmediaan is gelijk aan of groter dan 50 μm en kleiner dan 105 μm. Een klasse naar de indeling van Verbraeck.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerFijnVerbraeck",
+      "description": "De zandmediaan is gelijk aan of groter dan 105 μm en kleiner dan 150 μm. Een klasse naar de indeling van Verbraeck.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

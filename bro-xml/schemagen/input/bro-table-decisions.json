@@ -1,0 +1,21 @@
+{
+  "$comment": "The views that put BRO types together. `objectProperties`: the object properties whose columns a view has. `columns`: columns of the view that take the first of these object properties that the BRO type has, because they mean the same.",
+  "bro_registration_history": {
+    "objectProperties": [
+      "registrationHistory"
+    ]
+  },
+  "bro_location": {
+    "objectProperties": [
+      "standardizedLocation/location",
+      "deliveredLocation/location",
+      "deliveredVerticalPosition/verticalDatum"
+    ],
+    "columns": {
+      "ground_level_position": [
+        "deliveredVerticalPosition/groundLevelPosition",
+        "deliveredVerticalPosition/offset"
+      ]
+    }
+  }
+}

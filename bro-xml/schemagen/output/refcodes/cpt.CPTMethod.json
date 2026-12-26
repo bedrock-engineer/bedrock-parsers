@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:cpt:CPTMethod",
+  "name": "CPT_METHOD",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Acpt%3ACPTMethod",
+  "codes": [
+    {
+      "code": "elektrisch",
+      "description": "Elektrische meting, continuiteit van de uitvoering onbekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "elektrischContinu",
+      "description": "Elektrisch continue meting",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "elektrischDiscontinu",
+      "description": "Elektrisch discontinue meting",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mechanisch",
+      "description": "Mechanische meting, continuiteit van de uitvoering onbekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mechanischContinu",
+      "description": "Mechanisch continue meting",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "mechanischDiscontinu",
+      "description": "Mechanisch discontinue meting",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Methode onbekend",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

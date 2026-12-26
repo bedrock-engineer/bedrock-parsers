@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrg:CalculationValueOrigin",
+  "name": "BHRG_HerkomstRekenwaarde",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ACalculationValueOrigin",
+  "codes": [
+    {
+      "code": "massaAangenomen",
+      "description": "De volumieke massa (ρ) van de korrels die is gebruikt als rekenwaarde bij de toepassing van de Wet van Stokes is gebaseerd op een aanname.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "massaAfgeleid",
+      "description": "De volumieke massa (ρ) van de korrels die is gebruikt als rekenwaarde bij de toepassing van de Wet van Stokes is afgeleid uit de bepaling van de volumieke massa van de vaste delen van het materiaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "massaBepaald",
+      "description": "De volumieke massa (ρ) van de korrels die is gebruikt als rekenwaarde bij de toepassing van de Wet van Stokes is nauwkeurig bepaald.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "uri": "urn:bro:bhrg:MunsellValue",
+  "name": "BHRG_MunsellWitheid",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AMunsellValue",
+  "codes": [
+    {
+      "code": "1",
+      "description": "De waarde van de witheid is 1.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "2",
+      "description": "De waarde van de witheid is 2.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "2.5",
+      "description": "De waarde van de witheid is 2,5.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "3",
+      "description": "De waarde van de witheid is 3.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "4",
+      "description": "De waarde van de witheid is 4.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "5",
+      "description": "De waarde van de witheid is 5.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "6",
+      "description": "De waarde van de witheid is 6.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "7",
+      "description": "De waarde van de witheid is 7.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "8",
+      "description": "De waarde van de witheid is 8.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "8.5",
+      "description": "De waarde van de witheid is 8,5.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "9",
+      "description": "De waarde van de witheid is 9.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "9.5",
+      "description": "De waarde van de witheid is 9,5.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:DispersionMethod",
+  "name": "BHRGT_Dispersiemethode",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADispersionMethod",
+  "codes": [
+    {
+      "code": "metUltrasoonbad",
+      "description": "Samenklonterende korrels zijn losgemaakt door het materiaal in een ultrasoonbad gevuld met water en een dispersiemiddel los te trillen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "roeren",
+      "description": "Samenklonterende korrels zijn losgemaakt door het materiaal in water los te roeren.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "roerenDispersiemiddel",
+      "description": "Samenklonterende korrels zijn losgemaakt door het materiaal in water met een dispersiemiddel los te roeren.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

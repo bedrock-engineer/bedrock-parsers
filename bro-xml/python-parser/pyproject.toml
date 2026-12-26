@@ -1,0 +1,36 @@
+[project]
+name = "bro-xml-parser"
+version = "0.1.0"
+description = "Read BRO-XML files (CPTs, boreholes, monitoring wells) into Python objects or related tables"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Bedrock.engineer" }]
+keywords = ["BRO", "BRO-XML", "CPT", "borehole", "groundwater", "geotechnical", "geology", "GeoPackage"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+requires-python = ">=3.12"
+dependencies = [
+  "lxml>=5",
+  "pyarrow>=21",
+  "rfc8785>=0.1.4",
+  # Windows has no time zones for Python, and Arrow needs UTC to give a timestamp to Python
+  "tzdata; sys_platform == 'win32'",
+]
+
+[project.urls]
+Documentation = "https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/index.md"
+Repository = "https://github.com/bedrock-engineer/bedrock-parsers"
+Issues = "https://github.com/bedrock-engineer/bedrock-parsers/issues"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

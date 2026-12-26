@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrgt:SampleMoistness",
+  "name": "BHRGT_Monstervochtigheid",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ASampleMoistness",
+  "codes": [
+    {
+      "code": "onbekend",
+      "description": "De vochtigheidstoestand van de grondmonsters is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uitgedroogd",
+      "description": "De grond bevat vocht maar vertoont ook sporen van krimp of vlekken die erop wijzen dat een deel van het vocht verdampt is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veldvochtig",
+      "description": "De grond is net zo vochtig als grond die direct uit het boorgat komt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "volledigUitgedroogd",
+      "description": "De grond bevat geen vocht. ",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

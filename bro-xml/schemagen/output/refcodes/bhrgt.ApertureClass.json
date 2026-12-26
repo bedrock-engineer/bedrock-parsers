@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrgt:ApertureClass",
+  "name": "BHRGT_Breedteklasse",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AApertureClass",
+  "codes": [
+    {
+      "code": "breed",
+      "description": "De kortste afstand tussen de grensvlakken is groter dan 10 cm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigBreed",
+      "description": "De kortste afstand tussen de grensvlakken ligt tussen 1 en 10 cm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigSmal",
+      "description": "De kortste afstand tussen de grensvlakken ligt tussen 0,25 en 1 cm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "smal",
+      "description": "De kortste afstand tussen de grensvlakken ligt tussen 0,5 en 2,5 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstSmal",
+      "description": "De kortste afstand tussen de grensvlakken is kleiner dan 0,25 mm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zeerSmal",
+      "description": "De kortste afstand tussen de grensvlakken ligt tussen 0,25 en 0,5 mm.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

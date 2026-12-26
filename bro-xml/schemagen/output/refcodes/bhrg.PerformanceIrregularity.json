@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrg:PerformanceIrregularity",
+  "name": "BHRG_BijzonderheidUitvoering",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3APerformanceIrregularity",
+  "codes": [
+    {
+      "code": "massaProefstuk",
+      "description": "De massa van het proefstuk is kleiner dan de procedure voorschrijft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "materiaalVerloren",
+      "description": "Er is een correctie op de verdeling van de fractie groter dan 63 μm toegepast omdat tijdens het zeven een klein deel (niet meer dan 1 %) van het materiaal verloren is gegaan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onvoldoendeDroog",
+      "description": "Het watergehalte van het proefstuk is na droging op 60 °C groter dan 3 %. Er bestaat de kans dat het materiaal bij 105 °C niet volledig droog is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sequentieelUitgevoerd",
+      "description": "De bepaling is na een andere bepaling op hetzelfde materiaal uitgevoerd. Het kan zijn dat er materiaal verloren is gegaan. De bepaling is hierdoor minder nauwkeurig.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "volumeProefstuk",
+      "description": "Het volume van het proefstuk is kleiner dan de procedure voorschrijft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterWeggelekt",
+      "description": "Er is water uit het proefstuk gelekt na verzadiging.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

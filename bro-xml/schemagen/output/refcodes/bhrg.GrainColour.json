@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrg:GrainColour",
+  "name": "BHRG_Korrelkleur",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AGrainColour",
+  "codes": [
+    {
+      "code": "grijzeKorrels",
+      "description": "De zandkorrels zijn licht- tot donkergrijs en niet transparant.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "groeneKorrels",
+      "description": "De zandkorrels zijn licht- tot donkergroen en niet transparant.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "rozeKorrels",
+      "description": "De zandkorrels zijn lichtrood of roze en niet transparant.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "transparanteKorrels",
+      "description": "De zandkorrels zijn lichtgrijs tot kleurloos en enigszins transparant.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "witteKorrels",
+      "description": "De zandkorrels zijn wit en niet transparant.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwarteKorrels",
+      "description": "De zandkorrels zijn zwart, niet tot iets transparant en vaak dof. De korrelvorm is vergelijkbaar met de vorm van andere zandkorrels.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

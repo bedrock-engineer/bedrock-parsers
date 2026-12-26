@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:bhrgt:AnalysisProcedure",
+  "name": "BHRGT_Analyseprocedure",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AAnalysisProcedure",
+  "codes": [
+    {
+      "code": "geen",
+      "description": "De boormonsteranalyse is niet volgens een praktijkrichtlijn uitgevoerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "NPR2021",
+      "description": "De boormonsteranalyse is uitgevoerd conform de Nationale praktijkrichtlijn 2021.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

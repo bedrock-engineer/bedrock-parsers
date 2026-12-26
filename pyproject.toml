@@ -1,26 +1,27 @@
 [tool.uv.workspace]
-members = ["*/python"]
+members = ["bro-xml/python-parser", "bro-xml/schemagen"]
 
 [tool.uv.sources]
+bro-xml-schemagen = { workspace = true }
 bro-xml-parser = { workspace = true }
 
 [dependency-groups]
 dev = [
+    "bro-xml-schemagen",
     "bro-xml-parser",
+    "adbc-driver-postgresql>=1.8",
+    "duckdb>=1.4",
     "jsonschema>=4.25",
-    "marimo>=0.26.1",
-    "pydantic==2.14.4",
-    "pydantic-settings==2.16.4",
     "pytest>=9",
-    "pyyaml>=6",
     "ruff>=0.14",
+    "zstandard>=0.25",
 ]
 
-[tool.ruff.lint.per-file-ignores]
-# marimo shows a cell's last expression and ends every cell with `return`
-"*_mo.py" = ["B018", "PLR1711", "RET501"]
-
 [tool.pytest.ini_options]
-testpaths = ["*/python", "*/scripts"]
-# marimo notebooks hold their own tests
-python_files = ["test_*.py", "*_mo.py"]
+testpaths = ["bro-xml/python-parser", "bro-xml/schemagen"]
+# every package has its own tests/ folder, so test module names repeat
+addopts = ["--import-mode=importlib"]
+
+[tool.ruff.lint.per-file-ignores]
+# marimo writes the SQL of a cell as an f-string, also without variables in it
+"bro-xml/notebooks/*_mo.py" = ["F541"]

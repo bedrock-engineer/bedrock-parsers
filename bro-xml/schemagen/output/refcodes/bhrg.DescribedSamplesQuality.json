@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrg:DescribedSamplesQuality",
+  "name": "BHRG_KwaliteitBeschrevenMonsters",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ADescribedSamplesQuality",
+  "codes": [
+    {
+      "code": "deelsOngeroerd",
+      "description": "Een niet nader gespecificeerd deel van de monsters is ongeroerd.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geroerd",
+      "description": "De beschrijving is gemaakt van geroerde boormonsters.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "De beschrijving is gemaakt van boormonsters waarvan de monsterkwaliteit niet bekend is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "ongeroerd",
+      "description": "De beschrijving is gemaakt van ongeroerde boormonsters.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

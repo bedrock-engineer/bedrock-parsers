@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:gar:LimitSymbol",
+  "name": "GAR_LimietSymbool",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agar%3ALimitSymbol",
+  "codes": [
+    {
+      "code": "GT",
+      "description": "De gemeten waarde is groter dan de hoogste rapportagegrens welke is ingevuld bij het attribuut waarde.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "LT",
+      "description": "De gemeten waarde is kleiner dan de laagste rapportagegrens welke is ingevuld bij het attribuut waarde.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

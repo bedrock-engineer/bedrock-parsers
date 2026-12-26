@@ -1,0 +1,24 @@
+{
+  "$comment": "BRO's XSD for FRD and what BRO publishes about FRD beside its XSD, each with where BRO says so. Everything else is generated from the XSD.",
+  "xsd": "https://schema.broservices.nl/xsd/dsfrd/1.0/dsfrd-messages.xsd",
+  "records": {
+    "source": {
+      "description": "BRO publishes a SWE DataRecord for each of FRD's two kinds of CSV block next to the XSD: the measurement series of an electromagnetic measurement, and the apparent formation resistance series calculated from either kind of measurement. Documents name each block's record (swe:elementType/@name, @xlink:href). The XSD types the blocks as a generic swe:DataArray.",
+      "url": "https://schema.broservices.nl/xsd/frdcommon/1.0/"
+    },
+    "objectProperties": {
+      "relatedElectromagneticMeasurement.measurementSeries": {
+        "href": "https://schema.broservices.nl/xsd/frdcommon/1.0/ElectromagneticMeasurementRecord.xml",
+        "name": "ElectromagneticMeasurementRecord"
+      },
+      "relatedElectromagneticMeasurement.relatedCalculatedApparentFormationResistance.apparentFormationResistanceSeries": {
+        "href": "https://schema.broservices.nl/xsd/frdcommon/1.0/ApparentFormationResistanceRecord.xml",
+        "name": "ApparentFormationResistanceRecord"
+      },
+      "relatedGeoElectricMeasurement.relatedCalculatedApparentFormationResistance.apparentFormationResistanceSeries": {
+        "href": "https://schema.broservices.nl/xsd/frdcommon/1.0/ApparentFormationResistanceRecord.xml",
+        "name": "ApparentFormationResistanceRecord"
+      }
+    }
+  }
+}

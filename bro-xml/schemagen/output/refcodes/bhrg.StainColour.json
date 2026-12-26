@@ -1,0 +1,98 @@
+{
+  "uri": "urn:bro:bhrg:StainColour",
+  "name": "BHRG_Vlekkleur",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AStainColour",
+  "codes": [
+    {
+      "code": "blauw",
+      "description": "Blauw zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruin",
+      "description": "Bruin zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruinTotBijnaZwart",
+      "description": "De vlekken zijn bruin tot bijna zwart.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkerbruinTotPaars",
+      "description": "De vlekken zijn donkerbruin tot paars.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "donkergeelTotOkergeel",
+      "description": "De vlekken zijn donkergeel tot okergeel.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geel",
+      "description": "Geel zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geelTotLichtgeel",
+      "description": "De vlekken zijn geel tot lichtgeel.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grijs",
+      "description": "De vlekken zijn grijs.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "groen",
+      "description": "Groen zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "De vlekkleur is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "oranje",
+      "description": "Oranje zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "oranjeroodTotRoodbruin",
+      "description": "De vlekken zijn oranjerood tot roodbruin, roestkleurig.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "rood",
+      "description": "Rood zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "wit",
+      "description": "Wit zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwart",
+      "description": "Zwart zoals gebruikt voor archiefgegevens.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

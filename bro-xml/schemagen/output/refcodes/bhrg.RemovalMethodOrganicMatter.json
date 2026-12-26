@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrg:RemovalMethodOrganicMatter",
+  "name": "BHRG_VerwijderingsmethodeOrganischeStof",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ARemovalMethodOrganicMatter",
+  "codes": [
+    {
+      "code": "H2O2_15procent",
+      "description": "Organische stof is verwijderd met H2O2 (15 %).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "handmatig",
+      "description": "Organische stof is handmatig verwijderd en enkel grove bestanddelen zijn verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietVerwijderd",
+      "description": "Organische stof is niet verwijderd.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

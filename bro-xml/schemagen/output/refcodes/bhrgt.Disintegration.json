@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:Disintegration",
+  "name": "BHRGT_Desintegratie",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADisintegration",
+  "codes": [
+    {
+      "code": "gedeeltelijkUiteengevallen",
+      "description": "Het gesteentemateriaal is gedeeltelijk bros geworden en kan met de hand in losse brokken worden gebroken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietUiteengevallen",
+      "description": "Geen zichtbare desintegratie van gesteentemateriaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "volledigUiteengevallen",
+      "description": "Het gesteentemateriaal is volledig bros geworden en valt onder druk met de hand in de samenstellende korrels uiteen. Gedraagt zich als grond.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

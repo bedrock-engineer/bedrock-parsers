@@ -1,0 +1,92 @@
+{
+  "uri": "urn:bro:gar:Colour",
+  "name": "GAR_Kleur",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agar%3AColour",
+  "codes": [
+    {
+      "code": "beige",
+      "description": "beige",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "blauw",
+      "description": "blauw",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bruin",
+      "description": "bruin",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "creme",
+      "description": "creme",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geel",
+      "description": "geel",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grijs",
+      "description": "grijs",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "groen",
+      "description": "groen",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleurloos",
+      "description": "kleurloos",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "oranje",
+      "description": "oranje",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "paars",
+      "description": "paars",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "roestbruin",
+      "description": "roestbruin",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "rood",
+      "description": "rood",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wit",
+      "description": "wit",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwart",
+      "description": "zwart",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

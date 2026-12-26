@@ -1,0 +1,16 @@
+{
+  "table": {
+    "conePenetrometerSurvey/parameters": "25 flags for which result columns were measured; as survey columns they would read as values."
+  },
+  "tables": {
+    "conePenetrometerSurvey/conePenetrationTest/cptResult": "result",
+    "conePenetrometerSurvey/dissipationTest/disResult": "dissipation_test_result"
+  },
+  "omit": {
+    "conePenetrometerSurvey/type": "From O&M's sampling feature; BRO does not use it.",
+    "conePenetrometerSurvey/sampledFeature": "From O&M's sampling feature; BRO does not use it.",
+    "conePenetrometerSurvey/relatedObservation": "From O&M's sampling feature; BRO does not use it.",
+    "conePenetrometerSurvey/relatedSamplingFeature": "From O&M's sampling feature; BRO does not use it.",
+    "conePenetrometerSurvey/parameter": "From O&M's sampling feature; BRO does not use it."
+  }
+}

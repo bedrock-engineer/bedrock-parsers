@@ -1,0 +1,39 @@
+{
+  "$comment": "BRO's XSD for GLD and what BRO publishes about GLD beside its XSD, each with where BRO says so. The observation is generated from the XSD through BRO's own O&M, WaterML 2.0, GML, SWE and ISO 19139 profiles.",
+  "xsd": "https://schema.broservices.nl/xsd/dsgld/1.0/dsgld-messages.xsd",
+  "elements": {
+    "source": {
+      "description": "BRO's GLD documents: each slot BRO's profiles leave open (an abstract head, xs:any, an untyped element) holds this element (bro-xml/testdata/gld, and GLD000000010000 from BRO's API)."
+    },
+    "objectProperties": {
+      "observation.metadata": "wml2:ObservationMetadata",
+      "observation.phenomenonTime": "gml:TimePeriod",
+      "observation.procedure": "wml2:ObservationProcess",
+      "observation.result": "wml2:MeasurementTimeseries",
+      "observation.result.point.metadata.qualifier": "swe:Category"
+    }
+  },
+  "decodes": {
+    "source": {
+      "description": "BRO's GLD documents: BRO fills the untyped NamedValue values with coded values (bro-xml/testdata/gld). Catalogus Grondwaterstandonderzoek §5.3.10.1 tijdstip meting: the time of each measurement (wml2:time) has the domain DatumTijd, a date with a time and the time zone (§4.1.7). The XSD's GML type also allows a date, a year, a URI or a number there.",
+      "url": "https://docs.geostandaarden.nl/bro/gld/"
+    },
+    "objectProperties": {
+      "observation.metadata.parameter.value": "code",
+      "observation.procedure.parameter.value": "code",
+      "observation.parameter.value": "code",
+      "observation.result.point.time": "dateTime"
+    }
+  },
+  "ids": {
+    "source": {
+      "description": "Catalogus Grondwaterstandonderzoek (GLD) §5.3.5.1 observatie ID, §5.3.8.1 observatieproces ID, §5.3.9.1 tijdmeetwaardereeks ID: each \"het door de bronhouder aangeleverde identificerend gegeven\", authentic and unique within the GLD; the gml:id carries it. BRO's API addresses an observation by it: /gm/gld/v1/objects/{broId}/observations/{observationId}.",
+      "url": "https://docs.geostandaarden.nl/bro/gld/"
+    },
+    "objectProperties": [
+      "observation",
+      "observation.procedure",
+      "observation.result"
+    ]
+  }
+}

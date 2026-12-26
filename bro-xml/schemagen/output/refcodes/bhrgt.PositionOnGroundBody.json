@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrgt:PositionOnGroundBody",
+  "name": "BHRGT_LiggingOpGrondlichaam",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3APositionOnGroundBody",
+  "codes": [
+    {
+      "code": "binnenteen",
+      "description": "De binnenteen is de overgang van het talud naar het maaiveld aan de binnenzijde (bij dijken de landzijde) van het grondlichaam.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "buitenteen",
+      "description": "De buitenteen is de overgang van het talud naar het maaiveld aan de buitenzijde (bij dijken de waterzijde) van het grondlichaam.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kruin",
+      "description": "De top of het hoogste vlak van het grondlichaam.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "talud",
+      "description": "De zijwand van het grondlichaam.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "teen",
+      "description": "De overgang van het talud naar het maaiveld, niet nader gespecificeerd naar binnen- of buitenkant.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

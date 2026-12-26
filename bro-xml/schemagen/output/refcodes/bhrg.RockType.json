@@ -1,0 +1,50 @@
+{
+  "uri": "urn:bro:bhrg:RockType",
+  "name": "BHRG_SoortGesteente",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ARockType",
+  "codes": [
+    {
+      "code": "kalksteen",
+      "description": "Het gesteente bestaat voornamelijk uit calciumcarbonaat (CaCO3, kalk). Hieronder vallen alle kalkstenen met uitzondering van mergel, dat apart onderscheiden wordt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenMergel",
+      "description": "Het gesteente bestaat voornamelijk uit calciumcarbonaat (CaCO3, kalk), een soort kalksteen die vrij zacht is, grofkorrelig, brokkelig en lichtgekleurd  met veel herkenbare mariene fossielen. Staat ook wel bekend als tufkalk of krijtkalk.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenNietGespecificeerd",
+      "description": "Het gesteente bestaat voornamelijk uit calciumcarbonaat (CaCO3, kalk). Hieronder vallen alle kalkstenen, ook mergel.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenNietGespecificeerd",
+      "description": "Het gesteente bestaat voornamelijk uit siliciklastisch materiaal waarvan de korrels niet met een loep zichtbaar zijn. Het is ontstaan door de compactie en/of verkitting van klei; hieronder valt ook schalie.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenNietGespecificeerd",
+      "description": "Het gesteente bestaat uit siliciklastisch materiaal en dat bestaat voor het grootste deel uit korrels die kleiner zijn dan 0,063 mm en die een mes krassen of tussen de tanden knarsen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vuursteen",
+      "description": "Het gesteente bestaat uit microkristallijne (fijn verdeelde), opake kwarts; komt meestal voor als knollen of platen in mergels of andere kalksteen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenNietGespecificeerd",
+      "description": "Het gesteente bestaat uit siliciklastisch materiaal en dat bestaat voor het grootste deel uit kwartskorrels met een mediaan die tussen 0,063 en 2 mm ligt.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

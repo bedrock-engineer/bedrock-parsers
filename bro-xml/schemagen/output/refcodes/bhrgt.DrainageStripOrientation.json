@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:DrainageStripOrientation",
+  "name": "BHRGT_PlaatsingDrainagestrook",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADrainageStripOrientation",
+  "codes": [
+    {
+      "code": "diagonaal35tot60graden",
+      "description": "De drainagestroken zijn diagonaal in een hoek tussen 35 en 60 graden rondom het proefstuk geplaatst.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "diagonaal60tot80graden",
+      "description": "De drainagestroken zijn diagonaal in een hoek tussen 60 en 80 graden rondom het proefstuk geplaatst.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verticaal",
+      "description": "De drainagestroken zijn verticaal aan de buitenkant van het proefstuk geplaatst.  ",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

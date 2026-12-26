@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrg:SampleMoistness",
+  "name": "BHRG_Monstervochtigheid",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ASampleMoistness",
+  "codes": [
+    {
+      "code": "onbekend",
+      "description": "De vochtigheidstoestand van het materiaal is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uitgedroogd",
+      "description": "Het materiaal bevat vocht maar vertoont ook sporen van krimp of vlekken die erop wijzen dat een deel van het vocht verdampt is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veldvochtig",
+      "description": "Het materiaal is net zo vochtig als het materiaal dat direct uit het boorgat komt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "volledigUitgedroogd",
+      "description": "Het materiaal bevat geen vocht.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

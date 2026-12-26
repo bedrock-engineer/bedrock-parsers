@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:gmw:ElectrodeStatus",
+  "name": "GMW_Elektrodestatus",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3AElectrodeStatus",
+  "codes": [
+    {
+      "code": "gebruiksklaar",
+      "description": "De elektrode is klaar voor het doen van metingen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietGebruiksklaar",
+      "description": "De elektrode is niet klaar voor het doen van metingen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend wat de status van de elektrode is.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

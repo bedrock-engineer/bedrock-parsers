@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bedrock-parsers:relational-schema",
+  "title": "Relational schema",
+  "description": "The tables that the objects of one BRO type become, generated from its object schema and our decisions for that BRO type. Keys that would be empty are left out. JSON Schema cannot check that a key names a column or table that is in the file: schemagen's tests do.",
+  "type": "object",
+  "required": ["name", "tables"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "description": "The BRO type, as its object schema is named (cpt, bhrgt, gmw, …), or source-file for the table of the files themselves.",
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z]+)*$"
+    },
+    "source": {
+      "description": "What the object schema was generated from: its bedrock:source.",
+      "type": "object"
+    },
+    "tables": {
+      "description": "Every table, each after the tables it points to.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/table" }
+    },
+    "omitted": {
+      "description": "What the object schema has and no table does.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["objectPath", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "objectPath": {
+            "description": "Where it is in the object.",
+            "$ref": "#/$defs/objectPath"
+          },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "description": "A table or column name: snake_case, and at most 63 characters, the least of the common databases (Postgres). Usable in SQL without quotes, apart from the reserved words the generator refuses.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 63
+    },
+    "names": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/name" }
+    },
+    "objectPath": {
+      "description": "Where something is in the object: the names of the object properties on the way to it, each after a /. A JSON Pointer, except that it says nothing about the items of a list.",
+      "type": "string",
+      "pattern": "^(/[^/]+)+$"
+    },
+    "table": {
+      "type": "object",
+      "required": ["name", "columns", "primaryKey"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "objectPath": {
+          "description": "Where the objects of this table are, inside the object of the table that its foreign key points to. Not in the main table, which has one row for the whole object. Not in a table of an object that occurs in several places either: there each foreign key has its own.",
+          "$ref": "#/$defs/objectPath"
+        },
+        "description": {
+          "description": "The object's description in the object schema.",
+          "type": "string",
+          "minLength": 1
+        },
+        "columns": {
+          "description": "Every column, those of the keys first.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/column" }
+        },
+        "primaryKey": {
+          "description": "object_hash, then the index of each list the table lies in, outermost first.",
+          "$ref": "#/$defs/names"
+        },
+        "foreignKeys": {
+          "description": "The table that the object of a row lies in. When the same object occurs in several places, there is one for each, and each row points to one of them. The main table has none.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/foreignKey" }
+        },
+        "choice": {
+          "description": "Groups of columns that hold alternatives of one value.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "points": {
+          "description": "Groups of columns that are one location. A database with geometry can make a point of each.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/point" }
+        }
+      },
+      "if": { "required": ["objectPath"] },
+      "then": {
+        "required": ["foreignKeys"],
+        "properties": {
+          "foreignKeys": { "maxItems": 1, "items": { "properties": { "objectPath": false } } }
+        }
+      },
+      "else": {
+        "properties": {
+          "foreignKeys": {
+            "anyOf": [
+              { "minItems": 2, "items": { "required": ["objectPath"] } },
+              { "items": { "properties": { "objectPath": false } } }
+            ]
+          }
+        }
+      }
+    },
+    "column": {
+      "type": "object",
+      "required": ["name", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "type": {
+          "description": "The Arrow type of the column. A database has its own type for each.",
+          "enum": ["string", "bool", "int32", "float64", "binary", "date32", "list<string>", "timestamp[us, tz=UTC]"]
+        },
+        "nullable": {
+          "description": "Only there when it is false: then every row has a value.",
+          "const": false
+        },
+        "minLength": { "type": "integer", "minimum": 1 },
+        "maxLength": { "type": "integer", "minimum": 1 },
+        "unit": {
+          "description": "The unit of every value (bedrock:unit in the object schema).",
+          "type": "string",
+          "minLength": 1
+        },
+        "codeList": {
+          "description": "The code list that every value is a code of (its codeSpace in the object schema).",
+          "type": "string",
+          "minLength": 1
+        },
+        "default": {
+          "description": "The SQL expression that the database fills in. The parser leaves such a column out.",
+          "const": "current_timestamp"
+        },
+        "objectPath": {
+          "description": "Where the value is inside the object of the table. Not in a column that is only part of a key.",
+          "$ref": "#/$defs/objectPath"
+        },
+        "description": {
+          "description": "The object property's description in the object schema.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "foreignKey": {
+      "type": "object",
+      "required": ["columns", "references"],
+      "additionalProperties": false,
+      "properties": {
+        "columns": { "$ref": "#/$defs/names" },
+        "references": {
+          "type": "object",
+          "required": ["table", "columns"],
+          "additionalProperties": false,
+          "properties": {
+            "table": { "$ref": "#/$defs/name" },
+            "columns": {
+              "description": "The primary key of that table, in the same order as the columns that point to it.",
+              "$ref": "#/$defs/names"
+            }
+          }
+        },
+        "objectPath": {
+          "description": "Where the objects of this table are, inside the object of the table that this foreign key points to.",
+          "$ref": "#/$defs/objectPath"
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": ["columns"],
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "description": "The alternatives: at most one has a value.",
+          "$ref": "#/$defs/names",
+          "minItems": 2
+        },
+        "nullable": {
+          "description": "Only there when it is false: then exactly one has a value.",
+          "const": false
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "required": ["name", "x", "y", "epsg"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "The name for the point, which a database with geometry can give a column of it.",
+          "$ref": "#/$defs/name"
+        },
+        "x": { "description": "The column of the easting or longitude.", "$ref": "#/$defs/name" },
+        "y": { "description": "The column of the northing or latitude.", "$ref": "#/$defs/name" },
+        "epsg": { "description": "The column of the CRS, such as EPSG:28992.", "$ref": "#/$defs/name" },
+        "crs": {
+          "description": "The CRS that every row has. Only there when the object schema fixes it.",
+          "type": "string",
+          "pattern": "^EPSG:[0-9]+$"
+        }
+      }
+    }
+  }
+}

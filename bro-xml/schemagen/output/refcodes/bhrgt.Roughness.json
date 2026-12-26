@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:bhrgt:Roughness",
+  "name": "BHRGT_Ruwheid",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ARoughness",
+  "codes": [
+    {
+      "code": "glad",
+      "description": "De oppervlakte van de korrel is glad.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ruw",
+      "description": "De oppervlakte van de korrel is ruw.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

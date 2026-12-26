@@ -1,0 +1,993 @@
+{
+  "registrationObject": "GMN_PO",
+  "broId": "GMN000000005676",
+  "deliveryAccountableParty": "51048329",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO",
+  "name": "Grondwatermonitoring Kanaal Almelo - De Haandrik",
+  "deliveryContext": {"code": "waterwetPeilbeheer", "codeSpace": "urn:bro:gmn:DeliveryContext"},
+  "monitoringPurpose": {"code": "gevolgenPeilbeheer", "codeSpace": "urn:bro:gmn:MonitoringPurpose"},
+  "groundwaterAspect": {"code": "kwantiteit", "codeSpace": "urn:bro:gmn:GroundwaterAspect"},
+  "monitoringNetHistory": {
+    "startDateMonitoring": "2024-11-19",
+    "endDateMonitoring": null,
+    "intermediateEvent": []
+  },
+  "registrationHistory": {
+    "objectRegistrationTime": "2025-12-11T15:37:18+01:00",
+    "registrationStatus": {"code": "aangevuld", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": "2026-02-24T10:43:03+01:00",
+    "registrationCompletionTime": null,
+    "corrected": true,
+    "latestCorrectionTime": "2026-02-19T08:55:30+01:00",
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "measuringPoint": [
+    {
+      "measuringPointCode": "_85285_HB004PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098946", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB006PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098876", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB001PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098920", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB003PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098892", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB061PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098916", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB033PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098955", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB076PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098954", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB021PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098863", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB007PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098922", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB013PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098947", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB002PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098905", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB084PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098950", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB014PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098861", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB080PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098870", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB069PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098886", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB096PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098938", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB079PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098939", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB088PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098887", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB078PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098927", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB062PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098868", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB023PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098957", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB010PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098948", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB011PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098903", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB011PB02",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098903", "tubeNumber": 2, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB047PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098867", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB058PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098941", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB041PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098894", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB055PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098901", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB082PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098926", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB024PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098944", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB070PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098918", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB059PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098924", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB066PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098904", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB035PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098943", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB037PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098917", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB040PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098907", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB040PB02",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098907", "tubeNumber": 2, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB009PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098928", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB063PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098958", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB085PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098932", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB032PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098908", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB057PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098872", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB057PB02",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098872", "tubeNumber": 2, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB048PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098940", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB038PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098889", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB083PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098933", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB097PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098906", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB053PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098893", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB049PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098882", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB052PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098881", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB029PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098952", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB029PB02",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098952", "tubeNumber": 2, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB090PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098915", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB067PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098929", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB039PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098879", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB050PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098898", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB016PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098934", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB098PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098888", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB072PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098897", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB094PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098871", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB093PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098874", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB022PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098956", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB022PB02",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098956", "tubeNumber": 2, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB030PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098942", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB027PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098891", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB034PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098930", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB034PB02",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098930", "tubeNumber": 2, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB095PB01",
+      "startDate": "2024-11-19",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098910", "tubeNumber": 1, "startDate": "2024-11-19", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB025PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098925", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB025PB02",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098925", "tubeNumber": 2, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB068PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098883", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB073PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098896", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB046PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098884", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB015PB02",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098866", "tubeNumber": 2, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB020PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098895", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB020PB02",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098895", "tubeNumber": 2, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB071PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098900", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB045PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098899", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB060PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098936", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB081PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098869", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB043PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098902", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB075PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098931", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB051PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098890", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB018PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098911", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB077PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098865", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB065PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098877", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB089PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098864", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB056PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098951", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB044PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098949", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB091PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098909", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB008PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098923", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB064PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098913", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB036PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098921", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB031PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098912", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB017PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098945", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB086PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098919", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB015PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098866", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB087PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098862", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB074PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098880", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB017PB02",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098945", "tubeNumber": 2, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB092PB01",
+      "startDate": "2025-02-10",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098935", "tubeNumber": 1, "startDate": "2025-02-10", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB005PB01",
+      "startDate": "2025-02-11",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098914", "tubeNumber": 1, "startDate": "2025-02-11", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB012PB01",
+      "startDate": "2025-02-11",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098885", "tubeNumber": 1, "startDate": "2025-02-11", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB019PB02",
+      "startDate": "2025-02-12",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098875", "tubeNumber": 2, "startDate": "2025-02-12", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB054PB01",
+      "startDate": "2025-02-12",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098873", "tubeNumber": 1, "startDate": "2025-02-12", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB028PB01",
+      "startDate": "2025-02-12",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098937", "tubeNumber": 1, "startDate": "2025-02-12", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB042PB01",
+      "startDate": "2025-02-12",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098878", "tubeNumber": 1, "startDate": "2025-02-12", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB019PB01",
+      "startDate": "2025-02-12",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098875", "tubeNumber": 1, "startDate": "2025-02-12", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB026PB01",
+      "startDate": "2025-02-25",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098953", "tubeNumber": 1, "startDate": "2025-02-25", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB026PB02",
+      "startDate": "2025-02-25",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000098953", "tubeNumber": 2, "startDate": "2025-02-25", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB227PB01",
+      "startDate": "2025-07-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000111013", "tubeNumber": 1, "startDate": "2025-07-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB227PB02",
+      "startDate": "2025-07-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000111013", "tubeNumber": 2, "startDate": "2025-07-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB246PB01",
+      "startDate": "2025-07-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000111017", "tubeNumber": 1, "startDate": "2025-07-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB252PB01",
+      "startDate": "2025-07-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000111016", "tubeNumber": 1, "startDate": "2025-07-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB272PB01",
+      "startDate": "2025-07-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000111015", "tubeNumber": 1, "startDate": "2025-07-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB263PB01",
+      "startDate": "2025-07-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000111014", "tubeNumber": 1, "startDate": "2025-07-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB205PB01",
+      "startDate": "2025-07-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000111019", "tubeNumber": 1, "startDate": "2025-07-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB212PB01",
+      "startDate": "2025-07-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000111018", "tubeNumber": 1, "startDate": "2025-07-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB223PB01",
+      "startDate": "2025-07-01",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000111012", "tubeNumber": 1, "startDate": "2025-07-01", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "_85285_HB228PB01",
+      "startDate": "2025-07-18",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000111011", "tubeNumber": 1, "startDate": "2025-07-18", "endDate": null}
+      ]
+    }
+  ]
+}

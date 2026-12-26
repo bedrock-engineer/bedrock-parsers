@@ -1,0 +1,476 @@
+{
+  "uri": "urn:bro:bhrg:SoilNameNEN5104",
+  "name": "BHRG_GrondsoortNEN5104",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ASoilNameNEN5104",
+  "codes": [
+    {
+      "code": "blokken",
+      "description": "Grond die voor meer dan 50 % van de massa uit blokken, voor een onbepaald deel uit minder grof mineraal materiaal bestaat en een onbepaald deel organische stof bevat. Deze grondsoort zou gezien, de grootte van blokken, in boringen eigenlijk niet voor mogen komen. De namen van zeer grove gronden zijn toegevoegd (blokken, keien en keitjes) als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "bruinkoolNietGespecificeerd",
+      "description": "Grond die voor minimaal 15 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat en voor een onbepaald deel uit mineraal materiaal. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "detritusNietGespecificeerd",
+      "description": "Grond die voor minimaal 15 % van de massa uit organische stof die vezelig is en geen samenhang vertoont bestaat en voor een onbepaald deel uit mineraal materiaal. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "dy",
+      "description": "Grond die vrijwel volledig uit organische stof bestaat, amorf en zwartig is en een geleiachtige consistentie heeft. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grindNietGespecificeerd",
+      "description": "Grond die voor meer dan 30 % van het massa uit grind bestaat, waarvan het aandeel silt plus lutum en zand niet bekend is en niet veel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grondNietGespecificeerd",
+      "description": "Grond die niet nader geclassificeerd is volgens de NEN 5104. Er zijn andere kenmerken beschreven die in andere attributen opgenomen zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grondNietGespecificeerdKleiig",
+      "description": "Grond die niet nader geclassificeerd is volgens de NEN 5104, waar een kleiig aandeel in is benoemd. Er zijn andere kenmerken beschreven die in andere attributen opgenomen zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grondNietGespecificeerdSiltig",
+      "description": "Grond die niet nader geclassificeerd is volgens de NEN 5104, waar een siltig aandeel in is benoemd. Er zijn andere kenmerken beschreven die in andere attributen opgenomen zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "grondNietGespecificeerdZandig",
+      "description": "Grond die niet nader geclassificeerd is volgens de NEN 5104, waar een zandig aandeel in is benoemd. Er zijn andere kenmerken beschreven die in andere attributen opgenomen zijn.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "gyttjaNietGespecificeerd",
+      "description": "Grond die voor minimaal 15 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat en voor een onbepaald deel uit mineraal materiaal. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keienNietGespecificeerd",
+      "description": "Grond die voor meer dan 50 % van de massa uit keien, voor een onbepaald deel uit minder grof mineraal materiaal bestaat en een onbepaald deel organische stof bevat. De namen van zeer grove gronden zijn toegevoegd (blokken, keien en keitjes) als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesNietGespecificeerd",
+      "description": "Grond die voor meer dan 50 % van de massa uit keitjes, voor een onbepaald deel uit minder grof mineraal materiaal bestaat en een onbepaald deel organische stof bevat. In de NEN 5104 worden keitjes overigens stenen genoemd. De namen van zeer grove gronden zijn toegevoegd (blokken, keien en keitjes) als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigeBruinkool",
+      "description": "Grond die voor 15 tot 70 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat, en voor meer dan 5 % uit lutum bestaat. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigeDetritus",
+      "description": "Grond die voor 15 tot 70 % van de massa uit organische stof die vezelig is en geen samenhang bestaat, en voor meer dan 5 % uit lutum bestaat. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigeGyttja",
+      "description": "Grond die voor 15 tot 70 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, en voor meer dan 5 % uit lutum bestaat. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigVeen",
+      "description": "Grond die voor 15 tot 70 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, en voor meer dan 5 % uit lutum bestaat. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigZand",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor minimaal 82,5 % van de massa uit zand, voor 5 tot 8 % uit lutum en voor maximaal 12,5 % uit silt bestaat. De namen van gronden waarvan het aandeel van bijmengsels niet is bepaald (niet gespecificeerd) zijn toegevoegd als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kleiNietGespecificeerd",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 8 % van de massa uit lutum bestaat. Het aandeel zand is niet bekend. De namen van gronden waarvan de bijmengsels niet zijn bepaald (niet gespecificeerd) zijn toegevoegd als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "leemNietGespecificeerd",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 42 % uit silt bestaat, voor maximaal 25 % uit lutum en voor maximaal 50 % uit zand bestaat, maar waarvan de precieze verhouding tussen de hoeveelheden zand, silt en lutum niet goed in woorden is uit te drukken. De namen van gronden waarvan de bijmengsels niet zijn bepaald (niet gespecificeerd) zijn toegevoegd als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigSiltigeKlei",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 35 % van de massa uit lutum bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigSiltigZand",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 82,5 en 90 % van de massa uit zand, voor maximaal 5 % uit lutum en voor tussen 10 en 17,5 % uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigZandigeKlei",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 12 en 17,5 % van de massa uit lutum, voor meer dan 50 % uit zand en voor de rest uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigZandigeSchelpen",
+      "description": "Grond die voor meer dan 30 % van het massa uit schelpen (fragmenten groter of gelijk aan 2 mm), voor minder dan 20 % uit silt plus lutum en voor 10 tot 30 % uit zand bestaat en niet veel organische stof bevat. De namen van schelprijke gronden zijn toegevoegd (schelpen) als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigZandigGrind",
+      "description": "Grond die voor meer dan 30 % van het massa uit grind, voor minder dan 20 % uit silt plus lutum en voor 10 tot 30 % uit zand bestaat en niet veel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalarmeBruinkool",
+      "description": "Grond die voor meer dan 35 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat, voor maximaal 30 % uit lutum en voor maximaal 65 % uit silt plus zand. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalarmeDetritus",
+      "description": "Grond die voor meer dan 35 % van de massa uit organische stof die vezelig is en geen samenhang bestaat, voor maximaal 30 % uit lutum en voor maximaal 65 % uit silt plus zand. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalarmeGyttja",
+      "description": "Grond die voor meer dan 35 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, voor maximaal 30 % uit lutum en voor maximaal 65 % uit silt plus zand. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalarmVeen",
+      "description": "Grond die voor meer dan 35 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor maximaal 30 % uit lutum en voor maximaal 65 % uit silt plus zand. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalrijkeBruinkool",
+      "description": "Grond die voor 15 tot 70% van de massa uit organisch stof die vezelig is en samenhang vertoont en ingekoold is bestaat, en voor 30 tot 85 % uit mineraal materiaal, maar waarvan de verhouding lutum, silt en zand niet is bepaald. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalrijkeDetritus",
+      "description": "Grond die voor 15 tot 70% van de massa uit organisch stof die vezelig is en geen samenhang bestaat, en voor 30 tot 85 % uit mineraal materiaal, maar waarvan de verhouding lutum, silt en zand niet is bepaald. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalrijkeGyttja",
+      "description": "Grond die voor 15 tot 70% van de massa uit organisch stof die fijnkorrelig is en samenhang vertoont bestaat, en voor 30 tot 85 % uit mineraal materiaal, maar waarvan de verhouding lutum, silt en zand niet is bepaald. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "mineraalrijkVeen",
+      "description": "Grond die voor 15 tot 70% van de massa uit organisch stof die vezelig is en samenhang vertoont bestaat, en voor 30 tot 85 % uit mineraal materiaal, maar waarvan de verhouding lutum, silt en zand niet is bepaald. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "schelpenNietGespecificeerd",
+      "description": "Grond die voor meer dan 30 % van het massa uit schelpen (fragmenten groter of gelijk aan 2 mm) bestaat, waarvan het aandeel silt plus lutum en zand niet bekend is en niet veel organische stof bevat. De namen van schelprijke gronden zijn toegevoegd (schelpen) als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "siltigeKlei",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 25 % van de massa uit lutum bestaat. Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, tussen 8 en 25 % van de massa uit lutum, tussen 25 en 75 % uit silt en voor minder dan 50 % uit zand bestaat, maar waarvan de precieze verhouding tussen de hoeveelheden zand, silt en lutum niet goed in woorden is uit te drukken. De namen van gronden waarvan het aandeel van bijmengsels niet is bepaald (niet gespecificeerd) zijn toegevoegd als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "siltigeSchelpen",
+      "description": "Grond die voor meer dan 30 % van de massa uit schelpen (fragmenten groter of gelijk aan 2 mm), voor meer dan 20 % uit silt plus lutum en voor minder dan 20 % uit zand bestaat en niet veel organische stof bevat. De namen van schelprijke gronden zijn toegevoegd (schelpen) als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "siltigGrind",
+      "description": "Grond die voor meer dan 30 % van de massa uit grind, voor meer dan 20 % uit silt plus lutum en voor minder dan 20 % uit zand bestaat en niet veel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "siltigZand",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 50 en 92 % van de massa uit zand, voor maximaal 8 % uit lutum en voor maximaal 50 % uit silt bestaat. De namen van gronden waarvan het aandeel van bijmengsels niet is bepaald (niet gespecificeerd) zijn toegevoegd als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkKleiigeBruinkool",
+      "description": "Grond die voor 15 tot 45 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat, voor minder dan 77,5 % uit silt plus zand en voor tussen 7 en 70 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkKleiigeDetritus",
+      "description": "Grond die voor 15 tot 45 % van de massa uit organische stof die vezelig is en geen samenhang bestaat, voor minder dan 77,5 % uit silt plus zand en voor tussen 7 en 70 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkKleiigeGyttja",
+      "description": "Grond die voor 15 tot 45 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, voor minder dan 77,5 % uit silt plus zand en voor tussen 7 en 70 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkKleiigVeen",
+      "description": "Grond die voor 15 tot 45 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor minder dan 77,5 % uit silt plus zand en voor tussen 7 en 70 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkSiltigeKlei",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 25 % van de massa uit lutum bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkSiltigZand",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 67,5 en 82,5 % van de massa uit zand, voor maximaal 8 % uit lutum en voor tussen 17,5 en 32,5 % uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeBruinkool",
+      "description": "Grond die voor 15 tot 25 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat, voor tussen 70 en 85 % uit silt plus zand en voor minder dan 7 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeDetritus",
+      "description": "Grond die voor 15 tot 25 % van de massa uit organische stof die vezelig is en geen samenhang bestaat, voor tussen 70 en 85 % uit silt plus zand en voor minder dan 7 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeGyttja",
+      "description": "Grond die voor 15 tot 25 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, voor tussen 70 en 85 % uit silt plus zand en voor minder dan 7 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeKlei",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 8 en 12 % van de massa uit lutum, voor meer dan 50 % uit zand en voor de rest uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeLeem",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 42 % uit silt, voor maximaal 20 % uit lutum en voor tussen 15 en 50 % uit zand bestaat, maar waarvan de precieze verhouding tussen de hoeveelheden zand, silt en lutum niet goed in woorden is uit te drukken.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeSchelpen",
+      "description": "Grond die voor meer dan 30 % van het massa uit schelpen (fragmenten groter of gelijk aan 2 mm), voor 30 tot 50 % uit zand en voor minder dan 20 % uit silt plus lutum bestaat en niet veel organische stof bevat. De namen van schelprijke gronden zijn toegevoegd (schelpen) als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigGrind",
+      "description": "Grond die voor meer dan 30 % van het massa uit grind, voor 30 tot 50 % uit zand en voor minder dan 20 % uit silt plus lutum bestaat en niet veel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigVeen",
+      "description": "Grond die voor 15 tot 25 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor tussen 70 en 85 % uit silt plus zand en voor minder dan 7 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstSiltigeKlei",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 8 en 25 % van de massa uit lutum, voor tussen 25 en 75 % uit silt en voor minder dan 50 % uit zand bestaat, maar waarvan de precieze verhouding tussen de hoeveelheden zand, silt en lutum niet goed in woorden is uit te drukken.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstSiltigZand",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 50 en 67,5 % van de massa uit zand, voor maximaal 8 % uit lutum en voor tussen 32,5 en 50 % uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstZandigeSchelpen",
+      "description": "Grond die voor meer dan 30 % van het massa uit schelpen (fragmenten groter of gelijk aan 2 mm), voor meer dan 50 % uit zand en voor minder dan 20 % uit silt plus lutum bestaat en niet veel organische stof bevat. De namen van schelprijke gronden zijn toegevoegd (schelpen) als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstZandigGrind",
+      "description": "Grond die voor meer dan 30 % van het massa uit grind, voor meer dan 50 % uit zand en voor minder dan 20 % uit silt plus lutum bestaat en niet veel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "veenNietGespecificeerd",
+      "description": "Grond die voor meer dan 15 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zandigeBruinkool",
+      "description": "Grond die voor 15 tot 40 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat, en voor minder dan 7 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zandigeDetritus",
+      "description": "Grond die voor 15 tot 40 % van de massa uit organische stof die vezelig is en geen samenhang bestaat, en voor minder dan 7 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zandigeGyttja",
+      "description": "Grond die voor 15 tot 40 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, en voor minder dan 7 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zandigeKlei",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 8% en 25 % van de massa uit lutum en voor meer dan 50 % uit zand bestaat. De namen van gronden waarvan het aandeel van bijmengsels niet is bepaald (niet gespecificeerd) zijn toegevoegd als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zandigeSchelpen",
+      "description": "Grond die voor meer dan 30 % van het massa uit schelpen (fragmenten groter of gelijk aan 2 mm) en voor minder dan 20 % uit silt plus lutum, en niet veel organische stof bevat. Het aandeel zand is niet bekend. De namen van schelprijke gronden zijn toegevoegd (schelpen) als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zandigGrind",
+      "description": "Grond die voor meer dan 30 % van het massa uit grind en voor minder dan 20 % uit silt plus lutum, en niet veel organische stof bevat. Het aandeel zand is niet bekend. De namen van gronden waarvan het aandeel van bijmengsels niet is bepaald (niet gespecificeerd) zijn toegevoegd als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zandigVeen",
+      "description": "Grond die voor 15 tot 40 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, en voor minder dan 7 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zandNietGespecificeerd",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor minimaal 50 % van de massa uit zand, voor maximaal 8 % uit lutum en voor maximaal 50 % uit silt bestaat. De namen van gronden waarvan de bijmengsels niet zijn bepaald (niet gespecificeerd) zijn toegevoegd als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakKleiigeBruinkool",
+      "description": "Grond die voor 25 tot 70 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat, voor minder dan 70 % uit silt plus zand en voor tussen 5 en 55 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakKleiigeDetritus",
+      "description": "Grond die voor 25 tot 70 % van de massa uit organische stof die vezelig is en geen samenhang bestaat, voor minder dan 70 % uit silt plus zand en voor tussen 5 en 55 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakKleiigeGyttja",
+      "description": "Grond die voor 25 tot 70 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, voor minder dan 70 % uit silt plus zand en voor tussen 5 en 55 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakKleiigVeen",
+      "description": "Grond die voor 25 tot 70 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor minder dan 70 % uit silt plus zand en voor tussen 5 en 55 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakSiltigeKlei",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 50 % van de massa uit lutum bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakSiltigZand",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor minimaal 90 % van de massa uit zand, voor maximaal 5 % uit lutum en voor maximaal 10 % uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeBruinkool",
+      "description": "Grond die voor 22,5 tot 40 % van de massa uit organische stof die vezelig is en samenhang vertoont en ingekoold is bestaat, voor tussen 55 en 77,5 % uit silt plus zand en voor minder dan 5 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeDetritus",
+      "description": "Grond die voor 22,5 tot 40 % van de massa uit organische stof die vezelig is en geen samenhang bestaat, voor tussen 55 en 77,5 % uit silt plus zand en voor minder dan 5 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeGyttja",
+      "description": "Grond die voor 22,5 tot 40 % van de massa uit organische stof die fijnkorrelig is en samenhang vertoont bestaat, voor tussen 55 en 77,5 % uit silt plus zand en voor minder dan 5 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeKlei",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor tussen 17,5 en 25 % van de massa uit lutum, voor meer dan 50 % uit zand en voor de rest uit silt bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeLeem",
+      "description": "Grond die minder dan 30 % grind en minder dan 15 % organische stof bevat en die, als die twee bestanddelen worden uitgesloten, voor meer dan 65 uit silt, voor maximaal 25 % uit lutum en voor maximaal 15 % uit zand bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeSchelpen",
+      "description": "Grond die voor meer dan 30 % van het massa uit schelpen (fragmenten groter of gelijk aan 2 mm), voor minder dan 20 % uit silt plus lutum en voor minder dan 10 % uit zand bestaat en niet veel organische stof bevat. De namen van schelprijke gronden zijn toegevoegd (schelpen) als uitbreiding op de classificatie volgens NEN 5104.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigGrind",
+      "description": "Grond die voor meer dan 30 % van het massa uit grind, voor minder dan 20 % uit silt plus lutum en voor minder dan 10 % uit zand bestaat en niet veel organische stof bevat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigVeen",
+      "description": "Grond die voor 22,5 tot 40 % van de massa uit organische stof die vezelig is en samenhang vertoont bestaat, voor tussen 55 en 77,5 % uit silt plus zand en voor minder dan 5 % uit lutum. De namen van organische gronden zijn uitgebreid. Grondsoorten die volgens NEN 5104 als veen geclassificeerd zouden moeten worden, zijn nader gespecificeerd (veen, bruinkool, detritus, dy en gyttja).",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrg:WeatheringDegree",
+  "name": "BHRG_MateVerwering",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AWeatheringDegree",
+  "codes": [
+    {
+      "code": "matigVerweerd",
+      "description": "Het schelpmateriaal is enigermate chemisch verweerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietVerweerd",
+      "description": "Het schelpmateriaal vertoont geen sporen van chemische verwering.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkVerweerd",
+      "description": "Het schelpmateriaal is verregaand chemisch verweerd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verweerd",
+      "description": "Het schelpmateriaal is chemisch verweerd, maar de mate waarin is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

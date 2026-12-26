@@ -1,0 +1,140 @@
+{
+  "uri": "urn:bro:gmw:TubeMaterial",
+  "name": "GMW_Buismateriaal",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3ATubeMaterial",
+  "codes": [
+    {
+      "code": "asbest",
+      "description": "De buis bestaat uit asbest.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "beton",
+      "description": "De buis bestaat uit beton.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gres",
+      "description": "De buis bestaat uit gres.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "hout",
+      "description": "De buis bestaat uit hout.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "houtStaal",
+      "description": "De buis bestaat uit hout en staal.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "ijzer",
+      "description": "De buis bestaat uit ijzer.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "koper",
+      "description": "De buis bestaat uit koper.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "koperStaal",
+      "description": "De buis bestaat uit koper en staal.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "messing",
+      "description": "De buis bestaat uit messing.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend uit welk type materiaal de buis bestaat.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "pe",
+      "description": "De buis bestaat uit polyethyleen, waarbij onbekend is of het high density of low density polyethyleen betreft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "peHighDensity",
+      "description": "De buis bestaat uit high density polyethyleen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "peHighDensityPvc",
+      "description": "De buis bestaat uit high density polyethyleen en pvc.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "peLowDensity",
+      "description": "De buis bestaat uit low density polyethyleen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pePvc",
+      "description": "De buis bestaat uit polyethyleen en pvc, waarbij onbekend is of het high density of low density polyethyleen betreft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pvc",
+      "description": "De buis bestaat uit polyvinylchloride.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pvcKoper",
+      "description": "De buis bestaat uit polyvinylchloride en koper.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "pvcStaal",
+      "description": "De buis bestaat uit pvc en staal.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "staal",
+      "description": "De buis bestaat uit staal, waarbij onbekend is welk type staal het betreft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "staalGegalvaniseerd",
+      "description": "De buis bestaat uit gegalvaniseerd staal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "staalRoestvrij",
+      "description": "De buis bestaat uit roestvrij staal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "teflon",
+      "description": "De buis bestaat uit teflon.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

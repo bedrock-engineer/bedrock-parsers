@@ -1,0 +1,281 @@
+{
+  "name": "gmw",
+  "source": {"xsd": "https://schema.broservices.nl/xsd/dsgmw/1.1/dsgmw-messages.xsd", "version": "1.1.4"},
+  "tables": [
+    {
+      "name": "gmw",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "registration_object", "type": "string", "nullable": false, "objectPath": "/registrationObject", "description": "The name of the element in the BRO-XML file that held the BRO entry."},
+        {"name": "bro_id", "type": "string", "nullable": false, "objectPath": "/broId"},
+        {"name": "delivery_accountable_party", "type": "string", "objectPath": "/deliveryAccountableParty"},
+        {"name": "object_id_accountable_party", "type": "string", "objectPath": "/objectIdAccountableParty"},
+        {"name": "delivery_responsible_party", "type": "string", "objectPath": "/deliveryResponsibleParty"},
+        {"name": "quality_regime", "type": "string", "nullable": false, "objectPath": "/qualityRegime"},
+        {"name": "with_prehistory", "type": "bool", "objectPath": "/withPrehistory"},
+        {"name": "delivery_context", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:DeliveryContext", "objectPath": "/deliveryContext", "description": "De rechtsgrond op basis waarvan, of bij afwezigheid daarvan, de activiteit naar aanleiding waarvan, het betreffende gegeven is aangeleverd aan de basisregistratie ondergrond.\n\nDe wetgever stipuleert dat het gegeven moet zijn vastgelegd om inzicht te geven in de relatie met de taken van een bestuursorgaan. Het gegeven geeft inzicht in de maatschappelijke betekenis van de informatie."},
+        {"name": "construction_standard", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:ConstructionStandard", "objectPath": "/constructionStandard"},
+        {"name": "initial_function", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:InitialFunction", "objectPath": "/initialFunction"},
+        {"name": "removed", "type": "bool", "nullable": false, "objectPath": "/removed"},
+        {"name": "number_of_monitoring_tubes", "type": "int32", "nullable": false, "objectPath": "/numberOfMonitoringTubes"},
+        {"name": "ground_level_stable", "type": "string", "nullable": false, "objectPath": "/groundLevelStable"},
+        {"name": "well_stability", "type": "string", "codeList": "urn:bro:gmw:WellStability", "objectPath": "/wellStability"},
+        {"name": "nitg_code", "type": "string", "objectPath": "/nitgCode"},
+        {"name": "well_code", "type": "string", "objectPath": "/wellCode"},
+        {"name": "owner", "type": "string", "objectPath": "/owner"},
+        {"name": "maintenance_responsible_party", "type": "string", "objectPath": "/maintenanceResponsibleParty"},
+        {"name": "well_head_protector", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:WellHeadProtector", "objectPath": "/wellHeadProtector"},
+        {"name": "delivered_location_x", "type": "float64", "nullable": false, "objectPath": "/deliveredLocation/location/x"},
+        {"name": "delivered_location_y", "type": "float64", "nullable": false, "objectPath": "/deliveredLocation/location/y"},
+        {"name": "delivered_location_epsg", "type": "string", "nullable": false, "objectPath": "/deliveredLocation/location/epsg"},
+        {"name": "horizontal_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:HorizontalPositioningMethod", "objectPath": "/deliveredLocation/horizontalPositioningMethod"},
+        {"name": "local_vertical_reference_point", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:LocalVerticalReferencePoint", "objectPath": "/deliveredVerticalPosition/localVerticalReferencePoint"},
+        {"name": "delivered_vertical_position_offset", "type": "float64", "nullable": false, "unit": "m", "objectPath": "/deliveredVerticalPosition/offset"},
+        {"name": "vertical_datum", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:VerticalDatum", "objectPath": "/deliveredVerticalPosition/verticalDatum"},
+        {"name": "ground_level_position", "type": "float64", "unit": "m", "objectPath": "/deliveredVerticalPosition/groundLevelPosition"},
+        {"name": "ground_level_positioning_method", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:GroundLevelPositioningMethod", "objectPath": "/deliveredVerticalPosition/groundLevelPositioningMethod"},
+        {"name": "standardized_location_x", "type": "float64", "nullable": false, "objectPath": "/standardizedLocation/location/x"},
+        {"name": "standardized_location_y", "type": "float64", "nullable": false, "objectPath": "/standardizedLocation/location/y"},
+        {"name": "standardized_location_epsg", "type": "string", "nullable": false, "objectPath": "/standardizedLocation/location/epsg"},
+        {"name": "coordinate_transformation", "type": "string", "nullable": false, "codeList": "urn:bro:CoordinateTransformation", "objectPath": "/standardizedLocation/coordinateTransformation"},
+        {"name": "object_registration_time", "type": "timestamp[us, tz=UTC]", "nullable": false, "objectPath": "/registrationHistory/objectRegistrationTime"},
+        {"name": "registration_status", "type": "string", "nullable": false, "codeList": "urn:bro:RegistrationStatus", "objectPath": "/registrationHistory/registrationStatus"},
+        {"name": "latest_addition_time", "type": "timestamp[us, tz=UTC]", "objectPath": "/registrationHistory/latestAdditionTime"},
+        {"name": "registration_completion_time", "type": "timestamp[us, tz=UTC]", "objectPath": "/registrationHistory/registrationCompletionTime"},
+        {"name": "corrected", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/corrected"},
+        {"name": "latest_correction_time", "type": "timestamp[us, tz=UTC]", "objectPath": "/registrationHistory/latestCorrectionTime"},
+        {"name": "under_review", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/underReview"},
+        {"name": "under_review_time", "type": "timestamp[us, tz=UTC]", "objectPath": "/registrationHistory/underReviewTime"},
+        {"name": "deregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/deregistered"},
+        {"name": "deregistration_time", "type": "timestamp[us, tz=UTC]", "objectPath": "/registrationHistory/deregistrationTime"},
+        {"name": "reregistered", "type": "bool", "nullable": false, "objectPath": "/registrationHistory/reregistered"},
+        {"name": "reregistration_time", "type": "timestamp[us, tz=UTC]", "objectPath": "/registrationHistory/reregistrationTime"},
+        {"name": "well_construction_date", "type": "string", "objectPath": "/wellHistory/wellConstructionDate"},
+        {"name": "well_construction_date_void_reason", "type": "string", "objectPath": "/wellHistory/wellConstructionDate/voidReason"},
+        {"name": "well_removal_date", "type": "string", "objectPath": "/wellHistory/wellRemovalDate"},
+        {"name": "well_removal_date_void_reason", "type": "string", "objectPath": "/wellHistory/wellRemovalDate/voidReason"},
+        {"name": "is_abroad", "type": "bool", "objectPath": "/isAbroad"},
+        {"name": "geometric_data_publicly_available", "type": "bool", "objectPath": "/geometricDataPubliclyAvailable"}
+      ],
+      "primaryKey": ["object_hash"],
+      "choice": [
+        {"columns": ["well_construction_date", "well_construction_date_void_reason"], "nullable": false},
+        {"columns": ["well_removal_date", "well_removal_date_void_reason"]}
+      ],
+      "points": [
+        {"name": "delivered_location", "x": "delivered_location_x", "y": "delivered_location_y", "epsg": "delivered_location_epsg"},
+        {"name": "standardized_location", "x": "standardized_location_x", "y": "standardized_location_y", "epsg": "standardized_location_epsg", "crs": "EPSG:4258"}
+      ]
+    },
+    {
+      "name": "gmw_intermediate_event",
+      "objectPath": "/wellHistory/intermediateEvent",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "intermediate_event_index", "type": "int32", "nullable": false},
+        {"name": "event_name", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:EventName", "objectPath": "/eventName"},
+        {"name": "event_date", "type": "string", "objectPath": "/eventDate"},
+        {"name": "event_date_void_reason", "type": "string", "objectPath": "/eventDate/voidReason"}
+      ],
+      "primaryKey": ["object_hash", "intermediate_event_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "gmw", "columns": ["object_hash"]}}
+      ],
+      "choice": [
+        {"columns": ["event_date", "event_date_void_reason"], "nullable": false}
+      ]
+    },
+    {
+      "name": "gmw_event_data",
+      "objectPath": "/eventData",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "intermediate_event_index", "type": "int32", "nullable": false}
+      ],
+      "primaryKey": ["object_hash", "intermediate_event_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "gmw_intermediate_event", "columns": ["object_hash", "intermediate_event_index"]}}
+      ]
+    },
+    {
+      "name": "gmw_tube_data",
+      "objectPath": "/tubeData",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "intermediate_event_index", "type": "int32", "nullable": false},
+        {"name": "tube_data_index", "type": "int32", "nullable": false},
+        {"name": "tube_number", "type": "int32", "nullable": false, "objectPath": "/tubeNumber"},
+        {"name": "tube_top_diameter", "type": "float64", "unit": "mm", "objectPath": "/tubeTopDiameter"},
+        {"name": "variable_diameter", "type": "bool", "objectPath": "/variableDiameter"},
+        {"name": "tube_status", "type": "string", "codeList": "urn:bro:gmw:TubeStatus", "objectPath": "/tubeStatus"},
+        {"name": "tube_top_position", "type": "float64", "unit": "m", "objectPath": "/tubeTopPosition"},
+        {"name": "tube_top_positioning_method", "type": "string", "codeList": "urn:bro:gmw:TubeTopPositioningMethod", "objectPath": "/tubeTopPositioningMethod"},
+        {"name": "tube_part_inserted", "type": "bool", "objectPath": "/tubePartInserted"},
+        {"name": "tube_material", "type": "string", "codeList": "urn:bro:gmw:TubeMaterial", "objectPath": "/tubeMaterial"},
+        {"name": "glue", "type": "string", "codeList": "urn:bro:gmw:Glue", "objectPath": "/glue"},
+        {"name": "screen_top_position", "type": "float64", "unit": "m", "objectPath": "/screenTopPosition"},
+        {"name": "screen_bottom_position", "type": "float64", "unit": "m", "objectPath": "/screenBottomPosition"},
+        {"name": "plain_tube_part_length", "type": "float64", "unit": "m", "objectPath": "/plainTubePartLength"},
+        {"name": "inserted_part_length", "type": "float64", "unit": "m", "objectPath": "/insertedPartLength"},
+        {"name": "inserted_part_diameter", "type": "float64", "unit": "mm", "objectPath": "/insertedPartDiameter"},
+        {"name": "inserted_part_material", "type": "string", "codeList": "urn:bro:gmw:TubeMaterial", "objectPath": "/insertedPartMaterial"}
+      ],
+      "primaryKey": ["object_hash", "intermediate_event_index", "tube_data_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "gmw_event_data", "columns": ["object_hash", "intermediate_event_index"]}}
+      ]
+    },
+    {
+      "name": "gmw_electrode_data",
+      "objectPath": "/electrodeData",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "intermediate_event_index", "type": "int32", "nullable": false},
+        {"name": "electrode_data_index", "type": "int32", "nullable": false},
+        {"name": "tube_number", "type": "int32", "nullable": false, "objectPath": "/tubeNumber"},
+        {"name": "cable_number", "type": "int32", "nullable": false, "objectPath": "/cableNumber"},
+        {"name": "electrode_number", "type": "int32", "nullable": false, "objectPath": "/electrodeNumber"},
+        {"name": "electrode_status", "type": "string", "codeList": "urn:bro:gmw:ElectrodeStatus", "objectPath": "/electrodeStatus"},
+        {"name": "electrode_position", "type": "float64", "unit": "m", "objectPath": "/electrodePosition"}
+      ],
+      "primaryKey": ["object_hash", "intermediate_event_index", "electrode_data_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "gmw_event_data", "columns": ["object_hash", "intermediate_event_index"]}}
+      ]
+    },
+    {
+      "name": "gmw_well_data",
+      "objectPath": "/wellData",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "intermediate_event_index", "type": "int32", "nullable": false},
+        {"name": "owner", "type": "string", "objectPath": "/owner"},
+        {"name": "maintenance_responsible_party", "type": "string", "objectPath": "/maintenanceResponsibleParty"},
+        {"name": "ground_level_position", "type": "float64", "unit": "m", "objectPath": "/groundLevelPosition"},
+        {"name": "ground_level_positioning_method", "type": "string", "codeList": "urn:bro:gmw:GroundLevelPositioningMethod", "objectPath": "/groundLevelPositioningMethod"},
+        {"name": "well_head_protector", "type": "string", "codeList": "urn:bro:gmw:WellHeadProtector", "objectPath": "/wellHeadProtector"}
+      ],
+      "primaryKey": ["object_hash", "intermediate_event_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "gmw_event_data", "columns": ["object_hash", "intermediate_event_index"]}}
+      ]
+    },
+    {
+      "name": "gmw_event_data_survey",
+      "objectPath": "/survey",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "intermediate_event_index", "type": "int32", "nullable": false},
+        {"name": "event_data_survey_index", "type": "int32", "nullable": false},
+        {"name": "geotechnical_cpt_survey_data", "type": "string", "objectPath": "/geotechnicalCPTSurveyData/broId"},
+        {"name": "borehole_research_data", "type": "string", "objectPath": "/boreholeResearchData/broId"}
+      ],
+      "primaryKey": ["object_hash", "intermediate_event_index", "event_data_survey_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "intermediate_event_index"], "references": {"table": "gmw_event_data", "columns": ["object_hash", "intermediate_event_index"]}}
+      ],
+      "choice": [
+        {"columns": ["geotechnical_cpt_survey_data", "borehole_research_data"], "nullable": false}
+      ]
+    },
+    {
+      "name": "gmw_monitoring_tube",
+      "objectPath": "/monitoringTube",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "monitoring_tube_index", "type": "int32", "nullable": false},
+        {"name": "tube_number", "type": "int32", "nullable": false, "objectPath": "/tubeNumber"},
+        {"name": "tube_type", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:TubeType", "objectPath": "/tubeType"},
+        {"name": "artesian_well_cap_present", "type": "string", "nullable": false, "objectPath": "/artesianWellCapPresent"},
+        {"name": "sediment_sump_present", "type": "string", "nullable": false, "objectPath": "/sedimentSumpPresent"},
+        {"name": "number_of_geo_ohm_cables", "type": "int32", "nullable": false, "objectPath": "/numberOfGeoOhmCables"},
+        {"name": "tube_top_diameter", "type": "float64", "unit": "mm", "objectPath": "/tubeTopDiameter"},
+        {"name": "variable_diameter", "type": "string", "nullable": false, "objectPath": "/variableDiameter"},
+        {"name": "tube_status", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:TubeStatus", "objectPath": "/tubeStatus"},
+        {"name": "tube_top_position", "type": "float64", "unit": "m", "objectPath": "/tubeTopPosition"},
+        {"name": "tube_top_positioning_method", "type": "string", "codeList": "urn:bro:gmw:TubeTopPositioningMethod", "objectPath": "/tubeTopPositioningMethod"},
+        {"name": "tube_part_inserted", "type": "bool", "objectPath": "/tubePartInserted"},
+        {"name": "tube_in_use", "type": "string", "objectPath": "/tubeInUse"},
+        {"name": "tube_packing_material", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:TubePackingMaterial", "objectPath": "/materialUsed/tubePackingMaterial"},
+        {"name": "tube_material", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:TubeMaterial", "objectPath": "/materialUsed/tubeMaterial"},
+        {"name": "glue", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:Glue", "objectPath": "/materialUsed/glue"},
+        {"name": "screen_length", "type": "float64", "unit": "m", "objectPath": "/screen/screenLength"},
+        {"name": "screen_protection", "type": "string", "codeList": "urn:bro:gmw:ScreenProtection", "objectPath": "/screen/screenProtection"},
+        {"name": "sock_material", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:SockMaterial", "objectPath": "/screen/sockMaterial"},
+        {"name": "screen_top_position", "type": "float64", "unit": "m", "objectPath": "/screen/screenTopPosition"},
+        {"name": "screen_bottom_position", "type": "float64", "unit": "m", "objectPath": "/screen/screenBottomPosition"},
+        {"name": "plain_tube_part", "type": "float64", "unit": "m", "objectPath": "/plainTubePart/plainTubePartLength"},
+        {"name": "sediment_sump", "type": "float64", "unit": "m", "objectPath": "/sedimentSump/sedimentSumpLength"}
+      ],
+      "primaryKey": ["object_hash", "monitoring_tube_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "gmw", "columns": ["object_hash"]}}
+      ]
+    },
+    {
+      "name": "gmw_inserted_part",
+      "objectPath": "/insertedPart",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "monitoring_tube_index", "type": "int32", "nullable": false},
+        {"name": "inserted_part_length", "type": "float64", "nullable": false, "unit": "m", "objectPath": "/insertedPartLength"},
+        {"name": "inserted_part_diameter", "type": "float64", "nullable": false, "unit": "mm", "objectPath": "/insertedPartDiameter"},
+        {"name": "inserted_part_material", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:TubeMaterial", "objectPath": "/insertedPartMaterial"}
+      ],
+      "primaryKey": ["object_hash", "monitoring_tube_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "monitoring_tube_index"], "references": {"table": "gmw_monitoring_tube", "columns": ["object_hash", "monitoring_tube_index"]}}
+      ]
+    },
+    {
+      "name": "gmw_geo_ohm_cable",
+      "objectPath": "/geoOhmCable",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "monitoring_tube_index", "type": "int32", "nullable": false},
+        {"name": "geo_ohm_cable_index", "type": "int32", "nullable": false},
+        {"name": "cable_number", "type": "int32", "nullable": false, "objectPath": "/cableNumber"},
+        {"name": "cable_in_use", "type": "string", "objectPath": "/cableInUse"}
+      ],
+      "primaryKey": ["object_hash", "monitoring_tube_index", "geo_ohm_cable_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "monitoring_tube_index"], "references": {"table": "gmw_monitoring_tube", "columns": ["object_hash", "monitoring_tube_index"]}}
+      ]
+    },
+    {
+      "name": "gmw_electrode",
+      "objectPath": "/electrode",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "monitoring_tube_index", "type": "int32", "nullable": false},
+        {"name": "geo_ohm_cable_index", "type": "int32", "nullable": false},
+        {"name": "electrode_index", "type": "int32", "nullable": false},
+        {"name": "electrode_number", "type": "int32", "nullable": false, "objectPath": "/electrodeNumber"},
+        {"name": "electrode_packing_material", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:ElectrodePackingMaterial", "objectPath": "/electrodePackingMaterial"},
+        {"name": "electrode_status", "type": "string", "nullable": false, "codeList": "urn:bro:gmw:ElectrodeStatus", "objectPath": "/electrodeStatus"},
+        {"name": "electrode_position", "type": "float64", "nullable": false, "unit": "m", "objectPath": "/electrodePosition"}
+      ],
+      "primaryKey": ["object_hash", "monitoring_tube_index", "geo_ohm_cable_index", "electrode_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "monitoring_tube_index", "geo_ohm_cable_index"], "references": {"table": "gmw_geo_ohm_cable", "columns": ["object_hash", "monitoring_tube_index", "geo_ohm_cable_index"]}}
+      ]
+    },
+    {
+      "name": "gmw_survey",
+      "objectPath": "/survey",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "survey_index", "type": "int32", "nullable": false},
+        {"name": "borehole_research", "type": "string", "objectPath": "/boreholeResearch/broId"},
+        {"name": "geotechnical_cpt_survey", "type": "string", "objectPath": "/geotechnicalCPTSurvey/broId"}
+      ],
+      "primaryKey": ["object_hash", "survey_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash"], "references": {"table": "gmw", "columns": ["object_hash"]}}
+      ],
+      "choice": [
+        {"columns": ["borehole_research", "geotechnical_cpt_survey"], "nullable": false}
+      ]
+    }
+  ]
+}

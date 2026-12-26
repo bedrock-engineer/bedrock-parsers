@@ -1,0 +1,92 @@
+{
+  "uri": "urn:bro:bhrgt:SurveyPurpose",
+  "name": "BHRGT_KaderInwinning",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ASurveyPurpose",
+  "codes": [
+    {
+      "code": "bouwwerk",
+      "description": "Onderzoek met als hoofddoel de geotechnische eigenschappen van de ondergrond te bepalen die voor gebouwen, kunstwerken die deel uitmaken van de wegen, waterwegen en spoorwegen en andere bouwwerken van belang zijn. Het accent ligt veelal op onderzoek voor de berekening van de fundering. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "controleOnderzoek",
+      "description": "Onderzoek met als doel om vast te stellen of er als het gevolg van werkzaamheden veranderingen in de ondergrond zijn opgetreden. Dit onderzoek heeft veelal een lokaal karakter. Voorafgaand aan de werkzaamheden is ook onderzoek gedaan en dat geldt als referentie. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "detectieObstakels",
+      "description": "Onderzoek naar de diepte en ligging van obstakels in de ondergrond (natuurlijk of door de mens gemaakt).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gevoeligheidsOnderzoek",
+      "description": "Onderzoek met als doel de aardbevingsgevoeligheid, trillingsgevoeligheid of erosiegevoeligheid van de ondergrond te bepalen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grondwaterput",
+      "description": "Onderzoek voor de aanleg van grondwatermonitoringputten of grondwatergebruiksystemen. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "hydrologischeVerkenning",
+      "description": "Onderzoek met als hoofddoel de geohydrologische eigenschappen van de ondergrond te bepalen ten behoeve van bronbemaling, grondwateronttrekking, waterinfiltratie of peilbeheer.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "infrastructuurLand",
+      "description": "Onderzoek met als hoofddoel de geotechnische eigenschappen van de ondergrond te bepalen voor de aanleg en het onderhoud van wegen, spoorwegen, fiets- en voetpaden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "infrastructuurWater",
+      "description": "Onderzoek met als hoofddoel de geotechnische eigenschappen van de ondergrond te bepalen voor de aanleg en het onderhoud van waterwegen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kabelsLeidingen",
+      "description": "Onderzoek met als hoofddoel de geotechnische eigenschappen van de ondergrond te bepalen voor de aanleg en het onderhoud van kabels en leidingen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "monitoring",
+      "description": "Onderzoek met als doel het beoordelen van veranderingen in de toestand van de ondergrond die het gevolg zijn van natuurlijke of door de mens in gang gezette processen of herhaaldelijk optredende gebeurtenissen; voorbeelden zijn bodemdaling, verdroging, trillingen en aardbevingen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het doel waarvoor het onderzoek is uitgevoerd is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "ontgronding",
+      "description": "Onderzoek ten behoeve van ontgrondingen (bijvoorbeeld zandwinning, grindwinning, baggeren).",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verkennendOnderzoek",
+      "description": "Verkennend geotechnisch onderzoek.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterkering",
+      "description": "Onderzoek met als hoofddoel de geotechnische eigenschappen te bepalen voor de aanleg en het onderhoud alsmede beoordeling van dijken en dammen.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:Stability",
+  "name": "BHRGT_Stabiliteit",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AStability",
+  "codes": [
+    {
+      "code": "instabiel",
+      "description": "Het gesteente valt uiteen in water of het oppervlak van het monster valt al uiteen bij blootstelling aan lucht.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigStabiel",
+      "description": "Het gesteente valt oppervlakkig uiteen in water.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "stabiel",
+      "description": "Het gesteente blijft onveranderd in water.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

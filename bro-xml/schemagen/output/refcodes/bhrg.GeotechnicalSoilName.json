@@ -1,0 +1,374 @@
+{
+  "uri": "urn:bro:bhrg:GeotechnicalSoilName",
+  "name": "BHRG_GeotechnischeGrondsoort",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AGeotechnicalSoilName",
+  "codes": [
+    {
+      "code": "bruinkool",
+      "description": "Organische grond die compact is en een hoge treksterkte heeft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "detritus",
+      "description": "Organische grond die uit detritus bestaat, een organisch materiaal met nauwelijks enige treksterkte, dat uit gebroken vezels bestaat en weinig samenhang vertoont.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grind",
+      "description": "Grove minerale grond, waarvan de grove fractie bestaat uit grind zonder waarneembare bijmenging.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindMetKeien",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit grind bestaat, en die voor de rest vooral uit keien bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindMetKeitjes",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit grind bestaat, en die voor de rest vooral uit keitjes bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gyttja",
+      "description": "Organische grond die amorf is, stroef aanvoelt en een pasta-achtige consistentie heeft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "humus",
+      "description": "Organische grond die uit humus bestaat, een gehomogeniseerd mengsel zonder treksterkte dat hoofdzakelijk bestaat uit de niet-makkelijk afbreekbare resten van de bovengrondse delen van planten.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keien",
+      "description": "Zeer grove minerale grond, waarvan de zeer grove fractie voor meer dan 50 % uit keien bestaat, zonder waarneembare andere bijmenging.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienMetGrind",
+      "description": "Zeer grove minerale grond, waarvan de zeer grove fractie voor meer dan 50 % uit keien bestaat, en die voor de rest vooral uit grind bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienMetKlei",
+      "description": "Zeer grove minerale grond, waarvan de zeer grove fractie voor meer dan 50 % uit keien bestaat met daartussen fijn materiaal dat zich gedraagt als klei.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienMetSilt",
+      "description": "Zeer grove minerale grond, waarvan de zeer grove fractie voor meer dan 50 % uit keien bestaat met daartussen fijn materiaal dat zich gedraagt als silt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keienMetZand",
+      "description": "Zeer grove minerale grond, waarvan de zeer grove fractie voor meer dan 50 % uit keien bestaat, en die voor de rest vooral uit zand bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjes",
+      "description": "Zeer grove minerale grond, waarvan de zeer grove fractie voor meer dan 50 % uit keitjes bestaat, zonder waarneembare andere bijmenging.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesMetGrind",
+      "description": "Zeer grove minerale grond, waarvan de zeer grove fractie voor meer dan 50 % uit keitjes bestaat, en die voor de rest vooral uit grind bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesMetKlei",
+      "description": "Zeer Grove minerale grond, waarvan de zeer grove fractie voor meer dan 50 % uit keitjes bestaat met daartussen fijn materiaal dat zich gedraagt als klei.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesMetSilt",
+      "description": "Zeer grove minerale grond, waarvan de zeer grove fractie voor meer dan 50 % uit keitjes bestaat met daartussen fijn materiaal dat zich gedraagt als silt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "keitjesMetZand",
+      "description": "Zeer grove minerale grond, waarvan de zeer grove fractie voor meer dan 50 % uit keitjes bestaat, en die voor de rest vooral uit zand bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klei",
+      "description": "Fijne minerale grond die zich gedraagt als klei, geen grind of zeer grof materiaal en geen zichtbaar of voelbaar zand bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigeDetritus",
+      "description": "Organische grond die uit detritus bestaat en waarneembaar klei bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigeHumus",
+      "description": "Organische grond die uit humus bestaat en waarneembaar klei bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigGrind",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit grind bestaat met daartussen fijn materiaal dat zich gedraagt als klei.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigVeen",
+      "description": "Organische grond die uit veen bestaat en waarneembaar klei bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigZand",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit zand bestaat, en die verder uit fijn materiaal bestaat, dat zich gedraagt als klei.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiigZandMetGrind",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit zand bestaat, en die verder bestaat uit fijn materiaal dat zich gedraagt als klei, en die grind bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiMetKeien",
+      "description": "Fijne minerale grond die zich gedraagt als klei en keien bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleiMetKeitjes",
+      "description": "Fijne minerale grond die zich gedraagt als klei en keitjes bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "silt",
+      "description": "Fijne minerale grond die zich gedraagt als silt, geen grind of zeer grof materiaal en geen zichtbaar of voelbaar zand (bij uitsmeren over de hand) bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltigeDetritus",
+      "description": "Organische grond die uit detritus bestaat en waarneembaar silt bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltigeHumus",
+      "description": "Organische grond die uit humus bestaat en waarneembaar silt bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltigGrind",
+      "description": "Grove minerale grond, waarvan de grove fractie bestaat uit grind met daartussen fijn materiaal dat zich gedraagt als silt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltigVeen",
+      "description": "Organische grond die uit veen bestaat en waarneembaar silt bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltigZand",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit zand bestaat, en die verder uit fijn materiaal bestaat, dat zich gedraagt als silt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltigZandMetGrind",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit zand bestaat, en die verder bestaat uit fijn materiaal dat zich gedraagt als silt, en die grind bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltMetKeien",
+      "description": "Fijne minerale grond die zich gedraagt als silt en keien bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltMetKeitjes",
+      "description": "Fijne minerale grond die zich gedraagt als silt en keitjes bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkGrindigeKlei",
+      "description": "Fijne minerale grond die zich gedraagt als klei, veel grindkorrels en geen zichtbaar of voelbaar zand bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkGrindigSilt",
+      "description": "Fijne minerale grond die zich gedraagt als silt en veel grindkorrels bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkGrindigZand",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit zand bestaat, en die voor meer dan 20 % uit grind bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeDetritus",
+      "description": "Organische grond die uit detritus bestaat en goed zichtbaar en goed voelbaar zand bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeHumus",
+      "description": "Organische grond die uit humus bestaat en goed zichtbaar en goed voelbaar zand bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeKlei",
+      "description": "Fijne minerale grond die zich gedraagt als klei, goed zichtbaar en duidelijk voelbaar zand en geen grind of grover materiaal bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigeKleiMetGrind",
+      "description": "Fijne minerale grond die zich gedraagt als klei, goed zichtbaar en duidelijk voelbaar zand en grind bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigGrind",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit grind en voor meer dan 20 % uit zand bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigSilt",
+      "description": "Fijne minerale grond die zich gedraagt als silt, goed zichtbaar en duidelijk voelbaar zand en geen grind of zeer grof materiaal bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigSiltMetGrind",
+      "description": "Fijne minerale grond die zich gedraagt als silt, goed zichtbaar en duidelijk voelbaar zand en grind bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sterkZandigVeen",
+      "description": "Organische grond die uit veen bestaat en goed zichtbaar en goed voelbaar zand bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veen",
+      "description": "Organische grond die uit veen bestaat, een vezelig en samenhangend organisch materiaal met enige treksterkte dat bestaat uit de nog gedeeltelijk als zodanig herkenbare delen van planten.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zand",
+      "description": "Grove minerale grond, waarvan de grove fractie uit zand bestaat, zonder waarneembare bijmenging.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandMetKeien",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit zand bestaat, en die voor de rest vooral uit keien bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandMetKeitjes",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit zand bestaat, en die voor de rest vooral uit keitjes bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakGrindigeKlei",
+      "description": "Fijne minerale grond die zich gedraagt als klei, enkele grindkorrels en geen zichtbaar of voelbaar zand bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakGrindigSilt",
+      "description": "Fijne minerale grond die zich gedraagt als silt en enkele grindkorrels bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakGrindigZand",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit zand bestaat, en die voor 5 tot 20 % uit grind bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeDetritus",
+      "description": "Organische grond die uit detritus bestaat en zichtbaar en nauwelijks voelbaar zand bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeHumus",
+      "description": "Organische grond die uit humus bestaat en zichtbaar en nauwelijks voelbaar zand bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeKlei",
+      "description": "Fijne minerale grond die zich gedraagt als klei, zichtbaar en nauwelijks voelbaar zand en geen grind of grover materiaal bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigeKleiMetGrind",
+      "description": "Fijne minerale grond die zich gedraagt als klei, zichtbaar en nauwelijks voelbaar zand en grind bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigGrind",
+      "description": "Grove minerale grond, waarvan de grove fractie voor meer dan 50 % uit grind bestaat en voor 5 tot 20 % uit zand bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigSilt",
+      "description": "Fijne minerale grond die zich gedraagt als silt, zichtbaar en nauwelijks voelbaar zand en geen grind of zeer grof materiaal bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigSiltMetGrind",
+      "description": "Fijne minerale grond grond die zich gedraagt als silt, zichtbaar en nauwelijks voelbaar zand en grind bevat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zwakZandigVeen",
+      "description": "Organische grond die uit veen bestaat en zichtbaar en nauwelijks voelbaar nauwelijks voelbaar zand bevat.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

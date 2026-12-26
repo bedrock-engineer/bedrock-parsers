@@ -1,0 +1,14 @@
+{
+  "uri": "urn:bro:gmw:VerticalDatum",
+  "name": "GMW_VerticaalReferentievlak",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3AVerticalDatum",
+  "codes": [
+    {
+      "code": "NAP",
+      "description": "Normaal Amsterdams Peil.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

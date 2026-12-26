@@ -1,0 +1,68 @@
+{
+  "uri": "urn:bro:bhrg:MottlingDensity",
+  "name": "BHRG_BedekkingsgraadVlek",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AMottlingDensity",
+  "codes": [
+    {
+      "code": "aandeelOnbekend",
+      "description": "Vlekken zijn aanwezig, maar het deel dat door de vlekken van een bepaalde kleur in beslag wordt genomen is niet bekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matig2tot20",
+      "description": "De vlekken beslaan 2 tot 20 % van het oppervlak.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "spoorArchief",
+      "description": "De vlekken beslaan een spoor van het oppervlak. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. Het aandeel moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "spoorSBBarchief",
+      "description": "De vlekken beslaan minder dan 1 % van het oppervlak. Een klasse gebruikt onder de Standaard Boor Beschrijvingsmethode tot versie 6.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "veel20tot50",
+      "description": "De vlekken beslaan 20 tot 50 % van het oppervlak.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veelArchief",
+      "description": "De vlekken beslaan veel van het oppervlak. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. Het aandeel moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "veelSBBarchief",
+      "description": "De vlekken beslaan minimaal 10 tot minder dan 50 % van het oppervlak. Een klasse gebruikt onder de Standaard Boor Beschrijvingsmethode tot versie 6.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "weinigArchief",
+      "description": "De vlekken beslaan weinig van het oppervlak. Het is niet bekend hoe het aandeel is bepaald, en wat het aandeel precies betekent. Het aandeel moet beschouwd worden als indicatief.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "weinigSBBarchief",
+      "description": "De vlekken beslaan minimaal 1 tot minder dan 10 % van het oppervlak. Een klasse gebruikt onder de Standaard Boor Beschrijvingsmethode tot versie 6.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "weinigTot2",
+      "description": "De vlekken beslaan tot 2 % van het oppervlak.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

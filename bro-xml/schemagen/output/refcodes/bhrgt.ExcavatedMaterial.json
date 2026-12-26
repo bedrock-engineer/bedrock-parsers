@@ -1,0 +1,62 @@
+{
+  "uri": "urn:bro:bhrgt:ExcavatedMaterial",
+  "name": "BHRGT_WeggegravenMateriaal",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AExcavatedMaterial",
+  "codes": [
+    {
+      "code": "grind",
+      "description": "Natuurlijke of antropogene grond die in hoofdzaak uit grind bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "huisvuil",
+      "description": "Ongedifferentieerd huishoudelijk afval.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "klei",
+      "description": "Natuurlijke of antropogene grond die in hoofdzaak uit klei bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ophoogmateriaalLicht",
+      "description": "Ophoogmateriaal met een laag soortelijk gewicht.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "puin",
+      "description": "Bouw- en sloopafval; veelal een mengsel van stenig materiaal dat door de mens gemaakt of bewerkt is.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "stenen",
+      "description": "Stenen van natuurlijk materiaal dat door de mens bewerkt is tot bouwstenen, ballastblokken, (basalt)stortsteen of een bijproduct van mijnbouw zijn.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veen",
+      "description": "Natuurlijke of antropogene grond die in hoofdzaak uit veen bestaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wegverhardingsmateriaal",
+      "description": "Materiaal dat gebruikt is voor het verharden van wegen en erven; voorbeelden zijn asfalt, betonklinkers, klinkers, steenslag en tegels.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zand",
+      "description": "Natuurlijke of antropogene grond die in hoofdzaak uit zand bestaat.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

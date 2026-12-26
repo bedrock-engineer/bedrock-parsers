@@ -1,0 +1,92 @@
+{
+  "uri": "urn:bro:bhrg:SandMedianClass",
+  "name": "BHRG_Zandmediaanklasse",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3ASandMedianClass",
+  "codes": [
+    {
+      "code": "fijn105tot150um",
+      "description": "De zandmediaan is groter dan 105 μm en kleiner dan of gelijk aan 150 μm. Een klasse binnen de categorie fijn onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fijn150tot200um",
+      "description": "De zandmediaan is groter dan 150 μm en kleiner dan of gelijk aan 200 μm. Een klasse binnen de categorie fijn onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "fijn63tot105um",
+      "description": "De zandmediaan is groter dan 63 μm en kleiner dan of gelijk aan 105 μm. Een klasse binnen de categorie fijn onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grof630tot2000um",
+      "description": "De zandmediaan is groter dan 630 μm en kleiner dan",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "matigFijnNEN5104",
+      "description": "De zandmediaan is gelijk aan of groter dan 150 μm en kleiner dan 210 µm. Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigGrofNEN5104",
+      "description": "De zandmediaan is gelijk aan of groter dan 210 μm en kleiner dan 300 µm. Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "middelgrof200tot300um",
+      "description": "De zandmediaan is groter dan 200 μm en kleiner dan of gelijk aan 300 μm. Een klasse binnen de categorie middelgrof onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "middelgrof300tot420um",
+      "description": "De zandmediaan is groter dan 300 μm en kleiner dan of gelijk aan 420 μm. Een klasse binnen de categorie middelgrof onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "middelgrof420tot630um",
+      "description": "De zandmediaan is groter dan 420 μm en kleiner dan of gelijk aan 630 μm. Een klasse binnen de categorie middelgrof onder de NEN-EN-ISO 14688 procedure.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "De mediaan van de zandfractie is niet bekend",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstFijnNEN5104",
+      "description": "De zandmediaan is gelijk aan of groter dan 63 μm en kleiner dan 105 μm. Een klasse onder de NEN5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "uiterstGrofNEN5104",
+      "description": "De zandmediaan is gelijk aan of groter dan 420 μm en kleiner dan 2000 µm. Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerFijnNEN5104",
+      "description": "De zandmediaan is gelijk aan of groter dan 105 μm en kleiner dan 150 µm. Een klasse onder de NEN5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerGrofNEN5104",
+      "description": "De zandmediaan is gelijk aan of groter dan 300 μm en kleiner dan 420 µm. Een klasse onder de NEN 5104 procedure.",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

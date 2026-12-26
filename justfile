@@ -13,9 +13,27 @@ lint: lint-python
 # Format everything
 format: format-python
 
-# Regenerate bro-xml/contracts from bro-xml/manifests
-contracts:
-    uv run bro-xml/scripts/generate_contracts_mo.py --apply
+# Regenerate the object schemas, the relational schemas and the SQL, and copy them to the parsers
+schemas *types: (object-schemas types) (relational-schemas types)
+
+# Regenerate bro-xml/schemagen/output/object-schemas from BRO's XSDs and schemagen/input
+object-schemas *types:
+    uv run python -m bro_xml_schemagen.object_schemas {{types}}
+    uv run python -m bro_xml_schemagen.copy_to_parsers
+
+# Regenerate the relational schemas and the SQL from the object schemas and the table decisions
+relational-schemas *types:
+    uv run python -m bro_xml_schemagen.relational_schemas {{types}}
+    uv run python -m bro_xml_schemagen.sql {{types}}
+    uv run python -m bro_xml_schemagen.copy_to_parsers
+
+# Rewrite the expected output next to each document in bro-xml/testdata
+expected *types:
+    uv run python bro-xml/python-parser/tests/test_expected.py {{types}}
+
+# Fetch the code lists the object schemas name into bro-xml/schemagen/output/refcodes
+refcodes:
+    uv run python -m bro_xml_schemagen.refcodes
 
 [group('python')]
 test-python:

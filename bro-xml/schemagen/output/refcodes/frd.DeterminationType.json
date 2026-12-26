@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:frd:DeterminationType",
+  "name": "FRD_SoortBepaling",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Afrd%3ADeterminationType",
+  "codes": [
+    {
+      "code": "elektromagnetischeBepaling",
+      "description": "Bepaling gebaseerd op de wijze waarop de ondergrond opgewekte elektromagnetische velden beïnvloedt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geoohmkabelBepaling",
+      "description": "Bepaling gebaseerd op de wijze waarop de ondergrond de elektrische weerstand beïnvloedt bij het injecteren van een elektrische stroom.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

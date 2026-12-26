@@ -1,0 +1,27 @@
+{
+  "registrationObject": "GLD_O",
+  "broId": "GLD000000030000",
+  "deliveryAccountableParty": "05069581",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO",
+  "registrationHistory": {
+    "objectRegistrationTime": "2023-02-01T01:17:02+01:00",
+    "registrationStatus": {"code": "geregistreerd", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": null,
+    "registrationCompletionTime": null,
+    "corrected": false,
+    "latestCorrectionTime": null,
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "researchFirstDate": null,
+  "researchLastDate": null,
+  "groundwaterMonitoringNet": [],
+  "monitoringPoint": {"broId": "GMW000000063611", "tubeNumber": 2},
+  "observation": []
+}

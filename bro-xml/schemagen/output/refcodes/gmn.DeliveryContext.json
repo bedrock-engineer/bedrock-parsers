@@ -1,0 +1,98 @@
+{
+  "uri": "urn:bro:gmn:DeliveryContext",
+  "name": "GMN_DeliveryContext",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmn%3ADeliveryContext",
+  "codes": [
+    {
+      "code": "archiefoverdracht",
+      "description": "De gegevens zijn aangeleverd in het kader van archiefoverdracht.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "drinkwaterwet",
+      "description": "De gegevens zijn aangeleverd in het kader van de drinkwaterwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "eigenInitiatief",
+      "description": "De gegevens worden op eigen initiatief aangeleverd, zonder dat aan de monitoring een specifiek wettelijk kader ten grondslag ligt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kaderrichtlijnWater",
+      "description": "De gegevens zijn aangeleverd in het kader van de kaderrichtlijn water.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "omgevingswet",
+      "description": "De gegevens worden aangeleverd in het kader van de Omgevingswet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ontgrondingenwet",
+      "description": "De gegevens zijn aangeleverd in het kader van de ontgrondingenwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterschapswet",
+      "description": "De gegevens zijn aangeleverd in het kader van de waterschapswet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterwetGrondwaterzorgplicht",
+      "description": "De gegevens zijn aangeleverd in het kader van de grondwaterzorgplicht volgens de waterwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterwetOnttrekkingInfiltratie",
+      "description": "De gegevens zijn aangeleverd in het kader van meldingen en/of vergunningen met betrekking tot grondwateronttrekking en/of waterinfiltratie volgens de waterwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterwetPeilbeheer",
+      "description": "De gegevens zijn aangeleverd in het kader van peilbeheer volgens de waterwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterwetStrategischGrondwaterbeheer",
+      "description": "De gegevens zijn aangeleverd in het kader van strategisch grondwaterbeheer volgens de waterwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterwetWaterstaatswerkAanlegWijziging",
+      "description": "De gegevens zijn aangeleverd in het kader van door de bronhouder uitgevoerde aanleg of wijziging van waterstaatswerken volgens de waterwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterwetWaterstaatswerkBeheer",
+      "description": "De gegevens zijn aangeleverd in het kader van het beheer van waterstaatswerken door de bronhouder volgens de waterwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterwetWaterstaatswerkIngreep",
+      "description": "De gegevens zijn aangeleverd in het kader van een vergunning voor een ingreep aan waterstaatswerken volgens de waterwet.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wetNatuurbescherming",
+      "description": "De gegevens zijn aangeleverd in het kader van wet natuurbescherming.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

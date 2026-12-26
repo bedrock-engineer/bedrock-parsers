@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrgt:DrainageStripCoverage",
+  "name": "BHRGT_BedekkingsgraadDrainagestrook",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADrainageStripCoverage",
+  "codes": [
+    {
+      "code": "25tot30",
+      "description": "De drainagestroken beslaan tussen de 25 en 30 % van het oppervlak.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "30tot35",
+      "description": "De drainagestroken beslaan tussen de 30 en 35 % van het oppervlak.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "35tot40",
+      "description": "De drainagestroken beslaan tussen de 35 en 40 % van het oppervlak.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "40tot45",
+      "description": "De drainagestroken beslaan tussen de 40 en 45 % van het oppervlak.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "45tot50",
+      "description": "De drainagestroken beslaan tussen de 45 en 50 % van het oppervlak.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:gmw:Glue",
+  "name": "GMW_Lijm",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3AGlue",
+  "codes": [
+    {
+      "code": "geen",
+      "description": "De buis is niet verlijmd.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend of de buis verlijmd is.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "ongespecificeerd",
+      "description": "De buis is verlijmd, maar de gebruikte lijmsoort is niet gespecificeerd.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

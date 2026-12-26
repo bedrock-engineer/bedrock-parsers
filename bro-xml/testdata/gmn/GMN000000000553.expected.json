@@ -1,0 +1,217 @@
+{
+  "registrationObject": "GMN_PO",
+  "broId": "GMN000000000553",
+  "deliveryAccountableParty": "51048329",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO",
+  "name": "N2000 meetnet Dinkelland (Stroothuizen & Punthuizen) Overijssel",
+  "deliveryContext": {"code": "wetNatuurbescherming", "codeSpace": "urn:bro:gmn:DeliveryContext"},
+  "monitoringPurpose": {"code": "natuurbescherming", "codeSpace": "urn:bro:gmn:MonitoringPurpose"},
+  "groundwaterAspect": {"code": "kwantiteit", "codeSpace": "urn:bro:gmn:GroundwaterAspect"},
+  "monitoringNetHistory": {
+    "startDateMonitoring": "2019-08-27",
+    "endDateMonitoring": null,
+    "intermediateEvent": []
+  },
+  "registrationHistory": {
+    "objectRegistrationTime": "2022-08-25T15:26:07+02:00",
+    "registrationStatus": {"code": "geregistreerd", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": null,
+    "registrationCompletionTime": null,
+    "corrected": false,
+    "latestCorrectionTime": null,
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "measuringPoint": [
+    {
+      "measuringPointCode": "GMW000000020143T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020143", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020135T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020135", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020127T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020127", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020145T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020145", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020136T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020136", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020142T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020142", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000041147T00002",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000041147", "tubeNumber": 2, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020129T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020129", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020128T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020128", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020139T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020139", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000041005T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000041005", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020131T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020131", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000041147T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000041147", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020146T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020146", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020126T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020126", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000041051T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000041051", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020144T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020144", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020134T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020134", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020133T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020133", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020130T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020130", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020137T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020137", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020132T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020132", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    },
+    {
+      "measuringPointCode": "GMW000000020138T00001",
+      "startDate": "2019-08-27",
+      "endDate": null,
+      "monitoringTube": [
+        {"broId": "GMW000000020138", "tubeNumber": 1, "startDate": "2019-08-27", "endDate": null}
+      ]
+    }
+  ]
+}

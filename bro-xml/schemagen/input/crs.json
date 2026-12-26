@@ -1,0 +1,19 @@
+{
+  "$comment": "The coordinate reference systems a BRO location can be in, and what each gml:pos value is, in order. The XSD types srsName as anyURI, so this is not in it. The same for every BRO type: a type's own Referentiestelsel code list (refcodes urn:bro:<type>:HorizontalCrs) may allow fewer.",
+  "source": {
+    "description": "BRO catalogue §5.2.8 Coördinatenpaar: \"In de basisregistratie ondergrond worden drie referentiestelsels voor horizontale posities gebruikt. […] Voor het referentiestelsel RD zijn de coördinaten cartesisch en is de notatie (x,y). De eerste coördinaat (x) heeft betrekking op de positie op een west-oost georiënteerde as […] Voor WGS84 (ongeprojecteerd) en ETRS89 (ongeprojecteerd) zijn de coördinaten geografisch en is de notatie (φ,λ). De eerste coördinaat heeft betrekking op de geografische breedte, de tweede op de geografische lengte.\" The EPSG codes are those of the Referentiestelsel code list (CPT §7.8: ETRS89 EPSG 4258, RD EPSG 28992, WGS84 EPSG 4326).",
+    "url": "https://docs.geostandaarden.nl/bro/gmw/#x5-2-8-coordinatenpaar"
+  },
+  "crs": {
+    "EPSG:28992": { "name": "RD", "pos": ["easting", "northing"] },
+    "EPSG:4258": { "name": "ETRS89", "pos": ["latitude", "longitude"] },
+    "EPSG:4326": { "name": "WGS84", "pos": ["latitude", "longitude"] }
+  },
+  "standardizedLocation": {
+    "crs": "EPSG:4258",
+    "source": {
+      "description": "BRO catalogue §6.3.7.2, about the referentiestelsel of the Gestandaardiseerde locatie: \"Het standaard referentiestelsel is ETRS89 (European Terrestrial Reference System 1989).\" The BRO calculates this location itself.",
+      "url": "https://docs.geostandaarden.nl/bro/gmw/#x6-3-7-2-referentiestelsel"
+    }
+  }
+}

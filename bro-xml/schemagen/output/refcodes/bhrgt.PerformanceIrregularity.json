@@ -1,0 +1,92 @@
+{
+  "uri": "urn:bro:bhrgt:PerformanceIrregularity",
+  "name": "BHRGT_BijzonderheidUitvoering",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3APerformanceIrregularity",
+  "codes": [
+    {
+      "code": "drukplaatScheef",
+      "description": "Tijdens het belasten is de drukplaat scheef gezakt en is mogelijk gaan aanlopen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gatOpgevuld",
+      "description": "Een gat in het proefstuk onstaan door een verwijderd insluitsel is opgevuld, is opgevuld met hetzelfde materiaal.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "massaProefstuk",
+      "description": "De massa van het proefstuk is kleiner dan de procedure voorschrijft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "massaProefstukUitrolgrens",
+      "description": "De massa van het materiaal gebruikt voor de bepaling van de uitrolgrens is kleiner dan de procedure voorschrijft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "massaProefstukVloeigrens",
+      "description": "De massa van het materiaal gebruikt voor de bepaling van de vloeigrens is kleiner dan de procedure voorschrijft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "materiaalVerloren",
+      "description": "Er is een correctie op de verdeling van de fractie groter dan 63 �m toegepast omdat tijdens het zeven een klein deel (niet meer dan 1 %) van het materiaal verloren is gegaan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "membraanOpgerekt",
+      "description": "Tijdens het belasten is een schuifvlak ontstaan waardoor het membraan lokaal extreem wordt opgerekt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nazakkenConus",
+      "description": "De conus is na de bepaling van de indringingsdiepte dieper in het materiaal gezakt.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onvoldoendeVerzadigd",
+      "description": "Het is niet gelukt om het proefstuk vooraf voldoende te verzadigen waardoor een toename in celdruk niet snel genoeg wordt opgenomen door de waterspanning.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "poreuzeSteenGebroken",
+      "description": "Na afloop van het bepaling is geconstateerd dat een van de poreuze stenen is gebroken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ringenstapelScheef",
+      "description": "Tijdens de uitvoering van de bepaling is de ringenstapel scheef gegaan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "sequentieelUitgevoerd",
+      "description": "Het organischestofgehalte, kalkgehalte en de korrelgrootteverdeling zijn achter elkaar op hetzelfde materiaal uitgevoerd. De bepalingen kunnen minder nauwkeurig zijn doordat er materiaal kan zijn weggespoeld.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "volumeProefstuk",
+      "description": "Het volume van het proefstuk is kleiner dan de procedure voorschrijft.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterspanningsratio",
+      "description": "Het quoti�nt van de verschilwaterspanning en verticale spanning (Ru) voldoet gedurende de hele bepaling niet aan de eisen van de procedure.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

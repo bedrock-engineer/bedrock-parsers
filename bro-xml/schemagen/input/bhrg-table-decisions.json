@@ -1,0 +1,7 @@
+{
+  "$comment": "Renamed: names over 63 characters, the most a database may take.",
+  "columns": {
+    "deliveredLocation/horizontalPositioningOperator/europeanCompanyRegistrationNumber": "horizontal_positioning_operator_european_company_number",
+    "deliveredVerticalPosition/verticalPositioningOperator/europeanCompanyRegistrationNumber": "vertical_positioning_operator_european_company_number"
+  }
+}

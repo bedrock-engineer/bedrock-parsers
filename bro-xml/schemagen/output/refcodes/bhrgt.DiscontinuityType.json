@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:bhrgt:DiscontinuityType",
+  "name": "BHRGT_TypeDiscontinuïteit",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADiscontinuityType",
+  "codes": [
+    {
+      "code": "antropogeen",
+      "description": "Grensvlak in antropogene grond dat niet als laagscheiding kan worden beschreven.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "krimpscheur",
+      "description": "Een meestal verticale opening in kleilagen ontstaan door rijpingsproces. Kunnen in grond van recente tot prepleistocene ouderdom voorkomen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schuifvlak",
+      "description": "Een door afschuiving ontstaan vlak. Kan parallel aan gelaagdheid en door gelaagdheid heen voorkomen. Voorbeelden zijn schuifvlakken in de buurt van een wiel (dijkdoorbraak) en schuifvlakken in glaciaal belaste klei.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "vorstwig",
+      "description": "Een met ingevallen grond gevulde ruimte die ontstaan is door smelten van in de ijstijd gegroeide ijslenzen en –wiggen.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

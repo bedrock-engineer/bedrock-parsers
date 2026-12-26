@@ -1,0 +1,32 @@
+{
+  "uri": "urn:bro:gmw:TubeType",
+  "name": "GMW_Buistype",
+  "version": "1.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmw%3ATubeType",
+  "codes": [
+    {
+      "code": "filterlozeBuis",
+      "description": "De monitoringbuis is in zijn geheel een stijgbuisdeel, met een open onderkant.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "minifilter",
+      "description": "De monitoringbuis bestaat uit een zeer kort filterdeel en een stijgbuisdeel dat uit een flexibele slang bestaat. Het minifilter is daarom uitsluitend geschikt voor grondwatersamenstellingsonderzoek.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "standaardbuis",
+      "description": "De monitoringbuis heeft de standaardopbouw van stijgbuisdeel, filterdeel en eventueel een zandvang.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "volledigFilter",
+      "description": "De monitoringbuis is in zijn geheel een filter.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

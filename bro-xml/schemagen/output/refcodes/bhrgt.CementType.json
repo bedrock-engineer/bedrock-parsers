@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrgt:CementType",
+  "name": "BHRGT_SoortCement",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ACementType",
+  "codes": [
+    {
+      "code": "calciet",
+      "description": "Tussen korrels neergeslagen kalkcement. Calciet is in zandsteen herkenbaar aan bruisen in aanraking met zoutzuuroplossing.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gips",
+      "description": "Tussen korrels neergeslagen calciumsulfaatcement. Gips bruist niet en is zachter dan calciet, het is met een mes los te snijden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ijzeroxide",
+      "description": "Tussen korrels neergeslagen ijzeroxide. IJzeroxide Komt typisch voor in lagen en heeft kenmerkende rode en bruine roestkleuren.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kwarts",
+      "description": "Tussen korrels neergeslagen siliciumoxide. Kwarts kan in kalk- of kwartszandsteen voorkomen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "nietBepaald",
+      "description": "Het cement is niet herkenbaar.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

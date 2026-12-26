@@ -1,0 +1,194 @@
+{
+  "uri": "urn:bro:bhrgt:DispersedInhomogeneity",
+  "name": "BHRGT_DisperseInhomogeniteit",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ADispersedInhomogeneity",
+  "codes": [
+    {
+      "code": "dolomietbrokjesVeel",
+      "description": "Dolomietbrokjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "dolomietbrokjesWeinig",
+      "description": "Dolomietbrokjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Geen disperse inhomogeniteiten.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gipsbrokjesVeel",
+      "description": "Gipsbrokjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gipsbrokjesWeinig",
+      "description": "Gipsbrokjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindlensjesVeel",
+      "description": "Grindlensjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "grindlensjesWeinig",
+      "description": "Grindlensjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenbrokjesVeel",
+      "description": "Kalksteenbrokjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kalksteenbrokjesWeinig",
+      "description": "Kalksteenbrokjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleibrokjesVeel",
+      "description": "Kleibrokjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleibrokjesWeinig",
+      "description": "Kleibrokjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleilensjesVeel",
+      "description": "Kleilensjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleilensjesWeinig",
+      "description": "Kleilensjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenbrokjesVeel",
+      "description": "Kleisteenbrokjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "kleisteenbrokjesWeinig",
+      "description": "Kleisteenbrokjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltbrokjesVeel",
+      "description": "Siltbrokjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltbrokjesWeinig",
+      "description": "Siltbrokjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltlensjesVeel",
+      "description": "Siltlensjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltlensjesWeinig",
+      "description": "Siltlensjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenbrokjesVeel",
+      "description": "Siltsteenbrokjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "siltsteenbrokjesWeinig",
+      "description": "Siltsteenbrokjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "steenkoolbrokjesVeel",
+      "description": "Steenkoolbrokjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "steenkoolbrokjesWeinig",
+      "description": "Steenkoolbrokjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "steenzoutbrokjesVeel",
+      "description": "Steenzoutbrokjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "steenzoutbrokjesWeinig",
+      "description": "Steenzoutbrokjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenbrokjesVeel",
+      "description": "Veenbrokjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veenbrokjesWeinig",
+      "description": "Veenbrokjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandlensjesVeel",
+      "description": "Zandlensjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandlensjesWeinig",
+      "description": "Zandlensjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenlensjesVeel",
+      "description": "Zandsteenlensjes maken 25 tot 50% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "zandsteenlensjesWeinig",
+      "description": "Zandsteenlensjes maken 5 tot 25% van het volume uit.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

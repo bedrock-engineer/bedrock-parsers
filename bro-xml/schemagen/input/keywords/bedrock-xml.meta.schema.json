@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bedrock:meta-schema:xml",
+  "$dynamicAnchor": "meta",
+  "title": "XML keywords",
+  "description": "The bedrock: keywords that hold for XML in general: where each value sits in an XML file (XPaths from node to node), how its text is decoded, and what the XSD says about an object. A vocabulary: a format's meta-schema combines it with others.",
+  "properties": {
+    "bedrock:format": {
+      "description": "Root: the version of the object schema format, major.minor. Not the XSD's release, which is bedrock:source.version. A parser implements one major version and refuses another; a new minor only adds what a parser may ignore.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "bedrock:source": {
+      "description": "Root: the XSD the schema was generated from, and its release (its version attribute).",
+      "type": "object",
+      "required": [
+        "xsd",
+        "version"
+      ],
+      "properties": {
+        "xsd": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "bedrock:namespaces": {
+      "description": "Root: prefix → namespace URI for every XPath in the schema.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "bedrock:type": {
+      "description": "Objects: the XSD type, as prefix:local; absent for an anonymous type. Objects of the same type are the same kind of object wherever they occur (BHR-G's soil in a layer, a layer component and a thin stratum). A parser ignores it.",
+      "type": "string",
+      "pattern": "^[\\w.-]+:[\\w.-]+$"
+    },
+    "bedrock:choice": {
+      "description": "Objects: the XSD type's content is a choice, so exactly one of the object properties is there (GMW's survey: a CPT or a borehole research). The object properties are still each nullable, as any absent object property. A parser ignores it.",
+      "const": true
+    },
+    "bedrock:at": {
+      "description": "XPath from the enclosing node to this node.",
+      "type": "string"
+    },
+    "bedrock:each": {
+      "description": "Arrays: XPath selecting each item node.",
+      "type": "string"
+    },
+    "bedrock:decode": {
+      "description": "Leaves: how the node becomes a value, from its text or, for elementName, from its name. The decodes here are text, date, dateTime, number, integer, boolean and elementName; another vocabulary may add more, and the meta-schema of a format lists the decodes its parser implements.",
+      "type": "string"
+    },
+    "bedrock:unit": {
+      "description": "Values with a unit: the unit the value is in, which the XSD or the SWE record fixes. A quantity leaf's @uom must be this unit.",
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "uri": "urn:bro:bhrgt:UsedOpticalModel",
+  "name": "BHRGT_ToegepastOptischModel",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AUsedOpticalModel",
+  "codes": [
+    {
+      "code": "Fraunhofer",
+      "description": "Het meetresultaat van de laserdiffractie is met behulp van het Fraunhofermodel op basis van lichtverstrooiing omgerekend naar de korrelgrootteverdeling. Het Fraunhofermodel is met name geschikt voor materiaal met grote korrels.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "Mie",
+      "description": "Het meetresultaat van de laserdiffractie is met behulp van het Miemodel op basis van lichtbuiging (refractie) omgerekend naar de korrelgrootteverdeling. Het Miemodel is met name geschikt voor fijne korrels.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

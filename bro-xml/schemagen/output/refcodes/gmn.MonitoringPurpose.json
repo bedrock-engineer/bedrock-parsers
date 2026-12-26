@@ -1,0 +1,146 @@
+{
+  "uri": "urn:bro:gmn:MonitoringPurpose",
+  "name": "GMN_MonitoringPurpose",
+  "version": "1.0",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Agmn%3AMonitoringPurpose",
+  "codes": [
+    {
+      "code": "beheersingStedelijkGebied",
+      "description": "Kennis over de stand van het ondiepe grondwater om die in stedelijke omgeving te kunnen beheersen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bewakenZoetBrakZoutGrensvlak",
+      "description": "Kennis over het bewaken van de ligging of ontwikkeling van het zoet-brak-zoutgrensvlak in het grondwatersysteem.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gevolgenOntgronding",
+      "description": "Kennis over de gevolgen van ontgronding voor de grondwaterhuishouding.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gevolgenOnttrekkingKwaliteit",
+      "description": "Kennis over de gevolgen van het onttrekken van grondwater en/of het infiltreren van water voor de chemische samenstelling (verontreiniging) van het grondwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gevolgenOnttrekkingKwantiteit",
+      "description": "Kennis over de gevolgen van het onttrekken van grondwater en/of het infiltreren van water voor de omvang van de voorraad grondwater die de mens ter beschikking staat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gevolgenPeilbeheer",
+      "description": "Kennis over de gevolgen van maatregelen/ingrepen in het kader van peilbeheer voor de stand van het grondwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gevolgenWaterstaatswerkKwaliteit",
+      "description": "Kennis over de gevolgen van de aanleg of wijziging van een waterstaatswerk voor de kwaliteit van het grondwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gevolgenWaterstaatswerkKwantiteit",
+      "description": "Kennis over de gevolgen van de aanleg of wijziging van een waterstaatswerk voor de stand van het grondwater.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "natuurbeheer",
+      "description": "Kennis over de stand van het grondwater om die te beheersen ten behoeve van natuurbeheer.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "natuurbescherming",
+      "description": "Kennis over de bruikbaarheid van het grondwater ten behoeve van de instandhouding/bescherming van de natuur.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is onbekend ten behoeve van welk doel de monitoring heeft plaatsgevonden.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "strategischBeheerKwaliteitLandelijk",
+      "description": "Kennis over de bruikbaarheid van de voorraad grondwater op landelijke schaal, ten behoeve van planvorming en beheerskaders.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "strategischBeheerKwaliteitRegionaal",
+      "description": "Kennis over de bruikbaarheid van de voorraad grondwater op regionale schaal, ten behoeve van planvorming en beheerskaders.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "strategischBeheerKwantiteitLandelijk",
+      "description": "Kennis over de omvang van de voorraad grondwater op landelijke schaal, ten behoeve van planvorming en beheerskaders.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "strategischBeheerKwantiteitRegionaal",
+      "description": "Kennis over de omvang van de voorraad grondwater op regionale schaal, ten behoeve van planvorming en beheerskaders.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veiligstellingDrinkwatervoorzieningKwaliteit",
+      "description": "Kennis over de bruikbaarheid van het grondwater ten behoeve van (het veiligstellen van) de huidige en toekomstige drinkwatervoorziening.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veiligstellingDrinkwatervoorzieningKwantiteit",
+      "description": "Kennis over de voorraad van het grondwater ten behoeve van (het veiligstellen van) de huidige en toekomstige drinkwatervoorziening. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veiligstellingGrondwaterKwaliteit",
+      "description": "Kennis over grondwaterverontreinigingen op de schaal van een grondwaterlichaam die de bruikbaarheid ten behoeve van mens en natuur bedreigen, met als doel het borgen van een goede chemische toestand en het signaleren van stijgende trends.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veiligstellingGrondwaterKwantiteit",
+      "description": "Kennis over de omvang van de voorraad grondwater die beschikbaar is voor de mens op de schaal van een grondwaterlichaam, met als doel de veiligstelling hiervan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterstaatkundigeVerzorgingKwaliteit",
+      "description": "Kennis over de bruikbaarheid van het grondwater ten behoeve van het operationeel beheer / de waterstaatkundige verzorging van het gebied.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterstaatkundigeVerzorgingKwantiteit",
+      "description": "Kennis over de omvang en/of peil van het grondwater ten behoeve van het operationeel beheer / de waterstaatkundige verzorging van het gebied.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterstaatswerkBeheerKwaliteit",
+      "description": "Kennis over de kwaliteit van het grondwater ten behoeve van het beheer van waterstaatswerken.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterstaatswerkBeheerKwantiteit",
+      "description": "Kennis over de stand van het grondwater ten behoeve van het beheer van waterstaatswerken.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

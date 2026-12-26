@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrgt:SpecimenShape",
+  "name": "BHRGT_VormProefstuk",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ASpecimenShape",
+  "codes": [
+    {
+      "code": "onveranderd",
+      "description": "Het proefstuk is niet bezweken, er zijn geen schuifvlakken. De vorm van het proefstuk is in laterale richting niet verandert.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schuifvlakEnkel",
+      "description": "Het proefstuk is tijdens de bepaling bezweken en in het proefstuk is een schuifvlak ontstaan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "schuifvlakMeervoudig",
+      "description": "Het proefstuk is tijdens de bepaling bezweken en in het proefstuk zijn meerdere schuifvlakken ontstaan.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veranderdGeenTon",
+      "description": "Het proefstuk is niet bezweken. De vorm van het proefstuk is in laterale richting veranderd, maar het is geen tonvorm geworden.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "veranderdTonvorm",
+      "description": "Het proefstuk is niet bezweken. De vorm van het proefstuk is in laterale richting veranderd van recht naar bol. Het proefstuk heeft een tonvorm gekregen.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

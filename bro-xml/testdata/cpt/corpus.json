@@ -1,0 +1,743 @@
+{
+  "$comment": "Documents sampled from BRO's public REST API by a sampler that is no longer in the repository (last in 20e97a3, bro-xml/tables/src/bro_xml_tables/junk/corpus.py). The documents are cached in .cache/bro-corpus/<bro type>/objects/.",
+  "type": "cpt",
+  "sampled": "2026-12-14",
+  "sampling": {
+    "seed": 20261214,
+    "areas": 60,
+    "areaSize": 0.05,
+    "extent": [
+      50.75,
+      3.0,
+      53.7,
+      7.25
+    ],
+    "correctionPeriod": {
+      "beginDate": "2015-01-01",
+      "endDate": "2026-12-01"
+    },
+    "pool": 1326,
+    "poolCorrected": 74,
+    "poolDeregistered": 310
+  },
+  "documents": [
+    {
+      "broId": "CPT000000002843",
+      "reasons": [
+        "among the deepest",
+        "382056 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000002846",
+      "reasons": [
+        "IMBRO/A",
+        "among the deepest",
+        "373766 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000003393",
+      "reasons": [
+        "among the deepest",
+        "473839 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000003394",
+      "reasons": [
+        "among the deepest",
+        "490321 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000006576",
+      "reasons": [
+        "IMBRO/A",
+        "245784 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000006876",
+      "reasons": [
+        "IMBRO/A",
+        "252502 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000010927",
+      "reasons": [
+        "IMBRO/A",
+        "217997 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000013724",
+      "reasons": [
+        "IMBRO/A",
+        "26604 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000013741",
+      "reasons": [
+        "IMBRO/A",
+        "27278 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000020724",
+      "reasons": [
+        "IMBRO/A",
+        "24753 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000020991",
+      "reasons": [
+        "IMBRO/A",
+        "28673 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000021001",
+      "reasons": [
+        "IMBRO/A",
+        "34575 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000023474",
+      "reasons": [
+        "IMBRO/A",
+        "207838 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000023978",
+      "reasons": [
+        "among the deepest",
+        "380789 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000023980",
+      "reasons": [
+        "among the deepest",
+        "412641 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000023983",
+      "reasons": [
+        "IMBRO/A",
+        "326544 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000023984",
+      "reasons": [
+        "IMBRO/A",
+        "341297 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000023989",
+      "reasons": [
+        "among the deepest",
+        "343441 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000038452",
+      "reasons": [
+        "among the deepest",
+        "524663 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000038462",
+      "reasons": [
+        "among the deepest",
+        "521388 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000038463",
+      "reasons": [
+        "among the deepest",
+        "560067 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000041353",
+      "reasons": [
+        "IMBRO/A",
+        "178175 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000044587",
+      "reasons": [
+        "IMBRO/A",
+        "168661 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000059456",
+      "reasons": [
+        "IMBRO/A",
+        "349748 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000060010",
+      "reasons": [
+        "IMBRO/A",
+        "187399 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000060015",
+      "reasons": [
+        "IMBRO/A",
+        "178722 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000080415",
+      "reasons": [
+        "IMBRO/A",
+        "235799 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000095191",
+      "reasons": [
+        "IMBRO",
+        "230480 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000095201",
+      "reasons": [
+        "IMBRO",
+        "188486 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000095204",
+      "reasons": [
+        "IMBRO",
+        "189040 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000095208",
+      "reasons": [
+        "IMBRO",
+        "188763 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000095232",
+      "reasons": [
+        "IMBRO",
+        "190181 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000095233",
+      "reasons": [
+        "IMBRO",
+        "183925 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000095736",
+      "reasons": [
+        "deregistered",
+        "1009 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000096325",
+      "reasons": [
+        "IMBRO",
+        "139860 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000102229",
+      "reasons": [
+        "IMBRO/A",
+        "201687 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000102255",
+      "reasons": [
+        "IMBRO/A",
+        "70710 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000102923",
+      "reasons": [
+        "IMBRO/A",
+        "131581 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000103930",
+      "reasons": [
+        "IMBRO/A",
+        "134630 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000111752",
+      "reasons": [
+        "IMBRO",
+        "137354 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000111767",
+      "reasons": [
+        "corrected",
+        "121834 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000111771",
+      "reasons": [
+        "IMBRO",
+        "119588 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000111773",
+      "reasons": [
+        "corrected",
+        "131392 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000111800",
+      "reasons": [
+        "corrected",
+        "138634 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000111812",
+      "reasons": [
+        "IMBRO",
+        "130331 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000111838",
+      "reasons": [
+        "corrected",
+        "135103 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000111840",
+      "reasons": [
+        "corrected",
+        "138773 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000111857",
+      "reasons": [
+        "IMBRO",
+        "119450 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000111866",
+      "reasons": [
+        "IMBRO",
+        "135421 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000112178",
+      "reasons": [
+        "IMBRO",
+        "281327 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000115042",
+      "reasons": [
+        "IMBRO",
+        "526083 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000122784",
+      "reasons": [
+        "dissipation test",
+        "231746 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000122785",
+      "reasons": [
+        "dissipation test",
+        "247501 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000122787",
+      "reasons": [
+        "dissipation test",
+        "215422 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000122798",
+      "reasons": [
+        "dissipation test",
+        "182071 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000124864",
+      "reasons": [
+        "dissipation test",
+        "153755 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000127561",
+      "reasons": [
+        "IMBRO",
+        "464844 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000129711",
+      "reasons": [
+        "IMBRO",
+        "238119 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000134698",
+      "reasons": [
+        "deregistered",
+        "1009 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000135853",
+      "reasons": [
+        "IMBRO/A",
+        "162797 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000136706",
+      "reasons": [
+        "IMBRO/A",
+        "211525 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000136813",
+      "reasons": [
+        "IMBRO/A",
+        "74748 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000138452",
+      "reasons": [
+        "dissipation test",
+        "367842 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000138530",
+      "reasons": [
+        "dissipation test",
+        "214286 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000138561",
+      "reasons": [
+        "IMBRO/A",
+        "225312 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000138573",
+      "reasons": [
+        "IMBRO/A",
+        "215022 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000140406",
+      "reasons": [
+        "deregistered",
+        "1009 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000142238",
+      "reasons": [
+        "deregistered",
+        "1009 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000142293",
+      "reasons": [
+        "deregistered",
+        "1009 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000160350",
+      "reasons": [
+        "corrected",
+        "213025 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000160355",
+      "reasons": [
+        "IMBRO",
+        "205198 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000160356",
+      "reasons": [
+        "corrected",
+        "160218 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000160357",
+      "reasons": [
+        "IMBRO",
+        "corrected",
+        "163291 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000160358",
+      "reasons": [
+        "IMBRO",
+        "164986 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000160365",
+      "reasons": [
+        "corrected",
+        "200213 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000160371",
+      "reasons": [
+        "IMBRO",
+        "206784 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000160375",
+      "reasons": [
+        "corrected",
+        "165530 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000161111",
+      "reasons": [
+        "IMBRO",
+        "113842 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000161112",
+      "reasons": [
+        "IMBRO",
+        "121535 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000168487",
+      "reasons": [
+        "IMBRO",
+        "dissipation test",
+        "144695 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000168495",
+      "reasons": [
+        "dissipation test",
+        "237550 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000170300",
+      "reasons": [
+        "IMBRO/A",
+        "112525 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000196319",
+      "reasons": [
+        "IMBRO",
+        "291052 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000196325",
+      "reasons": [
+        "IMBRO",
+        "290549 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000200046",
+      "reasons": [
+        "IMBRO",
+        "386496 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000200288",
+      "reasons": [
+        "IMBRO",
+        "175076 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000219116",
+      "reasons": [
+        "dissipation test",
+        "272890 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000224524",
+      "reasons": [
+        "IMBRO",
+        "277380 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000225694",
+      "reasons": [
+        "IMBRO",
+        "296760 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000244789",
+      "reasons": [
+        "IMBRO",
+        "171118 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000244807",
+      "reasons": [
+        "IMBRO",
+        "221102 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000246073",
+      "reasons": [
+        "IMBRO/A",
+        "259875 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000246342",
+      "reasons": [
+        "IMBRO/A",
+        "357568 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000249852",
+      "reasons": [
+        "IMBRO/A",
+        "160505 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000249856",
+      "reasons": [
+        "IMBRO/A",
+        "140036 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000249884",
+      "reasons": [
+        "IMBRO/A",
+        "139330 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000255768",
+      "reasons": [
+        "IMBRO",
+        "235666 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000255774",
+      "reasons": [
+        "IMBRO",
+        "233830 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000255788",
+      "reasons": [
+        "IMBRO",
+        "234353 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000257020",
+      "reasons": [
+        "IMBRO",
+        "475536 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000283651",
+      "reasons": [
+        "IMBRO/A",
+        "221324 bytes"
+      ]
+    },
+    {
+      "broId": "CPT000000283655",
+      "reasons": [
+        "IMBRO/A",
+        "220474 bytes"
+      ]
+    }
+  ],
+  "failed": []
+}

@@ -1,0 +1,178 @@
+{
+  "registrationObject": "GLD_O",
+  "broId": "GLD000000010000",
+  "deliveryAccountableParty": "51048329",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO/A",
+  "registrationHistory": {
+    "objectRegistrationTime": "2021-12-08T10:27:05+01:00",
+    "registrationStatus": {"code": "aangevuld", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": "2026-06-17T15:51:46+02:00",
+    "registrationCompletionTime": null,
+    "corrected": true,
+    "latestCorrectionTime": "2022-08-27T06:34:49+02:00",
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "researchFirstDate": "2019-03-26",
+  "researchLastDate": "2026-05-12",
+  "groundwaterMonitoringNet": [
+    {"broId": "GMN000000000553"}
+  ],
+  "monitoringPoint": {"broId": "GMW000000020142", "tubeNumber": 1},
+  "observation": [
+    {
+      "id": "observation_175618",
+      "type": "http://www.opengis.net/def/observationType/waterml/2.0/MeasurementTimeseriesTVPObservation",
+      "metadata": {
+        "contact": [
+          {"organisationName": null, "role": "principalInvestigator"}
+        ],
+        "dateStamp": {"date": "2022-02-15", "dateTime": null},
+        "status": "urn:bro:gld:StatusCode:voorlopig",
+        "parameter": [
+          {
+            "name": "urn:bro:gld:ObservationMetadata:observationType",
+            "value": {"code": "reguliereMeting", "codeSpace": "urn:bro:gld:ObservationType"}
+          }
+        ]
+      },
+      "relatedObservation": [],
+      "phenomenonTime": {"beginPosition": "2021-10-11", "endPosition": "2022-02-15"},
+      "resultTime": {"timePosition": "2022-02-15"},
+      "validTime": null,
+      "procedure": {
+        "id": "process_175618",
+        "processType": "http://www.opengis.net/def/waterml/2.0/processType/Algorithm",
+        "processReference": "urn:bro:gld:ProcessReference:onbekend",
+        "parameter": [
+          {
+            "name": "urn:bro:gld:ObservationProcess:airPressureCompensationType",
+            "value": {"code": "putlocatiemeting", "codeSpace": "urn:bro:gld:AirPressureCompensationType"}
+          },
+          {
+            "name": "urn:bro:gld:ObservationProcess:evaluationProcedure",
+            "value": {"code": "oordeelDeskundige", "codeSpace": "urn:bro:gld:EvaluationProcedure"}
+          },
+          {
+            "name": "urn:bro:gld:ObservationProcess:measurementInstrumentType",
+            "value": {"code": "druksensor", "codeSpace": "urn:bro:gld:MeasurementInstrumentType"}
+          }
+        ]
+      },
+      "parameter": [],
+      "observedProperty": null,
+      "featureOfInterest": null,
+      "result": {
+        "id": "timeseries_175618",
+        "point": [
+          {
+            "time": "2021-10-11T01:00:00+02:00",
+            "value": {"value": 26.781, "uom": "m"},
+            "metadata": {
+              "qualifier": [
+                {
+                  "identifier": null,
+                  "label": null,
+                  "description": null,
+                  "quality": [],
+                  "nilValues": null,
+                  "codeSpace": "urn:bro:gld:StatusQualityControl",
+                  "constraint": null,
+                  "value": "goedgekeurd"
+                }
+              ],
+              "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
+              "censoredReason": null
+            }
+          },
+          {
+            "time": "2021-10-11T02:00:00+02:00",
+            "value": {"value": 26.781, "uom": "m"},
+            "metadata": {
+              "qualifier": [
+                {
+                  "identifier": null,
+                  "label": null,
+                  "description": null,
+                  "quality": [],
+                  "nilValues": null,
+                  "codeSpace": "urn:bro:gld:StatusQualityControl",
+                  "constraint": null,
+                  "value": "goedgekeurd"
+                }
+              ],
+              "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
+              "censoredReason": null
+            }
+          },
+          {
+            "time": "2021-10-11T03:00:00+02:00",
+            "value": {"value": 26.782, "uom": "m"},
+            "metadata": {
+              "qualifier": [
+                {
+                  "identifier": null,
+                  "label": null,
+                  "description": null,
+                  "quality": [],
+                  "nilValues": null,
+                  "codeSpace": "urn:bro:gld:StatusQualityControl",
+                  "constraint": null,
+                  "value": "goedgekeurd"
+                }
+              ],
+              "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
+              "censoredReason": null
+            }
+          },
+          {
+            "time": "2021-10-11T04:00:00+02:00",
+            "value": {"value": 26.781, "uom": "m"},
+            "metadata": {
+              "qualifier": [
+                {
+                  "identifier": null,
+                  "label": null,
+                  "description": null,
+                  "quality": [],
+                  "nilValues": null,
+                  "codeSpace": "urn:bro:gld:StatusQualityControl",
+                  "constraint": null,
+                  "value": "goedgekeurd"
+                }
+              ],
+              "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
+              "censoredReason": null
+            }
+          },
+          {
+            "time": "2021-10-11T05:00:00+02:00",
+            "value": {"value": 26.781, "uom": "m"},
+            "metadata": {
+              "qualifier": [
+                {
+                  "identifier": null,
+                  "label": null,
+                  "description": null,
+                  "quality": [],
+                  "nilValues": null,
+                  "codeSpace": "urn:bro:gld:StatusQualityControl",
+                  "constraint": null,
+                  "value": "goedgekeurd"
+                }
+              ],
+              "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
+              "censoredReason": null
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

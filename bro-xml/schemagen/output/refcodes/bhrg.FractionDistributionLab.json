@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrg:FractionDistributionLab",
+  "name": "BHRG_FractieverdelingLab",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AFractionDistributionLab",
+  "codes": [
+    {
+      "code": "basisBeperktStandaard",
+      "description": "De fractie kleiner dan 63 μm is niet onderverdeeld, de fractie 63 μm tot 2mm is op de beperkte manier onderverdeeld en de fractie groter dan 2 mm is op de standaard manier onderverdeeld.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "minimaalMinimaalBasis",
+      "description": "De fractie kleiner dan 63 μm is op de minimale manier onderverdeeld, de fractie 63 μm tot 2 mm is op de minimale manier onderverdeeld en de fractie groter dan 2 mm is niet onderverdeeld.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "standaardStandaardBasis",
+      "description": "De fractie kleiner dan 63 μm is op de standaard manier onderverdeeld, de fractie 63 μm tot 2 mm is op de standaard manier onderverdeeld en de fractie groter dan 2 mm is niet onderverdeeld.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

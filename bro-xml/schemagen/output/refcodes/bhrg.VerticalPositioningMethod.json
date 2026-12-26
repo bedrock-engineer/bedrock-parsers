@@ -1,0 +1,176 @@
+{
+  "uri": "urn:bro:bhrg:VerticalPositioningMethod",
+  "name": "BHRG_MethodeVerticalePositiebepaling",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AVerticalPositioningMethod",
+  "codes": [
+    {
+      "code": "AHN1",
+      "description": "Positie bepaald m.b.v. Actueel Hoogtebestand Nederland, versie 1 van 1996-2003.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "AHN2",
+      "description": "Positie bepaald m.b.v. Actueel Hoogtebestand Nederland, versie 2 van 2007-2012.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "AHN2_50cmRaster",
+      "description": "Positie bepaald m.b.v. Actueel Hoogtebestand Nederland, versie 2 ingewonnen tussen 2007 en 2012. Voor de bepaling van de verticale positie is het rasterbestand van 50 x 50 cm gebruikt. De uitvoerder heeft met kennis van zaken gebruik gemaakt van het ruwe rasterbestand of het gefilterde rasterbestand, het zogenaamde maaiveldraster is gefilterd voor elementen die op het maaiveld staan zoals begroeiing en bebouwing.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AHN3",
+      "description": "Positie bepaald m.b.v. Actueel Hoogtebestand Nederland, versie 3 van 2014-2019.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "AHN3_50cmRaster",
+      "description": "Positie bepaald m.b.v. Actueel Hoogtebestand Nederland, versie 3, ingewonnen tussen 2014 en 2019. Voor de bepaling van de verticale positie is het rasterbestand van 50 x 50 cm gebruikt. De uitvoerder heeft met kennis van zaken gebruik gemaakt van het ruwe rasterbestand of het gefilterde rasterbestand, het zogenaamde maaiveldraster is gefilterd voor elementen die op het maaiveld staan zoals begroeiing en bebouwing.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AHN4_50cmRaster",
+      "description": "Positie bepaald m.b.v. Actueel Hoogtebestand Nederland, versie 4, ingewonnen tussen  2020 en 2022. Voor de bepaling van de verticale positie is het rasterbestand van 50  x 50 cm gebruikt. De uitvoerder heeft met kennis van zaken gebruik gemaakt van het  ruwe rasterbestand of het gefilterde rasterbestand, het zogenaamde maaiveldraster  is gefilterd voor elementen die op het maaiveld staan zoals begroeiing en bebouwing.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "AHNonbekend",
+      "description": "Positie bepaald m.b.v. Actueel Hoogtebestand Nederland, versie onbekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "DGPS0tot10cm",
+      "description": "Meting d.m.v. Real Time Kinematic GPS, ook wel als DGPS aangeduid, afwijking kleiner dan 10 centimeter.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "geen",
+      "description": "Er is geen positie bepaald.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "GPSonbekend",
+      "description": "Meting d.m.v. Global Positioning System, afwijking onbekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kaartGrootschalig",
+      "description": "Locatie bepaald aan de hand van niet-digitale kaart, afwijking onbekend. Een grootschalige kaart is een kaart met een schaalgrootte niet kleiner dan 1:10.000 (bijvoorbeeld 1:500, 1:5.000 of 1:10.000).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kaartKleinschalig",
+      "description": "Locatie bepaald aan de hand van niet-digitale kaart, afwijking onbekend. Een kleinschalige kaart is een kaart met een schaalgrootte kleiner dan 1:10.000 (bijvoorbeeld 1:25.000, 1:50.000 of 1:100.000).",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "kaartOnbekend",
+      "description": "Positie bepaald aan de hand van niet-digitale kaart, afwijking onbekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "landmetingOnbekend",
+      "description": "Meting d.m.v. landmeting, afwijking onbekend.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend op welke manier de verticale positie is bepaald.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "PPPGPS0tot4cm",
+      "description": "Meting d.m.v. PPP (Precise Point Positioning) satellietnavigatie, afwijking kleiner dan 4 cm. De nauwkeurigheid wordt bereikt wanneer de meting is uitgevoerd met Ambiguity Resolution (PPP-AR) of bij een lange meettijd. PPP maakt gebruik van een wereldwijd satellietnavigatiesysteem, Global Navigation Satellite System (GNSS). GNSS wordt in het dagelijks gebruik vaak aangeduid met GPS als verzamelnaam voor de 4 systemen GPS, Glonass, Galileo en Beidou.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "PPPGPS10tot20cm",
+      "description": "Meting d.m.v. PPP (Precise Point Positioning) satellietnavigatie, afwijking tussen 10 en 20 cm. De nauwkeurigheid wordt bereikt wanneer de meting is uitgevoerd met Ambiguity Resolution (PPP-AR) of bij een lange meettijd. PPP maakt gebruik van een wereldwijd satellietnavigatiesysteem, Global Navigation Satellite System (GNSS). GNSS wordt in het dagelijks gebruik vaak aangeduid met GPS als verzamelnaam voor de 4 systemen GPS, Glonass, Galileo en Beidou.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "PPPGPS20tot100cm",
+      "description": "Meting d.m.v. PPP (Precise Point Positioning) satellietnavigatie, afwijking tussen 20 en 100 cm. De nauwkeurigheid wordt bereikt wanneer de meting is uitgevoerd in korte tijd zonder Ambiguity Resolution. PPP maakt gebruik van een wereldwijd satellietnavigatiesysteem, Global Navigation Satellite System (GNSS). GNSS wordt in het dagelijks gebruik vaak aangeduid met GPS als verzamelnaam voor de 4 systemen GPS, Glonass, Galileo en Beidou.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "PPPGPS4tot10cm",
+      "description": "Meting d.m.v. PPP (Precise Point Positioning) satellietnavigatie, afwijking tussen 4 en 10 cm. De nauwkeurigheid wordt bereikt wanneer de meting is uitgevoerd met Ambiguity Resolution (PPP-AR) of bij een lange meettijd. PPP maakt gebruik van een wereldwijd satellietnavigatiesysteem, Global Navigation Satellite System (GNSS). GNSS wordt in het dagelijks gebruik vaak aangeduid met GPS als verzamelnaam voor de 4 systemen GPS, Glonass, Galileo en Beidou.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS0tot4cm",
+      "description": "Meting d.m.v. RTK (Real Time Kinematic) satellietnavigatie, in het dagelijks gebruik ook wel aangeduid als DGPS, afwijking kleiner dan 4 cm. De nauwkeurigheid wordt bereikt wanneer de meting is uitgevoerd met Ambiguity Resolution (ook wel fix). RTK maakt gebruik van een wereldwijd satellietnavigatiesysteem, Global Navigation Satellite System (GNSS). GNSS wordt in het dagelijks gebruik vaak aangeduid met GPS als verzamelnaam voor de 4 systemen GPS, Glonass, Galileo en Beidou.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS10tot20cm",
+      "description": "Meting d.m.v. RTK (Real Time Kinematic) satellietnavigatie, in het dagelijks gebruik ook wel aangeduid als DGPS, afwijking tussen 10 en 20 cm. De nauwkeurigheid wordt bereikt wanneer de meting is uitgevoerd met Ambiguity Resolution (ook wel fix). RTK maakt gebruik van een wereldwijd satellietnavigatiesysteem, Global Navigation Satellite System (GNSS). GNSS wordt in het dagelijks gebruik vaak aangeduid met GPS als verzamelnaam voor de 4 systemen GPS, Glonass, Galileo en Beidou.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS20tot100cm",
+      "description": "Meting d.m.v. RTK (Real Time Kinematic) satellietnavigatie, in het dagelijks gebruik ook wel aangeduid als DGPS, afwijking tussen 20 en 100 cm. De nauwkeurigheid wordt bereikt wanneer de meting is uitgevoerd zonder Ambiguity Resolution (ook wel fix). RTK maakt gebruik van een wereldwijd satellietnavigatiesysteem, Global Navigation Satellite System (GNSS). GNSS wordt in het dagelijks gebruik vaak aangeduid met GPS als verzamelnaam voor de 4 systemen GPS, Glonass, Galileo en Beidou.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "RTKGPS4tot10cm",
+      "description": "Meting d.m.v. RTK (Real Time Kinematic) satellietnavigatie, in het dagelijks gebruik ook wel aangeduid als DGPS, afwijking tussen 4 en 10 cm. De nauwkeurigheid wordt bereikt wanneer de meting is uitgevoerd met Ambiguity Resolution (ook wel fix). RTK maakt gebruik van een wereldwijd satellietnavigatiesysteem, Global Navigation Satellite System (GNSS). GNSS wordt in het dagelijks gebruik vaak aangeduid met GPS als verzamelnaam voor de 4 systemen GPS, Glonass, Galileo en Beidou.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tachymetrie0tot10cm",
+      "description": "Meting d.m.v. tachymetrie, ook wel als landmeting of Total Station aangeduid, vanaf een referentiepunt dat geen NAP-peilmerk is, afwijking kleiner dan 10 cm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "tachymetrie10tot50cm",
+      "description": "Meting d.m.v. tachymetrie, ook wel als landmeting of Total Station aangeduid, vanaf een referentiepunt dat geen NAP-peilmerk is, afwijking tussen 10 en 50 cm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterpassing0tot2cm",
+      "description": "Meting d.m.v. waterpassing vanaf een NAP-peilmerk, afwijking kleiner dan 2 cm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterpassing2tot4cm",
+      "description": "Meting d.m.v. waterpassing vanaf een NAP-peilmerk, afwijking tussen 2 en 4 cm.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "waterpassing4tot10cm",
+      "description": "Meting d.m.v. waterpassing vanaf een NAP-peilmerk, afwijking tussen 4 en 10 cm.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

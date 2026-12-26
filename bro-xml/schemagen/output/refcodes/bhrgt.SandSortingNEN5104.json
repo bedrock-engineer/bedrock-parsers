@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrgt:SandSortingNEN5104",
+  "name": "BHRGT_ZandspreidingNEN5104",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ASandSortingNEN5104",
+  "codes": [
+    {
+      "code": "matigGroot",
+      "description": "Zand waarvan meer dan 90% van de korrels binnen drie aansluitende zandmediaanklasses valt en de zandmediaan in de middelste van de drie zandmediaanklassen ligt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "matigKlein",
+      "description": "Zand waarvan meer dan 90% van de korrels binnen twee aansluitende zandmediaanklasses valt",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "tweetoppig",
+      "description": "Zand waarvan de korrels tot twee populaties horen die meestal niet in aaneensluitende zandmediaanklassen liggen.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerGroot",
+      "description": "Zand waarvan minder dan 90% van de korrels binnen drie aansluitende zandmediaanklasses valt en de zandmediaan niet in de middelste van de drie zandmediaanklassen ligt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "zeerKlein",
+      "description": "Zand waarvan meer dan 90% van de korrels binnen dezelfde zandmediaanklasse valt",
+      "imbro": false,
+      "imbroA": true
+    }
+  ]
+}

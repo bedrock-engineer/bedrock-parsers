@@ -1,0 +1,44 @@
+{
+  "uri": "urn:bro:bhrgt:MaterialIrregularity",
+  "name": "BHRGT_BijzonderheidMateriaal",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3AMaterialIrregularity",
+  "codes": [
+    {
+      "code": "desintegratie",
+      "description": "Het onderzochte materiaal blijkt na droging in de oven op 105 of 110 °C gedesintegreerd. Dit kan wijzen op een bijzondere samenstelling van het materiaal. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "gelaagd",
+      "description": "Het onderzochte materiaal blijkt gelaagd. Dit kan van invloed zijn op het resultaat.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "insluiting",
+      "description": "In het onderzochte materiaal blijken 1 of meer insluitingen voor te komen, bijvoorbeeld een grindkorrel, schelp, een stukje puin of hout.  ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "scheur",
+      "description": "Het onderzochte materiaal blijkt gescheurd. Dit kan van invloed zijn op het resultaat. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "verkleuring",
+      "description": "Het onderzochte materiaal blijkt na droging in de oven op 105 of 110 °C van kleur veranderd. Dit kan wijzen op een bijzondere samenstelling van het materiaal. ",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "wortelgang",
+      "description": "In het onderzochte materiaal blijken 1 of meer wortelgangen voor te komen.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

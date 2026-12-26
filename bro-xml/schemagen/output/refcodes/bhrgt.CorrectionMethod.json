@@ -1,0 +1,26 @@
+{
+  "uri": "urn:bro:bhrgt:CorrectionMethod",
+  "name": "BHRGT_Correctiemethode",
+  "version": "2.1",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrgt%3ACorrectionMethod",
+  "codes": [
+    {
+      "code": "ASTM_D4767v2011",
+      "description": "Methode voor het corrigeren van de spanning in het proefstuk voor de invloed van het membraan en de drainagestroken volgens ASTM D4767 - 11 Standard Test Method for Consolidated Undrained Triaxial Compression Test for Cohesive Soils.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "Greeuw2001",
+      "description": "Methode voor het corrigeren van de spanning in het proefstuk voor de invloed van het membraan en de drainagestroken volgens Greeuw et. al 2001 Reduction of axial resistance due to membrane and side drains.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "ISO17892d8end9v2018",
+      "description": "Methode voor het corrigeren van de spanning in het proefstuk voor de invloed van het membraan en de drainagestroken volgens NEN-EN-ISO 17892, deel 8 bij een ongeconsolideerd en ongedraineerde uitvoering en deel 9 bij een geconsolideerde uitvoering.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

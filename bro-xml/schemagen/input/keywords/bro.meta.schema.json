@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bedrock:meta-schema:bro",
+  "$vocabulary": {
+    "https://json-schema.org/draft/2020-12/vocab/core": true,
+    "https://json-schema.org/draft/2020-12/vocab/applicator": true,
+    "https://json-schema.org/draft/2020-12/vocab/unevaluated": true,
+    "https://json-schema.org/draft/2020-12/vocab/validation": true,
+    "https://json-schema.org/draft/2020-12/vocab/meta-data": true,
+    "https://json-schema.org/draft/2020-12/vocab/format-annotation": true,
+    "https://json-schema.org/draft/2020-12/vocab/content": true,
+    "urn:bedrock:vocab:xml": false,
+    "urn:bedrock:vocab:gml": false,
+    "urn:bedrock:vocab:bro": false
+  },
+  "$dynamicAnchor": "meta",
+  "title": "BRO-XML object schema",
+  "description": "The format of our object schemas for BRO-XML: JSON Schema 2020-12 plus the XML and the GML and SWE Common keywords (bedrock:), and the keywords that hold only for BRO-XML (bro:). Plain JSON Schema describes the parsed value in full (its type, whether it can be null, an array's bounds, a code's codeSpace); our keywords say where each value sits in a BRO-XML file and how its text is decoded, and which XSD type an object has. This file also lists the decodes the BRO-XML parser implements, and adds BRO's name to each CRS. Every subschema is checked, and a bedrock: or bro: keyword not listed here is an error.",
+  "allOf": [
+    {
+      "$ref": "https://json-schema.org/draft/2020-12/schema"
+    },
+    {
+      "$ref": "urn:bedrock:meta-schema:xml"
+    },
+    {
+      "$ref": "urn:bedrock:meta-schema:gml"
+    }
+  ],
+  "propertyNames": {
+    "anyOf": [
+      {
+        "not": {
+          "pattern": "^(bedrock|bro):"
+        }
+      },
+      {
+        "enum": [
+          "bedrock:format",
+          "bedrock:source",
+          "bedrock:namespaces",
+          "bedrock:type",
+          "bedrock:choice",
+          "bedrock:at",
+          "bedrock:each",
+          "bedrock:decode",
+          "bedrock:unit",
+          "bedrock:crs",
+          "bedrock:nil",
+          "bedrock:decoder",
+          "bro:registrationObjects",
+          "bro:voidReason"
+        ]
+      }
+    ]
+  },
+  "properties": {
+    "bro:registrationObjects": {
+      "description": "Root: the elements in the XSD that can hold the BRO entry, its registration objects. A parser refuses a document that holds another element.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "bro:voidReason": {
+      "description": "partialDate leaves: the XPath of the voidReason that may stand in for the date.",
+      "type": "string"
+    },
+    "bedrock:decode": {
+      "enum": [
+        "text",
+        "date",
+        "dateTime",
+        "partialDate",
+        "number",
+        "integer",
+        "boolean",
+        "elementName",
+        "code",
+        "measure",
+        "quantity",
+        "gmlLocation"
+      ]
+    },
+    "bedrock:crs": {
+      "additionalProperties": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "description": "BRO's code for the CRS (Referentiestelsel).",
+            "type": "string"
+          },
+          "pos": true
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

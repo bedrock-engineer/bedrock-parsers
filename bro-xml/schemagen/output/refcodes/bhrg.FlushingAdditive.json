@@ -1,0 +1,38 @@
+{
+  "uri": "urn:bro:bhrg:FlushingAdditive",
+  "name": "BHRG_Spoelingtoeslag",
+  "version": "3.2",
+  "source": "https://publiek.broservices.nl/bro/refcodes/v1/codes?domain=urn%3Abro%3Abhrg%3AFlushingAdditive",
+  "codes": [
+    {
+      "code": "bentoniet",
+      "description": "Water met toevoeging van bentoniet om de viscositeit te verhogen en circulatieverlies te verminderen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bentonietBariet",
+      "description": "Water met toevoeging van bentoniet en bariumsulfaat om het soortelijk gewicht te verhogen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "bentonietMicrodolomiet",
+      "description": "Water met toevoeging van bentoniet en microdolomiet om het soortelijk gewicht te verhogen.",
+      "imbro": true,
+      "imbroA": true
+    },
+    {
+      "code": "onbekend",
+      "description": "Het is niet bekend welk materiaal als spoeling is gebruikt.",
+      "imbro": false,
+      "imbroA": true
+    },
+    {
+      "code": "polymeren",
+      "description": "Water met toevoeging van (biologisch afbreekbare) polymeren als CMC om de viscositeit te verhogen en circulatieverlies te verminderen.",
+      "imbro": true,
+      "imbroA": true
+    }
+  ]
+}

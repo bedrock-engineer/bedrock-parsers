@@ -1,0 +1,38 @@
+"""The SQL that creates the tables of each relational schema, and the views that put BRO
+types together (`generator.py`), and the SQL that creates the tables in a GeoPackage
+(`geopackage.py`), written to `schemagen/output/sql/`."""
+
+from __future__ import annotations
+
+from ..paths import SQL
+from ..relational_schemas import names as relational_schema_names
+from ..relational_schemas import read, types
+from ..relational_schemas.views import views
+from .generator import table_files, view_files
+from .geopackage import FOLDER, START, START_SQL, geopackage_files
+
+VIEWS = "views"
+
+
+def names() -> list[str]:
+    """Every relational schema, the views, and the start of a GeoPackage."""
+    return [*relational_schema_names(), VIEWS, FOLDER]
+
+
+def generate(name: str) -> dict[str, str]:
+    """The SQL files of one of the `names`, by their path in `SQL`."""
+    if name == VIEWS:
+        return view_files(views([read(bro_type) for bro_type in types()]))
+    if name == FOLDER:
+        return {f"{FOLDER}/{START}": START_SQL}
+    schema = read(name)
+    return table_files(schema) | geopackage_files(schema)
+
+
+def write(name: str) -> str:
+    """Generate and write the SQL files of one of the `names`."""
+    files = generate(name)
+    for path, text in files.items():
+        (SQL / path).parent.mkdir(parents=True, exist_ok=True)
+        (SQL / path).write_text(text, encoding="utf-8", newline="\n")
+    return f"{name}: {', '.join(files)}"
