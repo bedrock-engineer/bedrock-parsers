@@ -4,7 +4,7 @@ Reads ground investigation files into objects and related tables.
 
 | Format | Status |
 |---|---|
-| BRO-XML | Works in a first version, with Python: files into objects and related tables. [Fill a database](docs/bro-xml/fill-a-database.md) shows how |
+| BRO-XML | Works in a first version, with Python (`pip install bro-xml-parser`): files into objects and related tables. [Fill a database](docs/bro-xml/fill-a-database.md) shows how |
 | AGS | Planned |
 | GEF | Planned |
 
