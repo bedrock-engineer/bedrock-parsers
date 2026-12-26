@@ -120,4 +120,6 @@ def write() -> None:
             json.dumps(listing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
     codes = sum(len(listing["codes"]) for listing in listings)
-    print(f"{REFCODES}: {len(listings)} code lists, {codes} codes; not in the API: {missing}")
+    print(
+        f"{REFCODES}: {len(listings)} code lists, {codes} codes; not in the API: {missing}"
+    )
