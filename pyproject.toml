@@ -21,3 +21,7 @@ dev = [
 testpaths = ["bro-xml/python-parser", "bro-xml/schemagen"]
 # every package has its own tests/ folder, so test module names repeat
 addopts = ["--import-mode=importlib"]
+
+[tool.ruff.lint.per-file-ignores]
+# marimo writes the SQL of a cell as an f-string, also without variables in it
+"bro-xml/notebooks/*_mo.py" = ["F541"]

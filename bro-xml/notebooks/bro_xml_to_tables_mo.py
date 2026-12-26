@@ -247,7 +247,7 @@ def _(bro_database):
         order by bro_type
 
         """,
-        engine=bro_database
+        engine=bro_database,
     )
 
 
@@ -290,7 +290,7 @@ def _(bro_database):
             from bro_location
             order by bro_type, bro_id
         """,
-        engine=bro_database
+        engine=bro_database,
     )
     return (locations,)
 
