@@ -2,12 +2,16 @@
 
 import re
 import warnings
+from collections import Counter
+from collections.abc import Iterator
 from datetime import UTC, date, datetime
 
 import pyarrow as pa
 import pytest
 from bro_xml_parser import (
+    Parser,
     geopackage_sql,
+    object_schema,
     relational_schema,
     tables_sql,
     to_arrow,
@@ -196,6 +200,43 @@ def test_a_value_that_is_in_no_table_gives_a_warning(examples):
     assert with_the_value == [
         "Not in the tables: conePenetrometerSurvey/sampledFeature"
     ]
+
+
+def values_in(node, name: str = "") -> Iterator[str]:
+    """The name of the object property of each value in an object, at any level."""
+    if isinstance(node, list):
+        for item in node:
+            yield from values_in(item, name)
+    elif isinstance(node, dict) and "code" in node:
+        yield name
+    elif isinstance(node, dict):
+        for inside, value in node.items():
+            yield from values_in(value, inside)
+    elif node is not None:
+        yield name
+
+
+@pytest.mark.parametrize("bro_type", types())
+def test_every_value_of_an_object_is_in_a_table(bro_type, examples, example_tables):
+    parser = Parser(object_schema(bro_type))
+    in_objects = Counter(
+        name
+        for file in examples(bro_type)
+        for name in values_in(parser.parse(file.read_bytes()).object)
+    )
+    in_tables = Counter()
+    for table in relational_schema(bro_type)["tables"]:
+        for column in table["columns"]:
+            # a column without an object path is part of a key
+            inside, _, name = column.get("objectPath", "").rpartition("/")
+            # a code counts once, also when its code list has a column too
+            if name and not (inside and name == "codeSpace"):
+                cells = example_tables(bro_type)[table["name"]][column["name"]]
+                in_tables[name] += sum(
+                    len(cell) if isinstance(cell, list) else 1
+                    for cell in cells.drop_null().to_pylist()
+                )
+    assert +in_tables == in_objects
 
 
 @pytest.mark.parametrize("bro_type", types())
