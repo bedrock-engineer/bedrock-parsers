@@ -2,7 +2,13 @@
 
 The Python package `bro-xml-parser` reads BRO-XML files into Arrow tables, and has the SQL that creates those
 tables in a database, with their keys. It does not connect to a database itself: the database's own Python
-package does that. There is an example for each:
+package does that.
+
+```
+pip install bro-xml-parser
+```
+
+There is an example for each:
 
 | You want | Example | Needs, next to `bro-xml-parser` |
 |---|---|---|

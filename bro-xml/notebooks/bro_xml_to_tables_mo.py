@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = [
 #     "marimo[sql]>=0.26.1",
-#     "bro-xml-parser",
+#     "bro-xml-parser==0.1.0",
 #     "duckdb>=2.0",
 #     "polars[pyarrow]>=1.30",
 #     "anywidget==0.11.0",
@@ -10,9 +10,6 @@
 #     "folium==1.0.0",
 #     "numpy==2.5.5",
 # ]
-#
-# [tool.uv.sources]
-# bro-xml-parser = { path = "../python-parser", editable = true }
 # ///
 
 # marimo shows a cell's last expression
