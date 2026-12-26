@@ -72,11 +72,15 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 | Relational schemas | Work |
 | SQL | Works, for DuckDB, Postgres and GeoPackage (SQLite) |
 | Parse | Works, in a first version in Python |
-| Build tables | Works, in Python: `to_arrow` gives Arrow tables. The notebook still has its own rules, and puts its own tables in DuckDB |
+| Build tables | Works, in Python: `to_arrow` gives Arrow tables |
 | Codegen | Planned |
 
-The notebook is `bro-xml/notebooks/bro_struct_to_tables_mo.py`. It shows every table and column, loads the
-test documents into DuckDB, and checks that no value is lost.
+There are two marimo notebooks in `bro-xml/notebooks/`:
+
+- `bro_xml_to_tables_mo.py` shows how to use the Python package: from one CPT, as an object and as tables, to a
+  DuckDB database with the test files of every BRO type, on a map.
+- `bro_xml_parser_vs_pdok_gpkg_mo.py` checks that our tables have every column of the GeoPackages that PDOK publishes. It
+  needs those files.
 
 An FRD can hold an electromagnetic measurement, but we have not found one that does, so no test
 document covers that part of its object schema.
