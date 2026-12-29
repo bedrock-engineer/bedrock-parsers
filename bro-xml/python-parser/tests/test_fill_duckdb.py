@@ -18,14 +18,14 @@ def counts(connection, tables) -> dict[str, int]:
     }
 
 
-@pytest.mark.parametrize("bro_type", types())
+@pytest.mark.parametrize("bro_registration_type", types())
 def test_the_database_holds_every_row_and_loading_again_adds_none(
-    bro_type, example_tables
+    bro_registration_type, example_tables
 ):
-    tables = example_tables(bro_type)
+    tables = example_tables(bro_registration_type)
     connection = duckdb.connect()
     for _ in range(2):
-        connection.execute(tables_sql(bro_type))
+        connection.execute(tables_sql(bro_registration_type))
         fill(connection, tables)
         assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
     for name, rows in tables.items():
@@ -69,25 +69,34 @@ def test_a_double_row_an_orphan_and_a_missing_value_are_refused(cpts):
 VIEWS = ("bro_location", "bro_registration_history")
 
 
-def bro_types_in(connection, view: str) -> set[str]:
-    rows = connection.execute(f"select distinct bro_type from {view}").fetchall()
-    return {bro_type for (bro_type,) in rows}
+def bro_registration_types_in(connection, view: str) -> set[str]:
+    rows = connection.execute(
+        f"select distinct bro_registration_type from {view}"
+    ).fetchall()
+    return {bro_registration_type for (bro_registration_type,) in rows}
 
 
-def test_the_views_put_the_bro_types_together(example_tables):
+def test_the_views_put_the_bro_registration_types_together(example_tables):
     connection = duckdb.connect()
     rows = 0
-    for bro_type in types():
-        connection.execute(tables_sql(bro_type))
-        tables = example_tables(bro_type)
+    for bro_registration_type in types():
+        connection.execute(tables_sql(bro_registration_type))
+        tables = example_tables(bro_registration_type)
         fill(connection, tables)
-        rows += tables[bro_type].num_rows
-    # a BRO type can be added later
+        rows += tables[bro_registration_type].num_rows
+    # a BRO registration type can be added later
     connection.execute(views_sql(["cpt"]))
-    assert bro_types_in(connection, "bro_location") == {"cpt"}
+    assert bro_registration_types_in(connection, "bro_location") == {"cpt"}
     connection.execute(views_sql(types()))
-    assert bro_types_in(connection, "bro_location") == {"bhrg", "bhrgt", "cpt", "gmw"}
-    assert bro_types_in(connection, "bro_registration_history") == set(types())
+    assert bro_registration_types_in(connection, "bro_location") == {
+        "bhrg",
+        "bhrgt",
+        "cpt",
+        "gmw",
+    }
+    assert bro_registration_types_in(connection, "bro_registration_history") == set(
+        types()
+    )
     assert counts(connection, VIEWS)["bro_registration_history"] == rows
     wells = connection.execute("""
         select v.ground_level_position is not distinct from w.ground_level_position,

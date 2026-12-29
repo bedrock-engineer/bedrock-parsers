@@ -18,15 +18,17 @@ There is an example for each:
 | A SQLite database | [GeoPackage](#geopackage-and-sqlite), which is one | Nothing |
 
 - `to_arrow(files)` gives every table by its name in the database, such as `cpt_dissipation_test`. The files can be of
-  different BRO types. A table comes after the ones it points to, so you can load them in this order.
+  different BRO registration types. A table comes after the ones it points to, so you can load them in this order.
 - `tables_sql(["cpt", "bhrgt"])` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
   The tables go into the default database schema.
 - `geopackage_sql(["cpt", "bhrgt"])` gives the same for a GeoPackage.
-- `views_sql(["cpt", "bhrgt"])` gives the SQL that creates [views](#the-views) over the tables of several BRO types.
+- `views_sql(["cpt", "bhrgt"])` gives the SQL that creates [views](#the-views) over the tables of several BRO
+  registration types.
 
-The examples below load every file in the folder `bro-xml`, whatever its BRO type. The main table of a BRO type has the
-name of the BRO type, so `bro_types` is the list of those in the folder. Loading the same file again adds nothing. A file
-that can't be read, or that misses a [required value](bro-keywords.md#required-values), gives a Python warning and is left out.
+The examples below load every file in the folder `bro-xml`, whatever its BRO registration type. The main table of a BRO
+registration type has the name of the BRO registration type, so `bro_registration_types` is the list of those in the
+folder. Loading the same file again adds nothing. A file that can't be read, or that misses a
+[required value](bro-keywords.md#required-values), gives a Python warning and is left out.
 
 ## GeoPackage and SQLite
 
@@ -54,7 +56,7 @@ def in_utc(time):
 
 
 tables = to_arrow(Path("bro-xml").glob("*.xml"))
-bro_types = [name for name in types() if name in tables]
+bro_registration_types = [name for name in types() if name in tables]
 
 # SQLite stores lists, dates and times as text
 sqlite3.register_adapter(list, json.dumps)
@@ -62,7 +64,7 @@ sqlite3.register_adapter(date, date.isoformat)
 sqlite3.register_adapter(datetime, in_utc)
 connection = sqlite3.connect("ground_investigation.gpkg")
 connection.create_function("point", 2, point)
-connection.executescript(geopackage_sql(bro_types))
+connection.executescript(geopackage_sql(bro_registration_types))
 for name, rows in tables.items():
     columns = rows.column_names
     connection.executemany(
@@ -87,7 +89,7 @@ Properties → Relations → Discover Relations**.
 - **A GMN, GLD, GAR or FRD is not on the map**, because it has no location of its own. It names its monitoring wells by
   `bro_id`, so join it to `gmw`.
 - **Each table has a number, `fid`,** which a GeoPackage needs. The keys of the relational schema are there too.
-- **There are no [views](#the-views)**, because each BRO type is a layer of its own.
+- **There are no [views](#the-views)**, because each BRO registration type is a layer of its own.
 
 ## DuckDB
 
@@ -98,14 +100,14 @@ import duckdb
 from bro_xml_parser import tables_sql, to_arrow, types, views_sql
 
 tables = to_arrow(Path("bro-xml").glob("*.xml"))
-bro_types = [name for name in types() if name in tables]
+bro_registration_types = [name for name in types() if name in tables]
 
 connection = duckdb.connect("ground_investigation.duckdb")
-connection.execute(tables_sql(bro_types))
+connection.execute(tables_sql(bro_registration_types))
 for name, rows in tables.items():
     connection.register("rows", rows)
     connection.execute(f"insert or ignore into {name} by name select * from rows")
-connection.execute(views_sql(bro_types))
+connection.execute(views_sql(bro_registration_types))
 ```
 
 ## Postgres
@@ -120,10 +122,10 @@ import adbc_driver_postgresql.dbapi as postgres
 from bro_xml_parser import tables_sql, to_arrow, types, views_sql
 
 tables = to_arrow(Path("bro-xml").glob("*.xml"))
-bro_types = [name for name in types() if name in tables]
+bro_registration_types = [name for name in types() if name in tables]
 
 with postgres.connect("postgresql://…") as connection, connection.cursor() as cursor:
-    cursor.executescript(tables_sql(bro_types))
+    cursor.executescript(tables_sql(bro_registration_types))
     for name, rows in tables.items():
         columns = ", ".join(rows.column_names)
         cursor.adbc_ingest("new_rows", rows, mode="create", temporary=True)
@@ -132,19 +134,19 @@ with postgres.connect("postgresql://…") as connection, connection.cursor() as 
             "on conflict do nothing"
         )
         cursor.execute("drop table new_rows")
-    cursor.executescript(views_sql(bro_types))
+    cursor.executescript(views_sql(bro_registration_types))
     connection.commit()
 ```
 
 ## The views
 
-`views_sql` creates `bro_location` and `bro_registration_history`. They put the BRO types that you name together, see
-[BRO relational schema](bro-relational-schema.md#the-views-that-put-bro-types-together).
+`views_sql` creates `bro_location` and `bro_registration_history`. They put the BRO registration types that you name
+together, see [BRO relational schema](bro-relational-schema.md#the-views-that-put-bro-registration-types-together).
 
 - **Leave them out** if you don't need them. The tables work without them.
-- **Create the tables first**, for each BRO type that you name.
-- **To add files later**, run `views_sql` with every BRO type in the database, not only those of the new files. It replaces
-  the views.
+- **Create the tables first**, for each BRO registration type that you name.
+- **To add files later**, run `views_sql` with every BRO registration type in the database, not only those of the new
+  files. It replaces the views.
 
 ## Points
 
@@ -199,7 +201,7 @@ The first table, `source_file`, holds every file, with what the parser could not
 Every CPT and BHR-GT within 100 m of a spot in RD, in DuckDB with the spatial extension or in PostGIS:
 
 ```sql
-select bro_id, bro_type
+select bro_id, bro_registration_type
 from bro_location
 where delivered_location_epsg = 'EPSG:28992'
   and st_dwithin(st_point(delivered_location_x, delivered_location_y), st_point(121500, 487000), 100)

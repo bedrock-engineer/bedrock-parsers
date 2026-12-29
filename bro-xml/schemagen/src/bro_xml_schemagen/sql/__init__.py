@@ -1,5 +1,5 @@
 """The SQL that creates the tables of each relational schema, and the views that put BRO
-types together (`generator.py`), and the SQL that creates the tables in a GeoPackage
+registration types together (`generator.py`), and the SQL that creates the tables in a GeoPackage
 (`geopackage.py`), written to `schemagen/output/sql/`."""
 
 from __future__ import annotations
@@ -22,7 +22,9 @@ def names() -> list[str]:
 def generate(name: str) -> dict[str, str]:
     """The SQL files of one of the `names`, by their path in `SQL`."""
     if name == VIEWS:
-        return view_files(views([read(bro_type) for bro_type in types()]))
+        return view_files(
+            views([read(bro_registration_type) for bro_registration_type in types()])
+        )
     if name == FOLDER:
         return {f"{FOLDER}/{START}": START_SQL}
     schema = read(name)

@@ -1,5 +1,5 @@
 """Write bro-xml/schemagen/output/sql/<name>.sql for the relational schemas given, or all,
-and always sql/views/, which take columns of every BRO type.
+and always sql/views/, which take columns of every BRO registration type.
 
 uv run python -m bro_xml_schemagen.sql [cpt ...]
 """

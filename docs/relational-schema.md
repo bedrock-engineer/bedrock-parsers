@@ -4,18 +4,19 @@ A relational schema says which tables the data of a ground investigation data fo
 becomes, with their columns and keys.
 
 For a format with nested objects, such as BRO-XML, it follows from the object schema by
-the rules below, never from the data. So every object of a BRO type gives the same tables,
+the rules below, never from the data. So every object of a BRO registration type gives the same tables,
 whether or not its optional parts are filled in. A format whose files already hold
 tables, such as AGS, brings its own tables and keys, so these rules don't apply to it.
 
 The relational schema is not made for one database. A location is plain numbers and text, and names fit every
 database. The only thing that not every database has is a column with a list, such as `text[]` in Postgres.
 
-The rules hold for every BRO type. Where they give no good answer for one, we decide, for example on another name for a
-table. Those decisions, most with the reason, are in `bro-xml/schemagen/input/`, such as `cpt-table-decisions.json`.
+The rules hold for every BRO registration type. Where they give no good answer for one, we decide, for example on
+another name for a table. Those decisions, most with the reason, are in `bro-xml/schemagen/input/`, such as
+`cpt-table-decisions.json`.
 
 The examples are from BRO's CPTs. Not every rule occurs in a CPT, so some examples name
-another BRO type. What is special about BRO is in
+another BRO registration type. What is special about BRO is in
 [BRO relational schema](bro-xml/bro-relational-schema.md).
 
 ## Which objects get a table
@@ -49,8 +50,8 @@ loading it twice changes nothing. It is always 64 characters. An ID in the data,
 may be missing, and objects with different data may have the same one.
 
 A row that comes from a list also has its position in that list. Positions are integers, start
-at 1 and are named after their table, without the BRO type in front. A row of `cpt_dissipation_test` has the key
-`object_hash`, `dissipation_test_index`.
+at 1 and are named after their table, without the BRO registration type in front. A row of `cpt_dissipation_test` has
+the key `object_hash`, `dissipation_test_index`.
 
 When a list sits inside another list, the key has a position for each of them. A BHR-GT, for
 example, can have up to three borehole logs, each with its own layers. "Layer 3" is then not
@@ -67,8 +68,8 @@ that is `cpt`, and for `bhrgt_layer` it is `bhrgt_descriptive_borehole_log`. The
 
 ## The relational schema file
 
-Each BRO type has one relational schema, such as `cpt-relational-schema.json`. It is JSON in a format of our
-own, which `bro-xml/schemagen/relational-schema.schema.json` defines. This is `cpt_dissipation_test`, with some
+Each BRO registration type has one relational schema, such as `cpt-relational-schema.json`. It is JSON in a format of
+our own, which `bro-xml/schemagen/relational-schema.schema.json` defines. This is `cpt_dissipation_test`, with some
 columns left out:
 
 ```json
@@ -103,9 +104,10 @@ columns left out:
 
 A key that would be empty is left out.
 
-schemagen also makes the SQL that creates the tables, and the [views](bro-xml/bro-relational-schema.md#the-views-that-put-bro-types-together) that
-put BRO types together. DuckDB and Postgres take the same SQL. A GeoPackage, which is a SQLite database, has its own. A database checks the primary and foreign keys, and `nullable`.
-It does not check the rest, such as a `choice`.
+schemagen also makes the SQL that creates the tables, and the
+[views](bro-xml/bro-relational-schema.md#the-views-that-put-bro-registration-types-together) that put BRO registration
+types together. DuckDB and Postgres take the same SQL. A GeoPackage, which is a SQLite database, has its own. A database
+checks the primary and foreign keys, and `nullable`. It does not check the rest, such as a `choice`.
 
 ## An object in several places
 
@@ -125,9 +127,10 @@ Names are in snake_case, and every other character becomes `_`: BHR-G's `fractio
 is `fraction0to0_2um`. A name is at most 63 characters, the least of the common databases
 (Postgres). A longer name gets another one in the decisions.
 
-The main table has the name of the BRO type, such as `cpt`. Every other table has the BRO type in front, such as
-`cpt_dissipation_test`, because BRO types can have an object with the same name: BHR-G and BHR-GT both have a `layer`.
-So the tables of all BRO types fit in one database, without a database schema for each BRO type.
+The main table has the name of the BRO registration type, such as `cpt`. Every other table has the BRO registration type
+in front, such as `cpt_dissipation_test`, because BRO registration types can have an object with the same name: BHR-G
+and BHR-GT both have a `layer`. So the tables of all BRO registration types fit in one database, without a database
+schema for each BRO registration type.
 
 A name is never a word that Postgres, DuckDB, MySQL, SQL Server or Oracle reserve, so every database
 takes it without quotes. SQLite takes all of them. The lists are in `bro-xml/schemagen/src/bro_xml_schemagen/relational_schemas/reserved.py`.
@@ -173,16 +176,16 @@ same `object_hash`.
 
 ### The source files
 
-The parser also gives every file itself, in one table for all formats and BRO types: `source_file`. Values the parser could not read are still in there, and so are the files it refuses,
-such as one without a [required value](bro-xml/bro-keywords.md#required-values). And when the
-parser improves, every file can be parsed again.
+The parser also gives every file itself, in one table for all formats and BRO registration types: `source_file`. Values
+the parser could not read are still in there, and so are the files it refuses, such as one without a
+[required value](bro-xml/bro-keywords.md#required-values). And when the parser improves, every file can be parsed again.
 
 | Column | What it is |
 |---|---|
 | `file_hash` | The SHA-256 hash of the file. The primary key |
 | `file_name` | The name of the file |
 | `content` | The file itself, byte for byte |
-| `bro_type` | The BRO type of the file, such as `cpt`. Empty when the parser could not find one |
+| `bro_registration_type` | The BRO registration type of the file, such as `cpt`. Empty when the parser could not find one |
 | `object_hash` | The object the parser made from the file. Empty when it could not make one |
 | `warnings` | What the parser could not read in the file, or why it could not read the file at all. Also which values are in no table |
 | `loaded_at` | When the row was added. The database fills it in |

@@ -1,6 +1,6 @@
 """A BRO-XML parser driven only by an object schema (schemas/object-schemas/<type>-object.schema.json).
 
-It knows nothing about CPT, BHR-GT or any other BRO type: it interprets the JSON
+It knows nothing about CPT, BHR-GT or any other BRO registration type: it interprets the JSON
 Schema plus the `bedrock:` and `bro:` keywords, so everything type-specific is in the schema.
 """
 
@@ -164,7 +164,8 @@ def steps(node, start, *, positions: bool) -> str:
 
 
 class UnreadableFile(ValueError):
-    """The file is not a BRO-XML file with a BRO entry of the BRO type that the parser reads."""
+    """The file is not a BRO-XML file with a BRO entry of the BRO registration type that the parser
+    reads."""
 
 
 class NotTheRegistrationObject(UnreadableFile):
@@ -211,7 +212,7 @@ class Parsed:
 
 
 class Parser:
-    """Parses the BRO-XML files of one BRO type with that type's object schema."""
+    """Parses the BRO-XML files of one BRO registration type with that type's object schema."""
 
     def __init__(self, schema: dict):
         version = schema.get("bedrock:format", "")

@@ -33,9 +33,9 @@ def _():
     mo.md("""
     # `bro_xml_parser`'s tables compared to PDOK's GeoPackage tables
 
-    PDOK publishes a GeoPackage with every entry of a BRO type. This notebook looks for every column of those GeoPackages in the tables of `bro_xml_parser`, and then shows how the tables differ.
+    PDOK publishes a GeoPackage with every entry of a BRO registration type. This notebook looks for every column of those GeoPackages in the tables of `bro_xml_parser`, and then shows how the tables differ.
 
-    It compares names, without capitals and underscores, for each BRO type. It doesn't compare the values.
+    It compares names, without capitals and underscores, for each BRO registration type. It doesn't compare the values.
     """)
 
 
@@ -66,9 +66,9 @@ def _():
 
 @app.cell
 def _(PDOK_DIR, PDOK_FILES):
-    def pdok_columns(bro_type, keys=False):
+    def pdok_columns(bro_registration_type, keys=False):
         """The table and name of every column in PDOK's GeoPackage: the keys, or the others."""
-        file = PDOK_DIR / f"{PDOK_FILES[bro_type]}.duckdb"
+        file = PDOK_DIR / f"{PDOK_FILES[bro_registration_type]}.duckdb"
         with duckdb.connect(file, read_only=True) as connection:
             columns = connection.execute("""
                 select table_name, column_name
@@ -83,9 +83,9 @@ def _(PDOK_DIR, PDOK_FILES):
             if column.endswith(("_pk", "_fk")) == keys
         ]
 
-    def our_names(bro_type):
+    def our_names(bro_registration_type):
         """The name of every column in our tables, and of the object property it comes from."""
-        for table in bro_xml_parser.relational_schema(bro_type)["tables"]:
+        for table in bro_xml_parser.relational_schema(bro_registration_type)["tables"]:
             for column in table["columns"]:
                 yield column["name"]
                 yield column.get("objectPath", "").rpartition("/")[2]
@@ -126,14 +126,16 @@ def _(
         mo.md(f"**Not in `{PDOK_DIR}`:** {', '.join(_missing_files)}"),
     )
 
-    def compare(bro_type):
+    def compare(bro_registration_type):
         """Every column of PDOK, with where we have it."""
-        ours = {comparable(name) for name in our_names(bro_type)}
+        ours = {comparable(name) for name in our_names(bro_registration_type)}
         in_xml = {
             comparable(name)
-            for name in object_properties(bro_xml_parser.object_schema(bro_type))
+            for name in object_properties(
+                bro_xml_parser.object_schema(bro_registration_type)
+            )
         }
-        for table, column in pdok_columns(bro_type):
+        for table, column in pdok_columns(bro_registration_type):
             if comparable(column) in ours:
                 found = "same name"
             elif comparable(OTHER_NAMES.get(column, "")) in ours - {""}:
@@ -143,14 +145,18 @@ def _(
             else:
                 found = "not in the XML"
             yield {
-                "BRO type": bro_type,
+                "BRO registration type": bro_registration_type,
                 "PDOK table": table,
                 "PDOK column": column,
                 "in our tables": found,
             }
 
     comparison = pl.DataFrame(
-        [row for bro_type in PDOK_FILES for row in compare(bro_type)]
+        [
+            row
+            for bro_registration_type in PDOK_FILES
+            for row in compare(bro_registration_type)
+        ]
     )
     return (comparison,)
 
@@ -171,7 +177,7 @@ def _(comparison):
             ),
             comparison.pivot(
                 "in our tables",
-                index="BRO type",
+                index="BRO registration type",
                 values="PDOK column",
                 aggregate_function="len",
             ).fill_null(0),
@@ -186,10 +192,10 @@ def _(comparison):
 
 @app.cell
 def _(OTHER_NAMES, PDOK_FILES, comparable, pdok_columns):
-    def our_columns(bro_type):
+    def our_columns(bro_registration_type):
         """Every column of ours: its table, the objects it is in, and its possible names."""
         paths = {}  # the paths of the object of each table
-        for table in bro_xml_parser.relational_schema(bro_type)["tables"]:
+        for table in bro_xml_parser.relational_schema(bro_registration_type)["tables"]:
             paths[table["name"]] = [
                 parent + (foreign_key.get("objectPath") or table["objectPath"])
                 for foreign_key in table.get("foreignKeys", [])
@@ -205,32 +211,36 @@ def _(OTHER_NAMES, PDOK_FILES, comparable, pdok_columns):
                             {comparable(name), comparable(column["name"])},
                         )
 
-    def compare_tables(bro_type):
+    def compare_tables(bro_registration_type):
         """Every table of PDOK that has columns, with our table that holds the same object."""
         pdok_tables = {}
-        for table, column in pdok_columns(bro_type):
+        for table, column in pdok_columns(bro_registration_type):
             names = pdok_tables.setdefault(table, set())
             names |= {comparable(column), comparable(OTHER_NAMES.get(column, column))}
         parents = {}
-        for table, key in pdok_columns(bro_type, keys=True):
+        for table, key in pdok_columns(bro_registration_type, keys=True):
             if key.endswith("_fk"):
                 parents.setdefault(table, set()).add(
                     comparable(key.removesuffix("_fk"))
                 )
-        ours = list(our_columns(bro_type))
+        ours = list(our_columns(bro_registration_type))
         # our tables by the name of their object, and by their own name
         our_tables = {
             comparable(
-                bro_type + table.get("objectPath", "").rpartition("/")[2]
+                bro_registration_type + table.get("objectPath", "").rpartition("/")[2]
             ): table["name"]
-            for table in bro_xml_parser.relational_schema(bro_type)["tables"]
+            for table in bro_xml_parser.relational_schema(bro_registration_type)[
+                "tables"
+            ]
         }
         our_tables |= {comparable(table): table for table, _, _ in ours}
 
         def our_table(table, names):
             if "qualityregime" in names:  # only the main table has one
-                return bro_type
-            if same_name := our_tables.get(comparable(f"{bro_type}_{table}")):
+                return bro_registration_type
+            if same_name := our_tables.get(
+                comparable(f"{bro_registration_type}_{table}")
+            ):
                 return same_name
             # our table with most of its columns: in the same object, or else in its parent
             shared = [row for row in ours if row[2] & names]
@@ -242,7 +252,7 @@ def _(OTHER_NAMES, PDOK_FILES, comparable, pdok_columns):
         found = {table: our_table(table, names) for table, names in pdok_tables.items()}
         times = Counter(found.values())
         for table, found_table in found.items():
-            same_name = our_tables.get(comparable(f"{bro_type}_{table}"))
+            same_name = our_tables.get(comparable(f"{bro_registration_type}_{table}"))
             is_main = "qualityregime" in pdok_tables[table]
             if found_table is None:
                 in_ours = "not in the XML"
@@ -251,14 +261,18 @@ def _(OTHER_NAMES, PDOK_FILES, comparable, pdok_columns):
             else:
                 in_ours = "columns in another table"
             yield {
-                "BRO type": bro_type,
+                "BRO registration type": bro_registration_type,
                 "PDOK table": table,
                 "in ours": in_ours,
                 "our table": found_table,
             }
 
     table_comparison = pl.DataFrame(
-        [row for bro_type in PDOK_FILES for row in compare_tables(bro_type)]
+        [
+            row
+            for bro_registration_type in PDOK_FILES
+            for row in compare_tables(bro_registration_type)
+        ]
     )
     return (table_comparison,)
 
@@ -267,14 +281,16 @@ def _(OTHER_NAMES, PDOK_FILES, comparable, pdok_columns):
 def _(PDOK_FILES, table_comparison):
     _our_tables = pl.DataFrame(
         {
-            "BRO type": list(PDOK_FILES),
+            "BRO registration type": list(PDOK_FILES),
             "our tables": [
-                len(bro_xml_parser.relational_schema(bro_type)["tables"])
-                for bro_type in PDOK_FILES
+                len(bro_xml_parser.relational_schema(bro_registration_type)["tables"])
+                for bro_registration_type in PDOK_FILES
             ],
         }
     )
-    table_bro_type = mo.ui.dropdown(list(PDOK_FILES), value="cpt", label="BRO type")
+    table_bro_registration_type = mo.ui.dropdown(
+        list(PDOK_FILES), value="cpt", label="BRO registration type"
+    )
     mo.vstack(
         [
             mo.md("""
@@ -284,7 +300,7 @@ def _(PDOK_FILES, table_comparison):
     - **PDOK needs three joins to find the delivered location**: `delivered_location`, `bro_location` and `bro_point`. Ours is in the main table.
     - **The keys differ.** PDOK numbers the rows (`_pk` and `_fk`). Ours start with `object_hash`, so the same data always gets the same key.
     """),
-            table_comparison.group_by("BRO type", maintain_order=True)
+            table_comparison.group_by("BRO registration type", maintain_order=True)
             .agg(
                 pl.len().alias("PDOK tables"),
                 (pl.col("in ours") == "a table too").sum().alias("a table in ours too"),
@@ -293,22 +309,22 @@ def _(PDOK_FILES, table_comparison):
                 .alias("columns in ours"),
                 (pl.col("in ours") == "not in the XML").sum().alias("not in the XML"),
             )
-            .join(_our_tables, on="BRO type", maintain_order="left"),
+            .join(_our_tables, on="BRO registration type", maintain_order="left"),
             mo.md(
                 "PDOK's tables without columns of their own, only keys, are not counted."
             ),
-            table_bro_type,
+            table_bro_registration_type,
         ]
     )
-    return (table_bro_type,)
+    return (table_bro_registration_type,)
 
 
 @app.cell(hide_code=True)
-def _(table_bro_type, table_comparison):
+def _(table_bro_registration_type, table_comparison):
     mo.ui.table(
-        table_comparison.filter(pl.col("BRO type") == table_bro_type.value).drop(
-            "BRO type"
-        ),
+        table_comparison.filter(
+            pl.col("BRO registration type") == table_bro_registration_type.value
+        ).drop("BRO registration type"),
         selection=None,
         page_size=80,
     )

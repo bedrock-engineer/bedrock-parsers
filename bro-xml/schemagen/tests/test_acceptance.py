@@ -1,4 +1,5 @@
-"""Acceptance: each BRO type with a file in input/, against the real XML in bro-xml/testdata/<type>/.
+"""Acceptance: each BRO registration type with a file in input/, against the real XML in
+bro-xml/testdata/<type>/.
 
 - every document is valid against the XSD of the release it declares: the one
   input/<type>-source.json names, or for a document saved under an older release, that release's;

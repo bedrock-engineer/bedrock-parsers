@@ -7,9 +7,9 @@ the Dutch key registry of the subsurface, the [BRO](https://basisregistratieonde
 pip install bro-xml-parser
 ```
 
-It reads eight BRO types:
+It reads eight BRO registration types:
 
-| BRO type | What it is |
+| BRO registration type | What it is |
 |---|---|
 | `cpt` | Cone penetration test |
 | `bhrgt` | Geotechnical borehole |
@@ -24,8 +24,8 @@ It reads eight BRO types:
 
 ## Files into tables
 
-`to_arrow` reads files of any of these BRO types into [Arrow](https://arrow.apache.org/) tables, which Polars, pandas,
-DuckDB and many other tools can use:
+`to_arrow` reads files of any of these BRO registration types into [Arrow](https://arrow.apache.org/) tables, which
+Polars, pandas, DuckDB and many other tools can use:
 
 ```python
 from pathlib import Path
@@ -37,8 +37,8 @@ tables["cpt"]
 tables["cpt_dissipation_test"]
 ```
 
-You get every table of each BRO type that is among the files, also when it is empty. The table `source_file` has the files
-themselves, with what the parser could not read in them.
+You get every table of each BRO registration type that is among the files, also when it is empty. The table
+`source_file` has the files themselves, with what the parser could not read in them.
 
 ## Files into a database
 
@@ -52,14 +52,14 @@ import duckdb
 from bro_xml_parser import tables_sql, to_arrow, types, views_sql
 
 tables = to_arrow(Path("bro-xml").glob("*.xml"))
-bro_types = [name for name in types() if name in tables]
+bro_registration_types = [name for name in types() if name in tables]
 
 connection = duckdb.connect("ground_investigation.duckdb")
-connection.execute(tables_sql(bro_types))
+connection.execute(tables_sql(bro_registration_types))
 for name, rows in tables.items():
     connection.register("rows", rows)
     connection.execute(f"insert or ignore into {name} by name select * from rows")
-connection.execute(views_sql(bro_types))
+connection.execute(views_sql(bro_registration_types))
 ```
 
 `views_sql` adds the view `bro_location`, with the location of every CPT, borehole and monitoring well.
@@ -69,7 +69,7 @@ has examples for Postgres and a GeoPackage for QGIS too.
 
 ## One file into an object
 
-A `Parser` reads the files of one BRO type into a nested `dict`, with the same structure as the XML:
+A `Parser` reads the files of one BRO registration type into a nested `dict`, with the same structure as the XML:
 
 ```python
 from pathlib import Path

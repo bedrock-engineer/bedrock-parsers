@@ -39,7 +39,7 @@ def _():
 
     `bro_xml_parser` parses [BRO-XML](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#bro-xml) files. It turns each file into a [nested Python `dict`](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#object), or many files together into Arrow tables that refer to each other with keys. Those tables fit in a relational database, such as DuckDB, Postgres (with PostGIS) or a GeoPackage, and the package has the SQL to create them there.
 
-    This notebook starts with one CPT, first as an object and then as tables. After that it loads the test files of 8 [BRO types](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#bro-type) into one DuckDB database, and puts them on one map.
+    This notebook starts with one CPT, first as an object and then as tables. After that it loads the test files of 8 [BRO registration types](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#bro-registration-type) into one DuckDB database, and puts them on one map.
     """)
 
 
@@ -155,7 +155,7 @@ def _():
     bro_xml_files = sorted((mo.notebook_dir().parent / "testdata").glob("*/*.xml"))
     pl.DataFrame(
         {
-            "BRO type": [file.parent.name for file in bro_xml_files],
+            "BRO registration type": [file.parent.name for file in bro_xml_files],
             "file": [file.name for file in bro_xml_files],
         }
     )
@@ -165,7 +165,7 @@ def _():
 @app.cell(hide_code=True)
 def _():
     mo.md("""
-    A `Parser` reads the files of one BRO type. It needs the [object schema](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#object-schema) of that BRO type, which comes with the package. The object has the same structure as the XML, but with plain names, and with numbers and yes/no values instead of text.
+    A `Parser` reads the files of one BRO registration type. It needs the [object schema](https://github.com/bedrock-engineer/bedrock-parsers/blob/main/docs/glossary.md#object-schema) of that BRO registration type, which comes with the package. The object has the same structure as the XML, but with plain names, and with numbers and yes/no values instead of text.
     """)
 
 
@@ -185,7 +185,7 @@ def _():
     mo.md("""
     ## 2. The same file as tables
 
-    `to_arrow` reads the same file into Arrow tables. You don't need the object from step 1 for that: `to_arrow` finds out the BRO type and makes the object itself. Polars, DuckDB, pandas and many other tools can read Arrow tables.
+    `to_arrow` reads the same file into Arrow tables. You don't need the object from step 1 for that: `to_arrow` finds out the BRO registration type and makes the object itself. Polars, DuckDB, pandas and many other tools can read Arrow tables.
     """)
 
 
@@ -216,21 +216,21 @@ def _():
     mo.md("""
     ## 3. All files in one database
 
-    Arrow tables don't have keys that describe the relationships between tables, but a database does. `tables_sql` gives the SQL that creates the tables with their keys, for the BRO types you want. Then `to_arrow` reads all files at once, whatever their BRO type, and every table goes into the database.
+    Arrow tables don't have keys that describe the relationships between tables, but a database does. `tables_sql` gives the SQL that creates the tables with their keys, for the BRO registration types you want. Then `to_arrow` reads all files at once, whatever their BRO registration type, and every table goes into the database.
     """)
 
 
 @app.cell
 def _(bro_xml_files):
-    bro_types = bro_xml_parser.types()
+    bro_registration_types = bro_xml_parser.types()
     bro_database = duckdb.connect()
-    bro_database.execute(bro_xml_parser.tables_sql(bro_types))
+    bro_database.execute(bro_xml_parser.tables_sql(bro_registration_types))
 
     for _name, _rows in bro_xml_parser.to_arrow(bro_xml_files).items():
         bro_database.register("rows", _rows)
         bro_database.execute(f"insert into {_name} by name select * from rows")
 
-    bro_database.execute(bro_xml_parser.views_sql(bro_types))
+    bro_database.execute(bro_xml_parser.views_sql(bro_registration_types))
     return (bro_database,)
 
 
@@ -255,7 +255,7 @@ def _():
 
     ### What `views_sql` adds
 
-    Each BRO type has its own tables, so the location of a CPT is in `cpt`, and that of a monitoring well in `gmw`. To find everything near one spot, you would have to search each of them. `views_sql` creates two views that put the BRO types together. A view is a saved query that you use like a table:
+    Each BRO registration type has its own tables, so the location of a CPT is in `cpt`, and that of a monitoring well in `gmw`. To find everything near one spot, you would have to search each of them. `views_sql` creates two views that put the BRO registration types together. A view is a saved query that you use like a table:
 
     - **`bro_location`**: where every CPT, borehole and monitoring well is, and the height of the ground there.
     - **`bro_registration_history`**: when every entry was registered, and whether it was corrected or removed since.
@@ -269,7 +269,7 @@ def _():
     mo.md("""
     ## 4. Every location on one map
 
-    Thanks to `bro_location`, this takes one query for all BRO types.
+    Thanks to `bro_location`, this takes one query for all BRO registration types.
     """)
 
 
@@ -313,7 +313,7 @@ def _():
     mo.md("""
     CPTs are red, BHR-GTs blue, BHR-Gs green and GMWs purple. Hover over a circle to see its BRO-ID.
 
-    The other four BRO types, `gmn`, `gld`, `gar` and `frd`, are not on the map. They have no location of their own, but name the monitoring well they belong to. `GMW999999999999` is not a real well: we made that file for the tests.
+    The other four BRO registration types, `gmn`, `gld`, `gar` and `frd`, are not on the map. They have no location of their own, but name the monitoring well they belong to. `GMW999999999999` is not a real well: we made that file for the tests.
     """)
 
 

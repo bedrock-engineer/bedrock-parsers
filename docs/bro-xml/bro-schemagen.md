@@ -1,14 +1,14 @@
 # schemagen
 
-schemagen generates the [object schema](bro-object-schema.md) of each BRO type from BRO's XSD, and
+schemagen generates the [object schema](bro-object-schema.md) of each BRO registration type from BRO's XSD, and
 from what BRO publishes outside it. It is in `bro-xml/schemagen/`:
 
 ```
 bro-xml/schemagen/
 ├── input/                              what the generator reads, see "The input"
-│   ├── cpt-source.json                 and one for each other BRO type
-│   ├── cpt-table-decisions.json        and one for each other BRO type that needs decisions
-│   ├── bro-table-decisions.json        for the views that put BRO types together
+│   ├── cpt-source.json                 and one for each other BRO registration type
+│   ├── cpt-table-decisions.json        and one for each other BRO registration type that needs decisions
+│   ├── bro-table-decisions.json        for the views that put BRO registration types together
 │   ├── source-file-relational-schema.json   the table of the files themselves, by hand
 │   ├── crs.json
 │   └── keywords/                       the meta-schemas
@@ -16,21 +16,21 @@ bro-xml/schemagen/
 ├── src/bro_xml_schemagen/
 │   ├── generator/                      from XSD to object schema: walk, supplement and emit
 │   │   └── rules/                      one module per rule, such as yes_no.py
-│   ├── object_schemas/                 runs the generator for each BRO type
+│   ├── object_schemas/                 runs the generator for each BRO registration type
 │   ├── relational_schemas/             from object schema to relational schema
 │   ├── sql/                            from relational schemas to SQL
 │   ├── copy_to_parsers.py              copies the output to each parser
 │   └── refcodes/                       downloads the code lists
 ├── output/                             generated, so don't edit it
 │   ├── object-schemas/
-│   │   └── cpt-object.schema.json      and one for each other BRO type
+│   │   └── cpt-object.schema.json      and one for each other BRO registration type
 │   ├── relational-schemas/
-│   │   └── cpt-relational-schema.json  and one for each other BRO type
+│   │   └── cpt-relational-schema.json  and one for each other BRO registration type
 │   ├── sql/
-│   │   ├── cpt.sql                     and one for each other BRO type
+│   │   ├── cpt.sql                     and one for each other BRO registration type
 │   │   ├── source-file.sql
 │   │   ├── geopackage/                 the same tables, for a GeoPackage
-│   │   └── views/                      the part of each BRO type in each view
+│   │   └── views/                      the part of each BRO registration type in each view
 │   └── refcodes/                       one file per code list
 └── tests/
 ```
@@ -61,19 +61,20 @@ fails when a copy is not the same.
 
 ## The input
 
-The input is in `bro-xml/schemagen/input/`. The rules that hold for every BRO type, such as `ja`/`nee`
+The input is in `bro-xml/schemagen/input/`. The rules that hold for every BRO registration type, such as `ja`/`nee`
 becoming a boolean, are in the Python code.
 
 | File | What it holds | Whose |
 |---|---|---|
-| `<bro type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
-| `<bro type>-table-decisions.json` | Our decisions for the tables of a BRO type, see [Relational schema](../relational-schema.md) | Our decisions |
-| `bro-table-decisions.json` | Which object properties go into the views, and which of them mean the same, see [BRO relational schema](bro-relational-schema.md#the-views-that-put-bro-types-together) | Our decisions |
+| `<bro registration type>-source.json`, such as `cpt-source.json` | Where the XSD is, and what BRO publishes outside it | Facts from BRO |
+| `<bro registration type>-table-decisions.json` | Our decisions for the tables of a BRO registration type, see [Relational schema](../relational-schema.md) | Our decisions |
+| `bro-table-decisions.json` | Which object properties go into the views, and which of them mean the same, see [BRO relational schema](bro-relational-schema.md#the-views-that-put-bro-registration-types-together) | Our decisions |
 | `source-file-relational-schema.json` | The table [`source_file`](../relational-schema.md#the-source-files) | Our decisions |
 | `crs.json` | The CRSs of a location | Facts from BRO |
 | `keywords/*.meta.schema.json` | Which `bedrock:` and `bro:` keywords exist, and what each may hold. It is general, but not in Python, so that JSON Schema tools and parsers in other languages can use it | Our decisions |
 
-**`<bro type>-source.json`** starts with the URL of the XSD (`xsd`). To add a BRO type, add its file.
+**`<bro registration type>-source.json`** starts with the URL of the XSD (`xsd`). To add a BRO registration type, add
+its file.
 
 The rest of the file is the supplement. Each section is one kind of fact, names the object properties it is
 about, and gives the `source` that says so:
@@ -85,7 +86,7 @@ about, and gives the `source` that says so:
 | `decodes` | How to read a value that has no type in the XSD |
 | `ids` | Which elements have a `gml:id` that BRO registers. It becomes an object property `id` |
 | `required` | Object properties that the XSD lets be absent, but that BRO requires, such as the location of a GMW. A parser refuses a file without one |
-| `notUsed` | Object properties that the XSD allows, but that BRO says the BRO type does not use. They are left out |
+| `notUsed` | Object properties that the XSD allows, but that BRO says the BRO registration type does not use. They are left out |
 
 Generating fails when a section has no `source`, or names an object property that does not exist. So a
 supplement that no longer fits a new XSD is noticed.
@@ -103,6 +104,7 @@ elements in the XSD's own namespace that stand in for `brocom:RegistrationObject
 group), directly or through another element. For CPT these are `CPT_O` and `CPT_O_DP`.
 [BRO data quirks](bro-data-quirks.md#the-public-api-leaves-things-out) says what the second one is.
 
-All elements of a BRO type have the same object properties, so a BRO type has one object schema. Generating fails when
-their object properties differ, or when the XSD has no such element. The schema lists the elements in
-`bro:registrationObjects`, and gets a first object property `registrationObject` that says which one was read.
+All elements of a BRO registration type have the same object properties, so a BRO registration type has one object
+schema. Generating fails when their object properties differ, or when the XSD has no such element. The schema lists the
+elements in `bro:registrationObjects`, and gets a first object property `registrationObject` that says which one was
+read.

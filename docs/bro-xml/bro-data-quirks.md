@@ -14,7 +14,7 @@ The numbers come from two sources:
 
 ### A file holds more than the BRO entry
 
-Every file from the API has the same parts, whatever the BRO type:
+Every file from the API has the same parts, whatever the BRO registration type:
 
 ```
 dispatchDataResponse
@@ -31,14 +31,14 @@ same entry are different files.
 ### The public API leaves things out
 
 The party that delivered the data (`deliveryResponsibleParty`) and the owner's own ID for the entry
-(`objectIdAccountableParty`) are empty in every test document, of all eight BRO types. The company that did a
-CPT (`researchOperator`) is empty in all 97 CPTs of the sample. An empty value here does not mean that the file
+(`objectIdAccountableParty`) are empty in every test document, of all eight BRO registration types. The company that did
+a CPT (`researchOperator`) is empty in all 97 CPTs of the sample. An empty value here does not mean that the file
 is wrong. The owner (*bronhouder*) itself is there, as `deliveryAccountableParty`.
 
 The BRO only gives these values to the owner and to the party that delivered the data, through another service
 that needs an authorization. They get the entry in another element, with the same object properties: `CPT_O_DP` instead of
-`CPT_O`. Every BRO type has such elements that end in `_DP`. The public API never returns one, so there is no
-test document with one.
+`CPT_O`. Every BRO registration type has such elements that end in `_DP`. The public API never returns one, so there is
+no test document with one.
 
 ### An entry that was taken out of registration has no data
 
@@ -65,7 +65,7 @@ parameter is there, not what its value is. So leave it out to get the current va
 
 A GMN comes in the same two ways, as `GMN_PO` and `GMN_PPO`.
 
-## Every BRO type
+## Every BRO registration type
 
 ### An unknown date is not an empty date
 

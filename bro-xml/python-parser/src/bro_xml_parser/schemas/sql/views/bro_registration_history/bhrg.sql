@@ -2,7 +2,7 @@
 select
   object_hash,
   bro_id,
-  'bhrg' as bro_type,
+  'bhrg' as bro_registration_type,
   object_registration_time,
   registration_status,
   latest_addition_time,

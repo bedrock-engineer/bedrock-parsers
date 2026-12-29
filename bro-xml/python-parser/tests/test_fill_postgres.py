@@ -54,13 +54,13 @@ def connection():
         run(connection, drop)
 
 
-@pytest.mark.parametrize("bro_type", types())
+@pytest.mark.parametrize("bro_registration_type", types())
 def test_the_database_holds_every_row_and_loading_again_adds_none(
-    bro_type, example_tables, connection
+    bro_registration_type, example_tables, connection
 ):
-    tables = example_tables(bro_type)
+    tables = example_tables(bro_registration_type)
     for _ in range(2):
-        run(connection, tables_sql(bro_type))
+        run(connection, tables_sql(bro_registration_type))
         fill(connection, tables)
         for name, rows in tables.items():
             ((count,),) = query(connection, f"select count(*) from {name}")
@@ -92,18 +92,22 @@ def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
     assert count == tables["cpt"].num_rows - 1
 
 
-def test_the_views_put_the_bro_types_together(example_tables, connection):
+def test_the_views_put_the_bro_registration_types_together(example_tables, connection):
     rows = 0
-    for bro_type in types():
-        run(connection, tables_sql(bro_type))
-        tables = example_tables(bro_type)
+    for bro_registration_type in types():
+        run(connection, tables_sql(bro_registration_type))
+        tables = example_tables(bro_registration_type)
         fill(connection, tables)
-        rows += tables[bro_type].num_rows
-    # a BRO type can be added later
-    for bro_types in (["cpt"], types()):
-        run(connection, views_sql(bro_types))
-        found = query(connection, "select distinct bro_type from bro_location")
-        with_location = {"bhrg", "bhrgt", "cpt", "gmw"} & set(bro_types)
-        assert {bro_type for (bro_type,) in found} == with_location
+        rows += tables[bro_registration_type].num_rows
+    # a BRO registration type can be added later
+    for bro_registration_types in (["cpt"], types()):
+        run(connection, views_sql(bro_registration_types))
+        found = query(
+            connection, "select distinct bro_registration_type from bro_location"
+        )
+        with_location = {"bhrg", "bhrgt", "cpt", "gmw"} & set(bro_registration_types)
+        assert {
+            bro_registration_type for (bro_registration_type,) in found
+        } == with_location
     ((count,),) = query(connection, "select count(*) from bro_registration_history")
     assert count == rows

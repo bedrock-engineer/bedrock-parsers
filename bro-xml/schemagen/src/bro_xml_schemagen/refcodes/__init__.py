@@ -8,7 +8,7 @@ refcodes API, through the cache in `.cache/bro-refcodes`, and writes
 `bro-xml/schemagen/output/refcodes/<domain>.json`, where <domain> is the URN without `urn:bro:` and
 with `:` as `.` (`cpt.QualityClass`).
 
-A code list of a BRO type comes in versions; the one taken is the newest at or
+A code list of a BRO registration type comes in versions; the one taken is the newest at or
 below the release the type's schema was generated from (`bedrock:source.version`), so
 the code lists follow the schemas.
 """

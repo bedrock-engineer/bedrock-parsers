@@ -1,0 +1,51 @@
+# Runs every test on each pull request, one job per package so that they run side by side.
+# It also runs on a push to dev, which fills the cache that new pull requests start from.
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-parser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run --locked pytest bro-xml/python-parser
+        env:
+          BRO_XML_PARSER_POSTGRES: postgresql://postgres:test@localhost:5432/postgres
+
+  schemagen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # The tests download BRO's XSDs into this folder, which takes minutes.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/bro-xsd
+          key: bro-xsd-${{ hashFiles('bro-xml/schemagen/input/*-source.json', 'bro-xml/testdata/*/*.xml') }}
+          restore-keys: bro-xsd-
+      - run: uv run --locked pytest bro-xml/schemagen

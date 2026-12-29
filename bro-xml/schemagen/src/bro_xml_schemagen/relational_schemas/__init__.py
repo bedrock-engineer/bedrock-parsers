@@ -1,6 +1,6 @@
-"""The relational schema of each BRO type: the tables its object schema becomes
+"""The relational schema of each BRO registration type: the tables its object schema becomes
 (`generator.py`), with our decisions if there is a
-`schemagen/input/<bro type>-table-decisions.json`, written to
+`schemagen/input/<bro registration type>-table-decisions.json`, written to
 `schemagen/output/relational-schemas/`. The relational schema of `source_file`, which all
 types share, is written by hand in `schemagen/input/`. A loader reads the written file with `read`,
 and never needs the generator."""
@@ -14,7 +14,7 @@ from ..paths import (
     RELATIONAL_SCHEMA_SUFFIX,
     RELATIONAL_SCHEMAS,
 )
-from .bro_types import build, types
+from .bro_registration_types import build, types
 from .model import RelationalSchema, to_text
 
 
@@ -32,7 +32,8 @@ def names() -> list[str]:
 
 
 def generate(name: str) -> RelationalSchema:
-    """The relational schema of a BRO type from its object schema, or a handwritten one."""
+    """The relational schema of a BRO registration type from its object schema, or a handwritten
+    one."""
     if name in handwritten():
         path = INPUT / f"{name}{RELATIONAL_SCHEMA_SUFFIX}"
         return RelationalSchema.from_json(json.loads(path.read_text(encoding="utf-8")))

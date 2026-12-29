@@ -1,6 +1,6 @@
 """Parser for BRO-XML files. `to_arrow` reads files into related tables, and `tables_sql` gives the
-SQL that creates those tables in a database, and `views_sql` that of the views that put BRO types
-together. `Parser` reads one file into an object.
+SQL that creates those tables in a database, and `views_sql` that of the views that put BRO
+registration types together. `Parser` reads one file into an object.
 
 All of it follows the schemas in this package: `object_schema` and `relational_schema`."""
 

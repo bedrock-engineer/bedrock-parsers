@@ -1,4 +1,4 @@
-"""The relational schema of a BRO type, read from its object schema alone.
+"""The relational schema of a BRO registration type, read from its object schema alone.
 
 - The registration object is a table, and so is each list of objects and each
   CSV block.
@@ -27,8 +27,8 @@
   with any other character an underscore (BHR-G's `fraction0to0.2um` is
   `fraction0to0_2um`). Table names that clash each get one more part of
   their path in front until none do (GMW's `survey` and `event_data_survey`).
-  Then each gets the BRO type in front, as types share names: `cpt_dissipation_test`. The
-  table of the registration object is the type itself: `cpt`. An index leaves the
+  Then each gets the BRO registration type in front, as types share names: `cpt_dissipation_test`.
+  The table of the registration object is the type itself: `cpt`. An index leaves the
   type out: `dissipation_test_index`.
   Columns of one table that would share a name, or whose name a database reserves (`reserved.py`),
   get the name of the object they sit in in front (`delivered_location`,
@@ -53,8 +53,8 @@
   its own has no row, so its table needs no exception.
   The schema's description and unit become the column's comment.
 
-The decisions (`schemagen/input/<bro type>-table-decisions.json`) are ours, what the schema cannot
-decide: objects that are part of their table (`inline`) or a
+The decisions (`schemagen/input/<bro registration type>-table-decisions.json`) are ours, what the
+schema cannot decide: objects that are part of their table (`inline`) or a
 table of their own (`table`) against the rule, objects kept apart (`separate`),
 tables and columns to rename, and object properties to leave out with the reason.
 A path in the decisions names an object property by the names from the object down,
@@ -320,7 +320,7 @@ class Walk:
     def name_tables(self) -> None:
         """Each table is named after its object. Names that clash get one more part of
         their path in front, again until none do: GMW's `survey` and
-        `event_data_survey`. The decisions name a table outright. The BRO type comes in
+        `event_data_survey`. The decisions name a table outright. The BRO registration type comes in
         front later (`put_type_in_front`)."""
         renames = self.decisions.get("tables", {})
         fixed = {}
@@ -357,7 +357,7 @@ class Walk:
             )
 
     def put_type_in_front(self) -> None:
-        """The BRO type in front of each table's name: `cpt_dissipation_test`."""
+        """The BRO registration type in front of each table's name: `cpt_dissipation_test`."""
         names = {
             table.name: f"{self.name}_{table.name}" if table.foreign_keys else self.name
             for table in self.tables
@@ -765,7 +765,7 @@ def nullable(raw: dict) -> bool:
 
 
 def relational_schema_of(name: str, schema: dict, decisions: dict) -> RelationalSchema:
-    """The relational schema of a BRO type from its object schema and our decisions."""
+    """The relational schema of a BRO registration type from its object schema and our decisions."""
     walk = Walk(name, schema, decisions)
     root = walk.table("", False, None, schema.get("description", ""))
     walk.walk(schema, "", root)

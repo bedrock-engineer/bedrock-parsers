@@ -1,8 +1,8 @@
 """The SQL that creates the tables of a relational schema, for DuckDB and Postgres alike.
 
-A view puts the main tables of BRO types together, and a table has to be there before a view can
-use it. So each BRO type has a file with its part of a view, and a parser puts `union all` between those
-of the BRO types that it is asked for.
+A view puts the main tables of BRO registration types together, and a table has to be there before a
+view can use it. So each BRO registration type has a file with its part of a view, and a parser puts
+`union all` between those of the BRO registration types that it is asked for.
 
 No name has a database schema in front, so the tables go into the default one. Every
 statement can run again: what is already there stays.
@@ -100,9 +100,9 @@ def table_files(schema: RelationalSchema) -> dict[str, str]:
     return {f"{schema.name}.sql": statements + "\n"}
 
 
-def part_sql(view: View, bro_type: str) -> str:
-    """The part of a view with the rows of one BRO type."""
-    sources = view.sources[bro_type]
+def part_sql(view: View, bro_registration_type: str) -> str:
+    """The part of a view with the rows of one BRO registration type."""
+    sources = view.sources[bro_registration_type]
 
     def taken(column: Column) -> str:
         source = sources.get(column.name, f"cast(null as {TYPES[column.type]})")
@@ -111,17 +111,17 @@ def part_sql(view: View, bro_type: str) -> str:
     columns = [
         OBJECT_HASH,
         BRO_ID,
-        f"{quoted(bro_type)} as bro_type",
+        f"{quoted(bro_registration_type)} as bro_registration_type",
         *(taken(column) for column in view.columns),
     ]
-    return "select\n  " + ",\n  ".join(columns) + f"\nfrom {bro_type}\n"
+    return "select\n  " + ",\n  ".join(columns) + f"\nfrom {bro_registration_type}\n"
 
 
 def view_files(views: list[View]) -> dict[str, str]:
     """The SQL files of the views, by their path."""
     first = header("bro-table-decisions.json and the relational schemas")
     return {
-        f"views/{view.name}/{bro_type}.sql": f"{first}\n{part_sql(view, bro_type)}"
+        f"views/{view.name}/{bro_registration_type}.sql": f"{first}\n{part_sql(view, bro_registration_type)}"
         for view in views
-        for bro_type in view.sources
+        for bro_registration_type in view.sources
     }

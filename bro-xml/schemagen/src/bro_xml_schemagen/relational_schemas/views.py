@@ -1,16 +1,17 @@
-"""The views that put BRO types together: `bro_location` and `bro_registration_history`.
+"""The views that put BRO registration types together: `bro_location` and
+`bro_registration_history`.
 
-A view has the columns that the main tables of the BRO types have for some object
+A view has the columns that the main tables of the BRO registration types have for some object
 object properties, such as `deliveredLocation/location`. Which ones, and which of them mean the
-same in different BRO types, is in `schemagen/input/bro-table-decisions.json`. A column that a BRO
-type does not have is null in its rows.
+same in different BRO registration types, is in `schemagen/input/bro-table-decisions.json`. A column
+that a BRO registration type does not have is null in its rows.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
 
-from .bro_types import view_decisions
+from .bro_registration_types import view_decisions
 from .model import OBJECT_HASH, Column, RelationalSchema, Table
 
 BRO_ID = "bro_id"
@@ -20,13 +21,15 @@ BRO_ID = "bro_id"
 class View:
     name: str
     columns: list[Column]
-    """The columns of all BRO types together, after `object_hash`, `bro_id` and `bro_type`."""
+    """The columns of all BRO registration types together, after `object_hash`, `bro_id` and
+    `bro_registration_type`."""
     sources: dict[str, dict[str, str]]
-    """For each BRO type, the column of its main table that each column of the view takes."""
+    """For each BRO registration type, the column of its main table that each column of the view
+    takes."""
 
 
 def views(schemas: list[RelationalSchema]) -> list[View]:
-    """The views of these BRO types."""
+    """The views of these BRO registration types."""
     return [
         view(name, decision, schemas) for name, decision in view_decisions().items()
     ]
@@ -34,7 +37,8 @@ def views(schemas: list[RelationalSchema]) -> list[View]:
 
 def view(name: str, decision: dict, schemas: list[RelationalSchema]) -> View:
     """One view. A decision has the `objectProperties` whose columns it takes, and in `columns` the
-    names under which it takes the first of some object properties that a BRO type has."""
+    names under which it takes the first of some object properties that a BRO registration type
+    has."""
     check_paths(name, decision, schemas)
     tables: list[list[Column]] = []
     sources: dict[str, dict[str, str]] = {}
@@ -57,7 +61,7 @@ def view(name: str, decision: dict, schemas: list[RelationalSchema]) -> View:
 
 
 def check_paths(name: str, decision: dict, schemas: list[RelationalSchema]) -> None:
-    """Every path in a decision is an object property of some BRO type."""
+    """Every path in a decision is an object property of some BRO registration type."""
     paths = list(decision["objectProperties"])
     paths += [path for one in decision.get("columns", {}).values() for path in one]
     for path in paths:
@@ -85,7 +89,9 @@ def together(name: str, tables: list[list[Column]]) -> list[Column]:
                 shared.insert(at, column)
                 same = column
             if (same.type, same.unit) != (column.type, column.unit):
-                raise ValueError(f"{name}.{column.name} differs between the BRO types")
+                raise ValueError(
+                    f"{name}.{column.name} differs between the BRO registration types"
+                )
             at = shared.index(same) + 1
     return shared
 
