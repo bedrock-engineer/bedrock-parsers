@@ -7,6 +7,7 @@ import hashlib
 import warnings
 from collections.abc import Iterable, Iterator
 from pathlib import Path
+from typing import cast
 
 import pyarrow as pa
 
@@ -92,18 +93,20 @@ def to_arrow(files: File | Iterable[File]) -> dict[str, pa.Table]:
     for bro_registration_type in types():
         if bro_registration_type in schemas:
             for name, empty in arrow_tables(schemas[bro_registration_type], {}).items():
-                rows = [
+                filled = [
                     tables[name] for tables in parts[bro_registration_type].values()
                 ]
-                result[name] = pa.concat_tables([empty, *rows])
+                result[name] = pa.concat_tables([empty, *filled])
     return result
 
 
 def contents(files: File | Iterable[File]) -> Iterator[tuple[str, bytes]]:
     """The name and content of each file."""
-    if isinstance(files, str | Path):
-        files = [files]
-    for file in files:
+    # a tuple of two paths is several files, a name with its content is one
+    one = isinstance(files, str | Path) or (
+        isinstance(files, tuple) and len(files) == 2 and isinstance(files[1], bytes)
+    )
+    for file in cast(Iterable[File], [files] if one else files):
         if isinstance(file, tuple):
             yield file
         else:

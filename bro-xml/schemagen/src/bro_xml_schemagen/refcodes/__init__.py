@@ -92,7 +92,7 @@ def write() -> None:
             continue
         domain = fetch_domain(uri)
         version = domain and select(domain["refDomainVersions"], target)
-        if not version:
+        if not domain or not version:
             missing.append(uri)
             continue
         listing = {

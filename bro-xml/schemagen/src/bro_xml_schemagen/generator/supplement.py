@@ -103,7 +103,7 @@ class Supplement:
         return True
 
     def before_rules(
-        self, element: Element, path: str, elements: Callable[[str], Element]
+        self, element: Element, path: str, elements: Callable[[str], Element] | None
     ) -> Element:
         patch = self.patches.get(path)
         if patch is None:
@@ -111,6 +111,8 @@ class Supplement:
         self.matched.add(path)
         element.record = patch.record
         if patch.element is not None:
+            if elements is None:
+                raise ValueError(f"{path}: nothing to look up {patch.element} with")
             # One of the slot's alternatives as walked in place, where the walk knows
             # what is above it; else the global element, for an abstract or open slot.
             inner = elements(patch.element)

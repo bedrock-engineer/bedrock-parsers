@@ -246,6 +246,7 @@ class Emitter:
             self.add_defs({name: SHARED_DEFS[name]})
         self.add_defs(element.defs)
         keywords = self.qualify(element.keywords)
+        value: dict[str, object]
         if "bro:voidReason" in keywords:
             value = {
                 "anyOf": [
