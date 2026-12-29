@@ -112,3 +112,23 @@ def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
         cpts.execute(f"delete from {name} where object_hash = ?", [object_hash])
     left = counts(cpts, tables)
     assert left["cpt"] == tables["cpt"].num_rows - 1
+
+
+def test_a_table_can_be_added_later(examples):
+    files = examples("cpt")
+    connection = duckdb.connect()
+    first = ["cpt"]
+    connection.execute(sql("cpt", tables=first))
+    fill(connection, to_arrow(files, tables=first))
+    later = ["cpt", "cpt_dissipation_test"]
+    connection.execute(sql("cpt", tables=later))
+    tables = to_arrow(files, tables=later)
+    fill(connection, tables)
+    there = connection.execute(
+        "select table_name from information_schema.tables where table_type = 'BASE TABLE'"
+    ).fetchall()
+    there = {name for (name,) in there}
+    assert there == {"source_file", "cpt", "cpt_dissipation_test"}
+    assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
+    connection.execute(views_sql(["cpt"]))
+    assert counts(connection, VIEWS)["bro_location"] == tables["cpt"].num_rows

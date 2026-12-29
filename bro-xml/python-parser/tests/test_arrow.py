@@ -365,3 +365,77 @@ def test_the_content_of_the_files_can_be_left_out(examples):
     assert "content" not in source_file.column_names
     assert source_file == with_content.pop("source_file").drop_columns(["content"])
     assert tables == with_content
+
+
+def created(statements: str) -> list[str]:
+    return re.findall(r"^create table if not exists (\w+)", statements, re.MULTILINE)
+
+
+@pytest.mark.parametrize("bro_type", types())
+def test_the_sql_with_every_table_is_the_sql_of_the_bro_type(bro_type):
+    names = [table["name"] for table in relational_schema(bro_type)["tables"]]
+    for function in sql, geopackage_sql:
+        assert function(bro_type, tables=names) == function(bro_type)
+
+
+def test_the_tables_asked_for_come_with_those_they_lie_in(examples):
+    every = to_arrow(examples("cpt"))
+    tables = to_arrow(examples("cpt"), tables=["cpt_dissipation_test_result"])
+    names = [
+        "source_file",
+        "cpt",
+        "cpt_dissipation_test",
+        "cpt_dissipation_test_result",
+    ]
+    assert list(tables) == names
+    for name in names:
+        assert tables[name] == every[name], name
+    for function in sql, geopackage_sql:
+        statements = function("cpt", tables=["cpt_dissipation_test_result"])
+        ours = [name for name in created(statements) if not name.startswith("gpkg_")]
+        assert ours == names
+
+
+def test_only_the_columns_asked_for_are_made(examples):
+    every = to_arrow(examples("cpt"))
+    tables = to_arrow(examples("cpt"), tables={"cpt_result": ["depth"]})
+    assert list(tables) == ["source_file", "cpt", "cpt_result"]
+    # the table it lies in has all its columns
+    assert tables["cpt"] == every["cpt"]
+    # and it has the columns of its keys
+    columns = ["object_hash", "result_index", "depth"]
+    assert tables["cpt_result"] == every["cpt_result"].select(columns)
+
+
+def test_the_columns_asked_for_can_be_with_a_key_of_your_own(examples):
+    tables = to_arrow(
+        examples("cpt"), key=BRO_ID, tables={"cpt_result": ["bro_key", "depth"]}
+    )
+    assert tables["cpt_result"].column_names == ["bro_key", "result_index", "depth"]
+
+
+def test_a_table_asked_for_is_there_without_rows(examples):
+    tables = to_arrow(examples("cpt"), tables=["bhrgt_layer", "cpt"])
+    assert tables["bhrgt_layer"].num_rows == 0
+    assert (
+        tables["bhrgt_layer"].schema
+        == to_arrow(examples("bhrgt"))["bhrgt_layer"].schema
+    )
+    assert created(sql(["bhrgt", "cpt"], tables=["bhrgt_layer", "cpt"])) == list(tables)
+
+
+def test_a_table_or_column_that_is_not_there_is_refused_with_what_is():
+    with pytest.raises(
+        ValueError, match="no table cpt_results: did you mean cpt_result"
+    ):
+        to_arrow([], tables=["cpt_results"])
+    with pytest.raises(ValueError, match="no table x. The tables of a BRO type are in"):
+        sql("cpt", tables=["x"])
+    with pytest.raises(ValueError, match="no column dept: did you mean depth"):
+        to_arrow([], tables={"cpt_result": ["dept"]})
+    with pytest.raises(
+        ValueError, match="no column qc: it has object_hash, result_index"
+    ):
+        to_arrow([], tables={"cpt_result": ["qc"]})
+    with pytest.raises(ValueError, match="bhrgt_layer is not a table of cpt"):
+        sql("cpt", tables=["bhrgt_layer"])

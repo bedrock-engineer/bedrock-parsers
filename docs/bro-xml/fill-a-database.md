@@ -19,6 +19,7 @@ package does that. There is an example for each:
   The tables go into the default database schema.
 - `geopackage_sql(["cpt", "bhrgt"])` gives the same for a GeoPackage.
 - `views_sql(["cpt", "bhrgt"])` gives the SQL that creates [views](#the-views) over the tables of several BRO types.
+- To leave tables out, give `to_arrow` and `sql` the same `tables`, see [Only some tables](#only-some-tables).
 
 The examples below load every file in the folder `bro-xml`, whatever its BRO type. The main table of a BRO type has the
 name of the BRO type, so `bro_types` is the list of those in the folder. Loading the same file again adds nothing. A file
@@ -131,6 +132,26 @@ with postgres.connect("postgresql://…") as connection, connection.cursor() as 
     cursor.executescript(views_sql(bro_types))
     connection.commit()
 ```
+
+## Only some tables
+
+The results of a CPT are nearly all of its data. To leave them out, name the tables you do want, in `to_arrow`
+and in `sql` or `geopackage_sql`:
+
+```python
+tables = ["cpt", "cpt_dissipation_test"]
+connection.execute(sql("cpt", tables=tables))
+rows = to_arrow(Path("bro-xml").glob("*.xml"), tables=tables)
+```
+
+- **The tables that they lie in come along**, because their foreign keys point to them, and so does
+  `source_file`. `cpt_dissipation_test_result` brings `cpt_dissipation_test` and `cpt`.
+- **Give the names only**, not columns. `to_arrow` can leave columns out too, but a database would never get
+  them: loading a file again adds nothing to the rows that are there.
+- **To add a table later**, run `sql` with it, and load the files again with it in `tables`. The rows of
+  the other tables are there already, so only the new table gets rows. If you no longer have the
+  files, they are in the column `content` of `source_file`.
+- **The views** work with any tables, because they only use the main tables, which always come along.
 
 ## The views
 

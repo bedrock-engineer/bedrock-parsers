@@ -3,9 +3,10 @@ dataframe library can read."""
 
 from __future__ import annotations
 
+import difflib
 import hashlib
 import warnings
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -13,7 +14,14 @@ from pathlib import Path
 import pyarrow as pa
 
 from .bro_type import find_bro_type
-from .files import SOURCE_FILE, object_schema, relational_schema, types
+from .files import (
+    SOURCE_FILE,
+    object_schema,
+    relational_schema,
+    table_type,
+    types,
+    with_parents,
+)
 from .object_hash import object_hash
 from .parser import Parser, UnreadableFile
 from .rows import left_out, project
@@ -31,6 +39,10 @@ ARROW = {
 
 File = str | Path | tuple[str, bytes]
 """The path of a file, or its name and content."""
+
+Tables = Iterable[str] | Mapping[str, Iterable[str] | None]
+"""The names of tables, or tables by their name, each with the names of the columns you
+want of it, or None for all of them."""
 
 
 @dataclass(frozen=True)
@@ -56,7 +68,10 @@ UPDATED = ("latestCorrectionTime", "latestAdditionTime", "registrationCompletion
 
 
 def to_arrow(
-    files: File | Iterable[File], key: Key = OBJECT_HASH, file_content: bool = True
+    files: File | Iterable[File],
+    key: Key = OBJECT_HASH,
+    file_content: bool = True,
+    tables: Tables | None = None,
 ) -> dict[str, pa.Table]:
     """The tables of BRO-XML files, by their name in the database: `source_file`, `cpt`,
     `cpt_dissipation_test` and so on. The files can be of different BRO types: you get every
@@ -79,8 +94,20 @@ def to_arrow(
 
     `file_content=False` leaves the files themselves out: `source_file` has no column
     `content`, and the files are not kept while they are read. That too is for when the
-    tables don't go into a database with the SQL of this package, which needs it."""
+    tables don't go into a database with the SQL of this package, which needs it.
+
+    `tables` are the tables you want, when you don't want all of them, such as
+    `["cpt", "cpt_dissipation_test"]`. You also get the tables that they lie in, which
+    their foreign keys point to, and always `source_file`. You get each of them, also when
+    none of the files has rows for it. `sql` with the same names creates these tables,
+    and a table you add later is filled by loading the files again with it.
+
+    For tables that don't go into a database, you can also choose columns, such as
+    `{"cpt_result": ["depth", "cone_resistance"]}`: `cpt_result` with those two and the
+    columns of its keys, and `cpt` with all its columns. In a database, a column that is
+    left out stays empty, also when you load the files again later."""
     check(key)
+    tables = wanted(tables, key)
     parsers: dict[str, Parser] = {}
     schemas: dict[str, dict] = {}
     source_files: dict[str, dict] = {}
@@ -97,7 +124,9 @@ def to_arrow(
             bro_type = find_bro_type(data)
             if bro_type not in parsers:
                 parsers[bro_type] = Parser(object_schema(bro_type))
-                schemas[bro_type] = keyed(relational_schema(bro_type), key)
+                schemas[bro_type] = chosen(
+                    keyed(relational_schema(bro_type), key), tables
+                )
                 parts[bro_type], holders[bro_type] = {}, {}
             parsed = parsers[bro_type].parse(data)
         except UnreadableFile as error:
@@ -154,10 +183,75 @@ def to_arrow(
     result = arrow_tables(source_schema, {"source_file": list(source_files.values())})
     for bro_type in types():
         if bro_type in schemas:
-            for name, empty in arrow_tables(schemas[bro_type], {}).items():
-                rows = [tables[name] for tables in parts[bro_type].values()]
-                result[name] = pa.concat_tables([empty, *rows])
+            schema, of_objects = schemas[bro_type], parts[bro_type].values()
+        elif tables is not None:
+            # a table asked for is there, also without rows
+            schema = chosen(keyed(relational_schema(bro_type), key), tables)
+            of_objects = []
+        else:
+            continue
+        for name, empty in arrow_tables(schema, {}).items():
+            rows = [of_object[name] for of_object in of_objects]
+            result[name] = pa.concat_tables([empty, *rows])
     return result
+
+
+def wanted(tables: Tables | None, key: Key) -> dict[str, list[str] | None] | None:
+    """The tables asked for and the tables they lie in, each with its columns or None for
+    all of them. A table or column that isn't there is refused."""
+    if tables is None:
+        return None
+    if isinstance(tables, str):
+        tables = [tables]
+    if not isinstance(tables, Mapping):
+        tables = dict.fromkeys(tables)
+    tables = {
+        name: None if columns is None else list(columns)
+        for name, columns in tables.items()
+    }
+    for name, columns in tables.items():
+        bro_type = table_type(name)
+        (table,) = [
+            t for t in relational_schema(bro_type)["tables"] if t["name"] == name
+        ]
+        there = [c["name"] for c in table["columns"]]
+        if key != OBJECT_HASH:
+            there.append(key.name)
+        for column in columns or []:
+            if column not in there:
+                close = difflib.get_close_matches(column, there, n=3)
+                hint = (
+                    f"did you mean {' or '.join(close)}?"
+                    if close
+                    else f"it has {', '.join(there)}"
+                )
+                raise ValueError(f"{name} has no column {column}: {hint}")
+    for names in with_parents(tables).values():
+        for name in names:
+            tables.setdefault(name, None)
+    return tables
+
+
+def chosen(relational_schema: dict, tables: dict[str, list[str] | None] | None) -> dict:
+    """The relational schema with only the tables and columns in `tables`. A table always
+    has the columns of its keys."""
+    if tables is None:
+        return relational_schema
+    kept = []
+    for table in relational_schema["tables"]:
+        if table["name"] not in tables:
+            continue
+        columns = tables[table["name"]]
+        if columns is not None:
+            keys = set(table["primaryKey"])
+            keys.update(c for fk in table.get("foreignKeys", []) for c in fk["columns"])
+            wanted = keys | set(columns)
+            table = {
+                **table,
+                "columns": [c for c in table["columns"] if c["name"] in wanted],
+            }
+        kept.append(table)
+    return {**relational_schema, "tables": kept}
 
 
 def check(key: Key) -> None:

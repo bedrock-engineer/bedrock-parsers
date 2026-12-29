@@ -3,7 +3,9 @@ generates (`just schemas` makes it)."""
 
 from __future__ import annotations
 
+import difflib
 import json
+import re
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -35,24 +37,113 @@ def relational_schema(name: str) -> dict:
     return read_json("relational-schemas", f"{name}-relational-schema.json")
 
 
-def sql(bro_types: str | Iterable[str]) -> str:
+def sql(bro_types: str | Iterable[str], tables: Iterable[str] | None = None) -> str:
     """The SQL that creates every table that `to_arrow` returns for one or more BRO types, in
-    DuckDB or Postgres. It leaves tables that are already there as they are."""
-    names = [SOURCE_FILE, *checked(bro_types)]
-    files = [SQL / f"{name}.sql" for name in names]
-    return "\n".join(file.read_text(encoding="utf-8") for file in files)
+    DuckDB or Postgres. It leaves tables that are already there as they are.
+
+    With `tables`, only those tables and the ones they lie in, as `to_arrow` gives them
+    with the same `tables`."""
+    return statements(SQL, [SOURCE_FILE], checked(bro_types), tables)
 
 
-def geopackage_sql(bro_types: str | Iterable[str]) -> str:
+def geopackage_sql(
+    bro_types: str | Iterable[str], tables: Iterable[str] | None = None
+) -> str:
     """The SQL that creates every table that `to_arrow` returns for one or more BRO types in
     a GeoPackage, or in an empty SQLite database, which it makes a GeoPackage. It leaves
     tables that are already there as they are.
 
     A main table with a location has a column `geom` for a point. It is empty until you
-    fill it, because SQLite can not make a point."""
-    names = ["start", SOURCE_FILE, *checked(bro_types)]
-    files = [SQL / "geopackage" / f"{name}.sql" for name in names]
-    return "\n".join(file.read_text(encoding="utf-8") for file in files)
+    fill it, because SQLite can not make a point.
+
+    With `tables`, only those tables and the ones they lie in, as `to_arrow` gives them
+    with the same `tables`."""
+    return statements(
+        SQL / "geopackage", ["start", SOURCE_FILE], checked(bro_types), tables
+    )
+
+
+def statements(
+    folder: Path, first: list[str], bro_types: list[str], tables: Iterable[str] | None
+) -> str:
+    """The SQL in `folder` of `first` and of the BRO types, with only the tables in
+    `tables` and the ones they lie in, when it is there."""
+    texts = [(folder / f"{name}.sql").read_text(encoding="utf-8") for name in first]
+    if tables is None:
+        names = None
+    else:
+        tables = list(tables)
+        names = {name for names in with_parents(tables).values() for name in names}
+        for name in tables:
+            if table_type(name) not in bro_types:
+                raise ValueError(
+                    f"{name} is not a table of {', '.join(bro_types)}: "
+                    "give its BRO type too"
+                )
+    for bro_type in bro_types:
+        text = (folder / f"{bro_type}.sql").read_text(encoding="utf-8")
+        if names is not None:
+            text = only(text, names)
+        texts.append(text)
+    return "\n".join(texts)
+
+
+CREATE_TABLE = re.compile(r"^create table if not exists (\w+) \(", re.MULTILINE)
+
+
+def only(text: str, names: set[str]) -> str:
+    """The SQL of a BRO type with only the tables in `names`. In the SQL that schemagen
+    makes, each table is one block, with what belongs to it, after a block of
+    comments."""
+    blocks = text.rstrip("\n").split("\n\n")
+    kept = [
+        block
+        for block in blocks
+        if (created := CREATE_TABLE.search(block)) is None or created[1] in names
+    ]
+    return "\n\n".join(kept) + "\n"
+
+
+def table_type(name: str) -> str:
+    """The BRO type that the table `name` is of."""
+    for bro_type in types():
+        if any(t["name"] == name for t in relational_schema(bro_type)["tables"]):
+            return bro_type
+    names = [
+        t["name"] for bro_type in types() for t in relational_schema(bro_type)["tables"]
+    ]
+    close = difflib.get_close_matches(name, names, n=3)
+    hint = (
+        f": did you mean {' or '.join(close)}?"
+        if close
+        else ". The tables of a BRO type are in relational_schema(bro_type)"
+    )
+    raise ValueError(f"There is no table {name}{hint}")
+
+
+def with_parents(tables: Iterable[str]) -> dict[str, list[str]]:
+    """The tables, and every table that they lie in, by their BRO type. Each comes after
+    the ones it points to, as in the relational schema."""
+    needed: dict[str, set[str]] = {}
+
+    def need(bro_type: str, name: str, by_name: dict[str, dict]) -> None:
+        if name not in needed.setdefault(bro_type, set()):
+            needed[bro_type].add(name)
+            for foreign_key in by_name[name].get("foreignKeys", []):
+                need(bro_type, foreign_key["references"]["table"], by_name)
+
+    for name in tables:
+        bro_type = table_type(name)
+        schema = relational_schema(bro_type)["tables"]
+        need(bro_type, name, {t["name"]: t for t in schema})
+    return {
+        bro_type: [
+            t["name"]
+            for t in relational_schema(bro_type)["tables"]
+            if t["name"] in names
+        ]
+        for bro_type, names in needed.items()
+    }
 
 
 def views_sql(bro_types: str | Iterable[str]) -> str:
