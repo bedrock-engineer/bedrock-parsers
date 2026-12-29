@@ -232,7 +232,7 @@ def _(GENERATE, READ, files, versions):
     subprocess.run(["cargo", "build", "-p", "generate"], cwd=folder, check=True)
     with ThreadPoolExecutor() as _threads:
         list(_threads.map(generate, _versions))
-    subprocess.run(["cargo", "build", "--workspace"], cwd=folder, check=True)
+    _build = subprocess.run(["cargo", "build", "--workspace"], cwd=folder, check=True)
     return folder, program
 
 
