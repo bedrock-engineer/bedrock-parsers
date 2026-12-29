@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-from typing import Any
 
 from .walk import Element
 
@@ -247,7 +246,7 @@ class Emitter:
             self.add_defs({name: SHARED_DEFS[name]})
         self.add_defs(element.defs)
         keywords = self.qualify(element.keywords)
-        value: dict[str, Any]
+        value: dict[str, object]
         if "bro:voidReason" in keywords:
             value = {
                 "anyOf": [

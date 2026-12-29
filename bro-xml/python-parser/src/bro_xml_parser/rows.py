@@ -12,7 +12,8 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from datetime import date, datetime
-from typing import Any
+
+from .parser import Json
 
 
 def names(object_path: str) -> list[str]:
@@ -66,7 +67,7 @@ def value(instance: dict, column: dict):
     if column["type"].startswith("list<"):
         found = values(instance, names(column["objectPath"]))
         return None if found is None else [text(item) for item in found]
-    node: Any = instance
+    node: Json = instance
     for name in names(column["objectPath"]):
         if not isinstance(node, dict):
             return None
@@ -85,9 +86,9 @@ def value(instance: dict, column: dict):
     if column["type"] == "string":
         return str(node)
     if column["type"] == "date32":
-        return date.fromisoformat(node)
+        return date.fromisoformat(str(node))
     if column["type"].startswith("timestamp"):
-        return datetime.fromisoformat(node)
+        return datetime.fromisoformat(str(node))
     return node
 
 
@@ -161,7 +162,9 @@ def project(
                 key = above
             keys[name][id(instance)] = key
             # the columns of the keys that are not set below point to another parent
-            row: dict[str, Any] = {column["name"]: None for column in table["columns"]}
+            row: dict[str, object] = {
+                column["name"]: None for column in table["columns"]
+            }
             row[hash_column] = object_hash
             row.update(zip(indexes, key, strict=True))
             if shared and foreign_key:

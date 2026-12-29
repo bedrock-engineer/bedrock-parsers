@@ -9,10 +9,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date, datetime
-from typing import Any
 from urllib.parse import urlsplit
 
 from lxml import etree
+
+type Json = dict[str, Json] | list[Json] | str | int | float | bool | None
+"""A parsed value, at any level of the object."""
 
 FORMAT_MAJOR = 3
 """The major version of the object schema format (`bedrock:format`) this parser reads."""
@@ -218,7 +220,7 @@ class Parsed:
     describes, and beside it the warnings: what in the file could not be read, or is
     not in the schema."""
 
-    object: dict
+    object: dict[str, Json]
     warnings: list[str]
 
 
@@ -235,7 +237,7 @@ class Parser:
         self.crs: dict[str, dict] = schema.get("bedrock:crs", {})
         self.namespaces: dict[str, str] = dict(schema["bedrock:namespaces"])
         # The element that holds the BRO entry. Paths in warnings start below it.
-        self.start: Any = None
+        self.start: etree._Element | None = None
         # What could not be read: how often, and the text and node of the first one, by
         # problem and path without positions.
         self.problems: dict[tuple[str, str], list] = {}
@@ -360,7 +362,7 @@ class Parser:
 
     # Schema nodes
 
-    def run(self, node, schema: dict) -> tuple[Any, bool]:
+    def run(self, node, schema: dict) -> tuple[Json, bool]:
         """One schema node against its enclosing node: (value, found)."""
         if "bedrock:decoder" in schema:
             return self.columns(node, schema["bedrock:decoder"], schema["items"]), True
@@ -378,7 +380,7 @@ class Parser:
             return self.array(own, schema)
         return self.object(own, schema)
 
-    def object(self, node, schema: dict) -> tuple[Any, bool]:
+    def object(self, node, schema: dict) -> tuple[dict[str, Json], bool]:
         """Every object property, read or not: one missing is null, or [] for an array."""
         out = {}
         for key, object_property_schema in schema["properties"].items():
@@ -386,7 +388,7 @@ class Parser:
             self.require(out[key], object_property_schema, node, key)
         return out, True
 
-    def array(self, node, schema: dict) -> tuple[list, bool]:
+    def array(self, node, schema: dict) -> tuple[list[Json], bool]:
         items = self.all(node, schema["bedrock:each"])
         item = schema["items"]
         out = []
@@ -397,7 +399,7 @@ class Parser:
                 out.append(value)
         return out, len(items) > 0
 
-    def leaf(self, node, schema: dict) -> tuple[Any, bool]:
+    def leaf(self, node, schema: dict) -> tuple[Json, bool]:
         decode = schema["bedrock:decode"]
         if decode == "gmlLocation":
             return self.location(node), True
@@ -518,7 +520,7 @@ class Parser:
         ref = schema.get("$ref", "")
         return self.schema["$defs"][ref.rsplit("/", 1)[-1]] if ref else schema
 
-    def columns(self, node, spec: dict, items: dict) -> list[dict]:
+    def columns(self, node, spec: dict, items: dict) -> list[Json]:
         record = spec["record"]
         values = self.first(node, spec["values"])
         block = node if values is None else values
@@ -552,7 +554,7 @@ class Parser:
         if stated is not None and to_int(stated) != len(rows):
             example = f"{len(rows)} instead of {quoted(stated)}"
             self.warn("CSV block with another number of rows", example, block)
-        return rows
+        return list(rows)
 
 
 def column(name: str, cell: dict) -> dict:
