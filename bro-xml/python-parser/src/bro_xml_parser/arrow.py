@@ -81,7 +81,8 @@ def to_arrow(
 
     `source_file` has every file once. When two files have the same data, the other
     tables have it once. A file that can't be read, or that misses a required value, is only
-    in `source_file`, with the reason in `warnings`. It also gives a Python warning. For a
+    in `source_file`, with the reason in `warnings`. One Python warning names the files that
+    are left out, or as many as fit, with their reasons. For a
     file that is in the tables, `warnings` says what could not be read, and which values are
     in no table.
 
@@ -116,6 +117,8 @@ def to_arrow(
     parts: dict[str, dict[object, dict[str, pa.Table]]] = {}
     # the file whose object is in the tables, and when that object was updated
     holders: dict[str, dict[object, tuple[str, datetime | None]]] = {}
+    # the files left out of the tables: the name of each, with the reason
+    dropped: list[tuple[str, str]] = []
     for file_name, data in contents(files):
         file_hash = hashlib.sha256(data).hexdigest()
         if file_hash in source_files:
@@ -132,9 +135,7 @@ def to_arrow(
             parsed = parsers[bro_type].parse(data)
         except UnreadableFile as error:
             problems = [str(error), *getattr(error, "warnings", [])]
-            warnings.warn(
-                f"{file_name} is left out of the tables. {error}", stacklevel=2
-            )
+            dropped.append((file_name, str(error)))
         else:
             key_value = key.of(parsed.object)
             problems = parsed.warnings + left_out(schemas[bro_type], parsed.object)
@@ -159,10 +160,7 @@ def to_arrow(
                         f"{held_row['file_name']} has the same key, "
                         "and its data is not older"
                     )
-                loser_name = loser["file_name"] if loser else file_name
-                warnings.warn(
-                    f"{loser_name} is left out of the tables. {reason}", stacklevel=2
-                )
+                dropped.append((loser["file_name"] if loser else file_name, reason))
                 (loser["warnings"] if loser else problems).append(
                     f"Left out of the tables: {reason}"
                 )
@@ -178,6 +176,8 @@ def to_arrow(
             key.name: key_value,
             "warnings": problems,
         }
+    if dropped:
+        warnings.warn(left_out_files(dropped), stacklevel=2)
     source_schema = keyed(relational_schema(SOURCE_FILE), key)
     if not file_content:
         source_schema = without_content(source_schema)
@@ -195,6 +195,24 @@ def to_arrow(
             rows = [of_object[name] for of_object in of_objects]
             result[name] = pa.concat_tables([empty, *rows])
     return result
+
+
+SHOWN = 5
+"""How many of the files left out a warning names."""
+
+
+def left_out_files(dropped: list[tuple[str, str]]) -> str:
+    """The warning for the files left out of the tables, with their reasons."""
+    if len(dropped) == 1:
+        ((name, reason),) = dropped
+        return f"{name} is left out of the tables. {reason}"
+    shown = [f"{name}: {reason}" for name, reason in dropped[:SHOWN]]
+    more = len(dropped) - len(shown)
+    return (
+        f"{len(dropped)} files are left out of the tables, each with the reason in the "
+        f"warnings of source_file. {'; '.join(shown)}"
+        + (f"; and {more} more" if more else "")
+    )
 
 
 def wanted(tables: Tables | None, key: Key) -> dict[str, list[str] | None] | None:

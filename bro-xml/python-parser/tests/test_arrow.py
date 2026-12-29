@@ -439,3 +439,24 @@ def test_a_table_or_column_that_is_not_there_is_refused_with_what_is():
         to_arrow([], tables={"cpt_result": ["qc"]})
     with pytest.raises(ValueError, match="bhrgt_layer is not a table of cpt"):
         sql("cpt", tables=["bhrgt_layer"])
+
+
+def test_the_files_left_out_give_one_warning_together(examples):
+    unreadable = [(f"x{n}.xml", f"<not xml {n}".encode()) for n in range(7)]
+    with warnings.catch_warnings(record=True) as given:
+        warnings.simplefilter("always")
+        tables = to_arrow([*unreadable, *examples("cpt")])
+    (warning,) = given
+    message = str(warning.message)
+    assert message.startswith("7 files are left out of the tables")
+    assert "x0.xml: The file is not XML" in message
+    assert message.endswith("; and 2 more")
+    assert sum(1 for row in tables["source_file"].to_pylist() if row["warnings"]) >= 7
+
+
+def test_files_with_the_same_name_are_counted_each(examples):
+    with warnings.catch_warnings(record=True) as given:
+        warnings.simplefilter("always")
+        to_arrow([("x.xml", b"<one"), ("x.xml", b"<two")])
+    (warning,) = given
+    assert str(warning.message).startswith("2 files are left out of the tables")
