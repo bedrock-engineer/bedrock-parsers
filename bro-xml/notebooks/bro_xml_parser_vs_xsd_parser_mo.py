@@ -24,6 +24,7 @@ with app.setup:
     from collections import Counter
     from concurrent.futures import ThreadPoolExecutor
     from pathlib import Path
+    from urllib.request import urlopen
 
     import bro_xml_parser
     import marimo as mo
@@ -376,13 +377,32 @@ def _(changes, counts):
 def _(files, read_xml, rust):
     _file = next(file for file in files if file.name == "CPT000000179849.xml")
 
-    _xml = re.search(
-        r"<cptcommon:dissipationTest .*?</cptcommon:dissipationTest>",
-        read_xml(_file),
-        re.DOTALL,
-    )[0]
-    # one element per line, and only the start of the CSV
-    _xml = re.sub(r"(:values>[^<]{60})[^<]*", r"\1...", _xml).replace("><", ">\n<")
+    def _show_xml(elements):
+        """The elements as text, indented and without the declarations of the namespaces."""
+        texts = []
+        for element in elements:
+            etree.indent(element)
+            element.tail = None
+            texts.append(etree.tostring(element, encoding="unicode"))
+        return re.sub(r' xmlns(:\w+)?="[^"]*"', "", "\n\n".join(texts))
+
+    _test = etree.fromstring(read_xml(_file).encode()).find(".//{*}dissipationTest")
+    # only the start of the CSV
+    _xml = re.sub(r"(:values>[^<]{60})[^<]*", r"\1...", _show_xml([_test]))
+
+    # the types of a dissipation test, of which O&M and SWE have the rest
+    with urlopen(
+        "https://schema.broservices.nl/xsd/cptcommon/1.1/cptcommon.xsd"
+    ) as _response:
+        _types = etree.parse(_response).getroot()
+    _xsd = _show_xml(
+        _types.find(f"{{*}}complexType[@name='{name}']")
+        for name in (
+            "DissipationTestType",
+            "DisObservationType",
+            "DissipationTestResultType",
+        )
+    )
 
     _rust = re.search(
         r"^( +)DissipationTestTypeKind \{.*?^\1\}",
@@ -390,6 +410,7 @@ def _(files, read_xml, rust):
         re.DOTALL | re.MULTILINE,
     )
     _rust = re.sub(f"^{_rust[1]}", "", _rust[0], flags=re.MULTILINE)
+    _rust = re.sub("^ +", lambda spaces: spaces[0][::2], _rust, flags=re.MULTILINE)
     _rust = re.sub(r'("[\d.,;-]{60})[\d.,;-]*"', r'\1..."', _rust)
 
     _schema = bro_xml_parser.object_schema("cpt")
@@ -412,14 +433,26 @@ def _(files, read_xml, rust):
 
     ### An example: one dissipation test
 
-    This is the dissipation test of `{_file.name}`, in the XML, in Rust and in ours. Ours shows the first two of its {_count} measurements.
+    This is the dissipation test of `{_file.name}`. Ours shows the first two of its {_count} measurements.
     """),
-            mo.ui.tabs(
+            mo.accordion(
                 {
-                    "The XML": mo.md(f"```xml\n{_xml}\n```"),
-                    "Rust": mo.md(f"```rust\n{_rust}\n```"),
-                    "Ours": mo.md(f"```json\n{_ours}\n```"),
-                }
+                    f"The XML, from `{_file.name}`": mo.md(f"```xml\n{_xml}\n```"),
+                    "The XSD, from `cptcommon.xsd`": mo.md(f"```xml\n{_xsd}\n```"),
+                },
+                multiple=True,
+            ),
+            # not `mo.hstack`, in which the long lines of Rust push ours off the page
+            mo.Html(
+                '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem">'
+                + "".join(
+                    f"<div>{mo.md(text).text}</div>"
+                    for text in (
+                        f"**Rust**\n\n```rust\n{_rust}\n```",
+                        f"**Ours**\n\n```json\n{_ours}\n```",
+                    )
+                )
+                + "</div>"
             ),
         ]
     )
