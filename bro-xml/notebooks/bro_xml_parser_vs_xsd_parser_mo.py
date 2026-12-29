@@ -417,7 +417,7 @@ def _(files, read_xml, rust):
     _ours = bro_xml_parser.Parser(_schema).parse(_file.read_bytes()).object
     _ours = _ours["conePenetrometerSurvey"]["dissipationTest"][0]
     _count = len(_ours["disResult"])
-    _ours = json.dumps({**_ours, "disResult": _ours["disResult"][:2]}, indent=2)
+    _ours = json.dumps(_ours, indent=2)
 
     mo.vstack(
         [
@@ -433,7 +433,7 @@ def _(files, read_xml, rust):
 
     ### An example: one dissipation test
 
-    This is the dissipation test of `{_file.name}`. Ours shows the first two of its {_count} measurements.
+    This is the dissipation test of `{_file.name}`. Ours has all its {_count} measurements: scroll down in it to see them. In the XML and in Rust they are one text, of which this shows the start.
     """),
             mo.accordion(
                 {
@@ -445,13 +445,11 @@ def _(files, read_xml, rust):
             # not `mo.hstack`, in which the long lines of Rust push ours off the page
             mo.Html(
                 '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem">'
-                + "".join(
-                    f"<div>{mo.md(text).text}</div>"
-                    for text in (
-                        f"**Rust**\n\n```rust\n{_rust}\n```",
-                        f"**Ours**\n\n```json\n{_ours}\n```",
-                    )
-                )
+                + f"<div>{mo.md(f'**Rust**\n\n```rust\n{_rust}\n```').text}</div>"
+                # as high as Rust, with a scroll bar for the rest
+                + '<div style="contain: size; overflow: auto">'
+                + mo.md(f"**Ours**\n\n```json\n{_ours}\n```").text
+                + "</div>"
                 + "</div>"
             ),
         ]
