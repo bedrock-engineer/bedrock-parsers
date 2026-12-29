@@ -74,6 +74,20 @@ A characteristics search with a body that is not JSON gets status 200, with JSON
 `"valid" : false`. A search without an area gets status 417 and JSON, not XML. The parser reads neither as a BRO
 entry. It says that `dispatchDocument` is missing, or that the file is not XML.
 
+### A search gives a summary, which leaves out values that its XSD requires
+
+A search, such as `…/characteristics/searches`, answers with the characteristics of each entry it finds: a summary,
+such as its BRO-ID, its locations and when it was registered, in an element of its own, such as `CPT_C`. The parser
+reads them with `characteristics`, with the object schema of that element.
+
+- **Only a CPT, BHR-GT, BHR-G and GMW have them.** The XSDs of a FRD, GAR, GLD and GMN have no such element.
+- **A value that the entry has as nil is left out**, although the XSD requires it. In the CPTs in one small area near
+  Vlissingen, in December 2026, 61 of 68 had no `predrilledDepth`, which their files have as `xsi:nil`. The parser keeps
+  such an entry, with the value as `null` and a warning, so that a search finds every entry.
+- **There is no `latestAdditionTime`**, only `objectRegistrationTime` and `latestCorrectionTime`. To see whether an
+  entry changed since you downloaded it, compare those two: a search does not show an addition.
+- **`srsDimension`** gives the number of coordinates of a location. The parser checks it against `gml:pos`.
+
 ### A GMW or GMN comes as it is now, or as it was first delivered
 
 A monitoring well changes after it is built: a tube is shortened, or its top is measured again. BRO's API

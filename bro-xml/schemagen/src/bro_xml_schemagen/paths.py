@@ -24,6 +24,9 @@ OUTPUT = SCHEMAGEN / "output"
 SCHEMAS = OUTPUT / "object-schemas"
 OBJECT_SCHEMA_SUFFIX = "-object.schema.json"
 """`cpt-object.schema.json`: one file per BRO type, in `SCHEMAS`."""
+CHARACTERISTICS = SCHEMAS / "characteristics"
+"""`cpt-object.schema.json`: the object schema of the characteristics of a BRO entry in
+BRO's answer to a search, for each BRO type whose XSD has them, in `CHARACTERISTICS`."""
 RELATIONAL_SCHEMAS = OUTPUT / "relational-schemas"
 RELATIONAL_SCHEMA_SUFFIX = "-relational-schema.json"
 """`cpt-relational-schema.json`: one file per BRO type, in `RELATIONAL_SCHEMAS`.

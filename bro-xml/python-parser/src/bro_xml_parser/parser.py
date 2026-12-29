@@ -269,6 +269,19 @@ class Parser:
     def parse(self, xml: bytes) -> Parsed:
         """The BRO entry in one BRO-XML file as an object, with the warnings. The object
         always follows the schema: a file without a required value is an error."""
+        start = self.entries(xml)
+        if len(start) > 1:
+            first = [
+                f"The document holds {len(start)} BRO entries, only the first was read"
+            ]
+        else:
+            first = []
+        return self.entry(start[0], first)
+
+    def entries(self, xml: bytes) -> list:
+        """The elements of the BRO entries in a BRO-XML file, one in each
+        `dispatchDocument`. A file has one, and BRO's answer to a search has one for each
+        entry it found."""
         document = dispatch_document(xml)
         root = document.getroottree().getroot()
         declared = {namespace_family(uri): uri for uri in root.nsmap.values()}
@@ -279,29 +292,35 @@ class Parser:
         start = root.xpath("//*[local-name()='dispatchDocument']/*")
         if not start:
             raise UnreadableFile("dispatchDocument is empty")
+        return start
+
+    def entry(
+        self, start, warnings_before: list[str] | None = None, required: bool = True
+    ) -> Parsed:
+        """One BRO entry of `entries` as an object, with the warnings, after those in
+        `warnings_before`. With `required=False`, an entry without a required value is
+        no error: the value is None, and a warning says that it is missing."""
         expected = self.schema.get("bro:registrationObjects")
-        found = etree.QName(start[0]).localname
+        found = etree.QName(start).localname
         if expected and found not in expected:
             raise NotTheRegistrationObject(found, expected)
-        self.start = start[0]
+        self.start = start
         self.problems, self.missing = {}, {}
         self.read, self.reached = set(), set()
         value, _ = self.object(self.start, self.schema)
         self.find_unread(self.start)
-        warnings = self.warnings()
-        if len(start) > 1:
-            warnings.insert(
-                0,
-                f"The document holds {len(start)} BRO entries, only the first was read",
-            )
+        warnings = [*(warnings_before or []), *self.warnings()]
         if self.missing:
-            raise RequiredValueMissing(
+            missing = RequiredValueMissing(
                 [
                     f"{path} ({times} times)" if times > 1 else path
                     for times, path in self.missing.values()
                 ],
                 warnings,
             )
+            if required:
+                raise missing
+            warnings.append(str(missing))
         return Parsed(value, warnings)
 
     # Required values
@@ -509,6 +528,11 @@ class Parser:
         if position is None:
             return None
         coordinates = [to_float(c) for c in WHITESPACE.split(position)]
+        # the number of coordinates, which BRO's answer to a search gives
+        dimension = self.text_at(node, "./@srsDimension")
+        if dimension is not None and to_int(dimension) != len(coordinates):
+            problem = f"Location with srsDimension {dimension}, but other coordinates"
+            self.warn(problem, quoted(position), node)
         if len(coordinates) < 2 or None in coordinates[:2]:
             self.warn("Location that is not two coordinates", quoted(position), node)
             return None

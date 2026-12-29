@@ -5,7 +5,9 @@ together. `Parser` reads one file into an object.
 All of it follows the schemas in this package: `object_schema` and `relational_schema`."""
 
 from .arrow import OBJECT_HASH, Key, Tables, to_arrow
+from .characteristics import characteristics
 from .files import (
+    characteristics_schema,
     geopackage_sql,
     object_schema,
     relational_schema,
@@ -38,6 +40,8 @@ __all__ = [
     "TableName",
     "Tables",
     "UnreadableFile",
+    "characteristics",
+    "characteristics_schema",
     "geopackage_sql",
     "object_hash",
     "object_schema",

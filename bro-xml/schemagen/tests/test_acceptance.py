@@ -110,12 +110,12 @@ class RecordingParser(Parser):
 
 def unread_texts(parser: RecordingParser, xml: bytes) -> list[str]:
     """The elements with text of their own that the parser read neither directly
-    nor as part of an ancestor's string value."""
+    nor as part of an ancestor's string value, in every BRO entry of the document."""
     root = etree.fromstring(xml)
     tree = root.getroottree()
-    start = root.xpath("//*[local-name()='dispatchDocument']/*[1]")[0]
+    entries = root.xpath("//*[local-name()='dispatchDocument']/*")
     unread = []
-    for element in start.iter():
+    for element in (e for entry in entries for e in entry.iter()):
         if not isinstance(element.tag, str) or not (element.text or "").strip():
             continue
         if any(
@@ -128,12 +128,13 @@ def unread_texts(parser: RecordingParser, xml: bytes) -> list[str]:
 
 
 def unread_attributes(parser: RecordingParser, xml: bytes) -> list[str]:
-    """The attributes the parser did not read, other than IGNORED_ATTRIBUTES."""
+    """The attributes the parser did not read, other than IGNORED_ATTRIBUTES, in every
+    BRO entry of the document."""
     root = etree.fromstring(xml)
     tree = root.getroottree()
-    start = root.xpath("//*[local-name()='dispatchDocument']/*[1]")[0]
+    entries = root.xpath("//*[local-name()='dispatchDocument']/*")
     unread = []
-    for element in start.iter():
+    for element in (e for entry in entries for e in entry.iter()):
         if not isinstance(element.tag, str):
             continue
         path = tree.getpath(element)

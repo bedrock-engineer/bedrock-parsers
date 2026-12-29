@@ -31,6 +31,20 @@ def object_schema(bro_type: str) -> dict:
     return read_json("object-schemas", f"{check(bro_type)}-object.schema.json")
 
 
+def characteristics_schema(bro_type: str) -> dict:
+    """The JSON Schema of the characteristics of a BRO entry in BRO's answer to a search,
+    as `characteristics` returns them. Not every BRO type has them: a GLD has none."""
+    path = (
+        SCHEMAS
+        / "object-schemas"
+        / "characteristics"
+        / f"{check(bro_type)}-object.schema.json"
+    )
+    if not path.exists():
+        raise ValueError(f"A {bro_type} has no characteristics")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def relational_schema(name: str) -> dict:
     """The tables of a BRO type, such as `cpt`. Or `source-file`, for the table of the
     files themselves."""

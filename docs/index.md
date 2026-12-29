@@ -73,6 +73,7 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 | SQL | Works, for DuckDB, Postgres and GeoPackage (SQLite) |
 | Parse | Works, in a first version in Python |
 | Build tables | Works, in Python: `to_arrow` gives Arrow tables. The notebook still has its own rules, and puts its own tables in DuckDB |
+| Read a search | Works, in Python: `characteristics` reads BRO's answer to a search, for CPT, BHR-GT, BHR-G and GMW |
 | Codegen | Planned |
 
 The notebook is `bro-xml/notebooks/bro_struct_to_tables_mo.py`. It shows every table and column, loads the
