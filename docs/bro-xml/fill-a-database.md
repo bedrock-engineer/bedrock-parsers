@@ -12,7 +12,9 @@ package does that. There is an example for each:
 | A SQLite database | [GeoPackage](#geopackage-and-sqlite), which is one | Nothing |
 
 - `to_arrow(files)` gives every table by its name in the database, such as `cpt_dissipation_test`. The files can be of
-  different BRO types. A table comes after the ones it points to, so you can load them in this order.
+  different BRO types. A table comes after the ones it points to, so you can load them in this order. Leave its
+  `key` and `file_content` as they are: the SQL is for the object hash and needs the files, see
+  [Keys](../relational-schema.md#keys).
 - `sql(["cpt", "bhrgt"])` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
   The tables go into the default database schema.
 - `geopackage_sql(["cpt", "bhrgt"])` gives the same for a GeoPackage.

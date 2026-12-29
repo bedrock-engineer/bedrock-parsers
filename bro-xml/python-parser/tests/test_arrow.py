@@ -1,5 +1,6 @@
 """What `to_arrow` and the schemas in the package give, for files and for bytes."""
 
+import itertools
 import re
 import warnings
 from datetime import UTC, date, datetime
@@ -7,6 +8,8 @@ from datetime import UTC, date, datetime
 import pyarrow as pa
 import pytest
 from bro_xml_parser import (
+    OBJECT_HASH,
+    Key,
     geopackage_sql,
     relational_schema,
     sql,
@@ -250,3 +253,115 @@ def test_a_view_has_the_bro_types_asked_for_that_have_its_columns():
     }
     assert bro_types(views_sql(["gld"])) == {"bro_registration_history": ["gld"]}
     assert views_sql([]) == ""
+
+
+BRO_ID = Key("bro_key", pa.string(), lambda parsed: parsed["broId"])
+
+
+def numbered() -> Key:
+    """A key that numbers the objects, from 1."""
+    numbers = itertools.count(1)
+    return Key("cpt_number", pa.int32(), lambda parsed: next(numbers))
+
+
+def test_the_default_key_is_the_object_hash(examples):
+    assert to_arrow(examples("cpt"), key=OBJECT_HASH) == to_arrow(examples("cpt"))
+
+
+def test_a_key_of_your_own_is_the_first_column_of_every_key(examples):
+    by_hash = to_arrow(examples("cpt"))
+    tables = to_arrow(examples("cpt"), key=numbered())
+    assert list(tables) == list(by_hash)
+    for name, table in tables.items():
+        assert "object_hash" not in table.column_names, name
+        assert table.schema.field("cpt_number").type == pa.int32(), name
+        assert table.num_rows == by_hash[name].num_rows, name
+    assert tables["cpt"]["cpt_number"].to_pylist() == [1, 2, 3, 4]
+    assert tables["source_file"]["cpt_number"].to_pylist() == [1, 2, 3, 4]
+    # the rows of a list still point to their object
+    assert set(tables["cpt_result"]["cpt_number"].to_pylist()) <= {1, 2, 3, 4}
+
+
+def test_numbers_of_your_own_go_on_in_the_next_call(examples):
+    key = numbered()
+    first, *rest = examples("cpt")
+    numbers = [to_arrow(first, key=key)["cpt"], to_arrow(rest, key=key)["cpt"]]
+    assert [t["cpt_number"].to_pylist() for t in numbers] == [[1], [2, 3, 4]]
+
+
+def test_a_key_of_your_own_needs_no_object_hash(examples, monkeypatch):
+    def no_hash(parsed):
+        raise AssertionError("the object hash was made")
+
+    monkeypatch.setattr("bro_xml_parser.arrow.object_hash", no_hash)
+    assert to_arrow(examples("cpt"), key=numbered())["cpt"].num_rows == 4
+
+
+def test_a_key_that_is_already_a_column_is_refused():
+    with pytest.raises(ValueError, match="bro_id is already a column"):
+        to_arrow([], key=Key("bro_id", pa.string(), lambda parsed: ""))
+
+
+def test_a_key_of_your_own_named_object_hash_is_refused():
+    with pytest.raises(ValueError, match="object_hash is the name of the object hash"):
+        to_arrow([], key=Key("object_hash", pa.string(), lambda parsed: ""))
+
+
+def corrected(content: bytes) -> bytes:
+    """The file as BRO gives it after a correction of the offset."""
+    content = content.replace(
+        b"<brocom:corrected>nee</brocom:corrected>",
+        b"<brocom:corrected>ja</brocom:corrected>"
+        b"<brocom:latestCorrectionTime>2026-05-01T10:00:00+02:00"
+        b"</brocom:latestCorrectionTime>",
+    )
+    return content.replace(b'offset uom="m">10.577', b'offset uom="m">10.600')
+
+
+@pytest.mark.parametrize("newest_first", [True, False])
+def test_of_two_objects_with_one_key_the_newest_is_in_the_tables(
+    examples, newest_first
+):
+    (original,) = [f for f in examples("cpt") if f.stem == "CPT000000200287"]
+    files = [
+        ("old.xml", original.read_bytes()),
+        ("new.xml", corrected(original.read_bytes())),
+    ]
+    if newest_first:
+        files.reverse()
+    with pytest.warns(UserWarning, match="old.xml is left out of the tables"):
+        tables = to_arrow(files, key=BRO_ID)
+    (cpt,) = tables["cpt"].to_pylist()
+    assert cpt["delivered_vertical_position_offset"] == 10.6
+    rows = {row["file_name"]: row for row in tables["source_file"].to_pylist()}
+    assert rows["old.xml"]["bro_key"] == rows["new.xml"]["bro_key"] == "CPT000000200287"
+    assert rows["new.xml"]["warnings"] == []
+    assert any("new.xml has newer data" in w for w in rows["old.xml"]["warnings"])
+
+
+def test_of_two_objects_with_one_key_and_the_same_times_the_first_is_in_the_tables(
+    examples,
+):
+    # the GMW as it was first delivered (GMW_PPO) and as it is now (GMW_PO)
+    files = {f.name: f for f in examples("gmw")}
+    first = files["GMW000000012500.xml"]
+    second = files["GMW000000012500.GMW_PO.xml"]
+    key = Key("gmw_key", pa.string(), lambda parsed: parsed["broId"])
+    with pytest.warns(UserWarning, match=f"{second.name} is left out of the tables"):
+        tables = to_arrow([first, second], key=key)
+    (gmw,) = tables["gmw"].to_pylist()
+    assert (
+        gmw["registration_object"]
+        == to_arrow(first)["gmw"]["registration_object"][0].as_py()
+    )
+    rows = {row["file_name"]: row for row in tables["source_file"].to_pylist()}
+    assert any("is not older" in w for w in rows[second.name]["warnings"])
+
+
+def test_the_content_of_the_files_can_be_left_out(examples):
+    with_content = to_arrow(examples("cpt"))
+    tables = to_arrow(examples("cpt"), file_content=False)
+    source_file = tables.pop("source_file")
+    assert "content" not in source_file.column_names
+    assert source_file == with_content.pop("source_file").drop_columns(["content"])
+    assert tables == with_content

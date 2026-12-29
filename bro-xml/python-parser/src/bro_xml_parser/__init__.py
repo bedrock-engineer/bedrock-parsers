@@ -4,7 +4,7 @@ together. `Parser` reads one file into an object.
 
 All of it follows the schemas in this package: `object_schema` and `relational_schema`."""
 
-from .arrow import to_arrow
+from .arrow import OBJECT_HASH, Key, to_arrow
 from .files import (
     geopackage_sql,
     object_schema,
@@ -25,6 +25,8 @@ from .parser import (
 from .rows import project
 
 __all__ = [
+    "OBJECT_HASH",
+    "Key",
     "NotTheRegistrationObject",
     "Parsed",
     "Parser",

@@ -33,6 +33,12 @@ and each version of it is an object of its own.
   one with the latest times of its registration history, such as `latest_correction_time`. A GMW can also be there twice with the same
   times: with its current values and with its history. The column `registration_object` in `gmw`
   [says which one it is](bro-data-quirks.md#a-gmw-or-gmn-comes-as-it-is-now-or-as-it-was-first-delivered).
+- **With [another key](../relational-schema.md#keys)**, such as `bro_id`, two files can give objects with the same
+  key. `to_arrow` keeps the newest: the one with the latest of `latestCorrectionTime`, `latestAdditionTime`
+  and `registrationCompletionTime`, the times of the registration history at which the data can change. A
+  CPT is registered all at once, so for a CPT only a correction makes it newer. When neither is newer, such
+  as a GMW with its current values and with its history, it keeps the first. The other file is only in
+  `source_file`, with the reason in `warnings`.
 - **A GMN, GLD, GAR or FRD names its monitoring wells by BRO-ID**, so it joins on `bro_id`. There is no
   foreign key, because that `bro_id` can occur more than once.
 
