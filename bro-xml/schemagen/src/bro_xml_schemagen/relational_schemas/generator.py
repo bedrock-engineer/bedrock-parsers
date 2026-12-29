@@ -373,9 +373,12 @@ class Walk:
         have the same key, its last column gets the parent's name in front, unless
         it is that parent's own index (BHR-G's `shell_fraction_soil_index`)."""
         for table in self.tables:
-            placements = self.placements[id(table)]
-            parents = [parent for _, parent in placements]
-            if parents == [None]:
+            placements = [
+                (at, parent)
+                for at, parent in self.placements[id(table)]
+                if parent is not None
+            ]
+            if not placements:
                 table.primary_key = [OBJECT_HASH]
                 continue
             if len(placements) == 1:
@@ -386,7 +389,7 @@ class Walk:
                 table.foreign_keys = [foreign_key(parent.primary_key, parent)]
                 continue
             table.primary_key = [OBJECT_HASH, f"{table.name}_index"]
-            keys = [tuple(parent.primary_key) for parent in parents]
+            keys = [tuple(parent.primary_key) for _, parent in placements]
             for at, parent in placements:
                 *outer, last = parent.primary_key
                 if keys.count((*outer, last)) > 1 and last != parent.index:

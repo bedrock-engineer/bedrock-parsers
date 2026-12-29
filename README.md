@@ -19,12 +19,13 @@ lists the recipes:
 |---|---|
 | `just test` | Runs every test |
 | `just lint`, `just format` | Checks or fixes the code style |
+| `just typecheck` | Checks the types, with mypy |
 | `just schemas [types]` | Generates the object schemas, relational schemas and SQL of every BRO registration type, or only of some: `just schemas cpt`. Copies them to the parsers |
 | `just relational-schemas [types]` | The same, without the object schemas |
 | `just refcodes` | Downloads the code lists that the object schemas name, from BRO's refcodes API |
 | `just expected [types]` | Rewrites the expected output of every test document. It records what the parser does, right or wrong, so read the diff before you commit it |
 
-GitHub Actions checks the code style and runs every test on each pull request, also the Postgres ones below.
+GitHub Actions checks the code style and the types and runs every test on each pull request, also the Postgres ones below.
 
 The tests that fill a Postgres database only run when `BRO_XML_PARSER_POSTGRES` has the URI of a database.
 They only touch the database schema `bro_xml_parser_test`, which they make and drop. One way to get such a database is Docker:

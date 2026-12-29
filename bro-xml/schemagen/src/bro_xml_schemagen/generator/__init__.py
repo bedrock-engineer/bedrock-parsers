@@ -81,7 +81,7 @@ def object_schema(
     }
 
 
-def namespace_prefixes(schema: xmlschema.XMLSchema) -> dict[str, str]:
+def namespace_prefixes(schema: xmlschema.XMLSchemaBase) -> dict[str, str]:
     """A unique prefix for each namespace the loaded XSDs define (uri → prefix): the
     prefix those XSDs use most for it."""
     defined = set(schema.maps.namespaces) - IGNORED_NAMESPACES

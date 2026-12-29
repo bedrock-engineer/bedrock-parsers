@@ -12,8 +12,10 @@ dev = [
     "adbc-driver-postgresql>=1.8",
     "duckdb>=1.4",
     "jsonschema>=4.25",
+    "mypy>=2.5",
     "pytest>=9",
     "ruff>=0.14",
+    "types-jsonschema>=4.25",
     "zstandard>=0.25",
 ]
 
@@ -25,3 +27,16 @@ addopts = ["--import-mode=importlib"]
 [tool.ruff.lint.per-file-ignores]
 # marimo writes the SQL of a cell as an f-string, also without variables in it
 "bro-xml/notebooks/*_mo.py" = ["F541"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["bro-xml/python-parser/src", "bro-xml/schemagen/src"]
+# also look inside the functions without annotations
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+# these come without types
+module = ["lxml.*", "pyarrow.*"]
+ignore_missing_imports = true

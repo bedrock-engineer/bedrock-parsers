@@ -38,6 +38,12 @@ def test_a_file_can_be_a_path_or_a_name_with_its_content(examples):
     from_path = to_arrow(file)
     assert from_path == to_arrow(str(file))
     assert from_path == to_arrow([(file.name, file.read_bytes())])
+    assert from_path == to_arrow((file.name, file.read_bytes()))
+
+
+def test_a_tuple_of_two_paths_is_two_files(examples):
+    files = tuple(examples("cpt")[:2])
+    assert to_arrow(files) == to_arrow(list(files))
 
 
 def test_files_of_every_bro_registration_type_can_be_read_together(

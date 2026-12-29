@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from datetime import date, datetime
+from typing import Any
 
 
 def names(object_path: str) -> list[str]:
@@ -65,7 +66,7 @@ def value(instance: dict, column: dict):
     if column["type"].startswith("list<"):
         found = values(instance, names(column["objectPath"]))
         return None if found is None else [text(item) for item in found]
-    node = instance
+    node: Any = instance
     for name in names(column["objectPath"]):
         if not isinstance(node, dict):
             return None
@@ -131,22 +132,25 @@ def project(
         # one row for the whole object: the main table
         whole_object = "objectPath" not in table and not shared
         # (object, the foreign key to its parent, the object of the row it lies in)
-        objects = [(parsed, None, None)] if whole_object else []
-        for foreign_key in [] if whole_object else foreign_keys:
-            path = names((foreign_key if shared else table)["objectPath"])
-            for owner in found[foreign_key["references"]["table"]]:
-                objects += [(o, foreign_key, owner) for o in instances(owner, path)]
+        objects: list[tuple[dict, dict | None, dict | None]] = (
+            [(parsed, None, None)] if whole_object else []
+        )
+        for to_parent in [] if whole_object else foreign_keys:
+            path = names((to_parent if shared else table)["objectPath"])
+            for parent in found[to_parent["references"]["table"]]:
+                objects += [(o, to_parent, parent) for o in instances(parent, path)]
         objects.sort(key=lambda found: order[id(found[0])])
         found[name] = [o for o, _, _ in objects]
         keys[name] = {}
         positions: dict[int, int] = {}  # per row of the parent: items so far
         table_rows = []
         for number, (instance, foreign_key, owner) in enumerate(objects, 1):
-            above = (
+            above: tuple[int, ...] = (
                 keys[foreign_key["references"]["table"]][id(owner)]
                 if foreign_key
                 else ()
             )
+            key: tuple[int, ...]
             if shared:
                 key = (number,)
             elif len(indexes) > len(above):
@@ -157,10 +161,10 @@ def project(
                 key = above
             keys[name][id(instance)] = key
             # the columns of the keys that are not set below point to another parent
-            row = {column["name"]: None for column in table["columns"]}
+            row: dict[str, Any] = {column["name"]: None for column in table["columns"]}
             row[hash_column] = object_hash
             row.update(zip(indexes, key, strict=True))
-            if shared:
+            if shared and foreign_key:
                 row.update(zip(foreign_key["columns"][1:], above, strict=True))
             for column in table["columns"]:
                 if "objectPath" in column:

@@ -61,6 +61,12 @@ def is_date_time(text: str) -> bool:
     return DATE_TIME.fullmatch(text) is not None and exists(datetime, text)
 
 
+def has_offset(date_time: str) -> bool:
+    """Whether a valid moment says its offset from UTC."""
+    match = DATE_TIME.fullmatch(date_time)
+    return match is not None and match[1] is not None
+
+
 def exists(kind: type[date], text: str) -> bool:
     try:
         kind.fromisoformat(text)
@@ -137,9 +143,14 @@ def quoted(text: str) -> str:
     return f'"{text}"' if len(text) <= 60 else f'"{text[:60]}…"'
 
 
+def is_attribute(node) -> bool:
+    """An attribute comes out of an XPath as a string that knows its element."""
+    return isinstance(node, str)
+
+
 def local_name(node) -> str:
     """The name of an element without its namespace, or that of an attribute after an `@`."""
-    if isinstance(node, str):
+    if is_attribute(node):
         return f"@{etree.QName(node.attrname).localname}"
     return etree.QName(node).localname
 
@@ -149,7 +160,7 @@ def steps(node, start, *, positions: bool) -> str:
     `positions`, an element that occurs more than once in its parent has its number,
     from 1: `dissipationTest[2]/disResult`."""
     names = []
-    if isinstance(node, str):
+    if is_attribute(node):
         names.append(local_name(node))
         node = node.getparent()
     while node is not start:
@@ -404,20 +415,20 @@ class Parser:
                 return {"voidReason": reason}, True
             return self.date(raw, is_partial_date, "date", node), True
         if decode == "dateTime":
-            value = self.date(raw, is_date_time, "date-time", node)
-            if value is not None and DATE_TIME.fullmatch(value)[1] is None:
-                self.warn("Date-time without an offset from UTC", quoted(raw), node)
+            moment = self.date(raw, is_date_time, "date-time", node)
+            if moment is not None and not has_offset(moment):
+                self.warn("Date-time without an offset from UTC", quoted(moment), node)
                 return None, found
-            return value, found
+            return moment, found
         if decode == "number":
             return self.number(raw, to_float, "float", node), found
         if decode == "integer":
             return self.number(raw, to_int, "integer", node), found
         if decode == "boolean":
-            value = parse_boolean(raw)
-            if found and value is None:
+            truth = parse_boolean(raw)
+            if raw is not None and truth is None:
                 self.warn("Failed to parse boolean value", quoted(raw), node)
-            return value, found
+            return truth, found
         if decode == "code":
             if raw is None:
                 return None, False
@@ -429,7 +440,7 @@ class Parser:
         if decode in ("measure", "quantity"):
             value = self.number(raw, to_float, "float", node)
             uom = self.text_at(node, "@uom")
-            if value is None:
+            if raw is None or value is None:
                 return None, found
             if decode == "measure":
                 if uom is None:
