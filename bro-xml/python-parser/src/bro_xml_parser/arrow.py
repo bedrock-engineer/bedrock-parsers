@@ -6,7 +6,7 @@ from __future__ import annotations
 import difflib
 import hashlib
 import warnings
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -22,6 +22,7 @@ from .files import (
     types,
     with_parents,
 )
+from .names import Columns, TableName
 from .object_hash import object_hash
 from .parser import Parser, UnreadableFile
 from .rows import left_out, project
@@ -40,9 +41,9 @@ ARROW = {
 File = str | Path | tuple[str, bytes]
 """The path of a file, or its name and content."""
 
-Tables = Iterable[str] | Mapping[str, Iterable[str] | None]
+Tables = TableName | Sequence[TableName] | Columns
 """The names of tables, or tables by their name, each with the names of the columns you
-want of it, or None for all of them."""
+want of it, or None for all of them. A type checker knows the names."""
 
 
 @dataclass(frozen=True)

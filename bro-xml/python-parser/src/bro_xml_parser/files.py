@@ -6,8 +6,10 @@ from __future__ import annotations
 import difflib
 import json
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from pathlib import Path
+
+from .names import BroType, TableName
 
 SCHEMAS = Path(__file__).parent / "schemas"
 SQL = SCHEMAS / "sql"
@@ -37,7 +39,10 @@ def relational_schema(name: str) -> dict:
     return read_json("relational-schemas", f"{name}-relational-schema.json")
 
 
-def sql(bro_types: str | Iterable[str], tables: Iterable[str] | None = None) -> str:
+def sql(
+    bro_types: BroType | Iterable[BroType],
+    tables: TableName | Sequence[TableName] | None = None,
+) -> str:
     """The SQL that creates every table that `to_arrow` returns for one or more BRO types, in
     DuckDB or Postgres. It leaves tables that are already there as they are.
 
@@ -47,7 +52,8 @@ def sql(bro_types: str | Iterable[str], tables: Iterable[str] | None = None) -> 
 
 
 def geopackage_sql(
-    bro_types: str | Iterable[str], tables: Iterable[str] | None = None
+    bro_types: BroType | Iterable[BroType],
+    tables: TableName | Sequence[TableName] | None = None,
 ) -> str:
     """The SQL that creates every table that `to_arrow` returns for one or more BRO types in
     a GeoPackage, or in an empty SQLite database, which it makes a GeoPackage. It leaves
@@ -64,7 +70,10 @@ def geopackage_sql(
 
 
 def statements(
-    folder: Path, first: list[str], bro_types: list[str], tables: Iterable[str] | None
+    folder: Path,
+    first: list[str],
+    bro_types: list[str],
+    tables: str | Iterable[str] | None,
 ) -> str:
     """The SQL in `folder` of `first` and of the BRO types, with only the tables in
     `tables` and the ones they lie in, when it is there."""
@@ -72,7 +81,7 @@ def statements(
     if tables is None:
         names = None
     else:
-        tables = list(tables)
+        tables = [tables] if isinstance(tables, str) else list(tables)
         names = {name for names in with_parents(tables).values() for name in names}
         for name in tables:
             if table_type(name) not in bro_types:
@@ -146,7 +155,7 @@ def with_parents(tables: Iterable[str]) -> dict[str, list[str]]:
     }
 
 
-def views_sql(bro_types: str | Iterable[str]) -> str:
+def views_sql(bro_types: BroType | Iterable[BroType]) -> str:
     """The SQL that creates the views `bro_location` and `bro_registration_history`, which
     put these BRO types together. Create their tables first. To add a BRO type later, run it
     again with all of them.

@@ -152,6 +152,9 @@ rows = to_arrow(Path("bro-xml").glob("*.xml"), tables=tables)
   the other tables are there already, so only the new table gets rows. If you no longer have the
   files, they are in the column `content` of `source_file`.
 - **The views** work with any tables, because they only use the main tables, which always come along.
+- **A type checker knows the names** of the BRO types, tables and columns: an editor completes them, and
+  pyright or mypy flags one that isn't there. Give a list or dict that you make beforehand its type, such as
+  `tables: list[TableName] = [...]`, because a plain `list[str]` could hold any name.
 
 ## The views
 
