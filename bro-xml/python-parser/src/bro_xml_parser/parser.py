@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date, datetime
-from typing import Any
+from typing import Any, NamedTuple
 from urllib.parse import urlsplit
 
 from lxml import etree
@@ -113,17 +113,30 @@ def is_nil(node) -> bool:
     return not isinstance(node, str) and node.get(XSI_NIL) in ("true", "1")
 
 
-def is_nil_cell(raw: str, column: dict) -> bool:
-    """A cell is nil when its text is one of the column's nil values or, in a
-    numeric column, a number equal to one."""
-    nils = column.get("nil", [])
-    text = raw.strip()
-    if text in nils:
-        return True
+class NilValues(NamedTuple):
+    """A column's nil values: as texts, and, in a numeric column, as numbers."""
+
+    texts: frozenset[str]
+    numbers: frozenset[float]
+
+
+def nil_values(column: dict) -> NilValues:
+    texts = frozenset(column.get("nil", []))
     if column.get("type", "number") not in ("number", "integer"):
-        return False
-    number = to_float(text)
-    return number is not None and any(to_float(v) == number for v in nils)
+        return NilValues(texts, frozenset())
+    numbers = (to_float(text) for text in texts)
+    return NilValues(texts, frozenset(n for n in numbers if n is not None))
+
+
+def is_nil_cell(raw: str, column: dict, nils: NilValues | None = None) -> bool:
+    """A cell is nil when its text is one of the column's nil values or, in a
+    numeric column, a number equal to one. `nils` are the column's `nil_values`,
+    when they were read already."""
+    nils = nil_values(column) if nils is None else nils
+    text = raw.strip()
+    if text in nils.texts:
+        return True
+    return bool(nils.numbers) and to_float(text) in nils.numbers
 
 
 def namespace_family(uri: str) -> str:
@@ -584,6 +597,8 @@ def decode_rows(
     )
     out = []
     problems: list[tuple[str, str]] = []
+    # each column's nil values, read once for the whole block
+    prepared = [(c, c.get("type", "number"), nil_values(c)) for c in columns]
     for number, row in enumerate((r for r in rows if r.strip()), start=1):
         cells = row.split(column_separator)
         if len(cells) < len(columns):
@@ -594,11 +609,11 @@ def decode_rows(
             problem = f"CSV row with more than {len(columns)} cells, the rest left out"
             problems.append((problem, f"row {number}"))
         record = {}
-        for column, raw in zip(columns, cells):
-            kind = column.get("type", "number")
+        for (column, kind, nils), raw in zip(prepared, cells):
             cell = raw.replace(column["decimal"], ".") if "decimal" in column else raw
-            value = None if is_nil_cell(cell, column) else CELLS[kind](cell)
-            if value is None and cell.strip() and not is_nil_cell(cell, column):
+            nil = is_nil_cell(cell, column, nils)
+            value = None if nil else CELLS[kind](cell)
+            if value is None and not nil and cell.strip():
                 problem = f'Cell in CSV column "{column["name"]}" not of type {kind}'
                 problems.append((problem, f"{quoted(raw.strip())} in row {number}"))
             record[column["name"]] = value
