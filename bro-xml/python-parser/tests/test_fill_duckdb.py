@@ -140,3 +140,7 @@ def test_a_table_can_be_added_later(examples):
     assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
     connection.execute(views_sql(["cpt"]))
     assert counts(connection, VIEWS)["bro_location"] == tables["cpt"].num_rows
+
+
+def test_the_sql_does_not_say_it_is_generated_for_each_table():
+    assert "GENERATED" not in sql(types()) + views_sql(types())

@@ -102,8 +102,15 @@ def statements(
         for table in relational_schema(schema)["tables"]:
             if schema == SOURCE_FILE or names is None or table["name"] in names:
                 path = folder / schema / f"{table['name']}.sql"
-                texts.append(path.read_text(encoding="utf-8"))
+                texts.append(without_header(path.read_text(encoding="utf-8")))
     return "\n".join(texts)
+
+
+def without_header(text: str) -> str:
+    """A generated SQL file without its first line, which says it is generated: put
+    together, the files would say it once for each table."""
+    first, _, rest = text.partition("\n")
+    return rest if first.startswith("-- GENERATED") else text
 
 
 def table_type(name: str) -> str:
@@ -159,7 +166,11 @@ def views_sql(bro_types: BroType | Iterable[BroType]) -> str:
     statements = []
     for view in sorted((SQL / "views").iterdir()):
         files = [view / f"{bro_type}.sql" for bro_type in bro_types]
-        parts = [file.read_text(encoding="utf-8") for file in files if file.exists()]
+        parts = [
+            without_header(file.read_text(encoding="utf-8"))
+            for file in files
+            if file.exists()
+        ]
         if parts:
             select = "union all\n".join(parts)
             statements.append(f"create or replace view {view.name} as\n{select};\n")

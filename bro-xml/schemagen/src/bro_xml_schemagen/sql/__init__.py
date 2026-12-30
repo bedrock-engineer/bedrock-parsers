@@ -34,11 +34,21 @@ def generate(name: str) -> dict[str, str]:
 def write(name: str) -> str:
     """Generate and write the SQL files of one of the `names`."""
     files = generate(name)
-    if name not in (VIEWS, FOLDER):
-        # a table that is no longer in the relational schema loses its file
+    # a table or view part that is no longer generated loses its file
+    if name == VIEWS:
+        shutil.rmtree(SQL / VIEWS, ignore_errors=True)
+    elif name != FOLDER:
         for folder in (SQL / name, SQL / FOLDER / name):
             shutil.rmtree(folder, ignore_errors=True)
     for path, text in files.items():
         (SQL / path).parent.mkdir(parents=True, exist_ok=True)
         (SQL / path).write_text(text, encoding="utf-8", newline="\n")
     return f"{name}: {', '.join(files)}"
+
+
+def prune() -> None:
+    """Remove the folders of relational schemas that are gone."""
+    for parent in (SQL, SQL / FOLDER):
+        for folder in parent.iterdir() if parent.exists() else []:
+            if folder.is_dir() and folder.name not in names():
+                shutil.rmtree(folder)

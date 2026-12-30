@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from functools import cache
+
 from lxml import etree
 
 from .bro_type import find_bro_type
@@ -40,7 +42,7 @@ def characteristics(xml: bytes) -> list[Parsed]:
         return []
     bro_type = find_bro_type(documents[0])
     try:
-        schema = characteristics_schema(bro_type)
+        schema = schema_of(bro_type)
     except ValueError as error:
         raise UnreadableFile(
             f"The answer is for a {bro_type}, which has no characteristics"
@@ -50,3 +52,10 @@ def characteristics(xml: bytes) -> list[Parsed]:
     return [
         entries.entry(entry, required=False) for entry in entries.entries(documents[0])
     ]
+
+
+@cache
+def schema_of(bro_type: str) -> dict:
+    """The characteristics schema, read once: parsers only read it, so threads can share
+    it."""
+    return characteristics_schema(bro_type)
