@@ -199,7 +199,9 @@ class RejectedRequest(UnreadableFile):
 
     def __init__(self, reason: str, errors: list[str]):
         details = f" {'; '.join(errors)}" if errors else ""
-        super().__init__(f"BRO rejected the request: {reason or 'no reason given'}{details}")
+        super().__init__(
+            f"BRO rejected the request: {reason or 'no reason given'}{details}"
+        )
         self.reason = reason
         self.errors = errors
 
@@ -227,7 +229,9 @@ def dispatch_document(xml: bytes):
             errors = root.xpath(
                 "*[local-name()='criterionError']/*[local-name()='specification']"
             )
-            raise RejectedRequest(reason, [error.xpath("normalize-space()") for error in errors])
+            raise RejectedRequest(
+                reason, [error.xpath("normalize-space()") for error in errors]
+            )
         raise UnreadableFile("Root element not found: dispatchDocument")
     return found[0]
 

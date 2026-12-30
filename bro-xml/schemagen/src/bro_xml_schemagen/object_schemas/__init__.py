@@ -74,9 +74,13 @@ def characteristics_element(xsd: xmlschema.XMLSchemaBase) -> str | None:
     search, such as `CPT_C`: the one that stands in for `AbstractCharacteristics`. None
     when the XSD has none, as for a GLD."""
     heads = ("AbstractCharacteristics", "AbstractCharacteristicsV2")
-    found = sorted(e.local_name for e in xsd.elements.values() if stands_in(xsd, e, heads))
+    found = sorted(
+        e.local_name for e in xsd.elements.values() if stands_in(xsd, e, heads)
+    )
     if len(found) > 1:
-        raise ValueError(f"{xsd.url} has more than one characteristics element: {found}")
+        raise ValueError(
+            f"{xsd.url} has more than one characteristics element: {found}"
+        )
     return found[0] if found else None
 
 
@@ -156,7 +160,9 @@ def with_standardized_point_crs(schema: dict) -> dict:
     if standardized is None:
         return schema
     crs = json.loads(CRS.read_text(encoding="utf-8"))["standardizedLocation"]["crs"]
-    points = [s for s in standardized.get("anyOf", []) if s.get("$ref") == "#/$defs/Location"]
+    points = [
+        s for s in standardized.get("anyOf", []) if s.get("$ref") == "#/$defs/Location"
+    ]
     if len(points) != 1:
         raise ValueError("standardizedLocation is not a point")
     points[0]["properties"] = {"epsg": {"const": crs}}
