@@ -216,12 +216,17 @@ class RequiredValueMissing(UnreadableFile):
         self.warnings = warnings
 
 
-def dispatch_document(xml: bytes):
-    """The element `dispatchDocument` of a BRO-XML file, which holds the BRO entry."""
+def read_xml(xml: bytes):
+    """The root element of a file, which is read once: the functions below take it."""
     try:
-        root = etree.fromstring(xml)
+        return etree.fromstring(xml)
     except etree.XMLSyntaxError as error:
         raise UnreadableFile(f"The file is not XML: {error}") from error
+
+
+def dispatch_document(root):
+    """The element `dispatchDocument` of a BRO-XML file, which holds the BRO entry, from
+    the root element of the file."""
     found = root.xpath("//*[local-name()='dispatchDocument']")
     if not found:
         if root.xpath("normalize-space(*[local-name()='responseType'])") == "rejection":
@@ -247,7 +252,9 @@ class Parsed:
 
 
 class Parser:
-    """Parses the BRO-XML files of one BRO type with that type's object schema."""
+    """Parses the BRO-XML files of one BRO type with that type's object schema. It keeps
+    the entry that it reads, so it reads one at a time: give each thread a parser of its
+    own."""
 
     def __init__(self, schema: dict):
         version = schema.get("bedrock:format", "")
@@ -273,7 +280,11 @@ class Parser:
     def parse(self, xml: bytes) -> Parsed:
         """The BRO entry in one BRO-XML file as an object, with the warnings. The object
         always follows the schema: a file without a required value is an error."""
-        start = self.entries(xml)
+        return self.parse_document(dispatch_document(read_xml(xml)))
+
+    def parse_document(self, document) -> Parsed:
+        """`parse` of a file whose element `dispatchDocument` is read already."""
+        start = self.entries(document)
         if len(start) > 1:
             first = [
                 f"The document holds {len(start)} BRO entries, only the first was read"
@@ -282,11 +293,10 @@ class Parser:
             first = []
         return self.entry(start[0], first)
 
-    def entries(self, xml: bytes) -> list:
-        """The elements of the BRO entries in a BRO-XML file, one in each
-        `dispatchDocument`. A file has one, and BRO's answer to a search has one for each
-        entry it found."""
-        document = dispatch_document(xml)
+    def entries(self, document) -> list:
+        """The elements of the BRO entries in the file of `document`, its first
+        `dispatchDocument`: one in each `dispatchDocument`. A file has one, and BRO's
+        answer to a search has one for each entry it found."""
         root = document.getroottree().getroot()
         declared = {namespace_family(uri): uri for uri in root.nsmap.values()}
         self.namespaces = {
@@ -532,8 +542,13 @@ class Parser:
         if position is None:
             return None
         coordinates = [to_float(c) for c in WHITESPACE.split(position)]
-        # the number of coordinates, which BRO's answer to a search gives
-        dimension = self.text_at(node, "./@srsDimension")
+        # the number of coordinates, which BRO's answer to a search gives. GML allows it
+        # where srsName is, and on gml:pos
+        dimension = (
+            self.text_at(node, "./@srsDimension")
+            or self.text_at(node, ".//gml:Point/@srsDimension")
+            or self.text_at(node, ".//gml:pos/@srsDimension")
+        )
         if dimension is not None and to_int(dimension) != len(coordinates):
             problem = f"Location with srsDimension {dimension}, but other coordinates"
             self.warn(problem, quoted(position), node)

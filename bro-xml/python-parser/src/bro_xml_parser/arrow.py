@@ -24,7 +24,7 @@ from .files import (
 )
 from .names import Columns, TableName
 from .object_hash import object_hash
-from .parser import Parser, UnreadableFile
+from .parser import Parser, UnreadableFile, dispatch_document, read_xml
 from .rows import left_out, project
 
 ARROW = {
@@ -106,8 +106,10 @@ def to_arrow(
 
     For tables that don't go into a database, you can also choose columns, such as
     `{"cpt_result": ["depth", "cone_resistance"]}`: `cpt_result` with those two and the
-    columns of its keys, and `cpt` with all its columns. In a database, a column that is
-    left out stays empty, also when you load the files again later."""
+    columns of its keys, and `cpt` with all its columns. Such tables don't go into a
+    database with the SQL of this package either: most of its columns are `not null`, and
+    one that can be null would never be filled, because loading a file again adds nothing
+    to the rows that are there."""
     check(key)
     tables = wanted(tables, key)
     parsers: dict[str, Parser] = {}
@@ -125,14 +127,15 @@ def to_arrow(
             continue
         bro_type, key_value, problems = None, None, []
         try:
-            bro_type = find_bro_type(data)
+            document = dispatch_document(read_xml(data))
+            bro_type = find_bro_type(document)
             if bro_type not in parsers:
                 parsers[bro_type] = Parser(object_schema(bro_type))
                 schemas[bro_type] = chosen(
                     keyed(relational_schema(bro_type), key), tables
                 )
                 parts[bro_type], holders[bro_type] = {}, {}
-            parsed = parsers[bro_type].parse(data)
+            parsed = parsers[bro_type].parse_document(document)
         except UnreadableFile as error:
             problems = [str(error), *getattr(error, "warnings", [])]
             dropped.append((file_name, str(error)))
@@ -230,12 +233,13 @@ def wanted(tables: Tables | None, key: Key) -> dict[str, list[str] | None] | Non
     }
     for name, columns in tables.items():
         bro_type = table_type(name)
+        # the columns with the key in place of the object hash, as `chosen` gets them
         (table,) = [
-            t for t in relational_schema(bro_type)["tables"] if t["name"] == name
+            t
+            for t in keyed(relational_schema(bro_type), key)["tables"]
+            if t["name"] == name
         ]
         there = [c["name"] for c in table["columns"]]
-        if key != OBJECT_HASH:
-            there.append(key.name)
         for column in columns or []:
             if column not in there:
                 close = difflib.get_close_matches(column, there, n=3)

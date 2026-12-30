@@ -1,6 +1,7 @@
 """`characteristics`: BRO's answer to a search, from the answers in
 bro-xml/testdata/<type>/characteristics/."""
 
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -40,6 +41,19 @@ def test_an_entry_without_a_value_that_the_xsd_requires_is_still_there():
     assert without.warnings == ["Required value missing: predrilledDepth"]
 
 
+def test_answers_read_at_the_same_time_give_what_they_give_one_by_one():
+    answers = [
+        answer("cpt", "corrected"),
+        answer("cpt", "without-predrilled-depth"),
+    ] * 20
+
+    def read(xml: bytes) -> list:
+        return [(p.object, p.warnings) for p in characteristics(xml)]
+
+    with ThreadPoolExecutor(8) as pool:
+        assert list(pool.map(read, answers)) == [read(xml) for xml in answers]
+
+
 def test_an_answer_without_entries_gives_none():
     assert characteristics(answer("cpt", "empty")) == []
 
@@ -61,6 +75,12 @@ def test_a_location_with_another_srs_dimension_gives_a_warning():
     )
     (parsed,) = characteristics(changed)
     assert any("srsDimension 3" in warning for warning in parsed.warnings)
+
+
+def test_an_answer_for_a_bro_type_without_characteristics_is_refused():
+    gld = answer("cpt", "corrected").replace(b"xsd/dscpt/1.1", b"xsd/dsgld/1.0")
+    with pytest.raises(UnreadableFile, match="for a gld, which has no characteristics"):
+        characteristics(gld)
 
 
 def test_a_bro_type_without_characteristics_has_no_schema():

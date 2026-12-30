@@ -12,6 +12,7 @@ import re
 
 import pytest
 from bro_xml_parser import Parser
+from bro_xml_parser.parser import dispatch_document, read_xml
 from bro_xml_schemagen.object_schemas import (
     generate_characteristics,
     object_schema_validator,
@@ -56,7 +57,8 @@ def answer_id(param) -> str:
 
 
 def entries(parser: Parser, xml: bytes) -> list:
-    return [parser.entry(e, required=False) for e in parser.entries(xml)]
+    document = dispatch_document(read_xml(xml))
+    return [parser.entry(e, required=False) for e in parser.entries(document)]
 
 
 def test_the_bro_types_with_characteristics_are_those_whose_xsd_has_them(schemas):

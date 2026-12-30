@@ -414,6 +414,13 @@ def test_the_columns_asked_for_can_be_with_a_key_of_your_own(examples):
     assert tables["cpt_result"].column_names == ["bro_key", "result_index", "depth"]
 
 
+def test_the_object_hash_is_no_column_with_a_key_of_your_own():
+    with pytest.raises(
+        ValueError, match="cpt_result has no column object_hash: it has bro_key"
+    ):
+        to_arrow([], key=BRO_ID, tables={"cpt_result": ["object_hash", "depth"]})
+
+
 def test_a_table_asked_for_is_there_without_rows(examples):
     tables = to_arrow(examples("cpt"), tables=["bhrgt_layer", "cpt"])
     assert tables["bhrgt_layer"].num_rows == 0

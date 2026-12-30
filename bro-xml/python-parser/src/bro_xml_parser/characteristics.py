@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from functools import cache
-
 from lxml import etree
 
 from .bro_type import find_bro_type
@@ -13,14 +11,10 @@ from .parser import (
     Parser,
     UnreadableFile,
     dispatch_document,
+    read_xml,
 )
 
 RESPONSE = "dispatchCharacteristicsResponse"
-
-
-@cache
-def parser(bro_type: str) -> Parser:
-    return Parser(characteristics_schema(bro_type))
 
 
 def characteristics(xml: bytes) -> list[Parsed]:
@@ -34,17 +28,25 @@ def characteristics(xml: bytes) -> list[Parsed]:
     An entry without a value that the XSD requires is still there, with None for that
     value and a warning: BRO leaves out a value that the entry has as nil, such as the
     `predrilledDepth` of a CPT that has none."""
-    try:
-        root = etree.fromstring(xml)
-    except etree.XMLSyntaxError as error:
-        raise UnreadableFile(f"The file is not XML: {error}") from error
+    root = read_xml(xml)
     if root.xpath("normalize-space(*[local-name()='responseType'])") == "rejection":
-        dispatch_document(xml)  # raises RejectedRequest, with BRO's reason
+        dispatch_document(root)  # raises RejectedRequest, with BRO's reason
     if etree.QName(root).localname != RESPONSE:
         raise UnreadableFile(
             f"The file is no {RESPONSE}, but {etree.QName(root).localname}"
         )
-    if not root.xpath("//*[local-name()='dispatchDocument']"):
+    documents = root.xpath("//*[local-name()='dispatchDocument']")
+    if not documents:
         return []
-    entries = parser(find_bro_type(xml))
-    return [entries.entry(entry, required=False) for entry in entries.entries(xml)]
+    bro_type = find_bro_type(documents[0])
+    try:
+        schema = characteristics_schema(bro_type)
+    except ValueError as error:
+        raise UnreadableFile(
+            f"The answer is for a {bro_type}, which has no characteristics"
+        ) from error
+    # a parser of its own, because a parser keeps the entry that it reads
+    entries = Parser(schema)
+    return [
+        entries.entry(entry, required=False) for entry in entries.entries(documents[0])
+    ]

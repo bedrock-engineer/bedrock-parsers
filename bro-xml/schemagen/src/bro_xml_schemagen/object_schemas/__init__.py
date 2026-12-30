@@ -136,20 +136,28 @@ def crs() -> dict[str, dict]:
     return json.loads(CRS.read_text(encoding="utf-8"))["crs"]
 
 
+LOCATION = "#/$defs/Location"
+
+
+def in_standardized_crs(location: dict, where: str) -> dict:
+    """`location`, a `$ref` to a location, in the one CRS that the BRO puts every
+    `standardizedLocation` in."""
+    if location.get("$ref") != LOCATION:
+        raise ValueError(f"{where} is not a location")
+    crs = json.loads(CRS.read_text(encoding="utf-8"))["standardizedLocation"]["crs"]
+    rest = {key: value for key, value in location.items() if key != "$ref"}
+    return {"$ref": LOCATION, "properties": {"epsg": {"const": crs}}, **rest}
+
+
 def with_standardized_crs(schema: dict) -> dict:
     """`schema` with the one CRS that the BRO puts every `standardizedLocation` in."""
     standardized = schema["properties"].get("standardizedLocation")
     if standardized is None:
         return schema
-    crs = json.loads(CRS.read_text(encoding="utf-8"))["standardizedLocation"]["crs"]
-    location = standardized["properties"]["location"]
-    if location.get("$ref") != "#/$defs/Location":
-        raise ValueError("standardizedLocation/location is not a location")
-    standardized["properties"]["location"] = {
-        "$ref": location.pop("$ref"),
-        "properties": {"epsg": {"const": crs}},
-        **location,
-    }
+    properties = standardized["properties"]
+    properties["location"] = in_standardized_crs(
+        properties["location"], "standardizedLocation/location"
+    )
     return schema
 
 
@@ -159,13 +167,11 @@ def with_standardized_point_crs(schema: dict) -> dict:
     standardized = schema["properties"].get("standardizedLocation")
     if standardized is None:
         return schema
-    crs = json.loads(CRS.read_text(encoding="utf-8"))["standardizedLocation"]["crs"]
-    points = [
-        s for s in standardized.get("anyOf", []) if s.get("$ref") == "#/$defs/Location"
-    ]
+    options = standardized.get("anyOf", [])
+    points = [i for i, option in enumerate(options) if option.get("$ref") == LOCATION]
     if len(points) != 1:
         raise ValueError("standardizedLocation is not a point")
-    points[0]["properties"] = {"epsg": {"const": crs}}
+    options[points[0]] = in_standardized_crs(options[points[0]], "standardizedLocation")
     return schema
 
 
