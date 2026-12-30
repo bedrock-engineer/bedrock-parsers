@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import difflib
 import json
-import re
 from collections.abc import Iterable, Sequence
 from pathlib import Path
 
@@ -62,7 +61,7 @@ def sql(
 
     With `tables`, only those tables and the ones they lie in, as `to_arrow` gives them
     with the same `tables`."""
-    return statements(SQL, [SOURCE_FILE], checked(bro_types), tables)
+    return statements(SQL, checked(bro_types), tables)
 
 
 def geopackage_sql(
@@ -78,53 +77,35 @@ def geopackage_sql(
 
     With `tables`, only those tables and the ones they lie in, as `to_arrow` gives them
     with the same `tables`."""
-    return statements(
-        SQL / "geopackage", ["start", SOURCE_FILE], checked(bro_types), tables
-    )
+    start = (SQL / "geopackage" / "start.sql").read_text(encoding="utf-8")
+    return start + "\n" + statements(SQL / "geopackage", checked(bro_types), tables)
 
 
 def statements(
     folder: Path,
-    first: list[str],
     bro_types: list[str],
     tables: str | Iterable[str] | None,
 ) -> str:
-    """The SQL in `folder` of `first` and of the BRO types, with only the tables in
-    `tables` and the ones they lie in, when it is there."""
-    texts = [(folder / f"{name}.sql").read_text(encoding="utf-8") for name in first]
-    if tables is None:
-        names = None
-    else:
+    """The SQL in `folder` of `source_file` and of the tables of the BRO types, each after
+    the ones it points to: only those in `tables` and the ones they lie in, when it is
+    there. Each table has a file of its own."""
+    names = None
+    if tables is not None:
         tables = [tables] if isinstance(tables, str) else list(tables)
-        names = {name for names in with_parents(tables).values() for name in names}
         for name in tables:
             if table_type(name) not in bro_types:
                 raise ValueError(
                     f"{name} is not a table of {', '.join(bro_types)}: "
                     "give its BRO type too"
                 )
-    for bro_type in bro_types:
-        text = (folder / f"{bro_type}.sql").read_text(encoding="utf-8")
-        if names is not None:
-            text = only(text, names)
-        texts.append(text)
+        names = {name for names in with_parents(tables).values() for name in names}
+    texts = []
+    for schema in [SOURCE_FILE, *bro_types]:
+        for table in relational_schema(schema)["tables"]:
+            if schema == SOURCE_FILE or names is None or table["name"] in names:
+                path = folder / schema / f"{table['name']}.sql"
+                texts.append(path.read_text(encoding="utf-8"))
     return "\n".join(texts)
-
-
-CREATE_TABLE = re.compile(r"^create table if not exists (\w+) \(", re.MULTILINE)
-
-
-def only(text: str, names: set[str]) -> str:
-    """The SQL of a BRO type with only the tables in `names`. In the SQL that schemagen
-    makes, each table is one block, with what belongs to it, after a block of
-    comments."""
-    blocks = text.rstrip("\n").split("\n\n")
-    kept = [
-        block
-        for block in blocks
-        if (created := CREATE_TABLE.search(block)) is None or created[1] in names
-    ]
-    return "\n\n".join(kept) + "\n"
 
 
 def table_type(name: str) -> str:

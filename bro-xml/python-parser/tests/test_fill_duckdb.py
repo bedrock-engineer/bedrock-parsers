@@ -2,7 +2,7 @@
 
 import duckdb
 import pytest
-from bro_xml_parser import sql, to_arrow, types, views_sql
+from bro_xml_parser import relational_schema, sql, to_arrow, types, views_sql
 
 
 def fill(connection, tables) -> None:
@@ -112,6 +112,14 @@ def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
         cpts.execute(f"delete from {name} where object_hash = ?", [object_hash])
     left = counts(cpts, tables)
     assert left["cpt"] == tables["cpt"].num_rows - 1
+
+
+@pytest.mark.parametrize("bro_type", types())
+def test_the_sql_of_each_table_runs_on_its_own(bro_type):
+    for table in relational_schema(bro_type)["tables"]:
+        connection = duckdb.connect()
+        connection.execute(sql(bro_type, tables=table["name"]))
+        connection.execute(f"select * from {table['name']}")
 
 
 def test_a_table_can_be_added_later(examples):

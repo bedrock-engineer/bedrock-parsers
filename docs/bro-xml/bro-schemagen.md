@@ -27,8 +27,8 @@ bro-xml/schemagen/
 │   ├── relational-schemas/
 │   │   └── cpt-relational-schema.json  and one for each other BRO type
 │   ├── sql/
-│   │   ├── cpt.sql                     and one for each other BRO type
-│   │   ├── source-file.sql
+│   │   ├── cpt/cpt_result.sql          one for each table of each BRO type
+│   │   ├── source-file/source_file.sql
 │   │   ├── geopackage/                 the same tables, for a GeoPackage
 │   │   └── views/                      the part of each BRO type in each view
 │   └── refcodes/                       one file per code list

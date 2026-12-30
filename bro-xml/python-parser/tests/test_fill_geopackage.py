@@ -98,3 +98,11 @@ def test_a_missing_value_and_an_orphan_are_refused(example_tables, connection):
         connection.execute("insert into cpt_parameters (object_hash) values ('x')")
     with pytest.raises(sqlite3.IntegrityError, match="FOREIGN KEY"):
         connection.execute("update cpt_dissipation_test set object_hash = 'none'")
+
+
+@pytest.mark.parametrize("bro_type", types())
+def test_the_sql_of_each_table_runs_on_its_own(bro_type):
+    for table in relational_schema(bro_type)["tables"]:
+        connection = sqlite3.connect(":memory:")
+        connection.executescript(geopackage_sql(bro_type, tables=table["name"]))
+        connection.execute(f"select * from {table['name']}")

@@ -30,6 +30,14 @@ def test_every_table_and_index_has_a_name_of_its_own_that_postgres_does_not_cut_
     assert [name for name in created if len(name) > 63] == []
 
 
+def test_each_file_creates_one_table():
+    for path, text in GENERATED.items():
+        if not path.startswith("views/") and not path.endswith("/start.sql"):
+            assert re.findall(
+                r"^create table if not exists (\w+)", text, re.MULTILINE
+            ) == [path.removesuffix(".sql").rsplit("/", 1)[1]]
+
+
 def test_a_geopackage_has_the_same_tables_and_indexes():
     def created(text: str) -> list[str]:
         return re.findall(
@@ -37,5 +45,6 @@ def test_a_geopackage_has_the_same_tables_and_indexes():
         )
 
     for name in relational_schema_names():
-        geopackage = GENERATED[f"geopackage/{name}.sql"]
-        assert created(geopackage) == created(GENERATED[f"{name}.sql"])
+        for path, text in GENERATED.items():
+            if path.startswith(f"{name}/"):
+                assert created(GENERATED[f"geopackage/{path}"]) == created(text)

@@ -4,6 +4,8 @@ types together (`generator.py`), and the SQL that creates the tables in a GeoPac
 
 from __future__ import annotations
 
+import shutil
+
 from ..paths import SQL
 from ..relational_schemas import names as relational_schema_names
 from ..relational_schemas import read, types
@@ -32,6 +34,10 @@ def generate(name: str) -> dict[str, str]:
 def write(name: str) -> str:
     """Generate and write the SQL files of one of the `names`."""
     files = generate(name)
+    if name not in (VIEWS, FOLDER):
+        # a table that is no longer in the relational schema loses its file
+        for folder in (SQL / name, SQL / FOLDER / name):
+            shutil.rmtree(folder, ignore_errors=True)
     for path, text in files.items():
         (SQL / path).parent.mkdir(parents=True, exist_ok=True)
         (SQL / path).write_text(text, encoding="utf-8", newline="\n")

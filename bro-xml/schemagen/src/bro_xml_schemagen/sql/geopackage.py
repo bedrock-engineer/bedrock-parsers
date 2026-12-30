@@ -151,7 +151,9 @@ def table_sql(table: Table) -> str:
 
 
 def geopackage_files(schema: RelationalSchema) -> dict[str, str]:
-    """The SQL file of a relational schema for a GeoPackage, by its path."""
+    """The SQL file of each table of a relational schema for a GeoPackage, by its path."""
     first = header(f"{schema.name}-relational-schema.json")
-    statements = "\n\n".join([first, *(table_sql(table) for table in schema.tables)])
-    return {f"{FOLDER}/{schema.name}.sql": statements + "\n"}
+    return {
+        f"{FOLDER}/{schema.name}/{table.name}.sql": f"{first}\n{table_sql(table)}\n"
+        for table in schema.tables
+    }
