@@ -2,7 +2,7 @@
 select
   object_hash,
   bro_id,
-  'gmw' as bro_type,
+  'gmw' as bro_registration_type,
   delivered_location_x,
   delivered_location_y,
   delivered_location_epsg,

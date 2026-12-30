@@ -14,6 +14,8 @@ from collections.abc import Callable, Iterator
 from datetime import date, datetime
 from functools import cache
 
+from .parser import Json
+
 
 @cache
 def names(object_path: str) -> tuple[str, ...]:
@@ -74,6 +76,7 @@ def reader(column: dict) -> Callable[[dict], object]:
             return None if found is None else [text(item) for item in found]
 
         return read_list
+    convert: Callable[[str], object] | None
     if kind == "string":
         convert = str
     elif kind == "date32":
@@ -84,7 +87,7 @@ def reader(column: dict) -> Callable[[dict], object]:
         convert = None
 
     def read(instance: dict):
-        node = instance
+        node: Json = instance
         for name in path:
             if not isinstance(node, dict):
                 return None
@@ -100,7 +103,7 @@ def reader(column: dict) -> Callable[[dict], object]:
             raise ValueError(
                 f"{column['objectPath']}: a {sorted(node)} object for a {kind} column"
             )
-        return node if convert is None else convert(node)
+        return node if convert is None else convert(str(node))
 
     return read
 
@@ -128,9 +131,9 @@ def left_out(relational_schema: dict, parsed: dict) -> list[str]:
 
 
 def project(
-    relational_schema: dict, parsed: dict, object_hash: str
+    relational_schema: dict, parsed: dict, object_hash: object
 ) -> dict[str, list[dict]]:
-    """The rows of every table for one parsed object, whose hash is `object_hash`."""
+    """The rows of every table for one parsed object, whose key is `object_hash`."""
     order: dict[int, int] = {}  # made only when a table has several parents
     rows: dict[str, list[dict]] = {}
     found: dict[str, list[dict]] = {}  # per table: the object of each row
@@ -146,11 +149,13 @@ def project(
         # one row for the whole object: the main table
         whole_object = "objectPath" not in table and not shared
         # (object, the foreign key to its parent, the object of the row it lies in)
-        objects = [(parsed, None, None)] if whole_object else []
-        for foreign_key in [] if whole_object else foreign_keys:
-            path = names((foreign_key if shared else table)["objectPath"])
-            for owner in found[foreign_key["references"]["table"]]:
-                objects += [(o, foreign_key, owner) for o in instances(owner, path)]
+        objects: list[tuple[dict, dict | None, dict | None]] = (
+            [(parsed, None, None)] if whole_object else []
+        )
+        for to_parent in [] if whole_object else foreign_keys:
+            path = names((to_parent if shared else table)["objectPath"])
+            for parent in found[to_parent["references"]["table"]]:
+                objects += [(o, to_parent, parent) for o in instances(parent, path)]
         if len(foreign_keys) > 1:
             # from several parents: put them back in document order. From one, they
             # already are, as the parent's rows are
@@ -166,11 +171,12 @@ def project(
         ]
         table_rows = []
         for number, (instance, foreign_key, owner) in enumerate(objects, 1):
-            above = (
+            above: tuple[int, ...] = (
                 keys[foreign_key["references"]["table"]][id(owner)]
                 if foreign_key
                 else ()
             )
+            key: tuple[int, ...]
             if shared:
                 key = (number,)
             elif len(indexes) > len(above):
@@ -181,10 +187,12 @@ def project(
                 key = above
             keys[name][id(instance)] = key
             # the columns of the keys that are not set below point to another parent
-            row = {column["name"]: None for column in table["columns"]}
+            row: dict[str, object] = {
+                column["name"]: None for column in table["columns"]
+            }
             row[hash_column] = object_hash
             row.update(zip(indexes, key, strict=True))
-            if shared:
+            if shared and foreign_key:
                 row.update(zip(foreign_key["columns"][1:], above, strict=True))
             for column_name, read in readers:
                 row[column_name] = read(instance)

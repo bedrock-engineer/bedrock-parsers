@@ -1,6 +1,6 @@
 """Write the SQL of each table to bro-xml/schemagen/output/sql/<name>/<table>.sql, and for
 a GeoPackage to sql/geopackage/<name>/<table>.sql, for the relational schemas given, or
-all. Always write sql/views/, which take columns of every BRO type. With all of them, the
+all. Always write sql/views/, which take columns of every BRO registration type. With all of them, the
 folders of a relational schema that is gone go too.
 
 uv run python -m bro_xml_schemagen.sql [cpt ...]

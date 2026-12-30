@@ -1,6 +1,6 @@
-"""Parser for BRO-XML files. `to_arrow` reads files into related tables, and `sql` gives the
-SQL that creates those tables in a database, and `views_sql` that of the views that put BRO types
-together. `Parser` reads one file into an object.
+"""Parser for BRO-XML files. `to_arrow` reads files into related tables, and `tables_sql` gives the
+SQL that creates those tables in a database, and `views_sql` that of the views that put BRO
+registration types together. `Parser` reads one file into an object.
 
 All of it follows the schemas in this package: `object_schema` and `relational_schema`."""
 
@@ -11,11 +11,11 @@ from .files import (
     geopackage_sql,
     object_schema,
     relational_schema,
-    sql,
+    tables_sql,
     types,
     views_sql,
 )
-from .names import BroType, Columns, TableName
+from .names import BroRegistrationType, Columns, TableName
 from .object_hash import object_hash
 from .parser import (
     NotTheRegistrationObject,
@@ -29,7 +29,7 @@ from .rows import project
 
 __all__ = [
     "OBJECT_HASH",
-    "BroType",
+    "BroRegistrationType",
     "Columns",
     "Key",
     "NotTheRegistrationObject",
@@ -47,7 +47,7 @@ __all__ = [
     "object_schema",
     "project",
     "relational_schema",
-    "sql",
+    "tables_sql",
     "to_arrow",
     "types",
     "views_sql",

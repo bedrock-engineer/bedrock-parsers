@@ -15,8 +15,10 @@ from bro_xml_parser import (
 TESTDATA = Path(__file__).resolve().parents[2] / "testdata"
 
 
-def answer(bro_type: str, name: str) -> bytes:
-    return (TESTDATA / bro_type / "characteristics" / f"{name}.xml").read_bytes()
+def answer(bro_registration_type: str, name: str) -> bytes:
+    return (
+        TESTDATA / bro_registration_type / "characteristics" / f"{name}.xml"
+    ).read_bytes()
 
 
 def test_each_entry_is_an_object_in_the_order_of_the_answer():
@@ -77,13 +79,13 @@ def test_a_location_with_another_srs_dimension_gives_a_warning():
     assert any("srsDimension 3" in warning for warning in parsed.warnings)
 
 
-def test_an_answer_for_a_bro_type_without_characteristics_is_refused():
+def test_an_answer_for_a_bro_registration_type_without_characteristics_is_refused():
     gld = answer("cpt", "corrected").replace(b"xsd/dscpt/1.1", b"xsd/dsgld/1.0")
     with pytest.raises(UnreadableFile, match="for a gld, which has no characteristics"):
         characteristics(gld)
 
 
-def test_a_bro_type_without_characteristics_has_no_schema():
+def test_a_bro_registration_type_without_characteristics_has_no_schema():
     assert characteristics_schema("cpt")["bro:registrationObjects"] == ["CPT_C"]
     with pytest.raises(ValueError, match="A gld has no characteristics"):
         characteristics_schema("gld")

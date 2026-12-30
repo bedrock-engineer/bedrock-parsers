@@ -10,10 +10,11 @@ from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from typing import cast
 
 import pyarrow as pa
 
-from .bro_type import find_bro_type
+from .bro_registration_type import find_bro_registration_type
 from .files import (
     SOURCE_FILE,
     object_schema,
@@ -75,9 +76,9 @@ def to_arrow(
     tables: Tables | None = None,
 ) -> dict[str, pa.Table]:
     """The tables of BRO-XML files, by their name in the database: `source_file`, `cpt`,
-    `cpt_dissipation_test` and so on. The files can be of different BRO types: you get every
-    table of each BRO type that is among them. Each table comes after the ones it points to,
-    so they can be loaded in this order.
+    `cpt_dissipation_test` and so on. The files can be of different BRO registration types: you get
+    every table of each BRO registration type that is among them. Each table comes after the ones it
+    points to, so they can be loaded in this order.
 
     `source_file` has every file once. When two files have the same data, the other
     tables have it once. A file that can't be read, or that misses a required value, is only
@@ -101,7 +102,7 @@ def to_arrow(
     `tables` are the tables you want, when you don't want all of them, such as
     `["cpt", "cpt_dissipation_test"]`. You also get the tables that they lie in, which
     their foreign keys point to, and always `source_file`. You get each of them, also when
-    none of the files has rows for it. `sql` with the same names creates these tables,
+    none of the files has rows for it. `tables_sql` with the same names creates these tables,
     and a table you add later is filled by loading the files again with it.
 
     For tables that don't go into a database, you can also choose columns, such as
@@ -111,11 +112,11 @@ def to_arrow(
     one that can be null would never be filled, because loading a file again adds nothing
     to the rows that are there."""
     check(key)
-    tables = wanted(tables, key)
+    asked = wanted(tables, key)
     parsers: dict[str, Parser] = {}
     schemas: dict[str, dict] = {}
     source_files: dict[str, dict] = {}
-    # the tables of each object, by its BRO type and key
+    # the tables of each object, by its BRO registration type and key
     parts: dict[str, dict[object, dict[str, pa.Table]]] = {}
     # the file whose object is in the tables, and when that object was updated
     holders: dict[str, dict[object, tuple[str, datetime | None]]] = {}
@@ -125,25 +126,29 @@ def to_arrow(
         file_hash = hashlib.sha256(data).hexdigest()
         if file_hash in source_files:
             continue
-        bro_type, key_value, problems = None, None, []
+        bro_registration_type, key_value, problems = None, None, []
         try:
             document = dispatch_document(read_xml(data))
-            bro_type = find_bro_type(document)
-            if bro_type not in parsers:
-                parsers[bro_type] = Parser(object_schema(bro_type))
-                schemas[bro_type] = chosen(
-                    keyed(relational_schema(bro_type), key), tables
+            bro_registration_type = find_bro_registration_type(document)
+            if bro_registration_type not in parsers:
+                parsers[bro_registration_type] = Parser(
+                    object_schema(bro_registration_type)
                 )
-                parts[bro_type], holders[bro_type] = {}, {}
-            parsed = parsers[bro_type].parse_document(document)
+                schemas[bro_registration_type] = chosen(
+                    keyed(relational_schema(bro_registration_type), key), asked
+                )
+                parts[bro_registration_type], holders[bro_registration_type] = {}, {}
+            parsed = parsers[bro_registration_type].parse_document(document)
         except UnreadableFile as error:
             problems = [str(error), *getattr(error, "warnings", [])]
             dropped.append((file_name, str(error)))
         else:
             key_value = key.of(parsed.object)
-            problems = parsed.warnings + left_out(schemas[bro_type], parsed.object)
+            problems = parsed.warnings + left_out(
+                schemas[bro_registration_type], parsed.object
+            )
             time = updated(parsed.object)
-            held = holders[bro_type].get(key_value)
+            held = holders[bro_registration_type].get(key_value)
             if held is None:
                 take = True
             elif key == OBJECT_HASH:
@@ -168,14 +173,16 @@ def to_arrow(
                     f"Left out of the tables: {reason}"
                 )
             if take:
-                holders[bro_type][key_value] = file_hash, time
-                rows = project(schemas[bro_type], parsed.object, key_value)
-                parts[bro_type][key_value] = arrow_tables(schemas[bro_type], rows)
+                holders[bro_registration_type][key_value] = file_hash, time
+                rows = project(schemas[bro_registration_type], parsed.object, key_value)
+                parts[bro_registration_type][key_value] = arrow_tables(
+                    schemas[bro_registration_type], rows
+                )
         source_files[file_hash] = {
             "file_hash": file_hash,
             "file_name": file_name,
             **({"content": data} if file_content else {}),
-            "bro_type": bro_type,
+            "bro_registration_type": bro_registration_type,
             key.name: key_value,
             "warnings": problems,
         }
@@ -185,18 +192,22 @@ def to_arrow(
     if not file_content:
         source_schema = without_content(source_schema)
     result = arrow_tables(source_schema, {"source_file": list(source_files.values())})
-    for bro_type in types():
-        if bro_type in schemas:
-            schema, of_objects = schemas[bro_type], parts[bro_type].values()
-        elif tables is not None:
+    of_objects: Iterable[dict[str, pa.Table]]
+    for bro_registration_type in types():
+        if bro_registration_type in schemas:
+            schema, of_objects = (
+                schemas[bro_registration_type],
+                parts[bro_registration_type].values(),
+            )
+        elif asked is not None:
             # a table asked for is there, also without rows
-            schema = chosen(keyed(relational_schema(bro_type), key), tables)
+            schema = chosen(keyed(relational_schema(bro_registration_type), key), asked)
             of_objects = []
         else:
             continue
         for name, empty in arrow_tables(schema, {}).items():
-            rows = [of_object[name] for of_object in of_objects]
-            result[name] = pa.concat_tables([empty, *rows])
+            filled = [of_object[name] for of_object in of_objects]
+            result[name] = pa.concat_tables([empty, *filled])
     return result
 
 
@@ -223,20 +234,23 @@ def wanted(tables: Tables | None, key: Key) -> dict[str, list[str] | None] | Non
     all of them. A table or column that isn't there is refused."""
     if tables is None:
         return None
-    if isinstance(tables, str):
-        tables = [tables]
-    if not isinstance(tables, Mapping):
-        tables = dict.fromkeys(tables)
-    tables = {
+    # a type checker knows the columns of each table, the code only their names
+    by_name = cast(
+        Mapping[str, Iterable[str] | None],
+        tables
+        if isinstance(tables, Mapping)
+        else dict.fromkeys([tables] if isinstance(tables, str) else tables),
+    )
+    asked: dict[str, list[str] | None] = {
         name: None if columns is None else list(columns)
-        for name, columns in tables.items()
+        for name, columns in by_name.items()
     }
-    for name, columns in tables.items():
-        bro_type = table_type(name)
+    for name, columns in asked.items():
+        bro_registration_type = table_type(name)
         # the columns with the key in place of the object hash, as `chosen` gets them
         (table,) = [
             t
-            for t in keyed(relational_schema(bro_type), key)["tables"]
+            for t in keyed(relational_schema(bro_registration_type), key)["tables"]
             if t["name"] == name
         ]
         there = [c["name"] for c in table["columns"]]
@@ -249,10 +263,10 @@ def wanted(tables: Tables | None, key: Key) -> dict[str, list[str] | None] | Non
                     else f"it has {', '.join(there)}"
                 )
                 raise ValueError(f"{name} has no column {column}: {hint}")
-    for names in with_parents(tables).values():
+    for names in with_parents(asked).values():
         for name in names:
-            tables.setdefault(name, None)
-    return tables
+            asked.setdefault(name, None)
+    return asked
 
 
 def chosen(relational_schema: dict, tables: dict[str, list[str] | None] | None) -> dict:
@@ -355,9 +369,11 @@ def newer(time: datetime | None, than: datetime | None) -> bool:
 
 def contents(files: File | Iterable[File]) -> Iterator[tuple[str, bytes]]:
     """The name and content of each file."""
-    if isinstance(files, str | Path | tuple):
-        files = [files]
-    for file in files:
+    # a tuple of two paths is several files, a name with its content is one
+    one = isinstance(files, str | Path) or (
+        isinstance(files, tuple) and len(files) == 2 and isinstance(files[1], bytes)
+    )
+    for file in cast(Iterable[File], [files] if one else files):
         if isinstance(file, tuple):
             yield file
         else:

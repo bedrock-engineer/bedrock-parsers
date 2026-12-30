@@ -58,7 +58,7 @@ def record_columns(record: Record) -> list[dict]:
             if component is not None
             else None
         )
-        if cell_type is None:
+        if component is None or cell_type is None:
             raise ValueError(f"{record.href}: unsupported field {field.get('name')}")
         column = {"name": field.get("name"), "type": cell_type}
         uom = component.find(f".//{{{SWE}}}uom")

@@ -1,5 +1,5 @@
 """The rules that turn an object schema into tables, on small cases, and the
-committed relational schema of each BRO type against what the generator writes. What
+committed relational schema of each BRO registration type against what the generator writes. What
 the rows look like is in bro-xml/python-parser/tests/test_rows.py."""
 
 import json
@@ -11,7 +11,7 @@ from bro_xml_schemagen.paths import (
     RELATIONAL_SCHEMAS,
 )
 from bro_xml_schemagen.relational_schemas import generate, names, read, types
-from bro_xml_schemagen.relational_schemas.bro_types import build
+from bro_xml_schemagen.relational_schemas.bro_registration_types import build
 from bro_xml_schemagen.relational_schemas.generator import (
     check_name,
     relational_schema_of,
@@ -123,15 +123,17 @@ def test_no_two_relational_schemas_have_a_table_with_the_same_name():
     assert set(VIEWS) & set(tables) == set()
 
 
-def test_a_view_has_the_columns_of_all_bro_types_together():
+def test_a_view_has_the_columns_of_all_bro_registration_types_together():
     one = [Column("a", "string"), Column("c", "float64", unit="m")]
     two = [Column("a", "string"), Column("b", "bool"), Column("c", "float64", unit="m")]
     assert [c.name for c in together("x", [one, two])] == ["a", "b", "c"]
-    with pytest.raises(ValueError, match="x.c differs between the BRO types"):
+    with pytest.raises(
+        ValueError, match="x.c differs between the BRO registration types"
+    ):
         together("x", [one, [Column("c", "string")]])
 
 
-def test_a_view_has_the_bro_types_that_have_its_object_properties():
+def test_a_view_has_the_bro_registration_types_that_have_its_object_properties():
     assert set(VIEWS["bro_registration_history"].sources) == set(types())
     # a GMN names its wells, so it has no location of its own
     assert set(VIEWS["bro_location"].sources) == {"bhrg", "bhrgt", "cpt", "gmw"}
@@ -150,9 +152,9 @@ def test_the_location_view_says_where_an_object_is_and_at_what_level():
         "vertical_datum",
     }
     assert {column.name for column in location.columns} == columns
-    # every BRO type with a location has them all
-    for bro_type, sources in location.sources.items():
-        assert set(sources) == columns, bro_type
+    # every BRO registration type with a location has them all
+    for bro_registration_type, sources in location.sources.items():
+        assert set(sources) == columns, bro_registration_type
 
 
 def test_the_ground_level_has_one_name_in_the_view_and_the_name_of_its_object_property_in_the_tables():
@@ -456,7 +458,7 @@ def test_table_names_that_clash_grow_their_path_until_unique():
             # to whichever comes first
             "event": listed("a", survey=listed("c", "d")),
             "survey": listed("a", "b"),
-            # GLD: `constraint` is reserved, but with the BRO type in front it is not
+            # GLD: `constraint` is reserved, but with the BRO registration type in front it is not
             "qualifier": listed("a", constraint=listed("e", "f")),
         }
     }

@@ -8,9 +8,10 @@ BRO_XML = SCHEMAGEN.parent
 INPUT = SCHEMAGEN / "input"
 CRS = INPUT / "crs.json"
 SOURCE_SUFFIX = "-source.json"
-"""`cpt-source.json`: one file per BRO type, in `INPUT`."""
+"""`cpt-source.json`: one file per BRO registration type, in `INPUT`."""
 TABLE_DECISIONS_SUFFIX = "-table-decisions.json"
-"""`cpt-table-decisions.json`: our decisions for the tables of a BRO type, in `INPUT`."""
+"""`cpt-table-decisions.json`: our decisions for the tables of a BRO registration type, in
+`INPUT`."""
 KEYWORDS = INPUT / "keywords"
 """The meta-schemas: one per vocabulary of keywords (`bedrock-xml.meta.schema.json`,
 ...), and the one a format's object schemas follow, which combines them."""
@@ -23,17 +24,17 @@ RELATIONAL_SCHEMA_SCHEMA = SCHEMAGEN / "relational-schema.schema.json"
 OUTPUT = SCHEMAGEN / "output"
 SCHEMAS = OUTPUT / "object-schemas"
 OBJECT_SCHEMA_SUFFIX = "-object.schema.json"
-"""`cpt-object.schema.json`: one file per BRO type, in `SCHEMAS`."""
+"""`cpt-object.schema.json`: one file per BRO registration type, in `SCHEMAS`."""
 CHARACTERISTICS = SCHEMAS / "characteristics"
 """`cpt-object.schema.json`: the object schema of the characteristics of a BRO entry in
-BRO's answer to a search, for each BRO type whose XSD has them, in `CHARACTERISTICS`."""
+BRO's answer to a search, for each BRO registration type whose XSD has them, in `CHARACTERISTICS`."""
 RELATIONAL_SCHEMAS = OUTPUT / "relational-schemas"
 RELATIONAL_SCHEMA_SUFFIX = "-relational-schema.json"
-"""`cpt-relational-schema.json`: one file per BRO type, in `RELATIONAL_SCHEMAS`.
+"""`cpt-relational-schema.json`: one file per BRO registration type, in `RELATIONAL_SCHEMAS`.
 `source-file` is written by hand, in `INPUT`."""
 SQL = OUTPUT / "sql"
 """The SQL that creates the tables, a file for each table: `cpt/cpt_result.sql` and so on.
-`views/` has the part of each BRO type in each view, and `geopackage/` the tables for a
+`views/` has the part of each BRO registration type in each view, and `geopackage/` the tables for a
 GeoPackage, in the same way."""
 REFCODES = OUTPUT / "refcodes"
 

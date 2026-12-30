@@ -1,5 +1,5 @@
 """The supplement: what BRO publishes beside its XSD, as data
-(the rest of `schemagen/input/<bro type>-source.json`).
+(the rest of `schemagen/input/<bro registration type>-source.json`).
 
 Each section holds one kind of fact with the `source` that states it (a
 `description`, and a `url` when there is one), and lists the object properties it applies to by
@@ -18,8 +18,8 @@ the path of their names in the parsed object
   object property. Most `gml:id`s are document-local labels.
 - `required`: object properties that the XSD lets be absent but BRO requires. A parser refuses a file
   without one.
-- `notUsed`: object properties the XSD allows but BRO says the BRO type does not use; they are left
-  out.
+- `notUsed`: object properties the XSD allows but BRO says the BRO registration type does not use;
+  they are left out.
 
 A path that matches no object property, or a section without a source, is an error, so the
 supplement cannot silently go stale when BRO issues a new XSD.
@@ -103,7 +103,7 @@ class Supplement:
         return True
 
     def before_rules(
-        self, element: Element, path: str, elements: Callable[[str], Element]
+        self, element: Element, path: str, elements: Callable[[str], Element] | None
     ) -> Element:
         patch = self.patches.get(path)
         if patch is None:
@@ -111,6 +111,8 @@ class Supplement:
         self.matched.add(path)
         element.record = patch.record
         if patch.element is not None:
+            if elements is None:
+                raise ValueError(f"{path}: nothing to look up {patch.element} with")
             # One of the slot's alternatives as walked in place, where the walk knows
             # what is above it; else the global element, for an abstract or open slot.
             inner = elements(patch.element)

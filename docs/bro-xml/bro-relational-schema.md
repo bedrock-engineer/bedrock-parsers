@@ -1,13 +1,13 @@
 # BRO relational schema
 
-The tables of every BRO type follow the general rules in [Relational schema](../relational-schema.md).
-This document covers what is special about BRO: the views that put BRO types together, how BRO's values
+The tables of every BRO registration type follow the general rules in [Relational schema](../relational-schema.md).
+This document covers what is special about BRO: the views that put BRO registration types together, how BRO's values
 become columns, and the exceptions.
 
-## The tables of a BRO type
+## The tables of a BRO registration type
 
-Each BRO type has a main table with its short name, such as `cpt` or `bhrgt`. Its other tables have that name in
-front. These are the tables of a CPT, with how often each one can occur inside its parent:
+Each BRO registration type has a main table with its short name, such as `cpt` or `bhrgt`. Its other tables have that
+name in front. These are the tables of a CPT, with how often each one can occur inside its parent:
 
 ```
 cpt
@@ -42,18 +42,19 @@ and each version of it is an object of its own.
 - **A GMN, GLD, GAR or FRD names its monitoring wells by BRO-ID**, so it joins on `bro_id`. There is no
   foreign key, because that `bro_id` can occur more than once.
 
-## The views that put BRO types together
+## The views that put BRO registration types together
 
-Every BRO type has a registration history, and four of them have a location. Those are columns in the main table of
-each BRO type, such as `cpt`. Two views put them together, so that "what is near this spot?" is one query for all
-BRO types: `bro_location` and `bro_registration_history`.
+Every BRO registration type has a registration history, and four of them have a location. Those are columns in the main
+table of each BRO registration type, such as `cpt`. Two views put them together, so that "what is near this spot?" is
+one query for all BRO registration types: `bro_location` and `bro_registration_history`.
 
-A view is a saved query that you use like a table. It holds no data of its own. It has a row for each object, with its `object_hash`, `bro_id` and `bro_type`, such as
-`cpt`. A view is only in a database, not in the Arrow tables or in a relational schema. You choose whether to create
-the views, and for which BRO types, see [Fill a database](fill-a-database.md#the-views).
+A view is a saved query that you use like a table. It holds no data of its own. It has a row for each object, with its
+`object_hash`, `bro_id` and `bro_registration_type`, such as `cpt`. A view is only in a database, not in the Arrow
+tables or in a relational schema. You choose whether to create the views, and for which BRO registration types, see
+[Fill a database](fill-a-database.md#the-views).
 
-We only decided which object properties go into them, and which of them mean the same in different BRO types. The rest
-follows from the relational schemas. The decisions are in
+We only decided which object properties go into them, and which of them mean the same in different BRO registration
+types. The rest follows from the relational schemas. The decisions are in
 `bro-xml/schemagen/input/bro-table-decisions.json`.
 
 ### `bro_location`
@@ -82,8 +83,8 @@ Where every CPT, BHR-GT, BHR-G and GMW is, and at what level:
 
 ### `bro_registration_history`
 
-When an entry was registered, and whether it was corrected or removed since. Every BRO type has this, with the same
-12 object properties.
+When an entry was registered, and whether it was corrected or removed since. Every BRO registration type has this, with
+the same 12 object properties.
 
 ## How BRO's values become columns
 
@@ -93,7 +94,7 @@ When an entry was registered, and whether it was corrected or removed since. Eve
 | A date that is always a whole date | A date | `measurementDate` in FRD → `measurement_date` |
 | A date that can also be only a year, or a year and a month | Two columns with text: the date, and the reason why it is unknown | `researchReportDate` → `research_report_date`, `research_report_date_void_reason` |
 | A date with a time | A timestamp in UTC. The offset from UTC that BRO gives is only in the file | `objectRegistrationTime` → `object_registration_time` |
-| A GML time | Text, because GML allows any text there. Named after its object, because the object property is always `timePosition` | `resultTime.timePosition` → `result_time` |
+| A GML time | Text, because GML allows any text there. Named after its object, because the object property is always `timePosition`. The time of each measurement in GLD is a timestamp, because BRO's catalogue says it is always a date with a time | `resultTime.timePosition` → `result_time` |
 | A code with one possible code list | One column | `cptMethod` → `cpt_method` |
 | A code with several possible code lists | Two columns | `parameter.value` in GLD → `value`, `value_code_space` |
 | A list of codes | One column with a list | `boringProcedure` in BHR-GT → `boring_procedure` |

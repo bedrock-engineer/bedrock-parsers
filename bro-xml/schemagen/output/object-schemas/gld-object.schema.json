@@ -600,8 +600,9 @@
                         "string",
                         "null"
                       ],
+                      "format": "date-time",
                       "bedrock:at": "./wml2:time",
-                      "bedrock:decode": "text"
+                      "bedrock:decode": "dateTime"
                     },
                     "value": {
                       "description": "The value of a measurement timeseries is a measure",

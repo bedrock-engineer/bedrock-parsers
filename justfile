@@ -10,6 +10,9 @@ test: test-python
 # Lint everything
 lint: lint-python
 
+# Check the types of everything
+typecheck: typecheck-python
+
 # Format everything
 format: format-python
 
@@ -48,6 +51,10 @@ test-python:
 lint-python:
     uv run ruff check
     uv run ruff format --check
+
+[group('python')]
+typecheck-python:
+    uv run mypy
 
 [group('python')]
 format-python:

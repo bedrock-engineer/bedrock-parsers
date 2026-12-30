@@ -2,13 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:bedrock-parsers:relational-schema",
   "title": "Relational schema",
-  "description": "The tables that the objects of one BRO type become, generated from its object schema and our decisions for that BRO type. Keys that would be empty are left out. JSON Schema cannot check that a key names a column or table that is in the file: schemagen's tests do.",
+  "description": "The tables that the objects of one BRO registration type become, generated from its object schema and our decisions for that BRO registration type. Keys that would be empty are left out. JSON Schema cannot check that a key names a column or table that is in the file: schemagen's tests do.",
   "type": "object",
   "required": ["name", "tables"],
   "additionalProperties": false,
   "properties": {
     "name": {
-      "description": "The BRO type, as its object schema is named (cpt, bhrgt, gmw, …), or source-file for the table of the files themselves.",
+      "description": "The BRO registration type, as its object schema is named (cpt, bhrgt, gmw, …), or source-file for the table of the files themselves.",
       "type": "string",
       "pattern": "^[a-z]+(-[a-z]+)*$"
     },

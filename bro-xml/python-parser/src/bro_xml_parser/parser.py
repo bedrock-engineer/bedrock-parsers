@@ -1,6 +1,6 @@
 """A BRO-XML parser driven only by an object schema (schemas/object-schemas/<type>-object.schema.json).
 
-It knows nothing about CPT, BHR-GT or any other BRO type: it interprets the JSON
+It knows nothing about CPT, BHR-GT or any other BRO registration type: it interprets the JSON
 Schema plus the `bedrock:` and `bro:` keywords, so everything type-specific is in the schema.
 """
 
@@ -9,10 +9,13 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date, datetime
-from typing import Any, NamedTuple
+from typing import NamedTuple
 from urllib.parse import urlsplit
 
 from lxml import etree
+
+type Json = dict[str, Json] | list[Json] | str | int | float | bool | None
+"""A parsed value, at any level of the object."""
 
 FORMAT_MAJOR = 3
 """The major version of the object schema format (`bedrock:format`) this parser reads."""
@@ -59,6 +62,12 @@ def is_partial_date(text: str) -> bool:
 def is_date_time(text: str) -> bool:
     """Whether the text is a moment that exists, with or without an offset."""
     return DATE_TIME.fullmatch(text) is not None and exists(datetime, text)
+
+
+def has_offset(date_time: str) -> bool:
+    """Whether a valid moment says its offset from UTC."""
+    match = DATE_TIME.fullmatch(date_time)
+    return match is not None and match[1] is not None
 
 
 def exists(kind: type[date], text: str) -> bool:
@@ -150,9 +159,14 @@ def quoted(text: str) -> str:
     return f'"{text}"' if len(text) <= 60 else f'"{text[:60]}…"'
 
 
+def is_attribute(node) -> bool:
+    """An attribute comes out of an XPath as a string that knows its element."""
+    return isinstance(node, str)
+
+
 def local_name(node) -> str:
     """The name of an element without its namespace, or that of an attribute after an `@`."""
-    if isinstance(node, str):
+    if is_attribute(node):
         return f"@{etree.QName(node.attrname).localname}"
     return etree.QName(node).localname
 
@@ -162,7 +176,7 @@ def steps(node, start, *, positions: bool) -> str:
     `positions`, an element that occurs more than once in its parent has its number,
     from 1: `dissipationTest[2]/disResult`."""
     names = []
-    if isinstance(node, str):
+    if is_attribute(node):
         names.append(local_name(node))
         node = node.getparent()
     while node is not start:
@@ -177,7 +191,8 @@ def steps(node, start, *, positions: bool) -> str:
 
 
 class UnreadableFile(ValueError):
-    """The file is not a BRO-XML file with a BRO entry of the BRO type that the parser reads."""
+    """The file is not a BRO-XML file with a BRO entry of the BRO registration type that the parser
+    reads."""
 
 
 class NotTheRegistrationObject(UnreadableFile):
@@ -247,14 +262,14 @@ class Parsed:
     describes, and beside it the warnings: what in the file could not be read, or is
     not in the schema."""
 
-    object: dict
+    object: dict[str, Json]
     warnings: list[str]
 
 
 class Parser:
-    """Parses the BRO-XML files of one BRO type with that type's object schema. It keeps
-    the entry that it reads, so it reads one at a time: give each thread a parser of its
-    own."""
+    """Parses the BRO-XML files of one BRO registration type with that type's object
+    schema. It keeps the entry that it reads, so it reads one at a time: give each thread a
+    parser of its own."""
 
     def __init__(self, schema: dict):
         version = schema.get("bedrock:format", "")
@@ -266,7 +281,7 @@ class Parser:
         self.crs: dict[str, dict] = schema.get("bedrock:crs", {})
         self.namespaces: dict[str, str] = dict(schema["bedrock:namespaces"])
         # The element that holds the BRO entry. Paths in warnings start below it.
-        self.start: Any = None
+        self.start: etree._Element | None = None
         # What could not be read: how often, and the text and node of the first one, by
         # problem and path without positions.
         self.problems: dict[tuple[str, str], list] = {}
@@ -413,7 +428,7 @@ class Parser:
 
     # Schema nodes
 
-    def run(self, node, schema: dict) -> tuple[Any, bool]:
+    def run(self, node, schema: dict) -> tuple[Json, bool]:
         """One schema node against its enclosing node: (value, found)."""
         if "bedrock:decoder" in schema:
             return self.columns(node, schema["bedrock:decoder"], schema["items"]), True
@@ -431,7 +446,7 @@ class Parser:
             return self.array(own, schema)
         return self.object(own, schema)
 
-    def object(self, node, schema: dict) -> tuple[Any, bool]:
+    def object(self, node, schema: dict) -> tuple[dict[str, Json], bool]:
         """Every object property, read or not: one missing is null, or [] for an array."""
         out = {}
         for key, object_property_schema in schema["properties"].items():
@@ -439,7 +454,7 @@ class Parser:
             self.require(out[key], object_property_schema, node, key)
         return out, True
 
-    def array(self, node, schema: dict) -> tuple[list, bool]:
+    def array(self, node, schema: dict) -> tuple[list[Json], bool]:
         items = self.all(node, schema["bedrock:each"])
         item = schema["items"]
         out = []
@@ -450,7 +465,7 @@ class Parser:
                 out.append(value)
         return out, len(items) > 0
 
-    def leaf(self, node, schema: dict) -> tuple[Any, bool]:
+    def leaf(self, node, schema: dict) -> tuple[Json, bool]:
         decode = schema["bedrock:decode"]
         if decode == "gmlLocation":
             return self.location(node), True
@@ -468,20 +483,20 @@ class Parser:
                 return {"voidReason": reason}, True
             return self.date(raw, is_partial_date, "date", node), True
         if decode == "dateTime":
-            value = self.date(raw, is_date_time, "date-time", node)
-            if value is not None and DATE_TIME.fullmatch(value)[1] is None:
-                self.warn("Date-time without an offset from UTC", quoted(raw), node)
+            moment = self.date(raw, is_date_time, "date-time", node)
+            if moment is not None and not has_offset(moment):
+                self.warn("Date-time without an offset from UTC", quoted(moment), node)
                 return None, found
-            return value, found
+            return moment, found
         if decode == "number":
             return self.number(raw, to_float, "float", node), found
         if decode == "integer":
             return self.number(raw, to_int, "integer", node), found
         if decode == "boolean":
-            value = parse_boolean(raw)
-            if found and value is None:
+            truth = parse_boolean(raw)
+            if raw is not None and truth is None:
                 self.warn("Failed to parse boolean value", quoted(raw), node)
-            return value, found
+            return truth, found
         if decode == "code":
             if raw is None:
                 return None, False
@@ -493,7 +508,7 @@ class Parser:
         if decode in ("measure", "quantity"):
             value = self.number(raw, to_float, "float", node)
             uom = self.text_at(node, "@uom")
-            if value is None:
+            if raw is None or value is None:
                 return None, found
             if decode == "measure":
                 if uom is None:
@@ -581,7 +596,7 @@ class Parser:
         ref = schema.get("$ref", "")
         return self.schema["$defs"][ref.rsplit("/", 1)[-1]] if ref else schema
 
-    def columns(self, node, spec: dict, items: dict) -> list[dict]:
+    def columns(self, node, spec: dict, items: dict) -> list[Json]:
         record = spec["record"]
         values = self.first(node, spec["values"])
         block = node if values is None else values
@@ -615,7 +630,7 @@ class Parser:
         if stated is not None and to_int(stated) != len(rows):
             example = f"{len(rows)} instead of {quoted(stated)}"
             self.warn("CSV block with another number of rows", example, block)
-        return rows
+        return list(rows)
 
 
 def column(name: str, cell: dict) -> dict:

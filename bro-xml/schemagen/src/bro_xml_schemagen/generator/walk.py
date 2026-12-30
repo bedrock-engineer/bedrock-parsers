@@ -10,7 +10,12 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from xmlschema.validators import XsdAnyElement, XsdElement, XsdGroup
+from xmlschema.validators import (
+    XsdAnyElement,
+    XsdComplexType,
+    XsdElement,
+    XsdGroup,
+)
 
 if TYPE_CHECKING:
     from .rules.columns import Record
@@ -112,7 +117,9 @@ def _element(
         type_ancestry=_ancestry(xsd_type),
         documentation=_documentation(xsd_element),
     )
-    if xsd_type.is_complex():
+    content = None
+    if isinstance(xsd_type, XsdComplexType):
+        content = xsd_type.content
         element.attributes = {
             name: Attribute(
                 name=attribute.local_name,
@@ -121,13 +128,13 @@ def _element(
                 required=attribute.use == "required",
             )
             for name, attribute in xsd_type.attributes.items()
-            if name is not None and hasattr(attribute, "use")
+            if name is not None
+            and hasattr(attribute, "use")
+            and attribute.local_name is not None
         }
-    simple = (
-        xsd_type
-        if xsd_type.is_simple()
-        else (xsd_type.content if xsd_type.has_simple_content() else None)
-    )
+        simple = content if xsd_type.has_simple_content() else None
+    else:
+        simple = xsd_type
     if simple is not None:
         element.simple, element.enumeration, element.union = _simple(simple)
         return element
@@ -141,7 +148,6 @@ def _element(
     if xsd_type.name is not None and xsd_type.name in path:
         element.recursive = True
         return element
-    content = xsd_type.content
     if isinstance(content, XsdGroup):
         element.choice = _model(content) == "choice"
         element.children, element.wildcard = _group(

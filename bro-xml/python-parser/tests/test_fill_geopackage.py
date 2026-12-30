@@ -45,13 +45,13 @@ def connection():
     return connection
 
 
-@pytest.mark.parametrize("bro_type", types())
+@pytest.mark.parametrize("bro_registration_type", types())
 def test_a_geopackage_holds_every_row_and_loading_again_adds_none(
-    bro_type, example_tables, connection
+    bro_registration_type, example_tables, connection
 ):
-    tables = example_tables(bro_type)
+    tables = example_tables(bro_registration_type)
     for _ in range(2):
-        connection.executescript(geopackage_sql(bro_type))
+        connection.executescript(geopackage_sql(bro_registration_type))
         fill(connection, tables)
         for name, rows in tables.items():
             ((count,),) = connection.execute(f"select count(*) from {name}")
@@ -66,18 +66,21 @@ def test_a_geopackage_holds_every_row_and_loading_again_adds_none(
         assert found.fetchall() == expected, name
 
 
-def test_the_bro_types_share_one_geopackage_with_a_layer_per_table(
+def test_the_bro_registration_types_share_one_geopackage_with_a_layer_per_table(
     example_tables, connection
 ):
     names = ["source_file"]
-    for bro_type in types():
-        connection.executescript(geopackage_sql(bro_type))
-        fill(connection, example_tables(bro_type))
-        names += [table["name"] for table in relational_schema(bro_type)["tables"]]
+    for bro_registration_type in types():
+        connection.executescript(geopackage_sql(bro_registration_type))
+        fill(connection, example_tables(bro_registration_type))
+        names += [
+            table["name"]
+            for table in relational_schema(bro_registration_type)["tables"]
+        ]
     contents = connection.execute("select table_name, data_type from gpkg_contents")
     layers = dict(contents.fetchall())
     assert sorted(layers) == sorted(names)
-    # the BRO types with a location are on the map
+    # the BRO registration types with a location are on the map
     on_the_map = [name for name, kind in layers.items() if kind == "features"]
     assert sorted(on_the_map) == ["bhrg", "bhrgt", "cpt", "gmw"]
     columns = connection.execute("select table_name from gpkg_geometry_columns")
@@ -100,9 +103,11 @@ def test_a_missing_value_and_an_orphan_are_refused(example_tables, connection):
         connection.execute("update cpt_dissipation_test set object_hash = 'none'")
 
 
-@pytest.mark.parametrize("bro_type", types())
-def test_the_sql_of_each_table_runs_on_its_own(bro_type):
-    for table in relational_schema(bro_type)["tables"]:
+@pytest.mark.parametrize("bro_registration_type", types())
+def test_the_sql_of_each_table_runs_on_its_own(bro_registration_type):
+    for table in relational_schema(bro_registration_type)["tables"]:
         connection = sqlite3.connect(":memory:")
-        connection.executescript(geopackage_sql(bro_type, tables=table["name"]))
+        connection.executescript(
+            geopackage_sql(bro_registration_type, tables=table["name"])
+        )
         connection.execute(f"select * from {table['name']}")

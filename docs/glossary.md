@@ -42,7 +42,7 @@ Netherlands. Dutch public authorities have to deliver their data to it.
 _Dutch_: Basisregistratie Ondergrond
 
 **BRO-XML**:
-The XML format of the BRO, with an XSD for each BRO type. One file in this format is a "BRO-XML file".
+The XML format of the BRO, with an XSD for each BRO registration type. One file in this format is a "BRO-XML file".
 _Avoid_: IMBRO (also the name of a quality regime), a BRO-XML (say: a BRO-XML file)
 
 **BRO entry**:
@@ -57,7 +57,7 @@ _Avoid_: registration object without "BRO" in front (except in a name from BRO's
 **BRO-ID**:
 The ID of a BRO entry, such as `CPT000000179849`. All versions of an entry have the same one.
 
-**BRO type**:
+**BRO registration type**:
 A kind of BRO entry, with its own XSD. The BRO has more types than the eight we read, such as
 BHR-P (soil boreholes) and SFR (soil profiles). We read the five of groundwater monitoring, see
 below, and:
@@ -67,10 +67,10 @@ below, and:
 - **BHR-G**: a geological borehole.
 
 _Dutch_: type registratieobject
-_Avoid_: BRO object type, domain
+_Avoid_: BRO type, BRO object type, domain
 
 **Groundwater monitoring**:
-The five BRO types around a groundwater monitoring well. Only the well has a location of its own, so
+The five BRO registration types around a groundwater monitoring well. Only the well has a location of its own, so
 the others are located through it
 ([BRO's explanation](https://storymaps.arcgis.com/stories/4db18f8d6789481793962e0379323447)).
 
@@ -112,7 +112,7 @@ Three international standards that BRO's XSDs build on. GML describes locations 
 values, such as the CSV tables in a CPT.
 
 **Supplement**:
-What BRO publishes outside the XSD and schemagen needs, in one file per BRO type.
+What BRO publishes outside the XSD and schemagen needs, in one file per BRO registration type.
 
 **`bedrock:` and `bro:` keywords**:
 What our object schemas add to JSON Schema that allows us to parse BRO-XML: where a value

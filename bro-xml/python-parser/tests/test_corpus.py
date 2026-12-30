@@ -1,4 +1,5 @@
-"""The tables against the corpus of real documents (bro-xml/testdata/<bro type>/corpus.tar.zst):
+"""The tables against the corpus of real documents
+(bro-xml/testdata/<bro registration type>/corpus.tar.zst):
 every value lands in exactly one cell, the rows fit their Arrow schema and no
 rule of the relational schema is broken, and what the relational schema leaves out
 never holds a value."""
@@ -153,8 +154,9 @@ def test_no_document_parses_with_warnings(corpus):
     assert [b for b, w in warnings.items() if w] == []
 
 
-# Every BRO type against the parser's examples (bro-xml/testdata/<bro type>/), until it
-# has a corpus: few documents, but the only ones most BRO types have.
+# Every BRO registration type against the parser's examples
+# (bro-xml/testdata/<bro registration type>/), until it has a corpus: few documents, but the
+# only ones most BRO registration types have.
 EXAMPLES = sorted((BRO_XML / "testdata").glob("*/*.expected.json"))
 
 

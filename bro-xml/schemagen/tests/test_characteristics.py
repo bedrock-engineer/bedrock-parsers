@@ -61,12 +61,14 @@ def entries(parser: Parser, xml: bytes) -> list:
     return [parser.entry(e, required=False) for e in parser.entries(document)]
 
 
-def test_the_bro_types_with_characteristics_are_those_whose_xsd_has_them(schemas):
+def test_the_bro_registration_types_with_characteristics_are_those_whose_xsd_has_them(
+    schemas,
+):
     assert sorted(schemas) == WITH_CHARACTERISTICS
 
 
 @pytest.mark.parametrize("name", WITH_CHARACTERISTICS)
-def test_every_bro_type_with_characteristics_has_an_answer(name):
+def test_every_bro_registration_type_with_characteristics_has_an_answer(name):
     assert any(answer_name == name for answer_name, _ in ANSWERS)
 
 

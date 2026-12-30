@@ -6,7 +6,7 @@ from functools import cache
 
 from lxml import etree
 
-from .bro_type import find_bro_type
+from .bro_registration_type import find_bro_registration_type
 from .files import characteristics_schema
 from .parser import (
     Parsed,
@@ -22,7 +22,7 @@ RESPONSE = "dispatchCharacteristicsResponse"
 def characteristics(xml: bytes) -> list[Parsed]:
     """The characteristics of each BRO entry in BRO's answer to a search, such as the
     `characteristics/searches` of its REST services: each as an object, with its warnings,
-    in the order of the answer. The BRO type is that of the answer.
+    in the order of the answer. The BRO registration type is that of the answer.
 
     An answer that BRO rejected, such as for an area with too many entries, raises
     `RejectedRequest`, with its reason. An answer without entries gives none.
@@ -40,12 +40,12 @@ def characteristics(xml: bytes) -> list[Parsed]:
     documents = root.xpath("//*[local-name()='dispatchDocument']")
     if not documents:
         return []
-    bro_type = find_bro_type(documents[0])
+    bro_registration_type = find_bro_registration_type(documents[0])
     try:
-        schema = schema_of(bro_type)
+        schema = schema_of(bro_registration_type)
     except ValueError as error:
         raise UnreadableFile(
-            f"The answer is for a {bro_type}, which has no characteristics"
+            f"The answer is for a {bro_registration_type}, which has no characteristics"
         ) from error
     # a parser of its own, because a parser keeps the entry that it reads
     entries = Parser(schema)
@@ -55,7 +55,7 @@ def characteristics(xml: bytes) -> list[Parsed]:
 
 
 @cache
-def schema_of(bro_type: str) -> dict:
+def schema_of(bro_registration_type: str) -> dict:
     """The characteristics schema, read once: parsers only read it, so threads can share
     it."""
-    return characteristics_schema(bro_type)
+    return characteristics_schema(bro_registration_type)

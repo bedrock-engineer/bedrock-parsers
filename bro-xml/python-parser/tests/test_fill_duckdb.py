@@ -2,7 +2,7 @@
 
 import duckdb
 import pytest
-from bro_xml_parser import relational_schema, sql, to_arrow, types, views_sql
+from bro_xml_parser import relational_schema, tables_sql, to_arrow, types, views_sql
 
 
 def fill(connection, tables) -> None:
@@ -18,14 +18,14 @@ def counts(connection, tables) -> dict[str, int]:
     }
 
 
-@pytest.mark.parametrize("bro_type", types())
+@pytest.mark.parametrize("bro_registration_type", types())
 def test_the_database_holds_every_row_and_loading_again_adds_none(
-    bro_type, example_tables
+    bro_registration_type, example_tables
 ):
-    tables = example_tables(bro_type)
+    tables = example_tables(bro_registration_type)
     connection = duckdb.connect()
     for _ in range(2):
-        connection.execute(sql(bro_type))
+        connection.execute(tables_sql(bro_registration_type))
         fill(connection, tables)
         assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
     for name, rows in tables.items():
@@ -41,7 +41,7 @@ def test_the_corpus_fits(corpus_type, documents):
     """Its CPTs have cases that the examples do not have."""
     tables = to_arrow(documents(corpus_type))
     connection = duckdb.connect()
-    connection.execute(sql(corpus_type))
+    connection.execute(tables_sql(corpus_type))
     fill(connection, tables)
     assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
 
@@ -49,7 +49,7 @@ def test_the_corpus_fits(corpus_type, documents):
 @pytest.fixture
 def cpts(example_tables):
     connection = duckdb.connect()
-    connection.execute(sql("cpt"))
+    connection.execute(tables_sql("cpt"))
     fill(connection, example_tables("cpt"))
     return connection
 
@@ -69,25 +69,34 @@ def test_a_double_row_an_orphan_and_a_missing_value_are_refused(cpts):
 VIEWS = ("bro_location", "bro_registration_history")
 
 
-def bro_types_in(connection, view: str) -> set[str]:
-    rows = connection.execute(f"select distinct bro_type from {view}").fetchall()
-    return {bro_type for (bro_type,) in rows}
+def bro_registration_types_in(connection, view: str) -> set[str]:
+    rows = connection.execute(
+        f"select distinct bro_registration_type from {view}"
+    ).fetchall()
+    return {bro_registration_type for (bro_registration_type,) in rows}
 
 
-def test_the_views_put_the_bro_types_together(example_tables):
+def test_the_views_put_the_bro_registration_types_together(example_tables):
     connection = duckdb.connect()
     rows = 0
-    for bro_type in types():
-        connection.execute(sql(bro_type))
-        tables = example_tables(bro_type)
+    for bro_registration_type in types():
+        connection.execute(tables_sql(bro_registration_type))
+        tables = example_tables(bro_registration_type)
         fill(connection, tables)
-        rows += tables[bro_type].num_rows
-    # a BRO type can be added later
+        rows += tables[bro_registration_type].num_rows
+    # a BRO registration type can be added later
     connection.execute(views_sql(["cpt"]))
-    assert bro_types_in(connection, "bro_location") == {"cpt"}
+    assert bro_registration_types_in(connection, "bro_location") == {"cpt"}
     connection.execute(views_sql(types()))
-    assert bro_types_in(connection, "bro_location") == {"bhrg", "bhrgt", "cpt", "gmw"}
-    assert bro_types_in(connection, "bro_registration_history") == set(types())
+    assert bro_registration_types_in(connection, "bro_location") == {
+        "bhrg",
+        "bhrgt",
+        "cpt",
+        "gmw",
+    }
+    assert bro_registration_types_in(connection, "bro_registration_history") == set(
+        types()
+    )
     assert counts(connection, VIEWS)["bro_registration_history"] == rows
     wells = connection.execute("""
         select v.ground_level_position is not distinct from w.ground_level_position,
@@ -114,11 +123,11 @@ def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
     assert left["cpt"] == tables["cpt"].num_rows - 1
 
 
-@pytest.mark.parametrize("bro_type", types())
-def test_the_sql_of_each_table_runs_on_its_own(bro_type):
-    for table in relational_schema(bro_type)["tables"]:
+@pytest.mark.parametrize("bro_registration_type", types())
+def test_the_sql_of_each_table_runs_on_its_own(bro_registration_type):
+    for table in relational_schema(bro_registration_type)["tables"]:
         connection = duckdb.connect()
-        connection.execute(sql(bro_type, tables=table["name"]))
+        connection.execute(tables_sql(bro_registration_type, tables=table["name"]))
         connection.execute(f"select * from {table['name']}")
 
 
@@ -126,10 +135,10 @@ def test_a_table_can_be_added_later(examples):
     files = examples("cpt")
     connection = duckdb.connect()
     first = ["cpt"]
-    connection.execute(sql("cpt", tables=first))
+    connection.execute(tables_sql("cpt", tables=first))
     fill(connection, to_arrow(files, tables=first))
     later = ["cpt", "cpt_dissipation_test"]
-    connection.execute(sql("cpt", tables=later))
+    connection.execute(tables_sql("cpt", tables=later))
     tables = to_arrow(files, tables=later)
     fill(connection, tables)
     there = connection.execute(
@@ -143,4 +152,4 @@ def test_a_table_can_be_added_later(examples):
 
 
 def test_the_sql_does_not_say_it_is_generated_for_each_table():
-    assert "GENERATED" not in sql(types()) + views_sql(types())
+    assert "GENERATED" not in tables_sql(types()) + views_sql(types())

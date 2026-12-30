@@ -1,5 +1,5 @@
 """The relational schema as data: what `generator.py` writes to
-`schemagen/output/relational-schemas/<bro type>-relational-schema.json`, and what a
+`schemagen/output/relational-schemas/<bro registration type>-relational-schema.json`, and what a
 loader reads from there (`RelationalSchema.from_json`). Its format is
 `schemagen/relational-schema.schema.json`. The keys in the file are these names in
 camelCase, and a key with its default is left out.
@@ -137,7 +137,12 @@ class Table:
 
     def object_path_in(self, foreign_key: ForeignKey) -> str:
         """Where the table's objects are below the object of one of its parents."""
-        return foreign_key.object_path if self.shared else self.object_path
+        path = foreign_key.object_path if self.shared else self.object_path
+        if path is None:
+            raise ValueError(
+                f"{self.name}: no object path below {foreign_key.references.table}"
+            )
+        return path
 
     def points_to_condition(self, foreign_key: ForeignKey) -> str:
         """SQL that holds when a row of a shared table points to this one parent: the
@@ -198,7 +203,9 @@ class RelationalSchema:
         cells: dict[str, tuple[str, str]] = {}
         for table in self.tables:
             for path in self.paths(table):
-                for column in table.value_columns:
+                for column in table.columns:
+                    if column.object_path is None:
+                        continue
                     at = path + column.object_path
                     if at in cells:
                         raise ValueError(f"{self.name}: {at} is in two columns")
