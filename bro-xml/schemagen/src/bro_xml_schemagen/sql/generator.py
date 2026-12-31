@@ -94,10 +94,13 @@ def header(source: str) -> str:
 
 
 def table_files(schema: RelationalSchema) -> dict[str, str]:
-    """The SQL file of a relational schema, by its path."""
+    """The SQL file of each table of a relational schema, by its path. A parser can then
+    take some of the tables without reading SQL."""
     first = header(f"{schema.name}-relational-schema.json")
-    statements = "\n\n".join([first, *(table_sql(table) for table in schema.tables)])
-    return {f"{schema.name}.sql": statements + "\n"}
+    return {
+        f"{schema.name}/{table.name}.sql": f"{first}\n{table_sql(table)}\n"
+        for table in schema.tables
+    }
 
 
 def part_sql(view: View, bro_registration_type: str) -> str:

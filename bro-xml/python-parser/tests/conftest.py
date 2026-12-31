@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 import zstandard
-from bro_xml_parser import to_arrow
+from bro_xml_parser import tables
 
 TESTDATA = Path(__file__).resolve().parents[2] / "testdata"
 
@@ -49,7 +49,7 @@ def examples():
 
 @cache
 def tables_of_examples(name: str) -> dict:
-    return to_arrow((TESTDATA / name).glob("*.xml"))
+    return tables((TESTDATA / name).glob("*.xml"))
 
 
 @pytest.fixture(scope="session")

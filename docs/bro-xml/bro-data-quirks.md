@@ -42,8 +42,54 @@ no test document with one.
 
 ### An entry that was taken out of registration has no data
 
-The API still answers for such an entry, but only with its BRO-ID and when it was deregistered, in a
+The API still responds to a request for such an entry, but only with its BRO-ID and when it was deregistered, in a
 `BRO_DO` element. The parser raises `NotTheRegistrationObject`.
+
+### A rejected request still gives a file
+
+When the API rejects a request, it responds with HTTP status 400 and an XML file with no BRO entry in it. The file
+says why, in Dutch, in `rejectionReason`:
+
+| Request | `rejectionReason` |
+|---|---|
+| `…/objects/<BRO-ID>` for a BRO-ID that does not exist | `Registratieobject CPT999999999999 bestaat niet.` |
+| `…/characteristics/searches` for an area with more than 2000 entries | `Het aantal objecten is groter dan 2000. Pas de kenmerken van uw verzoek tot levering aan.` |
+| A request that is wrong itself, such as a BRO-ID of another BRO registration type or a radius over 10 km | `Er zijn één of meer fouten geconstateerd in de kenmerken verzameling.` |
+
+The last reason says only that something is wrong. What is wrong is in a `criterionError` for each mistake, in
+order, in its `specification`: `{BroDispatchDataRequest.broId} = BHR000000351618 heeft geen correct formaat: moet
+zijn CPTNNNNNNNNNNNN.`
+
+So a file that you saved without looking at the status can be a rejection. The parser raises `RejectedRequest`,
+with BRO's `reason` and, in `errors`, the `specification` of each `criterionError`.
+
+Look for `responseType` by its name, not by its namespace. In December 2026 all eight rejections we saw had the
+namespace `http://www.broservices.nl/xsd/brocommon/3`, while all 11,757 files with data of CPTs and BHR-GTs in
+Zeeland had `…/brocommon/3.0`. A program that looks for `responseType` in `…/3.0` doesn't find it in a
+rejection.
+
+### Status 200 does not mean that there is data
+
+A characteristics search with a body that is not JSON gets status 200, with JSON inside a `<string>` element:
+`"valid" : false`. A search without an area gets status 417 and JSON, not XML. The parser reads neither as a BRO
+entry. It says that `dispatchDocument` is missing, or that the file is not XML.
+
+### A search gives a summary, which leaves out values that its XSD requires
+
+A search, such as `…/characteristics/searches`, responds with the characteristics of each entry it finds: a summary,
+such as its BRO-ID, its locations and when it was registered, in an element of its own, such as `CPT_C`. The parser
+reads them with `characteristics`, with the object schema of that element.
+
+- **Only a CPT, BHR-GT, BHR-G and GMW have them.** The XSDs of a FRD, GAR, GLD and GMN have no such element.
+- **A value that the entry has as nil is left out**, although the XSD requires it. In the CPTs in one small area near
+  Vlissingen, in December 2026, 61 of 68 had no `predrilledDepth`, which their files have as `xsi:nil`. The parser keeps
+  such an entry, with the value as `null` and a warning, so that a search finds every entry.
+- **There is no `latestAdditionTime`**, only `objectRegistrationTime` and `latestCorrectionTime`. To see whether an
+  entry changed since you downloaded it, compare those two: a search does not show an addition.
+- **`srsDimension`** gives the number of coordinates of a location. The parser checks it against `gml:pos`.
+- **The XSD allows a `BRO_DO` among the entries**, for an entry that was taken out of registration. It has only a
+  BRO-ID, no characteristics. The parser leaves it out, and one Python warning names the BRO-IDs. None of our searches
+  had one, in December 2026.
 
 ### A GMW or GMN comes as it is now, or as it was first delivered
 

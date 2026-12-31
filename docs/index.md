@@ -31,6 +31,8 @@ schemagen.
 
 - **Parse** reads a file into an object.
 - **Build tables** makes related tables from one or more objects.
+- **Build entries** puts the objects in one table per BRO registration type instead, a row per object, for one
+  analysis. It follows the relational schema too, so it holds what the tables hold, without keys.
 
 **Codegen** (planned) makes code from a schema, such as types. It is a decision per language: the Python parser has no generated code, and reads the
 object schema while it runs.
@@ -61,6 +63,8 @@ reads it into tables directly, without an object schema.
 1. [BRO data quirks](bro-xml/bro-data-quirks.md): what is odd about BRO's API and data?
 1. [Fill a database or GeoPackage](bro-xml/fill-a-database.md): how do you get BRO-XML files into QGIS, DuckDB, Postgres or
    SQLite?
+1. [Read BRO-XML files for one analysis](bro-xml/entries.md): how do you get a row for each BRO entry, for polars or
+   DuckDB?
 
 ## What works today
 
@@ -72,7 +76,9 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 | Relational schemas | Work |
 | SQL | Works, for DuckDB, Postgres and GeoPackage (SQLite) |
 | Parse | Works, in a first version in Python |
-| Build tables | Works, in Python: `to_arrow` gives Arrow tables |
+| Build tables | Works, in Python: `tables` gives Arrow tables |
+| Build entries | Works, in Python: `entries` gives an Arrow table per BRO registration type, a row per BRO entry |
+| Read a search | Works, in Python: `characteristics` reads BRO's response to a search, for CPT, BHR-GT, BHR-G and GMW |
 | Codegen | Planned |
 
 There are two marimo notebooks in `bro-xml/notebooks/`:

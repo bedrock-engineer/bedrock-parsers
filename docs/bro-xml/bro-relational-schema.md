@@ -26,6 +26,11 @@ Every table has `object_hash` as the first column of its key. The `bro_id` is on
 table. It is not a key, because the data of a BRO entry can change,
 and each version of it is an object of its own.
 
+- **In the Arrow tables, `object_hash` is dictionary-encoded**: each table has each hash once, and a
+  number in every row that has it. The thousand or so result rows of a CPT then do not each carry 64 characters.
+  DuckDB and Postgres load it into their text columns as it is, polars reads it as a `Categorical` and
+  pandas as a `category`. Arrow itself can't sort by it: cast it to text first, with
+  `table.column("object_hash").cast(pa.string())`.
 - **Downloading an entry again gives the same `object_hash`**, unless its data changed. The time of
   the download (`dispatchTime`) is in the file, but not in the object. So each download does become a
   row of its own in [`source_file`](../relational-schema.md#the-source-files).

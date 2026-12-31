@@ -25,14 +25,17 @@ OUTPUT = SCHEMAGEN / "output"
 SCHEMAS = OUTPUT / "object-schemas"
 OBJECT_SCHEMA_SUFFIX = "-object.schema.json"
 """`cpt-object.schema.json`: one file per BRO registration type, in `SCHEMAS`."""
+CHARACTERISTICS = SCHEMAS / "characteristics"
+"""`cpt-object.schema.json`: the object schema of the characteristics of a BRO entry in
+BRO's response to a search, for each BRO registration type whose XSD has them, in `CHARACTERISTICS`."""
 RELATIONAL_SCHEMAS = OUTPUT / "relational-schemas"
 RELATIONAL_SCHEMA_SUFFIX = "-relational-schema.json"
 """`cpt-relational-schema.json`: one file per BRO registration type, in `RELATIONAL_SCHEMAS`.
 `source-file` is written by hand, in `INPUT`."""
 SQL = OUTPUT / "sql"
-"""The SQL that creates the tables: `cpt.sql` and so on.
+"""The SQL that creates the tables, a file for each table: `cpt/cpt_result.sql` and so on.
 `views/` has the part of each BRO registration type in each view, and `geopackage/` the tables for a
-GeoPackage."""
+GeoPackage, in the same way."""
 REFCODES = OUTPUT / "refcodes"
 
 PARSER_SCHEMAS = [BRO_XML / "python-parser" / "src" / "bro_xml_parser" / "schemas"]

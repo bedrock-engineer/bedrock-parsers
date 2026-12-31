@@ -6,6 +6,7 @@ from bro_xml_parser import (
     NotTheRegistrationObject,
     Parsed,
     Parser,
+    RejectedRequest,
     RequiredValueMissing,
 )
 from bro_xml_parser.parser import decode_rows, epsg
@@ -70,6 +71,49 @@ def test_a_document_that_holds_no_registration_object_is_refused():
     ):
         parser.parse(deregistered)
     parser.parse(document(""))
+
+
+def test_a_rejection_by_bro_is_refused_with_its_reason():
+    rejection = b"""<dispatchDataResponse xmlns="http://www.broservices.nl/xsd/dscpt/1.1"
+        xmlns:brocom="http://www.broservices.nl/xsd/brocommon/3">
+      <brocom:responseType>rejection</brocom:responseType>
+      <brocom:requestReference>-</brocom:requestReference>
+      <brocom:rejectionReason>Registratieobject CPT999999999999 bestaat niet.</brocom:rejectionReason>
+    </dispatchDataResponse>"""
+    with pytest.raises(
+        RejectedRequest, match="BRO rejected the request: Registratieobject"
+    ) as error:
+        Parser(schema({})).parse(rejection)
+    assert error.value.reason == "Registratieobject CPT999999999999 bestaat niet."
+    assert error.value.errors == []
+
+
+def test_a_rejection_says_each_error_in_the_request_in_order():
+    rejection = b"""<dispatchCharacteristicsResponse
+        xmlns="http://www.broservices.nl/xsd/dscpt/1.1"
+        xmlns:brocom="http://www.broservices.nl/xsd/brocommon/3">
+      <brocom:responseType>rejection</brocom:responseType>
+      <brocom:rejectionReason>Er zijn fouten geconstateerd.</brocom:rejectionReason>
+      <brocom:criterionError>
+        <brocom:sequenceNumber>0</brocom:sequenceNumber>
+        <brocom:specification>Begin mag niet na eind liggen.</brocom:specification>
+      </brocom:criterionError>
+      <brocom:criterionError>
+        <brocom:sequenceNumber>1</brocom:sequenceNumber>
+        <brocom:specification>Straal mag niet groter zijn dan 10.</brocom:specification>
+      </brocom:criterionError>
+    </dispatchCharacteristicsResponse>"""
+    with pytest.raises(RejectedRequest) as error:
+        Parser(schema({})).parse(rejection)
+    assert error.value.reason == "Er zijn fouten geconstateerd."
+    assert error.value.errors == [
+        "Begin mag niet na eind liggen.",
+        "Straal mag niet groter zijn dan 10.",
+    ]
+    assert str(error.value) == (
+        "BRO rejected the request: Er zijn fouten geconstateerd. "
+        "Begin mag niet na eind liggen.; Straal mag niet groter zijn dan 10."
+    )
 
 
 @pytest.mark.parametrize("element", ["Root", "Root_DP"])
@@ -198,6 +242,10 @@ CRS = {
 
 
 def location(srs_name: str, pos: str) -> Parsed:
+    return located(f'<t:where srsName="{srs_name}"><gml:pos>{pos}</gml:pos></t:where>')
+
+
+def located(where: str) -> Parsed:
     parser = Parser(
         {
             **schema(
@@ -212,9 +260,7 @@ def location(srs_name: str, pos: str) -> Parsed:
             "bedrock:crs": CRS,
         }
     )
-    return parser.parse(
-        document(f'<t:where srsName="{srs_name}"><gml:pos>{pos}</gml:pos></t:where>')
-    )
+    return parser.parse(document(where))
 
 
 @pytest.mark.parametrize(
@@ -271,6 +317,24 @@ def test_a_location_without_exactly_two_coordinates_warns(pos, where, warning):
     parsed = location("urn:ogc:def:crs:EPSG::28992", pos)
 
     assert parsed == Parsed({"where": where}, [warning])
+
+
+@pytest.mark.parametrize("on", ["t:where", "gml:Point", "gml:pos"])
+def test_a_srs_dimension_that_is_not_the_number_of_coordinates_warns(on):
+    def element(name: str, inside: str, srs: bool = False) -> str:
+        attributes = ' srsName="urn:ogc:def:crs:EPSG::28992"' if srs else ""
+        if name == on:
+            attributes += ' srsDimension="3"'
+        return f"<{name}{attributes}>{inside}</{name}>"
+
+    point = element("gml:Point", element("gml:pos", "155000 463000"), srs=True)
+    parsed = located(element("t:where", point))
+
+    warning = 'Location with srsDimension 3, but other coordinates: "155000 463000"'
+    assert parsed == Parsed(
+        {"where": {"x": 155000.0, "y": 463000.0, "epsg": "EPSG:28992"}},
+        [f"{warning} at where"],
+    )
 
 
 def test_a_location_without_a_crs_warns():

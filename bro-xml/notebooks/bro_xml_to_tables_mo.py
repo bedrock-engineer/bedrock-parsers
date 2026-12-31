@@ -185,13 +185,13 @@ def _():
     mo.md("""
     ## 2. The same file as tables
 
-    `to_arrow` reads the same file into Arrow tables. You don't need the object from step 1 for that: `to_arrow` finds out the BRO registration type and makes the object itself. Polars, DuckDB, pandas and many other tools can read Arrow tables.
+    `tables` reads the same file into Arrow tables. You don't need the object from step 1 for that: `tables` finds out the BRO registration type and makes the object itself. Polars, DuckDB, pandas and many other tools can read Arrow tables.
     """)
 
 
 @app.cell(expand_output=True)
 def _(cpt_file):
-    cpt_tables = bro_xml_parser.to_arrow(cpt_file)
+    cpt_tables = bro_xml_parser.tables(cpt_file)
     cpt_tables
 
 
@@ -216,7 +216,7 @@ def _():
     mo.md("""
     ## 3. All files in one database
 
-    Arrow tables don't have keys that describe the relationships between tables, but a database does. `tables_sql` gives the SQL that creates the tables with their keys, for the BRO registration types you want. Then `to_arrow` reads all files at once, whatever their BRO registration type, and every table goes into the database.
+    Arrow tables don't have keys that describe the relationships between tables, but a database does. `tables_sql` gives the SQL that creates the tables with their keys, for the BRO registration types you want. Then `tables` reads all files at once, whatever their BRO registration type, and every table goes into the database.
     """)
 
 
@@ -226,7 +226,7 @@ def _(bro_xml_files):
     bro_database = duckdb.connect()
     bro_database.execute(bro_xml_parser.tables_sql(bro_registration_types))
 
-    for _name, _rows in bro_xml_parser.to_arrow(bro_xml_files).items():
+    for _name, _rows in bro_xml_parser.tables(bro_xml_files).items():
         bro_database.register("rows", _rows)
         bro_database.execute(f"insert into {_name} by name select * from rows")
 

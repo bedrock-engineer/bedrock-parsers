@@ -7,7 +7,7 @@ from functools import cache
 from lxml import etree
 
 from .files import object_schema, types
-from .parser import UnreadableFile, dispatch_document, namespace_family
+from .parser import UnreadableFile, namespace_family
 
 
 @cache
@@ -24,10 +24,10 @@ def namespace_families() -> dict[str, set[str]]:
     }
 
 
-def find_bro_registration_type(xml: bytes) -> str:
-    """The BRO registration type of a file, such as `cpt`: the one whose object schema has the
-    namespace of the element `dispatchDocument`."""
-    namespace = etree.QName(dispatch_document(xml)).namespace
+def find_bro_registration_type(document) -> str:
+    """The BRO registration type of a file, such as `cpt`, from its element
+    `dispatchDocument`: the one whose object schema has the namespace of that element."""
+    namespace = etree.QName(document).namespace
     family = namespace_family(namespace or "")
     for bro_registration_type, families in namespace_families().items():
         if family in families:

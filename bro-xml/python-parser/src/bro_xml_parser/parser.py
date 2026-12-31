@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date, datetime
+from typing import NamedTuple
 from urllib.parse import urlsplit
 
 from lxml import etree
@@ -121,17 +122,30 @@ def is_nil(node) -> bool:
     return not isinstance(node, str) and node.get(XSI_NIL) in ("true", "1")
 
 
-def is_nil_cell(raw: str, column: dict) -> bool:
-    """A cell is nil when its text is one of the column's nil values or, in a
-    numeric column, a number equal to one."""
-    nils = column.get("nil", [])
-    text = raw.strip()
-    if text in nils:
-        return True
+class NilValues(NamedTuple):
+    """A column's nil values: as texts, and, in a numeric column, as numbers."""
+
+    texts: frozenset[str]
+    numbers: frozenset[float]
+
+
+def nil_values(column: dict) -> NilValues:
+    texts = frozenset(column.get("nil", []))
     if column.get("type", "number") not in ("number", "integer"):
-        return False
-    number = to_float(text)
-    return number is not None and any(to_float(v) == number for v in nils)
+        return NilValues(texts, frozenset())
+    numbers = (to_float(text) for text in texts)
+    return NilValues(texts, frozenset(n for n in numbers if n is not None))
+
+
+def is_nil_cell(raw: str, column: dict, nils: NilValues | None = None) -> bool:
+    """A cell is nil when its text is one of the column's nil values or, in a
+    numeric column, a number equal to one. `nils` are the column's `nil_values`,
+    when they were read already."""
+    nils = nil_values(column) if nils is None else nils
+    text = raw.strip()
+    if text in nils.texts:
+        return True
+    return bool(nils.numbers) and to_float(text) in nils.numbers
 
 
 def namespace_family(uri: str) -> str:
@@ -192,6 +206,21 @@ class NotTheRegistrationObject(UnreadableFile):
         self.expected = expected
 
 
+class RejectedRequest(UnreadableFile):
+    """The file is BRO's response to a request that it rejected, such as one for a BRO-ID that
+    does not exist. It holds no BRO entry, only BRO's `reason`, which is empty when BRO gives
+    none, and, when the request itself was wrong, an error for each thing that was wrong with
+    it, in order: `errors`."""
+
+    def __init__(self, reason: str, errors: list[str]):
+        details = f" {'; '.join(errors)}" if errors else ""
+        super().__init__(
+            f"BRO rejected the request: {reason or 'no reason given'}{details}"
+        )
+        self.reason = reason
+        self.errors = errors
+
+
 class RequiredValueMissing(UnreadableFile):
     """The file has no value for an object property that the object schema requires, or one that
     could not be read. `warnings` says what could not be read."""
@@ -202,14 +231,27 @@ class RequiredValueMissing(UnreadableFile):
         self.warnings = warnings
 
 
-def dispatch_document(xml: bytes):
-    """The element `dispatchDocument` of a BRO-XML file, which holds the BRO entry."""
+def read_xml(xml: bytes):
+    """The root element of a file, which is read once: the functions below take it."""
     try:
-        root = etree.fromstring(xml)
+        return etree.fromstring(xml)
     except etree.XMLSyntaxError as error:
         raise UnreadableFile(f"The file is not XML: {error}") from error
+
+
+def dispatch_document(root):
+    """The element `dispatchDocument` of a BRO-XML file, which holds the BRO entry, from
+    the root element of the file."""
     found = root.xpath("//*[local-name()='dispatchDocument']")
     if not found:
+        if root.xpath("normalize-space(*[local-name()='responseType'])") == "rejection":
+            reason = root.xpath("normalize-space(*[local-name()='rejectionReason'])")
+            errors = root.xpath(
+                "*[local-name()='criterionError']/*[local-name()='specification']"
+            )
+            raise RejectedRequest(
+                reason, [error.xpath("normalize-space()") for error in errors]
+            )
         raise UnreadableFile("Root element not found: dispatchDocument")
     return found[0]
 
@@ -225,7 +267,9 @@ class Parsed:
 
 
 class Parser:
-    """Parses the BRO-XML files of one BRO registration type with that type's object schema."""
+    """Parses the BRO-XML files of one BRO registration type with that type's object
+    schema. It keeps the entry that it reads, so it reads one at a time: give each thread a
+    parser of its own."""
 
     def __init__(self, schema: dict):
         version = schema.get("bedrock:format", "")
@@ -251,7 +295,23 @@ class Parser:
     def parse(self, xml: bytes) -> Parsed:
         """The BRO entry in one BRO-XML file as an object, with the warnings. The object
         always follows the schema: a file without a required value is an error."""
-        document = dispatch_document(xml)
+        return self.parse_document(dispatch_document(read_xml(xml)))
+
+    def parse_document(self, document) -> Parsed:
+        """`parse` of a file whose element `dispatchDocument` is read already."""
+        start = self.entries(document)
+        if len(start) > 1:
+            first = [
+                f"The document holds {len(start)} BRO entries, only the first was read"
+            ]
+        else:
+            first = []
+        return self.entry(start[0], first)
+
+    def entries(self, document) -> list:
+        """The elements of the BRO entries in the file of `document`, its first
+        `dispatchDocument`: one in each `dispatchDocument`. A file has one, and BRO's
+        response to a search has one for each entry it found."""
         root = document.getroottree().getroot()
         declared = {namespace_family(uri): uri for uri in root.nsmap.values()}
         self.namespaces = {
@@ -261,29 +321,35 @@ class Parser:
         start = root.xpath("//*[local-name()='dispatchDocument']/*")
         if not start:
             raise UnreadableFile("dispatchDocument is empty")
+        return start
+
+    def entry(
+        self, start, warnings_before: list[str] | None = None, required: bool = True
+    ) -> Parsed:
+        """One BRO entry of `entries` as an object, with the warnings, after those in
+        `warnings_before`. With `required=False`, an entry without a required value is
+        no error: the value is None, and a warning says that it is missing."""
         expected = self.schema.get("bro:registrationObjects")
-        found = etree.QName(start[0]).localname
+        found = etree.QName(start).localname
         if expected and found not in expected:
             raise NotTheRegistrationObject(found, expected)
-        self.start = start[0]
+        self.start = start
         self.problems, self.missing = {}, {}
         self.read, self.reached = set(), set()
         value, _ = self.object(self.start, self.schema)
         self.find_unread(self.start)
-        warnings = self.warnings()
-        if len(start) > 1:
-            warnings.insert(
-                0,
-                f"The document holds {len(start)} BRO entries, only the first was read",
-            )
+        warnings = [*(warnings_before or []), *self.warnings()]
         if self.missing:
-            raise RequiredValueMissing(
+            missing = RequiredValueMissing(
                 [
                     f"{path} ({times} times)" if times > 1 else path
                     for times, path in self.missing.values()
                 ],
                 warnings,
             )
+            if required:
+                raise missing
+            warnings.append(str(missing))
         return Parsed(value, warnings)
 
     # Required values
@@ -491,6 +557,16 @@ class Parser:
         if position is None:
             return None
         coordinates = [to_float(c) for c in WHITESPACE.split(position)]
+        # the number of coordinates, which BRO's response to a search gives. GML allows it
+        # where srsName is, and on gml:pos
+        dimension = (
+            self.text_at(node, "./@srsDimension")
+            or self.text_at(node, ".//gml:Point/@srsDimension")
+            or self.text_at(node, ".//gml:pos/@srsDimension")
+        )
+        if dimension is not None and to_int(dimension) != len(coordinates):
+            problem = f"Location with srsDimension {dimension}, but other coordinates"
+            self.warn(problem, quoted(position), node)
         if len(coordinates) < 2 or None in coordinates[:2]:
             self.warn("Location that is not two coordinates", quoted(position), node)
             return None
@@ -579,6 +655,8 @@ def decode_rows(
     )
     out = []
     problems: list[tuple[str, str]] = []
+    # each column's nil values, read once for the whole block
+    prepared = [(c, c.get("type", "number"), nil_values(c)) for c in columns]
     for number, row in enumerate((r for r in rows if r.strip()), start=1):
         cells = row.split(column_separator)
         if len(cells) < len(columns):
@@ -589,11 +667,11 @@ def decode_rows(
             problem = f"CSV row with more than {len(columns)} cells, the rest left out"
             problems.append((problem, f"row {number}"))
         record = {}
-        for column, raw in zip(columns, cells):
-            kind = column.get("type", "number")
+        for (column, kind, nils), raw in zip(prepared, cells):
             cell = raw.replace(column["decimal"], ".") if "decimal" in column else raw
-            value = None if is_nil_cell(cell, column) else CELLS[kind](cell)
-            if value is None and cell.strip() and not is_nil_cell(cell, column):
+            nil = is_nil_cell(cell, column, nils)
+            value = None if nil else CELLS[kind](cell)
+            if value is None and not nil and cell.strip():
                 problem = f'Cell in CSV column "{column["name"]}" not of type {kind}'
                 problems.append((problem, f"{quoted(raw.strip())} in row {number}"))
             record[column["name"]] = value

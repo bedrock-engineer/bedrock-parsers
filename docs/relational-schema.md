@@ -49,6 +49,11 @@ comes from (see [The object hash](#the-object-hash)). The same data always gets 
 loading it twice changes nothing. It is always 64 characters. An ID in the data, such as a BRO-ID, is an ordinary column. It
 may be missing, and objects with different data may have the same one.
 
+The object hash is for a database that keeps its data, and the SQL is made for it. When the data is
+only used once, to make something else from it, a parser can instead give each object as one row, with
+what lies in a list as a list in that row: then nothing needs a key. The Python parser does that with
+[`entries`](bro-xml/entries.md).
+
 A row that comes from a list also has its position in that list. Positions are integers, start
 at 1 and are named after their table, without the BRO registration type in front. A row of `cpt_dissipation_test` has
 the key `object_hash`, `dissipation_test_index`.

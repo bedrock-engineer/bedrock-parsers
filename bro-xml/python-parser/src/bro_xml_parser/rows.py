@@ -10,18 +10,20 @@ one column with a list.
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from datetime import date, datetime
+from functools import cache
 
 from .parser import Json
 
 
-def names(object_path: str) -> list[str]:
+@cache
+def names(object_path: str) -> tuple[str, ...]:
     """The names of the object properties on the way to `object_path`."""
-    return [name for name in object_path.split("/") if name]
+    return tuple(name for name in object_path.split("/") if name)
 
 
-def instances(node, path: list[str]) -> Iterator[dict]:
+def instances(node, path: tuple[str, ...]) -> Iterator[dict]:
     """The objects at `path` below `node`, in document order."""
     if node is None:
         return
@@ -48,7 +50,7 @@ def document_order(node, order: dict[int, int] | None = None) -> dict[int, int]:
     return order
 
 
-def values(node, path: list[str]) -> list | None:
+def values(node, path: tuple[str, ...]) -> list | None:
     """What is at `path` in each item of the list on the way there. None when the object
     that has the list is absent."""
     if isinstance(node, list):
@@ -63,33 +65,47 @@ def text(item) -> str:
     return item["code"] if isinstance(item, dict) else str(item)
 
 
-def value(instance: dict, column: dict):
-    if column["type"].startswith("list<"):
-        found = values(instance, names(column["objectPath"]))
-        return None if found is None else [text(item) for item in found]
-    node: Json = instance
-    for name in names(column["objectPath"]):
-        if not isinstance(node, dict):
+def reader(column: dict) -> Callable[[dict], object]:
+    """What reads the value of `column` from an instance of its table's object."""
+    path = names(column["objectPath"])
+    kind = column["type"]
+    if kind.startswith("list<"):
+
+        def read_list(instance: dict):
+            found = values(instance, path)
+            return None if found is None else [text(item) for item in found]
+
+        return read_list
+    convert: Callable[[str], object] | None
+    if kind == "string":
+        convert = str
+    elif kind == "date32":
+        convert = date.fromisoformat
+    elif kind.startswith("timestamp"):
+        convert = datetime.fromisoformat
+    else:
+        convert = None
+
+    def read(instance: dict):
+        node: Json = instance
+        for name in path:
+            if not isinstance(node, dict):
+                return None
+            node = node.get(name)
+        if node is None:
             return None
-        node = node.get(name)
-    if node is None:
-        return None
-    if isinstance(node, dict):
-        if "code" in node:
-            return node["code"]
-        if set(node) == {"voidReason"}:
-            # a void date: its reason has a column of its own
-            return None
-        raise ValueError(
-            f"{column['objectPath']}: a {sorted(node)} object for a {column['type']} column"
-        )
-    if column["type"] == "string":
-        return str(node)
-    if column["type"] == "date32":
-        return date.fromisoformat(str(node))
-    if column["type"].startswith("timestamp"):
-        return datetime.fromisoformat(str(node))
-    return node
+        if isinstance(node, dict):
+            if "code" in node:
+                return node["code"]
+            if set(node) == {"voidReason"}:
+                # a void date: its reason has a column of its own
+                return None
+            raise ValueError(
+                f"{column['objectPath']}: a {sorted(node)} object for a {kind} column"
+            )
+        return node if convert is None else convert(str(node))
+
+    return read
 
 
 def has_value(node) -> bool:
@@ -101,24 +117,26 @@ def has_value(node) -> bool:
     return node is not None
 
 
-def left_out(relational_schema: dict, parsed: dict) -> list[str]:
+def left_out(
+    relational_schema: dict, parsed: dict, where: str = "the tables"
+) -> list[str]:
     """A warning for each object property that is in no table (`omitted` in the relational
-    schema), but has a value in this parsed object."""
+    schema), but has a value in this parsed object. `where` says what it is not in."""
     paths = [
         names(omitted["objectPath"]) for omitted in relational_schema.get("omitted", [])
     ]
     return [
-        f"Not in the tables: {'/'.join(path)}"
+        f"Not in {where}: {'/'.join(path)}"
         for path in paths
         if any(has_value(node) for node in instances(parsed, path))
     ]
 
 
 def project(
-    relational_schema: dict, parsed: dict, object_hash: str
+    relational_schema: dict, parsed: dict, object_hash: object
 ) -> dict[str, list[dict]]:
-    """The rows of every table for one parsed object, whose hash is `object_hash`."""
-    order = document_order(parsed)
+    """The rows of every table for one parsed object, whose key is `object_hash`."""
+    order: dict[int, int] = {}  # made only when a table has several parents
     rows: dict[str, list[dict]] = {}
     found: dict[str, list[dict]] = {}  # per table: the object of each row
     keys: dict[
@@ -140,10 +158,19 @@ def project(
             path = names((to_parent if shared else table)["objectPath"])
             for parent in found[to_parent["references"]["table"]]:
                 objects += [(o, to_parent, parent) for o in instances(parent, path)]
-        objects.sort(key=lambda found: order[id(found[0])])
+        if len(foreign_keys) > 1:
+            # from several parents: put them back in document order. From one, they
+            # already are, as the parent's rows are
+            order = order or document_order(parsed)
+            objects.sort(key=lambda found: order[id(found[0])])
         found[name] = [o for o, _, _ in objects]
         keys[name] = {}
         positions: dict[int, int] = {}  # per row of the parent: items so far
+        readers = [
+            (column["name"], reader(column))
+            for column in table["columns"]
+            if "objectPath" in column
+        ]
         table_rows = []
         for number, (instance, foreign_key, owner) in enumerate(objects, 1):
             above: tuple[int, ...] = (
@@ -169,9 +196,8 @@ def project(
             row.update(zip(indexes, key, strict=True))
             if shared and foreign_key:
                 row.update(zip(foreign_key["columns"][1:], above, strict=True))
-            for column in table["columns"]:
-                if "objectPath" in column:
-                    row[column["name"]] = value(instance, column)
+            for column_name, read in readers:
+                row[column_name] = read(instance)
             table_rows.append(row)
         rows[name] = table_rows
     return rows
