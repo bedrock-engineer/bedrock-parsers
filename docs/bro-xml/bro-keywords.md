@@ -197,7 +197,7 @@ Required value missing: observation[2]/resultTime/timePosition (3 times)
 The names are those of the object properties. The path in front of an object property has the names of the elements, as in a
 [warning](#warnings).
 
-When you read many files with `to_arrow`, a file that is refused does not stop the rest. One Python warning names the files that are
+When you read many files with `tables`, a file that is refused does not stop the rest. One Python warning names the files that are
 refused, and each is only in [`source_file`](../relational-schema.md#the-source-files), with the reason.
 
 ## Warnings

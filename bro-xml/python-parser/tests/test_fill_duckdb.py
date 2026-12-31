@@ -2,19 +2,19 @@
 
 import duckdb
 import pytest
-from bro_xml_parser import relational_schema, tables_sql, to_arrow, types, views_sql
+from bro_xml_parser import relational_schema, tables, tables_sql, types, views_sql
 
 
-def fill(connection, tables) -> None:
-    for name, rows in tables.items():
+def fill(connection, found) -> None:
+    for name, rows in found.items():
         connection.register("rows", rows)
         connection.execute(f"insert or ignore into {name} by name select * from rows")
 
 
-def counts(connection, tables) -> dict[str, int]:
+def counts(connection, found) -> dict[str, int]:
     return {
         name: connection.execute(f"select count(*) from {name}").fetchall()[0][0]
-        for name in tables
+        for name in found
     }
 
 
@@ -22,13 +22,13 @@ def counts(connection, tables) -> dict[str, int]:
 def test_the_database_holds_every_row_and_loading_again_adds_none(
     bro_registration_type, example_tables
 ):
-    tables = example_tables(bro_registration_type)
+    found = example_tables(bro_registration_type)
     connection = duckdb.connect()
     for _ in range(2):
         connection.execute(tables_sql(bro_registration_type))
-        fill(connection, tables)
-        assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
-    for name, rows in tables.items():
+        fill(connection, found)
+        assert counts(connection, found) == {n: t.num_rows for n, t in found.items()}
+    for name, rows in found.items():
         columns = ", ".join(rows.column_names)
         connection.register("rows", rows)
         lost = connection.execute(
@@ -39,11 +39,11 @@ def test_the_database_holds_every_row_and_loading_again_adds_none(
 
 def test_the_corpus_fits(corpus_type, documents):
     """Its CPTs have cases that the examples do not have."""
-    tables = to_arrow(documents(corpus_type))
+    found = tables(documents(corpus_type))
     connection = duckdb.connect()
     connection.execute(tables_sql(corpus_type))
-    fill(connection, tables)
-    assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
+    fill(connection, found)
+    assert counts(connection, found) == {n: t.num_rows for n, t in found.items()}
 
 
 @pytest.fixture
@@ -81,9 +81,9 @@ def test_the_views_put_the_bro_registration_types_together(example_tables):
     rows = 0
     for bro_registration_type in types():
         connection.execute(tables_sql(bro_registration_type))
-        tables = example_tables(bro_registration_type)
-        fill(connection, tables)
-        rows += tables[bro_registration_type].num_rows
+        found = example_tables(bro_registration_type)
+        fill(connection, found)
+        rows += found[bro_registration_type].num_rows
     # a BRO registration type can be added later
     connection.execute(views_sql(["cpt"]))
     assert bro_registration_types_in(connection, "bro_location") == {"cpt"}
@@ -114,13 +114,13 @@ def test_the_views_put_the_bro_registration_types_together(example_tables):
 def test_an_object_can_be_deleted_from_the_last_table_to_the_first(
     cpts, example_tables
 ):
-    tables = example_tables("cpt")
-    object_hash = tables["cpt"]["object_hash"][0].as_py()
-    del tables["source_file"]
-    for name in reversed(tables):
+    found = example_tables("cpt")
+    object_hash = found["cpt"]["object_hash"][0].as_py()
+    del found["source_file"]
+    for name in reversed(found):
         cpts.execute(f"delete from {name} where object_hash = ?", [object_hash])
-    left = counts(cpts, tables)
-    assert left["cpt"] == tables["cpt"].num_rows - 1
+    left = counts(cpts, found)
+    assert left["cpt"] == found["cpt"].num_rows - 1
 
 
 @pytest.mark.parametrize("bro_registration_type", types())
@@ -136,19 +136,19 @@ def test_a_table_can_be_added_later(examples):
     connection = duckdb.connect()
     first = ["cpt"]
     connection.execute(tables_sql("cpt", tables=first))
-    fill(connection, to_arrow(files, tables=first))
+    fill(connection, tables(files, tables=first))
     later = ["cpt", "cpt_dissipation_test"]
     connection.execute(tables_sql("cpt", tables=later))
-    tables = to_arrow(files, tables=later)
-    fill(connection, tables)
+    found = tables(files, tables=later)
+    fill(connection, found)
     there = connection.execute(
         "select table_name from information_schema.tables where table_type = 'BASE TABLE'"
     ).fetchall()
     there = {name for (name,) in there}
     assert there == {"source_file", "cpt", "cpt_dissipation_test"}
-    assert counts(connection, tables) == {n: t.num_rows for n, t in tables.items()}
+    assert counts(connection, found) == {n: t.num_rows for n, t in found.items()}
     connection.execute(views_sql(["cpt"]))
-    assert counts(connection, VIEWS)["bro_location"] == tables["cpt"].num_rows
+    assert counts(connection, VIEWS)["bro_location"] == found["cpt"].num_rows
 
 
 def test_the_sql_does_not_say_it_is_generated_for_each_table():

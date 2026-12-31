@@ -117,14 +117,16 @@ def has_value(node) -> bool:
     return node is not None
 
 
-def left_out(relational_schema: dict, parsed: dict) -> list[str]:
+def left_out(
+    relational_schema: dict, parsed: dict, where: str = "the tables"
+) -> list[str]:
     """A warning for each object property that is in no table (`omitted` in the relational
-    schema), but has a value in this parsed object."""
+    schema), but has a value in this parsed object. `where` says what it is not in."""
     paths = [
         names(omitted["objectPath"]) for omitted in relational_schema.get("omitted", [])
     ]
     return [
-        f"Not in the tables: {'/'.join(path)}"
+        f"Not in {where}: {'/'.join(path)}"
         for path in paths
         if any(has_value(node) for node in instances(parsed, path))
     ]

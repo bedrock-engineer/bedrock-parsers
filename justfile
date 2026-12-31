@@ -31,7 +31,7 @@ relational-schemas *types:
     uv run python -m bro_xml_schemagen.copy_to_parsers
     uv run python bro-xml/python-parser/tests/test_names.py
 
-# Rewrite the names of the tables and their columns, as types, in the Python parser
+# Rewrite the names of the BRO registration types and tables, as types, in the Python parser
 names:
     uv run python bro-xml/python-parser/tests/test_names.py
 

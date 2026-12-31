@@ -26,6 +26,11 @@ Every table has `object_hash` as the first column of its key. The `bro_id` is on
 table. It is not a key, because the data of a BRO entry can change,
 and each version of it is an object of its own.
 
+- **In the Arrow tables, `object_hash` is dictionary-encoded**: each table has each hash once, and a
+  number in every row that has it. The thousand or so result rows of a CPT then do not each carry 64 characters.
+  DuckDB and Postgres load it into their text columns as it is, polars reads it as a `Categorical` and
+  pandas as a `category`. Arrow itself can't sort by it: cast it to text first, with
+  `table.column("object_hash").cast(pa.string())`.
 - **Downloading an entry again gives the same `object_hash`**, unless its data changed. The time of
   the download (`dispatchTime`) is in the file, but not in the object. So each download does become a
   row of its own in [`source_file`](../relational-schema.md#the-source-files).
@@ -33,12 +38,6 @@ and each version of it is an object of its own.
   one with the latest times of its registration history, such as `latest_correction_time`. A GMW can also be there twice with the same
   times: with its current values and with its history. The column `registration_object` in `gmw`
   [says which one it is](bro-data-quirks.md#a-gmw-or-gmn-comes-as-it-is-now-or-as-it-was-first-delivered).
-- **With [another key](../relational-schema.md#keys)**, such as `bro_id`, two files can give objects with the same
-  key. `to_arrow` keeps the newest: the one with the latest of `latestCorrectionTime`, `latestAdditionTime`
-  and `registrationCompletionTime`, the times of the registration history at which the data can change. A
-  CPT is registered all at once, so for a CPT only a correction makes it newer. When neither is newer, such
-  as a GMW with its current values and with its history, it keeps the first. The other file is only in
-  `source_file`, with the reason in `warnings`.
 - **A GMN, GLD, GAR or FRD names its monitoring wells by BRO-ID**, so it joins on `bro_id`. There is no
   foreign key, because that `bro_id` can occur more than once.
 

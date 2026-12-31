@@ -49,12 +49,10 @@ comes from (see [The object hash](#the-object-hash)). The same data always gets 
 loading it twice changes nothing. It is always 64 characters. An ID in the data, such as a BRO-ID, is an ordinary column. It
 may be missing, and objects with different data may have the same one.
 
-The object hash is for a database that keeps its data, and the SQL is made for it. When the tables
-are only used once, to make something else from them, a parser can give them another key, with a name and a
-type of its own: a number for each object, for example, or its BRO-ID. That key is smaller, and it costs no hash. It
-takes the place of `object_hash` in every table and in `source_file`, and its name may not be that of
-another column. The tables then don't fit the SQL, and two objects can have the same key: the parser
-says which one it keeps.
+The object hash is for a database that keeps its data, and the SQL is made for it. When the data is
+only used once, to make something else from it, a parser can instead give each object as one row, with
+what lies in a list as a list in that row: then nothing needs a key. The Python parser does that with
+[`entries`](bro-xml/entries.md).
 
 A row that comes from a list also has its position in that list. Positions are integers, start
 at 1 and are named after their table, without the BRO registration type in front. A row of `cpt_dissipation_test` has
@@ -200,6 +198,3 @@ the parser could not read are still in there, and so are the files it refuses, s
 - **To find the file of a row**, join on `object_hash`. That can give several files, because files with
   the same data have the same one. So there is no foreign key.
 - **Leave this table out** when you give someone the database without the original files.
-- **Leave `content` out** when the tables are only used once, to make something else from them. A
-  parser can then skip keeping the files, which saves their size in memory. The SQL needs the column,
-  so such tables don't go into the database, like those with [another key](#keys).

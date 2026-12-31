@@ -207,7 +207,7 @@ class NotTheRegistrationObject(UnreadableFile):
 
 
 class RejectedRequest(UnreadableFile):
-    """The file is BRO's answer to a request that it rejected, such as one for a BRO-ID that
+    """The file is BRO's response to a request that it rejected, such as one for a BRO-ID that
     does not exist. It holds no BRO entry, only BRO's `reason`, which is empty when BRO gives
     none, and, when the request itself was wrong, an error for each thing that was wrong with
     it, in order: `errors`."""
@@ -311,7 +311,7 @@ class Parser:
     def entries(self, document) -> list:
         """The elements of the BRO entries in the file of `document`, its first
         `dispatchDocument`: one in each `dispatchDocument`. A file has one, and BRO's
-        answer to a search has one for each entry it found."""
+        response to a search has one for each entry it found."""
         root = document.getroottree().getroot()
         declared = {namespace_family(uri): uri for uri in root.nsmap.values()}
         self.namespaces = {
@@ -557,7 +557,7 @@ class Parser:
         if position is None:
             return None
         coordinates = [to_float(c) for c in WHITESPACE.split(position)]
-        # the number of coordinates, which BRO's answer to a search gives. GML allows it
+        # the number of coordinates, which BRO's response to a search gives. GML allows it
         # where srsName is, and on gml:pos
         dimension = (
             self.text_at(node, "./@srsDimension")

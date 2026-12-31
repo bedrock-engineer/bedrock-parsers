@@ -17,15 +17,13 @@ There is an example for each:
 | A database that several people use | [Postgres](#postgres) | `adbc-driver-postgresql` |
 | A SQLite database | [GeoPackage](#geopackage-and-sqlite), which is one | Nothing |
 
-- `to_arrow(files)` gives every table by its name in the database, such as `cpt_dissipation_test`. The files can be of
-  different BRO registration types. A table comes after the ones it points to, so you can load them in this order. Leave its
-  `key` and `file_content` as they are: the SQL is for the object hash and needs the files, see
-  [Keys](../relational-schema.md#keys).
-- `sql(["cpt", "bhrgt"])` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
+- `tables(files)` gives every table by its name in the database, such as `cpt_dissipation_test`. The files can be of
+  different BRO registration types. A table comes after the ones it points to, so you can load them in this order.
+- `tables_sql(["cpt", "bhrgt"])` gives the SQL that creates those tables, in DuckDB or Postgres. Tables that are already there stay.
   The tables go into the default database schema.
 - `geopackage_sql(["cpt", "bhrgt"])` gives the same for a GeoPackage.
 - `views_sql(["cpt", "bhrgt"])` gives the SQL that creates [views](#the-views) over the tables of several BRO registration types.
-- To leave tables out, give `to_arrow` and `tables_sql` the same `tables`, see [Only some tables](#only-some-tables).
+- To leave tables out, give `tables` and `tables_sql` the same names in their argument `tables`, see [Only some tables](#only-some-tables).
 
 The examples below load every file in the folder `bro-xml`, whatever its BRO registration type. The main table of a BRO
 registration type has the name of the BRO registration type, so `bro_registration_types` is the list of those in the
@@ -44,7 +42,7 @@ import struct
 from datetime import date, datetime
 from pathlib import Path
 
-from bro_xml_parser import geopackage_sql, to_arrow, types
+from bro_xml_parser import geopackage_sql, tables, types
 
 
 def point(x, y):
@@ -57,8 +55,8 @@ def in_utc(time):
     return time.isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
-tables = to_arrow(Path("bro-xml").glob("*.xml"))
-bro_registration_types = [name for name in types() if name in tables]
+found = tables(Path("bro-xml").glob("*.xml"))
+bro_registration_types = [name for name in types() if name in found]
 
 # SQLite stores lists, dates and times as text
 sqlite3.register_adapter(list, json.dumps)
@@ -67,7 +65,7 @@ sqlite3.register_adapter(datetime, in_utc)
 connection = sqlite3.connect("ground_investigation.gpkg")
 connection.create_function("point", 2, point)
 connection.executescript(geopackage_sql(bro_registration_types))
-for name, rows in tables.items():
+for name, rows in found.items():
     columns = rows.column_names
     connection.executemany(
         f"insert into {name} ({', '.join(columns)}) values (:{', :'.join(columns)}) "
@@ -99,14 +97,14 @@ Properties → Relations → Discover Relations**.
 from pathlib import Path
 
 import duckdb
-from bro_xml_parser import tables_sql, to_arrow, types, views_sql
+from bro_xml_parser import tables, tables_sql, types, views_sql
 
-tables = to_arrow(Path("bro-xml").glob("*.xml"))
-bro_registration_types = [name for name in types() if name in tables]
+found = tables(Path("bro-xml").glob("*.xml"))
+bro_registration_types = [name for name in types() if name in found]
 
 connection = duckdb.connect("ground_investigation.duckdb")
 connection.execute(tables_sql(bro_registration_types))
-for name, rows in tables.items():
+for name, rows in found.items():
     connection.register("rows", rows)
     connection.execute(f"insert or ignore into {name} by name select * from rows")
 connection.execute(views_sql(bro_registration_types))
@@ -121,14 +119,14 @@ This uses [ADBC](https://arrow.apache.org/adbc/), which loads Arrow tables into 
 from pathlib import Path
 
 import adbc_driver_postgresql.dbapi as postgres
-from bro_xml_parser import tables_sql, to_arrow, types, views_sql
+from bro_xml_parser import tables, tables_sql, types, views_sql
 
-tables = to_arrow(Path("bro-xml").glob("*.xml"))
-bro_registration_types = [name for name in types() if name in tables]
+found = tables(Path("bro-xml").glob("*.xml"))
+bro_registration_types = [name for name in types() if name in found]
 
 with postgres.connect("postgresql://…") as connection, connection.cursor() as cursor:
     cursor.executescript(tables_sql(bro_registration_types))
-    for name, rows in tables.items():
+    for name, rows in found.items():
         columns = ", ".join(rows.column_names)
         cursor.adbc_ingest("new_rows", rows, mode="create", temporary=True)
         cursor.execute(
@@ -142,26 +140,24 @@ with postgres.connect("postgresql://…") as connection, connection.cursor() as 
 
 ## Only some tables
 
-The results of a CPT are nearly all of its data. To leave them out, name the tables you do want, in `to_arrow`
-and in `sql` or `geopackage_sql`:
+The results of a CPT are nearly all of its data. To leave them out, name the tables you do want, in `tables`
+and in `tables_sql` or `geopackage_sql`:
 
 ```python
-tables = ["cpt", "cpt_dissipation_test"]
-connection.execute(tables_sql("cpt", tables=tables))
-rows = to_arrow(Path("bro-xml").glob("*.xml"), tables=tables)
+wanted = ["cpt", "cpt_dissipation_test"]
+connection.execute(tables_sql("cpt", tables=wanted))
+rows = tables(Path("bro-xml").glob("*.xml"), tables=wanted)
 ```
 
 - **The tables that they lie in come along**, because their foreign keys point to them, and so does
   `source_file`. `cpt_dissipation_test_result` brings `cpt_dissipation_test` and `cpt`.
-- **Give the names only**, not columns. `to_arrow` can leave columns out too, but a database would never get
-  them: loading a file again adds nothing to the rows that are there.
 - **To add a table later**, run `tables_sql` with it, and load the files again with it in `tables`. The rows of
   the other tables are there already, so only the new table gets rows. If you no longer have the
   files, they are in the column `content` of `source_file`.
 - **The views** work with any tables, because they only use the main tables, which always come along.
-- **A type checker knows the names** of the BRO registration types, tables and columns: an editor completes them, and
-  pyright or mypy flags one that isn't there. Give a list or dict that you make beforehand its type, such as
-  `tables: list[TableName] = [...]`, because a plain `list[str]` could hold any name.
+- **A type checker knows the names** of the BRO registration types and tables: an editor completes them, and
+  pyright or mypy flags one that isn't there. Give a list that you make beforehand its type, such as
+  `wanted: list[TableName] = [...]`, because a plain `list[str]` could hold any name.
 
 ## The views
 
@@ -207,9 +203,9 @@ GeoPandas needs no database:
 from pathlib import Path
 
 import geopandas
-from bro_xml_parser import to_arrow
+from bro_xml_parser import tables
 
-cpt = to_arrow(Path("bro-xml").glob("*.xml"))["cpt"].to_pandas()
+cpt = tables(Path("bro-xml").glob("*.xml"))["cpt"].to_pandas()
 points = geopandas.points_from_xy(
     cpt["standardized_location_x"], cpt["standardized_location_y"]
 )

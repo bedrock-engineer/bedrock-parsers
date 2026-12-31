@@ -33,7 +33,7 @@ def object_schema(bro_registration_type: str) -> dict:
 
 
 def characteristics_schema(bro_registration_type: str) -> dict:
-    """The JSON Schema of the characteristics of a BRO entry in BRO's answer to a search,
+    """The JSON Schema of the characteristics of a BRO entry in BRO's response to a search,
     as `characteristics` returns them. Not every BRO registration type has them: a GLD has none."""
     folder, name = (
         "object-schemas/characteristics",
@@ -56,10 +56,10 @@ def tables_sql(
     bro_registration_types: BroRegistrationType | Iterable[BroRegistrationType],
     tables: TableName | Sequence[TableName] | None = None,
 ) -> str:
-    """The SQL that creates every table that `to_arrow` returns for one or more BRO registration types, in
+    """The SQL that creates every table that `tables` returns for one or more BRO registration types, in
     DuckDB or Postgres. It leaves tables that are already there as they are.
 
-    With `tables`, only those tables and the ones they lie in, as `to_arrow` gives them
+    With `tables`, only those tables and the ones they lie in, as `tables` gives them
     with the same `tables`."""
     return statements(SQL, checked(bro_registration_types), tables)
 
@@ -68,14 +68,14 @@ def geopackage_sql(
     bro_registration_types: BroRegistrationType | Iterable[BroRegistrationType],
     tables: TableName | Sequence[TableName] | None = None,
 ) -> str:
-    """The SQL that creates every table that `to_arrow` returns for one or more BRO registration types in
+    """The SQL that creates every table that `tables` returns for one or more BRO registration types in
     a GeoPackage, or in an empty SQLite database, which it makes a GeoPackage. It leaves
     tables that are already there as they are.
 
     A main table with a location has a column `geom` for a point. It is empty until you
     fill it, because SQLite can not make a point.
 
-    With `tables`, only those tables and the ones they lie in, as `to_arrow` gives them
+    With `tables`, only those tables and the ones they lie in, as `tables` gives them
     with the same `tables`."""
     start = (SQL / "geopackage" / "start.sql").read_text(encoding="utf-8")
     return (

@@ -1,7 +1,7 @@
 [project]
 name = "bro-xml-parser"
 version = "0.1.0"
-description = "Read BRO-XML files (CPTs, boreholes, monitoring wells) into Python objects or related tables"
+description = "Read BRO-XML files (CPTs, boreholes, monitoring wells) into Python objects, related tables, or a row per BRO entry"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -20,6 +20,8 @@ classifiers = [
 requires-python = ">=3.12"
 dependencies = [
   "lxml>=5",
+  # writes the text of the object hash, several times faster than rfc8785
+  "msgspec>=0.19",
   "pyarrow>=21",
   "rfc8785>=0.1.4",
   # Windows has no time zones for Python, and Arrow needs UTC to give a timestamp to Python

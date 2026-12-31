@@ -27,7 +27,7 @@ OBJECT_SCHEMA_SUFFIX = "-object.schema.json"
 """`cpt-object.schema.json`: one file per BRO registration type, in `SCHEMAS`."""
 CHARACTERISTICS = SCHEMAS / "characteristics"
 """`cpt-object.schema.json`: the object schema of the characteristics of a BRO entry in
-BRO's answer to a search, for each BRO registration type whose XSD has them, in `CHARACTERISTICS`."""
+BRO's response to a search, for each BRO registration type whose XSD has them, in `CHARACTERISTICS`."""
 RELATIONAL_SCHEMAS = OUTPUT / "relational-schemas"
 RELATIONAL_SCHEMA_SUFFIX = "-relational-schema.json"
 """`cpt-relational-schema.json`: one file per BRO registration type, in `RELATIONAL_SCHEMAS`.

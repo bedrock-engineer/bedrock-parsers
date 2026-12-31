@@ -72,7 +72,7 @@ def registration_objects(xsd: xmlschema.XMLSchemaBase) -> list[str]:
 
 
 def characteristics_element(xsd: xmlschema.XMLSchemaBase) -> str | None:
-    """The element that holds the characteristics of a BRO entry in BRO's answer to a
+    """The element that holds the characteristics of a BRO entry in BRO's response to a
     search, such as `CPT_C`: the one that stands in for `AbstractCharacteristics`. None
     when the XSD has none, as for a GLD."""
     heads = ("AbstractCharacteristics", "AbstractCharacteristicsV2")

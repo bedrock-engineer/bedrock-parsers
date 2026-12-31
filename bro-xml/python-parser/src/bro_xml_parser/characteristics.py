@@ -1,7 +1,8 @@
-"""BRO's answer to a search: the characteristics of each BRO entry that it found."""
+"""BRO's response to a search: the characteristics of each BRO entry that it found."""
 
 from __future__ import annotations
 
+import warnings
 from functools import cache
 
 from lxml import etree
@@ -18,18 +19,24 @@ from .parser import (
 
 RESPONSE = "dispatchCharacteristicsResponse"
 
+DEREGISTERED = "BRO_DO"
+"""The element of an entry that was taken out of registration, which holds only its BRO-ID."""
+
 
 def characteristics(xml: bytes) -> list[Parsed]:
-    """The characteristics of each BRO entry in BRO's answer to a search, such as the
+    """The characteristics of each BRO entry in BRO's response to a search, such as the
     `characteristics/searches` of its REST services: each as an object, with its warnings,
-    in the order of the answer. The BRO registration type is that of the answer.
+    in the order of the response. The BRO registration type is that of the response.
 
-    An answer that BRO rejected, such as for an area with too many entries, raises
-    `RejectedRequest`, with its reason. An answer without entries gives none.
+    A search that BRO rejected, such as for an area with too many entries, raises
+    `RejectedRequest`, with its reason. A response without entries gives none.
 
     An entry without a value that the XSD requires is still there, with None for that
     value and a warning: BRO leaves out a value that the entry has as nil, such as the
-    `predrilledDepth` of a CPT that has none."""
+    `predrilledDepth` of a CPT that has none.
+
+    An entry that was taken out of registration, a `BRO_DO`, has no characteristics. It is
+    left out, and one Python warning names the BRO-IDs of those left out."""
     root = read_xml(xml)
     if root.xpath("normalize-space(*[local-name()='responseType'])") == "rejection":
         dispatch_document(root)  # raises RejectedRequest, with BRO's reason
@@ -45,13 +52,23 @@ def characteristics(xml: bytes) -> list[Parsed]:
         schema = schema_of(bro_registration_type)
     except ValueError as error:
         raise UnreadableFile(
-            f"The answer is for a {bro_registration_type}, which has no characteristics"
+            f"The response is for a {bro_registration_type}, which has no characteristics"
         ) from error
     # a parser of its own, because a parser keeps the entry that it reads
     entries = Parser(schema)
-    return [
-        entries.entry(entry, required=False) for entry in entries.entries(documents[0])
-    ]
+    found, deregistered = [], []
+    for entry in entries.entries(documents[0]):
+        if etree.QName(entry).localname == DEREGISTERED:
+            deregistered.append(entry.xpath("normalize-space(*[local-name()='broId'])"))
+        else:
+            found.append(entries.entry(entry, required=False))
+    if deregistered:
+        warnings.warn(
+            f"{len(deregistered)} entries of the response were taken out of registration "
+            f"and are left out: {', '.join(deregistered)}",
+            stacklevel=2,
+        )
+    return found
 
 
 @cache

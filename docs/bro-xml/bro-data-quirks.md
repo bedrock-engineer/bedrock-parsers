@@ -42,12 +42,12 @@ no test document with one.
 
 ### An entry that was taken out of registration has no data
 
-The API still answers for such an entry, but only with its BRO-ID and when it was deregistered, in a
+The API still responds to a request for such an entry, but only with its BRO-ID and when it was deregistered, in a
 `BRO_DO` element. The parser raises `NotTheRegistrationObject`.
 
 ### A rejected request still gives a file
 
-When the API rejects a request, it answers with HTTP status 400 and an XML file with no BRO entry in it. The file
+When the API rejects a request, it responds with HTTP status 400 and an XML file with no BRO entry in it. The file
 says why, in Dutch, in `rejectionReason`:
 
 | Request | `rejectionReason` |
@@ -76,7 +76,7 @@ entry. It says that `dispatchDocument` is missing, or that the file is not XML.
 
 ### A search gives a summary, which leaves out values that its XSD requires
 
-A search, such as `…/characteristics/searches`, answers with the characteristics of each entry it finds: a summary,
+A search, such as `…/characteristics/searches`, responds with the characteristics of each entry it finds: a summary,
 such as its BRO-ID, its locations and when it was registered, in an element of its own, such as `CPT_C`. The parser
 reads them with `characteristics`, with the object schema of that element.
 
@@ -87,6 +87,9 @@ reads them with `characteristics`, with the object schema of that element.
 - **There is no `latestAdditionTime`**, only `objectRegistrationTime` and `latestCorrectionTime`. To see whether an
   entry changed since you downloaded it, compare those two: a search does not show an addition.
 - **`srsDimension`** gives the number of coordinates of a location. The parser checks it against `gml:pos`.
+- **The XSD allows a `BRO_DO` among the entries**, for an entry that was taken out of registration. It has only a
+  BRO-ID, no characteristics. The parser leaves it out, and one Python warning names the BRO-IDs. None of our searches
+  had one, in December 2026.
 
 ### A GMW or GMN comes as it is now, or as it was first delivered
 
